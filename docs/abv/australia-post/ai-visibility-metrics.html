@@ -130,16 +130,6 @@ td{padding:17px 18px;vertical-align:top;border-top:1px solid var(--border)}
 tbody tr:hover td{background:var(--gray-75)}
 tbody tr:target td{background:var(--s2-blue-tint-faint)}
 tbody tr{scroll-margin-top:0}
-.reference-details{border:1px solid var(--border);border-radius:var(--radius-sm);margin:20px 0;overflow:hidden}
-.reference-details>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;list-style:none;padding:17px 20px;font-size:16px;line-height:1.4;font-weight:700;color:var(--gray-700);cursor:pointer;background:var(--gray-75)}
-.reference-details>summary::-webkit-details-marker{display:none}
-.reference-details>summary::after{content:"+";font-size:23px;font-weight:400;line-height:1;color:var(--gray-600);flex:none}
-.reference-details[open]>summary::after{content:"−"}
-.reference-details>summary:hover{background:var(--s2-blue-tint-faint);color:var(--s2-blue-down)}
-.details-body{padding:0 20px 6px}
-.details-body>p:first-child{margin-top:18px}
-.details-body h3{margin-top:22px}
-.details-body .table-wrap{border-radius:0;border-left:0;border-right:0}
 .mention-citation{margin:22px 0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
 .answer{padding:20px 24px;background:var(--bg-layer-1)}
 .answer .small{margin-bottom:8px}
@@ -250,8 +240,6 @@ tbody tr{scroll-margin-top:0}
  .table-wrap td:not(:first-child)::before{content:attr(data-label);display:block;font-size:12px;font-weight:750;color:var(--gray-600);margin-bottom:5px}
  .table-wrap td:last-child{padding-bottom:20px}
  .table-wrap td .small{background:var(--white)}
- .details-body{padding:0 12px 4px}.details-body .table-wrap{margin-left:-12px;margin-right:-12px}
- .reference-details>summary{padding:16px}
  .annotations{grid-template-columns:1fr}.annotations div+div{border-left:0;border-top:1px solid var(--border)}
  .answer,.annotations div,.example,.takeaway,.oneliner{padding:20px}
  .audience-value{display:block;padding:22px}.audience-value p{margin-top:12px}
@@ -275,11 +263,46 @@ tbody tr{scroll-margin-top:0}
  .takeaway,.example,.change-example,.steps li{break-inside:avoid;box-shadow:none}
  .table-wrap{overflow:visible}table{font-size:10pt}
  thead{display:table-header-group}tr{break-inside:avoid}
- .reference-details>summary::after{display:none}.details-body{padding:0}
  .oneliner{background:var(--bg-layer-2);color:var(--ink)}.oneliner .em{color:var(--adobe-red-dark)}
  .site-footer{background:var(--white);color:var(--gray-700);border-top:1px solid var(--border)}
  .foot-brand,.foot-brand span,.foot-right .descriptor{color:var(--ink)}
  a{color:var(--ink)}.lenses{grid-template-columns:1fr 1fr}.annotations{grid-template-columns:1fr 1fr}
+}
+
+.report-tabs{margin:24px 0}
+.tab-list{position:sticky;top:calc(var(--toolbar-height) + 10px);z-index:15;display:flex;gap:5px;padding:5px;margin:0 0 22px;background:var(--bg-layer-2);border:1px solid var(--border);border-radius:var(--radius)}
+.tab-button{flex:1;min-width:0;min-height:48px;padding:10px 16px;border:1px solid transparent;border-radius:var(--radius-sm);background:transparent;color:var(--gray-700);font-size:15px;font-weight:650;line-height:1.35;text-align:center}
+.tab-button:hover{background:var(--gray-75);color:var(--ink)}
+.tab-button[aria-selected="true"]{background:var(--white);color:var(--s2-blue-down);border-color:var(--border-strong);border-bottom:2px solid var(--s2-blue);box-shadow:var(--shadow-sm)}
+.tab-button:focus-visible{outline-offset:2px}
+.tab-panel{min-width:0;scroll-margin-top:calc(var(--tabs-height,0px) + 12px)}
+.tab-panel [id]{scroll-margin-top:calc(var(--tabs-height,0px) + 12px)}
+.tab-panel:focus-visible{outline:2px solid var(--focus-ring);outline-offset:5px;border-radius:var(--radius-sm)}
+.panel-title{margin:24px 0 14px;font-size:21px}
+.js-ready .panel-title{display:none}
+.tab-panel>.table-wrap:first-of-type{margin-top:18px}
+.tab-panel>.lenses:first-of-type{margin-top:0}
+.toolbar-note{font-size:13px;color:var(--gray-600);white-space:nowrap}
+.counting-guide{padding:22px 24px;border:1px solid var(--border);border-radius:var(--radius);margin:24px 0;background:var(--bg-layer-1)}
+.counting-guide h3{margin:0 0 12px}
+.counting-guide .plain-points{margin-bottom:0}
+@media(max-width:800px){
+ .toolbar-note{display:none}
+ .tab-button{padding:10px 9px;font-size:14px}
+}
+@media screen and (max-width:620px){
+ .report-tabs{margin:20px 0}
+ .tab-list{gap:3px;padding:4px;margin-bottom:18px}
+ .tab-button{font-size:14px;min-height:54px;padding:9px 6px}
+ .counting-guide{padding:20px}
+}
+@media print{
+ .tab-list,.toolbar-note{display:none!important}
+ .tab-panel[hidden]{display:block!important}
+ .tab-panel .panel-title{display:block}
+ .report-tabs{margin:18px 0}
+ .tab-panel+.tab-panel{margin-top:28px;border-top:1px solid var(--border);padding-top:6px}
+ .counting-guide{break-inside:avoid;box-shadow:none}
 }
 
 </style>
@@ -294,7 +317,7 @@ tbody tr{scroll-margin-top:0}
   <div class="hero-body"><div><h1>ABV metrics,<br><span class="hl">explained</span></h1><p class="lead">Find the right report. Understand the number. Explain what changed.</p></div><div class="customer">Prepared for Australia Post<small>Metric guide · November 2026</small></div></div>
  </div>
 </header>
-<div class="reference-tools" id="reference-tools" hidden><div class="tools-inner"><label class="search-label" for="metric-search">Find a metric or report</label><div class="search-field"><input id="metric-search" type="search" placeholder="Try audience, citations, sentiment…" autocomplete="off" aria-controls="search-results"><button class="utility-button" id="clear-search" type="button" hidden>Clear</button></div><button class="utility-button" id="detail-toggle" type="button" aria-expanded="false" aria-controls="detail-1 detail-2 detail-3 detail-4 detail-5 detail-6 detail-7 detail-8 detail-9 detail-10 detail-11">Show all details</button></div></div><div class="shell">
+<div class="reference-tools" id="reference-tools" hidden><div class="tools-inner"><label class="search-label" for="metric-search">Find a metric or report</label><div class="search-field"><input id="metric-search" type="search" placeholder="Try audience, citations, sentiment…" autocomplete="off" aria-controls="search-results"><button class="utility-button" id="clear-search" type="button" hidden>Clear</button></div><span class="toolbar-note">Search across all tabs</span></div></div><div class="shell">
  <aside class="rail" aria-label="Document navigation">
   <p class="rail-title">In this guide</p><button class="contents-toggle" id="contents-toggle" type="button" aria-controls="spy-nav" aria-expanded="false">Contents · 12 sections</button>
   <nav id="spy-nav">
@@ -319,12 +342,12 @@ tbody tr{scroll-margin-top:0}
   <p class="sec-eyebrow">Business reporting · Two complementary lenses</p>
   <h2>Two lenses. Two different jobs.</h2>
   <p class="intro">Use the <strong>market lens to decide where to focus</strong> and the <strong>optimization lens to track what improves</strong>. Both matter, but they measure different things.</p>
-  <div class="lenses">
+  <div class="report-tabs" id="tabs-lenses" data-tabs><div class="tab-list" aria-label="Reporting lenses and report map" hidden><button class="tab-button" id="tab-lens-overview" type="button" data-panel="lens-overview" aria-controls="lens-overview">Two lenses</button><button class="tab-button" id="tab-detail-1" type="button" data-panel="detail-1" aria-controls="detail-1">Report map</button></div><div class="tab-panel" id="lens-overview" aria-labelledby="tab-lens-overview"><h3 class="panel-title">Two reporting lenses</h3><div class="lenses">
    <div class="lens"><span class="lens-label">Market lens</span><h3>Where are we visible?</h3><p>Explore AI demand, compare brands, and find topics or sources worth investigating.</p><p><strong>Use AI Visibility:</strong> Visibility Overview, Prompt Research, and Market Comparison.</p><p>Based on Semrush's shared data set—not Australia Post's selected prompts or customer activity.</p></div>
    <div class="lens"><span class="lens-label">Optimization lens</span><h3>What is improving?</h3><p>Monitor relevant prompts, check page access, evaluate deployed changes, and track observed referrals.</p><p><strong>Start with Brand Presence.</strong> Add page, traffic, opportunity, and experiment reports as supporting evidence.</p><p>Each report has its own data source. An AI answer, a bot request, and a visitor session are different units.</p></div>
   </div>
   <div class="takeaway"><span class="label">For an ABV trial</span><p><strong>Track ongoing improvement in Brand Presence using the same relevant prompts.</strong> Use Impact Measurement Engine (IME) for eligible deployment experiments, and AI Visibility for market context. These are complementary views—not interchangeable scores.</p></div><nav class="start-links" aria-label="Common questions"><a href="#audience">Understand the 105M audience figure &rarr;</a><a href="#brand-presence">Choose trial reporting metrics &rarr;</a><a href="#readout">See a worked GEO example &rarr;</a></nav>
-  <details class="reference-details" id="detail-1"><summary>All reports: data sources and availability</summary><div class="details-body"><div class="table-wrap"><table class="three-col" data-report="Report map"><caption>Report map · Which lens, which evidence</caption><thead><tr><th scope="col">Report / dashboard</th><th scope="col">Lens and role</th><th scope="col">Data &amp; availability</th></tr></thead><tbody>
+  </div><div class="tab-panel" id="detail-1" aria-labelledby="tab-detail-1"><h3 class="panel-title">Reports, data sources, and availability</h3><div class="table-wrap"><table class="three-col" data-report="Report map"><caption>Report map · Which lens, which evidence</caption><thead><tr><th scope="col">Report / dashboard</th><th scope="col">Lens and role</th><th scope="col">Data &amp; availability</th></tr></thead><tbody>
    <tr id="metric-001"><td data-label="Report / dashboard"><a href="#market-metrics">AI Visibility · three views</a></td><td data-label="Lens and role">Market · benchmark, demand, gaps</td><td data-label="Data &amp; availability">Shared Semrush prompt data; market/platform filters. Only Visibility Overview has a reporting-period filter.</td></tr>
    <tr id="metric-002"><td data-label="Report / dashboard"><a href="#prompt-library">Prompt Strategy / Library</a></td><td data-label="Lens and role">Optimization setup · define coverage</td><td data-label="Data &amp; availability">Suggested and selected prompts; newly added prompts require processing before contributing to Brand Presence.</td></tr>
    <tr id="metric-003"><td data-label="Report / dashboard"><a href="#brand-presence">Brand Presence</a></td><td data-label="Lens and role">Optimization · ongoing monitored performance</td><td data-label="Data &amp; availability">Configured Prompt Library; Trial and Enhanced definitions differ.</td></tr>
@@ -333,7 +356,7 @@ tbody tr{scroll-margin-top:0}
    <tr id="metric-006"><td data-label="Report / dashboard"><a href="#url-inspector">URL Inspector</a></td><td data-label="Lens and role">Optimization · page-level evidence</td><td data-label="Data &amp; availability">Citations, prompts, agentic hits, and referral hits. External cited URLs add competitive context.</td></tr>
    <tr id="metric-007"><td data-label="Report / dashboard"><a href="#opportunities">Opportunities / source analysis</a></td><td data-label="Lens and role">Optimization · diagnosis and work prioritization</td><td data-label="Data &amp; availability">Page audits, logs, and source content. Some reports benchmark peers, but are not the broad AI Visibility benchmark.</td></tr>
    <tr id="metric-008"><td data-label="Report / dashboard"><a href="#impact">Opportunity Workspace / IME</a></td><td data-label="Lens and role">Optimization · execution and experiment results</td><td data-label="Data &amp; availability">Strategies and eligible deployments. IME uses dedicated prompts separate from the Prompt Library.</td></tr>
-  </tbody></table></div></div></details>
+  </tbody></table></div></div></div>
   <p class="small">“Market” and “optimization” describe how to use the reports; they are not extra dashboard names. Availability depends on edition, integrations, and detected opportunities. Configuration and Collaboration are setup tools, not performance scorecards.</p>
   <p class="small"><strong>All worked examples are illustrative, not Australia Post results.</strong> The ~105M audience figure was supplied by the customer.</p>
   <p class="source-line">Sources: <a href="#src-dashboards">Dashboard inventory</a> · <a href="#src-presence">Brand Presence</a> · <a href="#src-ime">IME</a></p>
@@ -342,7 +365,7 @@ tbody tr{scroll-margin-top:0}
   <p class="sec-eyebrow">Market lens · AI Visibility</p>
   <h2>AI Visibility: the market view</h2>
   <p class="report-purpose">Use these three views to benchmark brands, research demand, and find competitive gaps.</p><dl class="report-facts"><div><dt>Data behind the report</dt><dd>Semrush's shared prompt data set. Supports ChatGPT, Google AI Overviews, Google AI Mode, and Gemini in the cited Adobe docs.</dd></div><div><dt>Keep this distinction</dt><dd>Market estimates and benchmarks are not results from your monitored Prompt Library.</dd></div></dl>
-  <h3>Visibility Overview</h3>
+  <div class="report-tabs" id="tabs-market-metrics" data-tabs><div class="tab-list" aria-label="AI Visibility report views" hidden><button class="tab-button" id="tab-market-overview" type="button" data-panel="market-overview" aria-controls="market-overview">Visibility Overview</button><button class="tab-button" id="tab-detail-2" type="button" data-panel="detail-2" aria-controls="detail-2">Prompt Research</button><button class="tab-button" id="tab-detail-3" type="button" data-panel="detail-3" aria-controls="detail-3">Market Comparison</button></div><div class="tab-panel" id="market-overview" aria-labelledby="tab-market-overview"><h3 class="panel-title">Visibility Overview</h3>
   <div class="filter-strip"><span><b>Scope:</b> domain + market + platform + reporting period</span></div>
   <div class="table-wrap"><table class="three-col" data-report="AI Visibility · Visibility Overview"><thead><tr><th scope="col">Metric &amp; unit</th><th scope="col">What it measures</th><th scope="col">Example &amp; how to read it</th></tr></thead><tbody>
    <tr id="metric-009"><td data-label="Metric &amp; unit">AI Visibility<br><span class="small">Provider benchmark · %</span></td><td data-label="What it measures">Adobe describes brand mention frequency compared with the median competitor mentions. Full equation and normalization are not disclosed.</td><td data-label="Example &amp; how to read it">40% is a competitor-relative benchmark. It does not mean 40 of every 100 AI answers mention Australia Post.</td></tr>
@@ -353,7 +376,7 @@ tbody tr{scroll-margin-top:0}
    <tr id="metric-014"><td data-label="Metric &amp; unit">Third-party source detail<br><span class="small">Counts and estimate</span></td><td data-label="What it measures">Cited sources expose your mentions, pages cited, prompts, and estimated organic traffic. Source opportunities identify competitor coverage gaps.</td><td data-label="Example &amp; how to read it">A publisher with high organic traffic is not evidence of equally high AI referrals to your site.</td></tr>
   </tbody></table></div>
   <p class="small">Model breakdowns compare Mentions, Visibility, or Audience. Market breakdowns compare Mentions, Audience, or Cited pages. Performing prompts/topics, topic opportunities, top brands, cited pages, cited sources, and source opportunities explain the headline; they are drill-downs, not additional overall scores.</p>
-  <details class="reference-details" id="detail-2"><summary>Prompt Research · demand, relevance, and source metrics</summary><div class="details-body">
+  </div><div class="tab-panel" id="detail-2" aria-labelledby="tab-detail-2"><h3 class="panel-title">Prompt Research</h3>
   <div class="filter-strip"><span><b>Scope:</b> topic + one market + platform selection</span><span>No domain or date-range filter</span></div>
   <div class="table-wrap"><table class="three-col" data-report="AI Visibility · Prompt Research"><thead><tr><th scope="col">Metric or field</th><th scope="col">Meaning</th><th scope="col">Example &amp; how to read it</th></tr></thead><tbody>
    <tr id="metric-015"><td data-label="Metric or field">Related topics AI volume<br><span class="small">Demand estimate</span></td><td data-label="Meaning">Total search demand across AI platforms for topics related to the query, not site traffic.</td><td data-label="Example &amp; how to read it">A large “parcel delivery” topic does not make every prompt relevant to small-business customers.</td></tr>
@@ -367,8 +390,7 @@ tbody tr{scroll-margin-top:0}
    <tr id="metric-023"><td data-label="Metric or field">Brands: Mentions / Source domains</td><td data-label="Meaning">Brand mentions and the number of source domains citing those brands.</td><td data-label="Example &amp; how to read it">Compare how often a brand appears and how broadly sources support it; do not add the two counts.</td></tr>
    <tr id="metric-024"><td data-label="Metric or field">Source domains: Mentions / Source URLs / Organic traffic</td><td data-label="Meaning">Cited-domain mention counts, cited source URL counts, and estimated organic traffic.</td><td data-label="Example &amp; how to read it">Five URLs on one publisher's site: five URLs, one domain. Organic traffic is not AI referral traffic.</td></tr>
   </tbody></table></div>
-  </div></details>
-  <details class="reference-details" id="detail-3"><summary>Market Comparison · competitors, topics, and source gaps</summary><div class="details-body">
+  </div><div class="tab-panel" id="detail-3" aria-labelledby="tab-detail-3"><h3 class="panel-title">Market Comparison</h3>
   <div class="filter-strip"><span><b>Scope:</b> your brand + up to four others · one market · platform selection</span><span>Latest snapshot; no date filter</span></div>
   <div class="table-wrap"><table class="three-col" data-report="AI Visibility · Market Comparison"><thead><tr><th scope="col">Metric or field</th><th scope="col">Meaning</th><th scope="col">Example &amp; how to read it</th></tr></thead><tbody>
    <tr id="metric-025"><td data-label="Metric or field">AI Visibility / Mentions / Audience</td><td data-label="Meaning">Latest brand-by-brand snapshot. Historical Comparison also shows available trends; no date filter does not mean no history.</td><td data-label="Example &amp; how to read it">Compare brands on the same latest reporting date, not a latest snapshot against another report's 90-day total.</td></tr>
@@ -378,7 +400,7 @@ tbody tr{scroll-margin-top:0}
    <tr id="metric-029"><td data-label="Metric or field">Source domains: Pages / Responses / Your mentions / Organic traffic</td><td data-label="Meaning">Pages cited, responses citing the source, your mentions when it is cited, and estimated organic traffic.</td><td data-label="Example &amp; how to read it">A source may be cited frequently while seldom mentioning your brand.</td></tr>
   </tbody></table></div>
   <p class="small"><strong>Gap labels:</strong> Missing = comparison brands appear but yours does not; Shared = yours and comparison brands appear; Unique = only yours appears within the selected comparison. All = results where at least one comparison brand appears, per Adobe's public definition. Do not calculate All by adding the three other categories.</p>
-  </div></details>
+  </div></div>
   <p class="source-line">Source: <a href="#src-ai">Adobe AI Visibility</a> · <a href="https://main--eds-test--lbaoyu.aem.live/docs/abv/trial/aia/ai-visibility.html">Companion AI Visibility explainer</a>. The companion's example weights are illustrative, not a published formula for ABV.</p>
  </section>
  <section id="audience">
@@ -413,7 +435,7 @@ tbody tr{scroll-margin-top:0}
   <h2>Brand Presence: ongoing performance</h2>
   <p class="report-purpose">Track how Australia Post appears in answers to the prompts your organization has selected.</p><dl class="report-facts"><div><dt>Data behind the report</dt><dd>Recurring executions of the Prompt Library, within the selected platform, market, and period.</dd></div><div><dt>Keep this distinction</dt><dd>Trial and Enhanced use different score definitions. Mentions and citations are answer evidence—not visits.</dd></div></dl>
   <div class="mention-citation"><div class="answer"><p class="small">Illustrative answer fragment · not a captured result</p><blockquote>“&hellip;<span class="mention-word">Australia Post</span>&hellip;” &nbsp; <span class="citation-word">[source: auspost.com.au/&hellip;]</span></blockquote></div><div class="annotations"><div><b>Mention: the brand is named</b><p>A mention can occur without an own-site citation.</p></div><div><b>Citation: a source is referenced</b><p>An own-site citation can occur without the brand being named in the answer text.</p></div></div></div>
-  <h3>Headline and shared monitoring metrics</h3>
+  <div class="report-tabs" id="tabs-brand-presence" data-tabs><div class="tab-list" aria-label="Brand Presence metric views" hidden><button class="tab-button" id="tab-brand-key-metrics" type="button" data-panel="brand-key-metrics" aria-controls="brand-key-metrics">Key metrics</button><button class="tab-button" id="tab-detail-4" type="button" data-panel="detail-4" aria-controls="detail-4">Trial detail</button><button class="tab-button" id="tab-detail-5" type="button" data-panel="detail-5" aria-controls="detail-5">Enhanced detail</button></div><div class="tab-panel" id="brand-key-metrics" aria-labelledby="tab-brand-key-metrics"><h3 class="panel-title">Headline and shared monitoring metrics</h3>
   <div class="table-wrap"><table class="three-col" data-report="Brand Presence · Headline metrics"><thead><tr><th scope="col">Metric &amp; edition</th><th scope="col">What it measures</th><th scope="col">Example &amp; how to read it</th></tr></thead><tbody>
    <tr id="metric-036"><td data-label="Metric &amp; edition">Visibility Score<br><span class="small">Trial · composite</span></td><td data-label="What it measures">A combined score using weighted mentions, citations, sentiment, and rank. Adobe does not publish the full weights.</td><td data-label="Example &amp; how to read it">18% to 24% is a displayed composite-score change, not a direct mention-frequency or traffic change.</td></tr>
    <tr id="metric-037"><td data-label="Metric &amp; edition">Brand Mentions / Mentions<br><span class="small">Trial / Enhanced · count</span></td><td data-label="What it measures">One count per AI response mentioning the brand, per Adobe's transition guidance. Configured aliases and categories affect what is recognized.</td><td data-label="Example &amp; how to read it">One answer names Australia Post three times: one mentioning response, not three.</td></tr>
@@ -423,7 +445,7 @@ tbody tr{scroll-margin-top:0}
    <tr id="metric-041"><td data-label="Metric &amp; edition">Source Visibility<br><span class="small">Enhanced · source frequency</span></td><td data-label="What it measures">How often the website is cited as a source. Full formula is not published.</td><td data-label="Example &amp; how to read it">Use alongside Brand Visibility: being named and being used as a source are separate outcomes.</td></tr>
    <tr id="metric-042"><td data-label="Metric &amp; edition">Sentiment / Sentiment Distribution</td><td data-label="What it measures">Trial: positive, neutral, or negative tone when mentioned. Enhanced: aspect-level analysis; one answer can contain mixed tone.</td><td data-label="Example &amp; how to read it">“Convenient returns, but slow delivery” can contain positive and negative aspects. It is not a customer-satisfaction survey.</td></tr>
   </tbody></table></div>
-  <details class="reference-details" id="detail-4"><summary>Trial · topic, prompt, and competitor detail</summary><div class="details-body">
+  </div><div class="tab-panel" id="detail-4" aria-labelledby="tab-detail-4"><h3 class="panel-title">Trial: topic, prompt, and competitor detail</h3>
   <div class="table-wrap"><table class="three-col" data-report="Brand Presence · Trial detail"><thead><tr><th scope="col">Metric or field</th><th scope="col">Meaning</th><th scope="col">Example &amp; how to read it</th></tr></thead><tbody>
    <tr id="metric-043"><td data-label="Metric or field">Popularity</td><td data-label="Meaning">Relative topic demand, classified as High, Medium, or Low.</td><td data-label="Example &amp; how to read it">High tells you the demand band—not an exact search-volume count.</td></tr>
    <tr id="metric-044"><td data-label="Metric or field">Topic / prompt Visibility Score and Mentions</td><td data-label="Meaning">The composite score and mention counts scoped to a topic or prompt combination.</td><td data-label="Example &amp; how to read it">Use the parcel-returns subset to explain an overall change, not an unrelated service topic.</td></tr>
@@ -435,8 +457,7 @@ tbody tr{scroll-margin-top:0}
    <tr id="metric-050"><td data-label="Metric or field">Ranking / Top 5 Others</td><td data-label="Meaning">Relative Share of Voice rank and the five most frequently mentioned other brands, ordered by share.</td><td data-label="Example &amp; how to read it">Rank 2 means second in the comparison—not 2% visibility.</td></tr>
    <tr id="metric-051"><td data-label="Metric or field">Market Tracking: weekly mentions / citations</td><td data-label="Meaning">Time series comparing your brand with up to five other brands.</td><td data-label="Example &amp; how to read it">This comparator limit differs from AI Visibility's Market Comparison: there, five brands total includes yours.</td></tr>
   </tbody></table></div>
-  </div></details>
-  <details class="reference-details" id="detail-5"><summary>Enhanced · prompt rankings and response detail</summary><div class="details-body">
+  </div><div class="tab-panel" id="detail-5" aria-labelledby="tab-detail-5"><h3 class="panel-title">Enhanced: prompt rankings and response detail</h3>
   <p>Enhanced reporting adds Topic Volume in place of the High/Medium/Low Popularity label, market-language combinations, and richer prompt rankings. Response totals, responses with mentions/citations, average position, and sentiment detail must retain the report's selected scope and aggregation.</p>
   <div class="table-wrap"><table class="three-col" data-report="Brand Presence · Enhanced detail"><thead><tr><th scope="col">Metric or field</th><th scope="col">Meaning</th><th scope="col">Example &amp; how to read it</th></tr></thead><tbody>
    <tr id="metric-052"><td data-label="Metric or field">Topic Volume</td><td data-label="Meaning">Search demand associated with the mapped topic; not the number of times your prompt was executed.</td><td data-label="Example &amp; how to read it">A single tracked question can map to a much larger topic-demand estimate.</td></tr>
@@ -444,7 +465,7 @@ tbody tr{scroll-margin-top:0}
    <tr id="metric-054"><td data-label="Metric or field">Average Position</td><td data-label="Meaning">Brand prominence across analyzed responses in the selected scope.</td><td data-label="Example &amp; how to read it">Average 2 to 1.5 is a prominence change, not a 0.5-point change in Brand Visibility.</td></tr>
    <tr id="metric-055"><td data-label="Metric or field">Positive / Neutral / Negative sentiment detail</td><td data-label="Meaning">Tone of detected brand aspects or responses, according to the view.</td><td data-label="Example &amp; how to read it">Compare the same sentiment unit and scope, not page sentiment with answer sentiment.</td></tr>
   </tbody></table></div>
-  </div></details>
+  </div></div>
   <div class="takeaway"><span class="label">When moving from Trial to Enhanced</span><p><strong>Do not join Visibility Score and Brand Visibility into one trend.</strong> Their definitions differ. Mentions and Citations are the closest comparisons, but still require the same prompts, platforms, periods, and collection coverage.</p></div>
   <p class="source-line">Sources: <a href="#src-trial">Trial</a> · <a href="#src-enhanced">Enhanced</a> · <a href="#src-presence">Transition definitions</a></p>
  </section>
@@ -469,7 +490,7 @@ tbody tr{scroll-margin-top:0}
   <p class="sec-eyebrow">Optimization lens · Referrals and business outcomes</p>
   <h2>Referrals: what visitors actually did</h2>
   <p class="report-purpose">Separate recorded AI referrals from engagement and transactions reported by connected analytics.</p><dl class="report-facts"><div><dt>Data behind the report</dt><dd>Traffic Insights uses CDN logs. Business Impact uses connected Adobe Analytics, Google Analytics 4 (GA4), or Customer Journey Analytics (CJA).</dd></div><div><dt>Keep this distinction</dt><dd>A request, a visit/session, and a visitor are different counts. Referrer reporting does not capture all AI-influenced discovery.</dd></div></dl>
-  <h3>Referral Traffic headline and detail fields</h3>
+  <div class="report-tabs" id="tabs-referral" data-tabs><div class="tab-list" aria-label="Referral Traffic and analytics providers" hidden><button class="tab-button" id="tab-referral-insights" type="button" data-panel="referral-insights" aria-controls="referral-insights">Traffic Insights</button><button class="tab-button" id="tab-detail-6" type="button" data-panel="detail-6" aria-controls="detail-6">Adobe / CJA</button><button class="tab-button" id="tab-detail-7" type="button" data-panel="detail-7" aria-controls="detail-7">GA4</button></div><div class="tab-panel" id="referral-insights" aria-labelledby="tab-referral-insights"><h3 class="panel-title">Referral Traffic headline and detail fields</h3>
   <div class="table-wrap"><table class="three-col" data-report="Referral Traffic · Traffic Insights"><thead><tr><th scope="col">Metric or field</th><th scope="col">Meaning</th><th scope="col">Example &amp; how to read it</th></tr></thead><tbody>
    <tr id="metric-064"><td data-label="Metric or field">Referral Traffic from LLMs / Referral hits</td><td data-label="Meaning">Traffic attributed to human clicks on links in AI answers, using the available source data.</td><td data-label="Example &amp; how to read it">500 recorded referral hits are site requests, not automatically 500 sessions or unique visitors.</td></tr>
    <tr id="metric-065"><td data-label="Metric or field">Visits</td><td data-label="Meaning">Reported traffic volume by source; interpretation depends on the reporting source and visit definition.</td><td data-label="Example &amp; how to read it">Label “analytics visits” or “CDN referral hits”; do not silently interchange the measures.</td></tr>
@@ -477,7 +498,7 @@ tbody tr{scroll-margin-top:0}
    <tr id="metric-067"><td data-label="Metric or field">Bounce rate</td><td data-label="Meaning">Product description: sessions from referral sources without engagement. Provider-specific bounce definitions govern analytics comparisons.</td><td data-label="Example &amp; how to read it">A 30% bounce value must retain its provider definition; do not calculate engagement from log-hit counts alone.</td></tr>
    <tr id="metric-068"><td data-label="Metric or field">Source / Channel / Page Intent</td><td data-label="Meaning">Dimensions for platform, earned/paid/mixed classification, and page purpose.</td><td data-label="Example &amp; how to read it">Filter to LLM sources before describing the total as AI referrals; the dashboard can cover other channels.</td></tr>
   </tbody></table></div>
-  <details class="reference-details" id="detail-6"><summary>Adobe Analytics / CJA · connected business metrics</summary><div class="details-body">
+  </div><div class="tab-panel" id="detail-6" aria-labelledby="tab-detail-6"><h3 class="panel-title">Adobe Analytics and CJA business metrics</h3>
   <p class="small">Adobe Analytics integration requires paid ABV. CJA requires organization enablement, entitlement, and a configured data view. The following are documented connected analytics fields, not a promise that every field appears as a headline tile. CJA optional fields must be mapped; missing commerce instrumentation does not mean zero business activity.</p>
   <div class="table-wrap"><table class="three-col" data-report="Business Impact · Adobe Analytics / CJA"><thead><tr><th scope="col">Metric or field</th><th scope="col">Meaning</th><th scope="col">Example &amp; how to read it</th></tr></thead><tbody>
    <tr id="metric-069"><td data-label="Metric or field">Page views</td><td data-label="Meaning">Page views recorded by the selected analytics provider.</td><td data-label="Example &amp; how to read it">One visit opens three pages: three page views, one visit.</td></tr>
@@ -490,8 +511,7 @@ tbody tr{scroll-margin-top:0}
    <tr id="metric-076"><td data-label="Metric or field">Orders</td><td data-label="Meaning">Completed order events recorded by the site's commerce tracking.</td><td data-label="Example &amp; how to read it">20 attributed orders are not 20 bot requests or citations.</td></tr>
    <tr id="metric-077"><td data-label="Metric or field">Revenue / Units</td><td data-label="Meaning">Recorded revenue and product quantity. Use the source's currency and field definitions.</td><td data-label="Example &amp; how to read it">One order can include several units. Do not label all revenue “GEO-caused revenue.”</td></tr>
   </tbody></table></div>
-  </div></details>
-  <details class="reference-details" id="detail-7"><summary>GA4 · connected business metrics</summary><div class="details-body">
+  </div><div class="tab-panel" id="detail-7" aria-labelledby="tab-detail-7"><h3 class="panel-title">GA4 business metrics</h3>
   <div class="table-wrap"><table class="three-col" data-report="Business Impact · GA4"><thead><tr><th scope="col">Analytics metric</th><th scope="col">Meaning</th><th scope="col">Example &amp; how to read it</th></tr></thead><tbody>
    <tr id="metric-078"><td data-label="Analytics metric">sessions</td><td data-label="Meaning">GA4 sessions classified under supported AI source/medium values.</td><td data-label="Example &amp; how to read it">100 sessions are not 100 individual users or all AI-influenced journeys.</td></tr>
    <tr id="metric-079"><td data-label="Analytics metric">screenPageViews</td><td data-label="Meaning">Page views in the selected GA4 reporting group.</td><td data-label="Example &amp; how to read it">A session with multiple views can contribute more than one.</td></tr>
@@ -500,7 +520,7 @@ tbody tr{scroll-margin-top:0}
    <tr id="metric-082"><td data-label="Analytics metric">transactions</td><td data-label="Meaning">Recorded transaction count.</td><td data-label="Example &amp; how to read it">10 transactions and eight purchasers are compatible.</td></tr>
    <tr id="metric-083"><td data-label="Analytics metric">purchaseRevenue / totalRevenue</td><td data-label="Meaning">Purchase revenue and total revenue; the ABV GA4 ingestion documentation specifies USD.</td><td data-label="Example &amp; how to read it">Total revenue can differ from purchase revenue. Do not relabel USD as AUD.</td></tr>
   </tbody></table></div>
-  </div></details>
+  </div></div>
   <div class="example"><span class="example-label">Illustrative business readout</span><h3>Keep attribution and causation separate</h3><p>“Our connected analytics recorded 120 LLM-referred sessions and eight transactions during the reporting window.” That is an observed referral outcome. “The optimization caused all eight transactions” is a stronger claim not established by referral classification alone.</p><p class="small">Use operational systems for parcel bookings or other service outcomes not represented by the documented commerce fields. ABV integration does not imply ingestion of every custom business event.</p></div>
   <p class="source-line">Sources: <a href="#src-referral">Referral Traffic</a> · <a href="#src-aa">AA integration</a> · <a href="#src-ga">GA4 integration</a> · <a href="#src-cja">CJA integration</a></p>
  </section>
@@ -524,7 +544,7 @@ tbody tr{scroll-margin-top:0}
   <p class="sec-eyebrow">Optimization lens · Diagnostics and source reputation</p>
   <h2>Opportunities: what to improve</h2>
   <p class="report-purpose">Use diagnostics and cited-source analysis to prioritize work—not to claim an outcome before it is measured.</p><dl class="report-facts"><div><dt>Data behind the report</dt><dd>Page audits, request logs, and content from sources cited for your Brand Presence prompts.</dd></div><div><dt>Keep this distinction</dt><dd>Expected gain, recommendation priority, and completion status do not establish actual visibility uplift.</dd></div></dl>
-  <h3>Technical and on-page diagnostics</h3>
+  <div class="report-tabs" id="tabs-opportunities" data-tabs><div class="tab-list" aria-label="Opportunity analysis views" hidden><button class="tab-button" id="tab-opportunity-technical" type="button" data-panel="opportunity-technical" aria-controls="opportunity-technical">Technical</button><button class="tab-button" id="tab-detail-8" type="button" data-panel="detail-8" aria-controls="detail-8">Cited sources</button><button class="tab-button" id="tab-detail-9" type="button" data-panel="detail-9" aria-controls="detail-9">Wikipedia</button></div><div class="tab-panel" id="opportunity-technical" aria-labelledby="tab-opportunity-technical"><h3 class="panel-title">Technical and on-page diagnostics</h3>
   <div class="table-wrap"><table class="three-col" data-report="Opportunities · Technical diagnostics"><thead><tr><th scope="col">Report / key fields</th><th scope="col">Meaning</th><th scope="col">Example &amp; how to read it</th></tr></thead><tbody>
    <tr id="metric-091"><td data-label="Report / key fields">Recover Content Visibility: URLs</td><td data-label="Meaning">Pages identified with content-access gaps.</td><td data-label="Example &amp; how to read it">25 affected URLs are candidates for improvement, not 25 newly cited pages.</td></tr>
    <tr id="metric-092"><td data-label="Report / key fields">Content Visibility / Avg Content Visibility</td><td data-label="Meaning">Percentage of page content accessible to AI agents, per page or averaged across affected pages.</td><td data-label="Example &amp; how to read it">40% content visibility is readable content, not 40% brand mention frequency.</td></tr>
@@ -535,7 +555,7 @@ tbody tr{scroll-margin-top:0}
    <tr id="metric-097"><td data-label="Report / key fields">Content opportunity suggestions / selected or deployed items</td><td data-label="Meaning">Affected URLs and proposed or deployed summaries, FAQs, transcripts, simplified text, or structural fixes.</td><td data-label="Example &amp; how to read it">Six summary line items can apply to fewer than six URLs. Count the actual work unit shown.</td></tr>
    <tr id="metric-098"><td data-label="Report / key fields">Current / Fixed / Ignored / Optimized status</td><td data-label="Meaning">Workflow state; Mark as Fixed can reflect work done outside ABV.</td><td data-label="Example &amp; how to read it">“Optimized” establishes a deployment state, not measured citation uplift.</td></tr>
   </tbody></table></div>
-  <details class="reference-details" id="detail-8"><summary>Web, YouTube, and Reddit · cited-source reputation</summary><div class="details-body">
+  </div><div class="tab-panel" id="detail-8" aria-labelledby="tab-detail-8"><h3 class="panel-title">Cited Web Sources, YouTube, and Reddit</h3>
   <div class="table-wrap"><table class="three-col" data-report="Opportunities · Cited source analysis"><thead><tr><th scope="col">Metric &amp; source</th><th scope="col">Meaning</th><th scope="col">Example &amp; how to read it</th></tr></thead><tbody>
    <tr id="metric-099"><td data-label="Metric &amp; source">Pages analyzed / Pages skipped<br><span class="small">Web sources</span></td><td data-label="Meaning">Cited pages examined and pages excluded from analysis, for example due to access restrictions.</td><td data-label="Example &amp; how to read it">18 analyzed and two skipped describe coverage; skipped pages do not have “neutral” sentiment.</td></tr>
    <tr id="metric-100"><td data-label="Metric &amp; source">Videos analyzed / Comments analyzed<br><span class="small">YouTube</span></td><td data-label="Meaning">Cited videos and their comments examined.</td><td data-label="Example &amp; how to read it">Five videos and 300 comments are source content, not 305 AI answers.</td></tr>
@@ -548,15 +568,14 @@ tbody tr{scroll-margin-top:0}
    <tr id="metric-107"><td data-label="Metric &amp; source">Suggestions / Brief count / Priority / Status</td><td data-label="Meaning">Linked recommendations, work items, urgency labels, and Pending/In progress/Done/Dismissed state.</td><td data-label="Example &amp; how to read it">Three Done outreach briefs do not establish three published articles or three earned citations.</td></tr>
   </tbody></table></div>
   <p class="small">These opportunities appear when the relevant source type is cited for your Brand Presence prompt set. “Market Tracking” here can compare up to five other brands within analyzed source content; it is not the broad AI Visibility Market Comparison.</p>
-  </div></details>
-  <details class="reference-details" id="detail-9"><summary>Wikipedia · article completeness and peer benchmarks</summary><div class="details-body">
+  </div><div class="tab-panel" id="detail-9" aria-labelledby="tab-detail-9"><h3 class="panel-title">Wikipedia Analysis</h3>
   <div class="table-wrap"><table class="three-col" data-report="Opportunities · Wikipedia"><thead><tr><th scope="col">Metric or field</th><th scope="col">Meaning</th><th scope="col">Example &amp; how to read it</th></tr></thead><tbody>
    <tr id="metric-108"><td data-label="Metric or field">References / Sections / Content length / Images</td><td data-label="Meaning">Article source count, structure, word count, and image coverage, compared with peer articles.</td><td data-label="Example &amp; how to read it">30 references versus a peer average of 50 is an article gap, not 20 missing AI citations.</td></tr>
    <tr id="metric-109"><td data-label="Metric or field">Infobox completeness / article feature flags</td><td data-label="Meaning">Populated structured fields and presence of features such as infobox, table of contents, lead image, See Also, and external links.</td><td data-label="Example &amp; how to read it">An absent field is a completeness issue, not an AI visibility score.</td></tr>
    <tr id="metric-110"><td data-label="Metric or field">Last edited / edits in 30 days / subsection count</td><td data-label="Meaning">Article activity and structure indicators.</td><td data-label="Example &amp; how to read it">More edits are not necessarily higher-quality or more favorable coverage.</td></tr>
    <tr id="metric-111"><td data-label="Metric or field">Reference quality breakdown / benchmark gaps / priority</td><td data-label="Meaning">Source categories, gaps relative to peers, and recommendation urgency.</td><td data-label="Example &amp; how to read it">Closing a numerical gap does not justify adding weak sources or promotional text. Wikipedia's editorial rules still apply.</td></tr>
   </tbody></table></div>
-  </div></details>
+  </div></div>
   <p class="small">Commerce enrichment, H1/meta tags, and Content Freshness opportunities add product/page-specific fields such as evaluated PDPs, keywords, current rankings, and last-update context. Those support diagnosis and deployment; they are not a universal ABV score or proof of realized improvement.</p>
   <p class="source-line">Sources: <a href="#src-opps">Opportunities</a> · <a href="#src-rcv">RCV</a> · <a href="#src-errors">Errors</a> · <a href="#src-robots">robots.txt</a> · <a href="#src-web">Web sources</a> · <a href="#src-youtube">YouTube</a> · <a href="#src-reddit">Reddit</a> · <a href="#src-wiki">Wikipedia</a></p>
  </section>
@@ -565,13 +584,13 @@ tbody tr{scroll-margin-top:0}
   <h2>IME: did the deployment improve performance?</h2>
   <div class="oneliner"><p><span class="em">Two separate measurement sets.</span><br><strong>Brand Presence:</strong> your ongoing Prompt Library.<br><strong>IME:</strong> temporary prompts created for a deployment experiment.</p></div>
   <p class="report-purpose">IME compares before and after results for an eligible deployment, using the same experiment prompts. Results appear in its Strategy in Opportunity Workspace.</p><dl class="report-facts"><div><dt>Supported examples</dt><dd>Recover Content Visibility, Add Table of Contents, and Add LLM-friendly Summaries.</dd></div><div><dt>Measured coverage</dt><dd>Only deployed URLs with enough data are analyzed. State the measured subset—not just the full deployment.</dd></div></dl><p class="small">Experiment prompts are excluded from Brand Presence calculations. Changes to the content can still affect answers to your ongoing library prompts.</p>
-  <div class="table-wrap"><table class="three-col" data-report="Opportunity Workspace · IME"><thead><tr><th scope="col">Metric or indicator</th><th scope="col">Meaning</th><th scope="col">Example &amp; how to read it</th></tr></thead><tbody><tr id="metric-112"><td data-label="Metric or indicator">Citation Rate<br><span class="small">Experiment outcome</span></td><td data-label="Meaning">Before/after citation frequency for the experiment. Use IME's reported counting base and grouping rules—not a Prompt Library calculation.</td><td data-label="Example &amp; how to read it">10% to 15%: +5 percentage points, or +50% relative improvement. These describe the same change in different ways.</td></tr>
+  <div class="report-tabs" id="tabs-impact" data-tabs><div class="tab-list" aria-label="Experiment outcomes and strategy tracking" hidden><button class="tab-button" id="tab-impact-results" type="button" data-panel="impact-results" aria-controls="impact-results">Experiment results</button><button class="tab-button" id="tab-detail-10" type="button" data-panel="detail-10" aria-controls="detail-10">Strategy &amp; status</button></div><div class="tab-panel" id="impact-results" aria-labelledby="tab-impact-results"><h3 class="panel-title">Experiment outcomes and worked change example</h3><div class="table-wrap"><table class="three-col" data-report="Opportunity Workspace · IME"><thead><tr><th scope="col">Metric or indicator</th><th scope="col">Meaning</th><th scope="col">Example &amp; how to read it</th></tr></thead><tbody><tr id="metric-112"><td data-label="Metric or indicator">Citation Rate<br><span class="small">Experiment outcome</span></td><td data-label="Meaning">Before/after citation frequency for the experiment. Use IME's reported counting base and grouping rules—not a Prompt Library calculation.</td><td data-label="Example &amp; how to read it">10% to 15%: +5 percentage points, or +50% relative improvement. These describe the same change in different ways.</td></tr>
 <tr id="metric-113"><td data-label="Metric or indicator">Content Visibility<br><span class="small">Supported opportunities</span></td><td data-label="Meaning">How much content on the evaluated pages is readable by AI agents.</td><td data-label="Example &amp; how to read it">Reported 40% to 80% is +40 points of accessible content, not +40 points of Brand Visibility.</td></tr>
 <tr id="metric-114"><td data-label="Metric or indicator">Baseline / Post-optimization / Change</td><td data-label="Meaning">Before/after values and the engine's reported change for the evaluated scope.</td><td data-label="Example &amp; how to read it">Read the labels to distinguish percentage-point change, relative change, and multipliers.</td></tr>
 <tr id="metric-115"><td data-label="Metric or indicator">Top URL performers / Newly cited URLs</td><td data-label="Meaning">Measured pages showing strongest results and pages newly cited within the experiment.</td><td data-label="Example &amp; how to read it">Four newly cited URLs are four pages, not four new customers or necessarily the full deployment.</td></tr>
-<tr id="metric-116"><td data-label="Metric or indicator">Prompt Performance / improved prompts</td><td data-label="Meaning">Experiment-level breakdown of prompts showing changed results.</td><td data-label="Example &amp; how to read it">Ten improved measurement prompts do not automatically change ten Prompt Library records.</td></tr></tbody></table></div><div class="change-example"><span class="example-label">Illustrative change · not Australia Post data</span><h3>Percentage points and relative improvement</h3><dl class="change-values"><div><dt>Before</dt><dd>10%</dd></div><div><dt>After</dt><dd>15%</dd></div><div><dt>Percentage-point gain</dt><dd>+5 <small>points</small></dd></div><div><dt>Relative gain</dt><dd>+50%</dd></div></dl><p>The rate increased by 5 points. That increase is half of the starting 10%, so the relative gain is 50%. Use the same counting base in both periods.</p></div><details class="reference-details" id="detail-10"><summary>Strategy scope, progress, and status</summary><div class="details-body"><div class="table-wrap"><table class="three-col" data-report="Opportunity Workspace · scope and status"><thead><tr><th scope="col">Metric or indicator</th><th scope="col">Meaning</th><th scope="col">Example &amp; how to read it</th></tr></thead><tbody><tr id="metric-117"><td data-label="Metric or indicator">Target URLs / monitored prompts / platforms / optimization goal</td><td data-label="Meaning">Strategy scope: what was optimized and what was measured.</td><td data-label="Example &amp; how to read it">50 deployed URLs can produce a smaller measured subset; state both scopes.</td></tr>
+<tr id="metric-116"><td data-label="Metric or indicator">Prompt Performance / improved prompts</td><td data-label="Meaning">Experiment-level breakdown of prompts showing changed results.</td><td data-label="Example &amp; how to read it">Ten improved measurement prompts do not automatically change ten Prompt Library records.</td></tr></tbody></table></div><div class="change-example"><span class="example-label">Illustrative change · not Australia Post data</span><h3>Percentage points and relative improvement</h3><dl class="change-values"><div><dt>Before</dt><dd>10%</dd></div><div><dt>After</dt><dd>15%</dd></div><div><dt>Percentage-point gain</dt><dd>+5 <small>points</small></dd></div><div><dt>Relative gain</dt><dd>+50%</dd></div></dl><p>The rate increased by 5 points. That increase is half of the starting 10%, so the relative gain is 50%. Use the same counting base in both periods.</p></div></div><div class="tab-panel" id="detail-10" aria-labelledby="tab-detail-10"><h3 class="panel-title">Strategy scope, progress, and status</h3><div class="table-wrap"><table class="three-col" data-report="Opportunity Workspace · scope and status"><thead><tr><th scope="col">Metric or indicator</th><th scope="col">Meaning</th><th scope="col">Example &amp; how to read it</th></tr></thead><tbody><tr id="metric-117"><td data-label="Metric or indicator">Target URLs / monitored prompts / platforms / optimization goal</td><td data-label="Meaning">Strategy scope: what was optimized and what was measured.</td><td data-label="Example &amp; how to read it">50 deployed URLs can produce a smaller measured subset; state both scopes.</td></tr>
 <tr id="metric-118"><td data-label="Metric or indicator">Baseline collected / Optimization deployed / Measuring impact / Experiment complete</td><td data-label="Meaning">Lifecycle states for automated strategies.</td><td data-label="Example &amp; how to read it">“Experiment complete” means analysis is available, not that it necessarily found a positive result.</td></tr>
-<tr id="metric-119"><td data-label="Metric or indicator">Manual strategy progress / status</td><td data-label="Meaning">Execution tracking for manual and offsite initiatives.</td><td data-label="Example &amp; how to read it">A completed offsite task still needs a separate outcome evaluation.</td></tr></tbody></table></div></div></details>
+<tr id="metric-119"><td data-label="Metric or indicator">Manual strategy progress / status</td><td data-label="Meaning">Execution tracking for manual and offsite initiatives.</td><td data-label="Example &amp; how to read it">A completed offsite task still needs a separate outcome evaluation.</td></tr></tbody></table></div></div></div>
   <p class="small">Experiment prompts are visible in the Strategy, do not use the Prompt quota, and retire after measurement. Avoid other content changes during the experiment. Adobe documents eligibility for supported deployments with at least 20 High Potential URLs. A deployment can go live without qualifying for impact analysis.</p>
   <p class="source-line">Sources: <a href="#src-workspace">Opportunity Workspace</a> · <a href="#src-ime">Impact Measurement Engine</a></p>
  </section>
@@ -587,7 +606,7 @@ tbody tr{scroll-margin-top:0}
    <li><div><b>Analytics: report what visitors actually did</b><p>Connected analytics records 120 AI-referred sessions and eight transactions. Report those as attributed activity within the source definition, not a guaranteed causal result of the deployment. During a trial without integration, use existing analytics outside ABV for this layer.</p></div></li>
   </ol>
   <div class="takeaway"><span class="label">Always state the denominator and scope</span><p>Name the report, metric, data source, edition, prompts or URLs, market/platform, dates, and comparison basis. A percentage is incomplete without what it is a percentage of. Unknown formulas stay provider-defined; missing integration data is not zero performance.</p></div>
-  <details class="reference-details" id="detail-11"><summary>Five counting distinctions to keep clear</summary><div class="details-body"><ul class="plain-points"><li><strong>Prompt vs. response:</strong> a prompt is the question; a response is one generated answer. Repeated runs or multiple platforms can produce many responses to one prompt.</li><li><strong>Page vs. citation:</strong> one page can be cited in many answers.</li><li><strong>Bot hit vs. visitor session:</strong> automated requests are not human activity.</li><li><strong>Source vs. answer sentiment:</strong> a publisher's tone is not the same as the AI answer's tone.</li><li><strong>Estimate vs. outcome:</strong> modeled market reach is not measured traffic, usage, or revenue.</li></ul></div></details>
+  <aside class="counting-guide" id="detail-11" aria-labelledby="counting-title"><h3 id="counting-title">Five counting distinctions to keep clear</h3><ul class="plain-points"><li><strong>Prompt vs. response:</strong> a prompt is the question; a response is one generated answer. Repeated runs or multiple platforms can produce many responses to one prompt.</li><li><strong>Page vs. citation:</strong> one page can be cited in many answers.</li><li><strong>Bot hit vs. visitor session:</strong> automated requests are not human activity.</li><li><strong>Source vs. answer sentiment:</strong> a publisher's tone is not the same as the AI answer's tone.</li><li><strong>Estimate vs. outcome:</strong> modeled market reach is not measured traffic, usage, or revenue.</li></ul></aside>
  </section>
  <section id="sources">
   <p class="sec-eyebrow">Public definitions · Reference inventory</p>
@@ -622,8 +641,6 @@ tbody tr{scroll-margin-top:0}
  var status=document.getElementById('search-status');
  var list=document.getElementById('result-list');
  var empty=document.getElementById('search-empty');
- var detailButton=document.getElementById('detail-toggle');
- var details=Array.from(document.querySelectorAll('.reference-details'));
  var navLinks=Array.from(document.querySelectorAll('#spy-nav a'));
  var sections=navLinks.map(function(link){return document.getElementById(link.hash.slice(1));});
  var rail=document.querySelector('.rail');
@@ -645,13 +662,13 @@ tbody tr{scroll-margin-top:0}
  });
  function resizeTools(){
   document.documentElement.style.setProperty('--toolbar-height',tools.offsetHeight+'px');
+  tabGroups.forEach(measureTabs);
  }
  function clearSearch(){
   input.value='';
   main.hidden=false;
   results.hidden=true;
   clearButton.hidden=true;
-  detailButton.hidden=false;
   list.replaceChildren();
   schedule();
  }
@@ -680,13 +697,16 @@ tbody tr{scroll-margin-top:0}
   status.textContent=matches.length===1?'1 matching metric entry. Select it to read the example.':
    matches.length+' matching metric entries. Select one to read its example.';
   empty.hidden=matches.length!==0;
-  results.hidden=false;main.hidden=true;clearButton.hidden=false;detailButton.hidden=true;
+  results.hidden=false;main.hidden=true;clearButton.hidden=false;
   schedule();
  }
  function openParents(target){
-  var parent=target.parentElement;
+  var parent=target;
   while(parent){
-   if(parent.tagName==='DETAILS')parent.open=true;
+   if(parent.classList.contains('tab-panel')){
+    var group=tabGroups.find(function(item){return item.element===parent.closest('[data-tabs]');});
+    activateTab(group,parent.id,false);
+   }
    parent=parent.parentElement;
   }
  }
@@ -709,17 +729,6 @@ tbody tr{scroll-margin-top:0}
   contentsButton.textContent='Contents · 12 sections';
   reveal(hash,true);
  });
- function syncDetails(){
-  var allOpen=details.every(function(detail){return detail.open;});
-  detailButton.textContent=allOpen?'Collapse details':'Show all details';
-  detailButton.setAttribute('aria-expanded',String(allOpen));
- }
- detailButton.addEventListener('click',function(){
-  var open=details.some(function(detail){return !detail.open;});
-  details.forEach(function(detail){detail.open=open;});
-  syncDetails();
- });
- details.forEach(function(detail){detail.addEventListener('toggle',syncDetails);});
  contentsButton.addEventListener('click',function(){
   var expanded=rail.classList.toggle('mobile-open');
   contentsButton.setAttribute('aria-expanded',String(expanded));
@@ -749,18 +758,70 @@ tbody tr{scroll-margin-top:0}
  function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(update);}}
  window.addEventListener('scroll',schedule,{passive:true});
  window.addEventListener('resize',function(){resizeTools();schedule();});
+
+ var tabGroups=Array.from(document.querySelectorAll('[data-tabs]')).map(function(element){
+  return {element:element,list:element.querySelector('.tab-list'),
+   buttons:Array.from(element.querySelectorAll('.tab-button')),
+   panels:Array.from(element.querySelectorAll('.tab-panel')),selected:null};
+ });
+ function activateTab(group,panelId,focus){
+  group.selected=panelId;
+  group.buttons.forEach(function(button){
+   var selected=button.getAttribute('data-panel')===panelId;
+   button.setAttribute('aria-selected',String(selected));button.tabIndex=selected?0:-1;
+   if(selected&&focus)button.focus({preventScroll:true});
+  });
+  group.panels.forEach(function(panel){panel.hidden=panel.id!==panelId;});
+  measureTabs(group);
+  schedule();
+ }
+ function measureTabs(group){
+  var height=group.list.offsetHeight;
+  if(height>0)group.element.style.setProperty('--tabs-height',height+'px');
+ }
+ tabGroups.forEach(function(group){
+  group.list.setAttribute('role','tablist');
+  group.buttons.forEach(function(button,index){
+   button.setAttribute('role','tab');
+   var panel=document.getElementById(button.getAttribute('data-panel'));
+   panel.setAttribute('role','tabpanel');panel.tabIndex=0;
+   function select(){
+    activateTab(group,panel.id,true);
+    history.replaceState(null,'','#'+panel.id);
+   }
+   button.addEventListener('click',select);
+   button.addEventListener('keydown',function(event){
+    var next=index;
+    if(event.key==='ArrowRight')next=(index+1)%group.buttons.length;
+    else if(event.key==='ArrowLeft')next=(index-1+group.buttons.length)%group.buttons.length;
+    else if(event.key==='Home')next=0;
+    else if(event.key==='End')next=group.buttons.length-1;
+    else return;
+    event.preventDefault();
+    var nextButton=group.buttons[next];
+    activateTab(group,nextButton.getAttribute('data-panel'),true);
+    history.replaceState(null,'','#'+nextButton.getAttribute('data-panel'));
+   });
+  });
+  group.list.hidden=false;
+  activateTab(group,group.panels[0].id,false);
+ });
+
  var printStates=null;
  window.addEventListener('beforeprint',function(){
-  printStates=details.map(function(detail){return detail.open;});
-  details.forEach(function(detail){detail.open=true;});
+  printStates=tabGroups.map(function(group){return group.selected;});
+  tabGroups.forEach(function(group){group.panels.forEach(function(panel){panel.hidden=false;});});
  });
  window.addEventListener('afterprint',function(){
-  if(printStates){details.forEach(function(detail,index){detail.open=printStates[index];});printStates=null;}
+  if(printStates){
+   tabGroups.forEach(function(group,index){activateTab(group,printStates[index],false);});
+   printStates=null;
+  }
  });
  var printButton=document.getElementById('print-button');
  printButton.hidden=false;printButton.addEventListener('click',function(){window.print();});
  document.documentElement.classList.add('js-ready');
- tools.hidden=false;resizeTools();syncDetails();update();
+ tools.hidden=false;resizeTools();update();
  if(location.hash)reveal(location.hash,false);
 })();
 

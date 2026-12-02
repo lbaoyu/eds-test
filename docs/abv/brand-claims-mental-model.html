@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand Claims Mental Model &mdash; Adobe Brand Visibility</title>
+<meta name="description" content="A practitioner mental model for Adobe Brand Claims: how AI answers become clustered assertions, why sentiment and fact-checking are independent axes, and how to turn claims into owned and offsite action.">
+<style>
+:root{
+  /* Brand — kept for the mark and for editorial accents */
+  --adobe-red:#EB1000;
+  --adobe-red-dark:#B71000;
+  --adobe-red-tint:#FDECEA;
+  --coral-1:#F04A2E; --coral-2:#F9A392; --coral-bright:#FB6A4E;
+
+  /* Spectrum 2 interactive accent — owns links / active nav / controls / focus / selection */
+  --s2-blue:#3B63FB; --s2-blue-down:#274DEA; --s2-blue-active:#1D3ECF;
+  --s2-blue-tint:#E5F0FE; --s2-blue-tint-faint:#F5F9FF;
+
+  /* Neutrals — Spectrum 2 gray ramp */
+  --ink:#1B1B1B;
+  --charcoal:#2C2C2C;
+  --charcoal-2:#141414;
+  --gray-900:#1F1F1F; --gray-800:#222222; --gray-700:#464646;
+  --gray-600:#6D6D6D; --gray-500:#909090; --gray-400:#B1B1B1;
+  --gray-300:#D5D5D5; --gray-200:#E6E6E6; --gray-100:#F8F8F8;
+  --gray-75:#FAFAFA;  --gray-50:#FDFDFD;  --white:#FFFFFF;
+
+  /* Hero & dark-surface tokens */
+  --hero-1:#2D2D2D; --hero-2:#1C1C1C; --hero-3:#0E0E0E;
+  --hero-kicker:#FF8F84;
+  --hero-muted:#D6D6D6; --hero-soft:#BDBDBD;
+  --foot-muted:#B9B9B9; --foot-dim:#9A9A9A;
+
+  /* Spectrum 2 surface layering (base / layer 1 / layer 2) + borders */
+  --bg-base:#FFFFFF; --bg-layer-1:#FAFAFA; --bg-layer-2:#F4F4F5;
+  --border:#E6E6E6; --border-strong:#D5D5D5;
+
+  /* Type — Adobe Clean when present, graceful fallback offline */
+  --font:"adobe-clean","Source Sans 3","Source Sans Pro",-apple-system,
+         BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
+
+  /* Radius / shadow — S2 softer rounding + layered elevation */
+  --radius:16px; --radius-sm:8px; --radius-pill:9999px;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.06);
+  --shadow:0 2px 4px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.06);
+  --shadow-lg:0 4px 8px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.08);
+  --focus-ring:var(--s2-blue);
+
+  /* Layout */
+  --maxw:1200px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;} *{animation:none!important;transition:none!important;}
+}
+body{
+  margin:0; font-family:var(--font); color:var(--gray-800);
+  background:var(--bg-base); line-height:1.6; font-size:16px;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+::selection{background:var(--s2-blue-tint); color:var(--ink);}
+a{color:var(--s2-blue-down); text-decoration:none;}
+a:hover{text-decoration:underline;}
+a:focus-visible, button:focus-visible, summary:focus-visible{
+  outline:2px solid var(--focus-ring); outline-offset:2px; border-radius:4px;
+}
+strong{color:var(--gray-900); font-weight:700;}
+
+/* Top 2px scroll-progress bar */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:100;pointer-events:none;}
+.progress span{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--coral-1),var(--coral-2));will-change:transform;}
+
+/* Standard AI-disclosure band */
+.ai-note{background:var(--gray-100); border-bottom:1px solid var(--gray-200);}
+.ai-note-inner{max-width:var(--maxw); margin:0 auto; padding:9px 24px;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  font-size:12px; line-height:1.45; color:var(--gray-600);}
+.ai-note b{color:var(--gray-700); font-weight:600;}
+.ai-note svg{flex:none;}
+
+/* Signature charcoal gradient hero + neutral corner lift + scanline */
+.hero{
+  position:relative; overflow:hidden; color:var(--white);
+  background:
+    radial-gradient(1350px 720px at 90% -18%, rgba(255,255,255,.12),
+      rgba(255,255,255,.05) 42%, transparent 82%),
+    linear-gradient(135deg,var(--hero-1) 0%,var(--hero-2) 52%,var(--hero-3) 100%);
+  padding:52px 24px 64px;
+}
+.hero::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size:100% 34px; opacity:.5;
+  -webkit-mask:linear-gradient(#000, transparent 70%);
+          mask:linear-gradient(#000, transparent 70%);
+}
+.hero-inner{max-width:var(--maxw); margin:0 auto; position:relative; z-index:1;}
+
+.masthead{display:flex; align-items:center; justify-content:space-between;
+  gap:10px 16px; flex-wrap:wrap;
+  padding-bottom:24px; border-bottom:1px solid rgba(255,255,255,.12);}
+.brandrow{display:flex; align-items:center; gap:11px;}
+.brandrow .brand-mark{height:26px; width:auto; flex:none;
+  filter:drop-shadow(0 2px 12px rgba(255,255,255,.18));}
+.brandname{font-size:19px; font-weight:800; letter-spacing:-.02em; color:var(--white);}
+.brandname span{font-weight:400; color:var(--hero-muted);}
+.kicker{font-size:12px; letter-spacing:.2em; text-transform:uppercase;
+  font-weight:800; color:var(--hero-kicker); white-space:nowrap;}
+
+.hero-body{margin-top:38px;}
+.hero h1{margin:0; font-size:clamp(36px,5vw,58px); line-height:1.06;
+  font-weight:800; letter-spacing:-.025em; max-width:17ch; color:var(--white);}
+.hero h1 .hl{
+  background:linear-gradient(100deg,var(--coral-1) 0%,var(--coral-2) 100%);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
+  -webkit-box-decoration-break:slice; box-decoration-break:slice;
+  padding-bottom:.3em;}
+.hero .lead{margin:20px 0 0; font-size:clamp(17px,1.9vw,20.5px); line-height:1.5;
+  color:var(--hero-muted); max-width:62ch;}
+.hero .lead strong{color:var(--white); font-weight:700;}
+
+.hero-chips{display:flex; flex-wrap:wrap; gap:12px; margin:32px 0 0; padding:0; list-style:none;}
+.hero-chips li{background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.20);
+  border-radius:var(--radius-pill); padding:9px 16px; font-size:13.5px; font-weight:500; color:var(--white);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.17), 0 1px 5px rgba(0,0,0,.12);}
+.hero-chips li strong{color:var(--white); font-weight:700;}
+
+/* One-screen system map band (layer 1) */
+.sys-band{background:var(--bg-layer-1); border-bottom:1px solid var(--border);}
+.sys-inner{max-width:var(--maxw); margin:0 auto; padding:40px 24px 46px;}
+.sys-label{font-family:var(--mono); font-size:12px; font-weight:700; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--adobe-red-dark); margin:0 0 10px;}
+.sys-lead{font-size:clamp(19px,2.2vw,24px); line-height:1.3; font-weight:800;
+  letter-spacing:-.018em; color:var(--ink); margin:0 0 26px; max-width:60ch;}
+.sys-lead .em{color:var(--adobe-red-dark);}
+
+.pipeline{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; position:relative;}
+.pipe-step{background:var(--bg-base); border:1px solid var(--border); border-radius:var(--radius);
+  padding:18px 18px 20px; box-shadow:var(--shadow-sm); position:relative;
+  display:flex; flex-direction:column; gap:6px;
+  transition:border-color .15s, transform .15s, box-shadow .15s;}
+.pipe-step:hover{border-color:var(--border-strong); transform:translateY(-1px); box-shadow:var(--shadow);}
+.pipe-step.focus-stage{border-color:var(--border-strong); background:var(--white);
+  box-shadow:var(--shadow);}
+.pipe-top{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.pipe-num{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--adobe-red-dark);}
+.pipe-tag{font-family:var(--mono); font-size:11px; font-weight:600; color:var(--gray-600);}
+.pipe-step h2, .pipe-step h3{margin:2px 0 0; font-size:16px; font-weight:800; letter-spacing:-.01em; color:var(--ink); line-height:1.25;}
+.pipe-step p{margin:0; font-size:13.5px; line-height:1.5; color:var(--gray-700);}
+.pipe-foot{margin-top:auto; padding-top:10px; border-top:1px solid var(--gray-200);
+  font-size:12.5px; line-height:1.4; color:var(--gray-600);}
+.pipe-foot b{color:var(--gray-800); font-weight:700;}
+
+@media(max-width:1040px){
+  .pipeline{grid-template-columns:1fr 1fr; gap:14px;}
+}
+@media(max-width:600px){
+  .pipeline{grid-template-columns:1fr;}
+}
+
+/* Mobile sticky jump bar (shown only when left rail collapses) */
+.mob-nav{display:none; position:sticky; top:0; z-index:45;
+  background:rgba(255,255,255,.94); backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--border);}
+.mob-nav-inner{max-width:var(--maxw); margin:0 auto; padding:8px 16px;
+  display:flex; gap:6px; overflow-x:auto; scrollbar-width:none;}
+.mob-nav-inner::-webkit-scrollbar{display:none;}
+.mob-nav a{white-space:nowrap; padding:7px 12px; border-radius:var(--radius-sm);
+  font-size:13px; font-weight:600; color:var(--gray-700);}
+.mob-nav a.active{color:var(--s2-blue-down); background:var(--s2-blue-tint);}
+
+/* Two-column Left Rail Shell (Pattern A) */
+.shell{max-width:var(--maxw); margin:0 auto; padding:0 24px 84px;
+  display:grid; grid-template-columns:230px minmax(0,1fr); gap:64px;}
+.rail{position:sticky; top:28px; align-self:start; padding-top:56px;}
+.rail-title{font-size:11px; font-weight:700; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--gray-600); margin:0 0 14px; padding-left:14px;}
+.rail nav{display:flex; flex-direction:column; gap:2px;}
+.rail nav a{display:flex; align-items:center; gap:11px; padding:10px 15px;
+  border-radius:var(--radius-sm); color:var(--gray-700); font-size:14px;
+  font-weight:600; border-left:2px solid transparent;
+  transition:background .15s, color .15s, border-color .15s;}
+.rail nav a .num{font-size:11px; font-weight:700; color:var(--gray-600);
+  min-width:18px; font-variant-numeric:tabular-nums; font-family:var(--mono);}
+.rail nav a:hover{background:var(--gray-100); color:var(--ink); text-decoration:none;}
+.rail nav a.active{color:var(--s2-blue-down); background:var(--s2-blue-tint);
+  border-left-color:var(--s2-blue);}
+.rail nav a.active .num{color:var(--s2-blue-down);}
+.rail nav a:focus-visible{outline:2px solid var(--focus-ring); outline-offset:-2px;}
+.content{padding-top:56px; min-width:0;}
+
+@media(max-width:980px){
+  .shell{grid-template-columns:1fr; gap:0; padding-bottom:64px;}
+  .rail{display:none;}
+  .mob-nav{display:block;}
+  .content{padding-top:36px;}
+}
+
+/* Sections & Typography */
+main{counter-reset:sec;}
+section.chapter{scroll-margin-top:72px; padding-bottom:68px; counter-increment:sec;}
+section.chapter + section.chapter{
+  border-top:1px solid var(--gray-200);
+  border-image:linear-gradient(90deg,transparent,var(--gray-200) 15%,var(--gray-200) 85%,transparent) 1;
+  padding-top:64px;}
+
+.sec-eyebrow{font-size:12px; font-weight:700; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--gray-600); margin:0 0 12px;}
+.sec-eyebrow::before{content:counter(sec,decimal-leading-zero) "  \00b7  ";
+  font-family:var(--mono); font-weight:700; letter-spacing:.02em; color:var(--adobe-red-dark);}
+h2{font-size:clamp(25px,2.8vw,34px); line-height:1.15; letter-spacing:-.018em;
+  font-weight:800; margin:0 0 18px; color:var(--ink); text-wrap:balance;}
+h3{font-size:18px; line-height:1.28; letter-spacing:-.01em; font-weight:800; margin:0 0 8px; color:var(--ink);}
+.content p{margin:0 0 18px; max-width:70ch; color:var(--gray-700);}
+.lead-p{font-size:17.5px; line-height:1.58; color:var(--gray-800); max-width:68ch;}
+
+/* House Takeaway Callout */
+.takeaway{background:var(--bg-layer-1); border:1px solid var(--border);
+  border-radius:var(--radius); padding:18px 22px; margin:26px 0 4px; max-width:74ch;}
+.takeaway .tk-label{display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--mono); font-size:11px; font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--adobe-red-dark); margin-bottom:6px;}
+.takeaway .tk-label::before{content:""; width:16px; height:2px; background:var(--coral-1); display:inline-block;}
+.takeaway p{margin:0; color:var(--ink); font-size:16px; font-weight:600; max-width:none;}
+
+/* Split comparison: Presence vs Claims */
+.vs-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:24px 0;}
+.vs-panel{background:var(--bg-layer-1); border:1px solid var(--border); border-radius:var(--radius);
+  padding:24px 26px; box-shadow:var(--shadow-sm); transition:border-color .15s, transform .15s, box-shadow .15s;}
+.vs-panel:hover{border-color:var(--border-strong); transform:translateY(-1px); box-shadow:var(--shadow-lg);}
+.vs-panel.primary{background:var(--white); border-color:var(--border-strong); box-shadow:var(--shadow);}
+.vs-kicker{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--gray-600); display:block; margin-bottom:8px;}
+.vs-panel.primary .vs-kicker{color:var(--adobe-red-dark);}
+.vs-q{font-size:21px; font-weight:800; letter-spacing:-.015em; color:var(--ink); margin:0 0 10px;}
+.vs-panel p{font-size:15px; margin:0 0 14px;}
+.vs-meta{margin:0; padding:12px 0 0; border-top:1px solid var(--gray-200); list-style:none;
+  display:grid; gap:7px; font-size:14px; color:var(--gray-700);}
+.vs-meta li b{color:var(--ink);}
+
+/* Listening boundary visual */
+.boundary-box{background:var(--bg-layer-2); border:1px solid var(--border); border-radius:var(--radius);
+  padding:22px 24px; margin-top:20px;}
+.boundary-head{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
+.boundary-head h3{margin:0; font-size:17px;}
+.boundary-head span{font-family:var(--mono); font-size:11px; font-weight:700; text-transform:uppercase;
+  letter-spacing:.08em; color:var(--gray-600);}
+.boundary-cols{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+.boundary-item{background:var(--white); border:1px solid var(--border); border-radius:var(--radius-sm); padding:16px 18px;}
+.boundary-item .b-tag{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--gray-600); display:block; margin-bottom:6px;}
+.boundary-item p{margin:0; font-size:14.5px; line-height:1.52;}
+
+@media(max-width:680px){
+  .vs-grid, .boundary-cols{grid-template-columns:1fr;}
+}
+
+/* Section 02: Answer Deconstructor Diagram */
+.decon{margin:24px 0; border:1px solid var(--border-strong); border-radius:var(--radius);
+  overflow:hidden; box-shadow:var(--shadow);}
+.decon-top{background:var(--charcoal-2); color:var(--white); padding:26px 28px;}
+.decon-meta{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--hero-soft); margin-bottom:14px;}
+.decon-prompt{font-size:13.5px; color:var(--hero-muted); margin:0 0 14px;}
+.decon-prompt b{color:var(--white);}
+.decon-quote{margin:0; font-size:clamp(18px,2.1vw,22px); line-height:1.55; font-weight:500; color:var(--white); max-width:none;}
+.decon-quote mark{background:rgba(255,255,255,.13); color:var(--white); padding:2px 7px;
+  border-radius:5px; border-bottom:2px solid var(--coral-bright); font-weight:600;}
+.decon-quote mark sup{font-family:var(--mono); font-size:11px; color:var(--hero-kicker); margin-left:3px; font-weight:700;}
+
+.decon-mid{background:var(--bg-layer-1); padding:22px 24px; border-top:1px solid var(--border);
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;}
+.claim-atom{background:var(--white); border:1px solid var(--border); border-radius:var(--radius-sm);
+  padding:16px 16px 14px; display:flex; flex-direction:column; gap:6px;}
+.atom-id{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--adobe-red-dark);}
+.claim-atom h4{margin:0; font-size:15.5px; font-weight:800; color:var(--ink); line-height:1.3;}
+.claim-atom p{margin:0; font-size:13.5px; color:var(--gray-700); line-height:1.48;}
+.atom-pills{margin-top:auto; padding-top:10px; display:flex; flex-wrap:wrap; gap:6px;}
+.pill{font-family:var(--mono); font-size:11px; font-weight:600; padding:3px 8px;
+  border-radius:var(--radius-pill); background:var(--bg-layer-2); color:var(--gray-700); border:1px solid var(--border);}
+
+.decon-foot{background:var(--bg-layer-2); padding:14px 24px; border-top:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  font-size:14px; color:var(--gray-700);}
+.decon-foot strong{color:var(--ink);}
+
+@media(max-width:760px){
+  .decon-mid{grid-template-columns:1fr;}
+  .decon-top{padding:22px 20px;}
+}
+
+/* Seven signals grouped into 3 mental jobs */
+.sig-groups{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:22px 0 6px;}
+.sig-col{background:var(--bg-layer-1); border:1px solid var(--border); border-radius:var(--radius); padding:20px 22px;}
+.sig-col .cnum{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--gray-600); display:block; margin-bottom:6px;}
+.sig-col h3{font-size:16.5px; margin-bottom:12px;}
+.sig-list{margin:0; padding:0; list-style:none; display:grid; gap:10px;}
+.sig-list li{font-size:14px; line-height:1.48; color:var(--gray-700); padding-top:10px; border-top:1px solid var(--gray-200);}
+.sig-list li:first-child{padding-top:0; border-top:0;}
+.sig-list li b{color:var(--ink); display:block; font-size:14.5px; margin-bottom:1px;}
+
+@media(max-width:820px){
+  .sig-groups{grid-template-columns:1fr;}
+}
+
+/* Section 03: Interactive 6-State Tone x Evidence Explorer */
+.explorer{margin:24px 0; border:1px solid var(--border-strong); border-radius:var(--radius);
+  background:var(--white); box-shadow:var(--shadow); overflow:hidden;}
+.exp-head{background:var(--bg-layer-1); padding:20px 24px; border-bottom:1px solid var(--border);}
+.exp-head-row{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
+.exp-head-row h3{margin:0; font-size:17px;}
+.exp-hint{font-size:13.5px; color:var(--gray-600); margin:0;}
+
+.matrix-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;}
+.m-cell{
+  appearance:none; text-align:left; width:100%; cursor:pointer; font-family:var(--font);
+  background:var(--white); border:1px solid var(--border-strong); border-radius:var(--radius-sm);
+  padding:13px 14px; box-shadow:var(--shadow-sm);
+  display:flex; flex-direction:column; gap:4px;
+  transition:border-color .15s, background .15s, transform .15s, box-shadow .15s;
+}
+.m-cell:hover{border-color:var(--s2-blue); background:var(--s2-blue-tint-faint); transform:translateY(-1px);}
+.m-cell[aria-pressed="true"]{
+  background:var(--s2-blue-tint); border-color:var(--s2-blue);
+  box-shadow:inset 0 0 0 1px var(--s2-blue);
+}
+.m-axes{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.04em;
+  text-transform:uppercase; color:var(--gray-600); display:flex; align-items:center; justify-content:space-between; gap:6px;}
+.m-cell[aria-pressed="true"] .m-axes{color:var(--s2-blue-down);}
+.m-title{font-size:15px; font-weight:800; color:var(--ink); line-height:1.25;}
+.m-cell[aria-pressed="true"] .m-title{color:var(--s2-blue-active);}
+.m-sub{font-size:12.5px; color:var(--gray-700); line-height:1.35;}
+
+.exp-stage{padding:26px 28px;}
+.stage-eyebrow{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--s2-blue-down); margin:0 0 8px;}
+.stage-claim{font-size:clamp(20px,2.4vw,26px); line-height:1.32; letter-spacing:-.015em;
+  font-weight:800; color:var(--ink); margin:0 0 20px; max-width:none;}
+.stage-cols{display:grid; grid-template-columns:1fr 1fr; gap:20px; padding:18px 0;
+  border-top:1px solid var(--border); border-bottom:1px solid var(--border);}
+.stage-lens .l-k{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--gray-600); display:block; margin-bottom:4px;}
+.stage-lens .l-v{font-size:18px; font-weight:800; color:var(--ink); display:block; margin-bottom:4px;}
+.stage-lens p{margin:0; font-size:14.5px; line-height:1.5; color:var(--gray-700);}
+
+.stage-move{margin-top:18px; background:var(--bg-layer-1); border:1px solid var(--border);
+  border-radius:var(--radius-sm); padding:16px 18px;
+  display:grid; grid-template-columns:170px 1fr; gap:14px; align-items:baseline;}
+.stage-move .sm-k{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--adobe-red-dark);}
+.stage-move p{margin:0; font-size:15px; color:var(--gray-800); max-width:none;}
+
+@media(max-width:780px){
+  .matrix-grid{grid-template-columns:1fr 1fr;}
+  .stage-cols, .stage-move{grid-template-columns:1fr; gap:12px;}
+}
+@media(max-width:520px){
+  .matrix-grid{grid-template-columns:1fr;}
+  .exp-stage{padding:22px 20px;}
+}
+
+/* Two subtle UI gotchas strip */
+.gotchas{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px;}
+.gotcha{background:var(--bg-layer-1); border:1px solid var(--border); border-radius:var(--radius); padding:18px 20px;}
+.gotcha .g-k{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--gray-600); display:block; margin-bottom:6px;}
+.gotcha p{margin:0; font-size:14.5px; line-height:1.52;}
+@media(max-width:680px){.gotchas{grid-template-columns:1fr;}}
+
+/* Section 04: Three "Evidences" Table + Engine Flow */
+.tbl-wrap{overflow-x:auto; margin:22px 0; border:1px solid var(--border);
+  border-radius:var(--radius); box-shadow:var(--shadow-sm);}
+table{width:100%; border-collapse:collapse; font-size:14.5px; min-width:580px; background:var(--white);}
+thead th{text-align:left; background:var(--bg-layer-2); color:var(--gray-700);
+  font-weight:800; font-size:11.5px; letter-spacing:.07em; text-transform:uppercase;
+  padding:13px 18px; border-bottom:1px solid var(--border-strong); font-family:var(--mono);}
+tbody td{padding:15px 18px; border-bottom:1px solid var(--border); vertical-align:top; color:var(--gray-700); line-height:1.5;}
+tbody tr:last-child td{border-bottom:0;}
+tbody td:first-child{font-weight:800; color:var(--ink); width:26%;}
+tbody tr{transition:background .15s;}
+tbody tr:hover td{background:var(--gray-100);}
+
+.engine-flow{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:24px 0 18px;}
+.flow-node{background:var(--bg-layer-1); border:1px solid var(--border); border-radius:var(--radius);
+  padding:18px; transition:border-color .15s, transform .15s, box-shadow .15s;}
+.flow-node:hover{border-color:var(--border-strong); transform:translateY(-1px); box-shadow:var(--shadow-lg);}
+.flow-node .fn-step{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--gray-600); display:block; margin-bottom:6px;}
+.td-sub{display:block; font-weight:500; font-size:13px; color:var(--gray-600); margin-top:2px;}
+.flow-node h4{margin:0 0 6px; font-size:15.5px; font-weight:800; color:var(--ink);}
+.flow-node p{margin:0; font-size:13.5px; line-height:1.5; color:var(--gray-700);}
+@media(max-width:820px){.engine-flow{grid-template-columns:1fr 1fr;}}
+@media(max-width:520px){.engine-flow{grid-template-columns:1fr;}}
+
+.flags-box{background:var(--bg-layer-2); border:1px solid var(--border); border-radius:var(--radius); padding:20px 24px;}
+.flags-box h3{font-size:16.5px; margin-bottom:12px;}
+.flag-rows{display:grid; gap:10px;}
+.flag-row{display:grid; grid-template-columns:250px 1fr; gap:14px; padding-top:10px;
+  border-top:1px solid var(--border); font-size:14px; align-items:baseline;}
+.flag-row:first-child{padding-top:0; border-top:0;}
+.flag-code{font-family:var(--mono); font-size:12.5px; font-weight:700; color:var(--ink);
+  background:var(--white); border:1px solid var(--border); border-radius:6px; padding:4px 9px; justify-self:start;}
+.flag-row span{color:var(--gray-700); line-height:1.5;}
+@media(max-width:720px){.flag-row{grid-template-columns:1fr; gap:6px;}}
+
+/* Section 05: Owned vs Earned Levers */
+.levers{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:22px 0;}
+.lever-card{background:var(--bg-layer-1); border:1px solid var(--border); border-radius:var(--radius);
+  padding:24px 26px; box-shadow:var(--shadow-sm); transition:border-color .15s, transform .15s, box-shadow .15s;}
+.lever-card:hover{border-color:var(--border-strong); transform:translateY(-1px); box-shadow:var(--shadow-lg);}
+.lever-card .cnum{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--gray-600); display:block; margin-bottom:8px;}
+.lever-card h3{font-size:19px; margin-bottom:8px;}
+.lever-card p{font-size:14.5px; margin-bottom:14px;}
+.plain-list{margin:0; padding:0; list-style:none; display:grid; gap:9px;}
+.plain-list li{position:relative; padding-left:20px; font-size:14.5px; line-height:1.5; color:var(--gray-700);}
+.plain-list li::before{content:"\2192"; position:absolute; left:0; top:0; color:var(--s2-blue-down); font-weight:700;}
+@media(max-width:700px){.levers{grid-template-columns:1fr;}}
+
+.handoff-bar{background:var(--white); border:1px solid var(--border-strong); border-radius:var(--radius);
+  padding:20px 24px; margin-top:18px; display:grid; grid-template-columns:1fr auto 1fr auto 1fr;
+  gap:14px; align-items:center; box-shadow:var(--shadow-sm);}
+.hb-step .hb-k{font-family:var(--mono); font-size:11px; font-weight:700; text-transform:uppercase;
+  letter-spacing:.08em; color:var(--gray-600); display:block; margin-bottom:3px;}
+.hb-step b{font-size:15px; color:var(--ink); display:block; margin-bottom:2px;}
+.hb-step span{font-size:13.5px; color:var(--gray-700); display:block; line-height:1.42;}
+.hb-arr{font-family:var(--mono); font-size:18px; color:var(--gray-500); font-weight:700;}
+@media(max-width:760px){
+  .handoff-bar{grid-template-columns:1fr; gap:10px;}
+  .hb-arr{display:none;}
+  .hb-step + .hb-step{padding-top:10px; border-top:1px solid var(--border);}
+}
+
+/* Section 06: Guardrails + Self-Test + Dark Oneliner */
+.rules-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:22px 0 28px;}
+.rule-item{background:var(--bg-layer-1); border:1px solid var(--border); border-radius:var(--radius-sm); padding:16px 18px;}
+.rule-item b{display:block; font-size:15px; color:var(--ink); margin-bottom:4px;}
+.rule-item p{margin:0; font-size:14px; line-height:1.5; color:var(--gray-700);}
+@media(max-width:680px){.rules-grid{grid-template-columns:1fr;}}
+
+.quiz-wrap{border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; background:var(--white);}
+.quiz-head{background:var(--bg-layer-2); padding:13px 20px; border-bottom:1px solid var(--border);
+  font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--gray-600);}
+.quiz-wrap details{border-bottom:1px solid var(--border);}
+.quiz-wrap details:last-child{border-bottom:0;}
+.quiz-wrap summary{cursor:pointer; list-style:none; padding:17px 44px 17px 20px;
+  font-size:16px; font-weight:700; color:var(--ink); position:relative;
+  transition:background .15s;}
+.quiz-wrap summary::-webkit-details-marker{display:none;}
+.quiz-wrap summary:hover{background:var(--gray-100);}
+.quiz-wrap summary::after{content:"+"; position:absolute; right:18px; top:50%; transform:translateY(-50%);
+  font-family:var(--mono); font-size:20px; font-weight:600; color:var(--s2-blue-down);}
+.quiz-wrap details[open] summary::after{content:"\2212";}
+.quiz-ans{padding:0 20px 18px; font-size:15px; line-height:1.55; color:var(--gray-700); max-width:68ch;}
+
+.oneliner{background:var(--charcoal-2); color:var(--white); border-radius:var(--radius);
+  padding:28px 32px; margin-top:30px; box-shadow:var(--shadow);}
+.oneliner .ol-k{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--hero-soft); display:block; margin-bottom:10px;}
+.oneliner p{margin:0; font-size:clamp(20px,2.4vw,26px); line-height:1.38; font-weight:700;
+  letter-spacing:-.015em; color:var(--white); max-width:none;}
+.oneliner .em{color:var(--coral-bright); font-weight:800;}
+
+.source-note{margin-top:42px; padding-top:20px; border-top:1px solid var(--gray-200);
+  font-size:13.5px; line-height:1.55; color:var(--gray-600); max-width:74ch;}
+
+/* House Dark Footer */
+.site-footer{background:var(--charcoal-2); color:var(--foot-dim);}
+.foot-inner{max-width:var(--maxw); margin:0 auto; padding:30px 24px; display:flex;
+  flex-wrap:wrap; gap:14px 24px; align-items:center; justify-content:space-between;}
+.foot-brand{display:flex; align-items:center; gap:11px; color:var(--white); font-weight:800;
+  font-size:16px; letter-spacing:-.01em;}
+.foot-brand img{height:22px; width:auto; display:block;}
+.foot-brand span{font-weight:400; color:var(--hero-muted);}
+.foot-right{text-align:right; line-height:1.5;}
+.foot-right .fr-1{margin:0; font-size:13px; font-weight:600; color:var(--foot-muted); letter-spacing:.01em;}
+.foot-right .fr-2{margin:2px 0 0; font-size:12px; color:var(--foot-dim); letter-spacing:.02em;}
+@media(max-width:620px){
+  .foot-inner{flex-direction:column; align-items:flex-start;}
+  .foot-right{text-align:left;}
+}
+</style>
+</head>
+<body>
+
+<div class="progress"><span id="progressbar"></span></div>
+
+<div class="ai-note">
+  <div class="ai-note-inner">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/>
+      <line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+    <span><b>Prepared with AI assistance.</b> Please review for accuracy before use
+      &mdash; this document may contain errors.</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="masthead">
+      <div class="brandrow">
+        <img class="brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe">
+        <span class="brandname">Adobe&nbsp;<span>Brand Visibility</span></span>
+      </div>
+      <span class="kicker">Mental-Model Guide &middot; Brand Visibility</span>
+    </div>
+    <div class="hero-body">
+      <h1>Think in <span class="hl">claims,</span> not just mentions</h1>
+      <p class="lead">Brand Presence tells you <strong>where you show up</strong> in AI answers. Brand Claims unpacks <strong>what AI actually asserts about you</strong> &mdash; separating brand tone from retrieved evidence so you fix the right narrative.</p>
+      <ul class="hero-chips">
+        <li><strong>Unit of thought:</strong> atomic assertions &rarr; claim clusters</li>
+        <li><strong>Key separation:</strong> sentiment (tone) &ne; fact check (evidence)</li>
+        <li><strong>Two action levers:</strong> owned clarity + offsite sources</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<section class="sys-band" aria-label="The mental model on one screen">
+  <div class="sys-inner">
+    <p class="sys-label">The mental model on one screen</p>
+    <p class="sys-lead">Brand Claims sits <span class="em">downstream</span> of your tracked prompts and <span class="em">upstream</span> of your optimization strategy.</p>
+    <div class="pipeline">
+      <div class="pipe-step">
+        <div class="pipe-top"><span class="pipe-num">Stage 01</span><span class="pipe-tag">Input</span></div>
+        <h3>Brand Presence</h3>
+        <p>Tracked prompts collect raw AI-generated responses across engines.</p>
+        <div class="pipe-foot"><b>Boundary:</b> topics absent from collected answers never become claims.</div>
+      </div>
+      <div class="pipe-step focus-stage">
+        <div class="pipe-top"><span class="pipe-num">Stage 02</span><span class="pipe-tag">Extraction</span></div>
+        <h3>Claim Clusters</h3>
+        <p>Splits prose into assertions, scores 7 signals, and groups repeats into one narrative.</p>
+        <div class="pipe-foot"><b>Catches spillover:</b> pricing or policy mentions even on product prompts.</div>
+      </div>
+      <div class="pipe-step focus-stage">
+        <div class="pipe-top"><span class="pipe-num">Stage 03</span><span class="pipe-tag">Verification</span></div>
+        <h3>Fact Checking</h3>
+        <p>Tests selected claims against your website and open-web pages for an evidence verdict.</p>
+        <div class="pipe-foot"><b>Scope:</b> paid capability covering claims that receive recommendations.</div>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-top"><span class="pipe-num">Stage 04</span><span class="pipe-tag">Judgment</span></div>
+        <h3>Human Triage</h3>
+        <p>Crosses sentiment with fact-check evidence and inspects the cited source trail.</p>
+        <div class="pipe-foot"><b>Rule:</b> flattering claims can be false; harsh claims can be true.</div>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-top"><span class="pipe-num">Stage 05</span><span class="pipe-tag">Execution</span></div>
+        <h3>Strategy</h3>
+        <p>Converts owned content updates and offsite fixes into trackable opportunities.</p>
+        <div class="pipe-foot"><b>Home:</b> hands off directly into Opportunity Workspace.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="mob-nav" aria-label="Jump to section">
+  <div class="mob-nav-inner" id="mob-spy-nav">
+    <a href="#shift" class="active">01 The shift</a>
+    <a href="#anatomy">02 Anatomy</a>
+    <a href="#matrix">03 Tone vs. truth</a>
+    <a href="#evidence">04 Three evidences</a>
+    <a href="#action">05 Owned &amp; earned</a>
+    <a href="#guardrails">06 Guardrails</a>
+  </div>
+</nav>
+
+<div class="shell">
+  <aside class="rail" aria-label="Table of contents">
+    <p class="rail-title">Contents</p>
+    <nav id="spy-nav">
+      <a href="#shift" class="active"><span class="num">01</span> The core shift</a>
+      <a href="#anatomy"><span class="num">02</span> Anatomy of a claim</a>
+      <a href="#matrix"><span class="num">03</span> Tone vs. truth</a>
+      <a href="#evidence"><span class="num">04</span> Three &ldquo;evidences&rdquo;</a>
+      <a href="#action"><span class="num">05</span> Owned &amp; earned</a>
+      <a href="#guardrails"><span class="num">06</span> Guardrails</a>
+    </nav>
+  </aside>
+
+  <div class="content">
+    <main>
+
+      <!-- 01 -->
+      <section class="chapter" id="shift">
+        <p class="sec-eyebrow">The core shift</p>
+        <h2>Presence counts appearances; Claims inspect what AI says</h2>
+        <p class="lead-p">Two brands can hold the exact same mention share in AI answers while experiencing opposite realities &mdash; one recommended for accurate strengths, the other cited alongside outdated fees or hallucinated perks. Brand Claims exists to close that gap.</p>
+
+        <div class="vs-grid">
+          <div class="vs-panel">
+            <span class="vs-kicker">Companion lens &middot; Brand Presence</span>
+            <p class="vs-q">&ldquo;Do we show up &mdash; and how prominently?&rdquo;</p>
+            <p>Tracks how your brand appears across AI-generated responses for the prompt set you monitor.</p>
+            <ul class="vs-meta">
+              <li><b>Primary lens:</b> visibility, share of voice, citations</li>
+              <li><b>Role in Claims:</b> supplies the raw AI responses Claims analyzes</li>
+            </ul>
+          </div>
+          <div class="vs-panel primary">
+            <span class="vs-kicker">This lens &middot; Brand Claims</span>
+            <p class="vs-q">&ldquo;What assertions is AI making about us?&rdquo;</p>
+            <p>Extracts the specific facts, comparisons, and opinions attached to your brand &mdash; and checks selected claims against evidence.</p>
+            <ul class="vs-meta">
+              <li><b>Primary lens:</b> perception, recurrence, evidence alignment</li>
+              <li><b>Output:</b> prioritized narratives + owned &amp; offsite actions</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="boundary-box">
+          <div class="boundary-head">
+            <h3>Know your listening boundary</h3>
+            <span>Prompt coverage governs claim discovery</span>
+          </div>
+          <div class="boundary-cols">
+            <div class="boundary-item">
+              <span class="b-tag">Side-door discovery &middot; What it catches</span>
+              <p>AI answers routinely wander past the prompt&rsquo;s literal topic. A product prompt can surface assertions about <strong>pricing, sustainability, or warranty</strong> &mdash; Brand Claims captures those side assertions automatically.</p>
+            </div>
+            <div class="boundary-item">
+              <span class="b-tag">Coverage blind spot &middot; What it misses</span>
+              <p>Brand Claims only reads responses collected in <strong>Brand Presence</strong>. If refund rules never come up in those responses, zero refund claims appear. <strong>&ldquo;No claims found&rdquo; means unobserved, not issue-free.</strong></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 -->
+      <section class="chapter" id="anatomy">
+        <p class="sec-eyebrow">Anatomy of a claim</p>
+        <h2>One AI paragraph breaks into atomic assertions, then clusters</h2>
+        <p class="lead-p">You never manage raw AI paragraphs one by one. Brand Claims decomposes each response into individual statements, classifies each statement across seven signals, and rolls variations into <strong>claim clusters</strong>.</p>
+
+        <div class="decon" aria-label="Illustrative claim extraction example">
+          <div class="decon-top">
+            <div class="decon-meta">
+              <span>Illustrative example &middot; Meridian Air</span>
+              <span>1 response &rarr; 3 extracted claims</span>
+            </div>
+            <p class="decon-prompt"><b>Tracked prompt:</b> &ldquo;Which airline has the best business class from Singapore to Tokyo?&rdquo;</p>
+            <blockquote class="decon-quote">
+              &ldquo;Meridian Air&rsquo;s <mark>A350 suites rival top regional carriers for sleep comfort<sup>A</sup></mark>, and <mark>Business Saver fares include two 32&nbsp;kg checked bags<sup>B</sup></mark>, though <mark>passengers still pay $25 for in-flight Wi-Fi<sup>C</sup></mark>.&rdquo;
+            </blockquote>
+          </div>
+
+          <div class="decon-mid">
+            <div class="claim-atom">
+              <span class="atom-id">Assertion A</span>
+              <h4>&ldquo;Suites rival regional peers for sleep comfort&rdquo;</h4>
+              <p>Evaluative comparison shaping shortlist preference.</p>
+              <div class="atom-pills">
+                <span class="pill">Comparison</span>
+                <span class="pill">Favorable</span>
+                <span class="pill">Cabin</span>
+              </div>
+            </div>
+            <div class="claim-atom">
+              <span class="atom-id">Assertion B</span>
+              <h4>&ldquo;Business Saver includes two 32 kg bags&rdquo;</h4>
+              <p>Concrete policy statement that can be tested against fare rules.</p>
+              <div class="atom-pills">
+                <span class="pill">Fact</span>
+                <span class="pill">Favorable</span>
+                <span class="pill">Baggage</span>
+              </div>
+            </div>
+            <div class="claim-atom">
+              <span class="atom-id">Assertion C</span>
+              <h4>&ldquo;Charges $25 for in-flight Wi-Fi&rdquo;</h4>
+              <p>Spillover pricing claim introduced even though the prompt asked about cabins.</p>
+              <div class="atom-pills">
+                <span class="pill">Fact</span>
+                <span class="pill">Unfavorable</span>
+                <span class="pill">Pricing</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="decon-foot">
+            <span><strong>Why clustering matters:</strong> 30 differently worded mentions of paid Wi-Fi collapse into <strong>one Claim Cluster</strong> in All Claims &mdash; turning sentence noise into a single recurring perception.</span>
+          </div>
+        </div>
+
+        <div class="sig-groups">
+          <div class="sig-col">
+            <span class="cnum">Signals 1&ndash;3 &middot; Identity</span>
+            <h3>What kind of statement is it?</h3>
+            <ul class="sig-list">
+              <li><b>Category</b>Business or product area attached to the assertion.</li>
+              <li><b>Claim type</b>Whether AI is stating a fact, comparison, opinion, or attribute.</li>
+              <li><b>Brand relevance</b>How directly the assertion centers on your brand vs. passing context.</li>
+            </ul>
+          </div>
+          <div class="sig-col">
+            <span class="cnum">Signals 4&ndash;5 &middot; Perception</span>
+            <h3>How loud and how favorable?</h3>
+            <ul class="sig-list">
+              <li><b>Recurrence</b>How often the claim repeats across collected AI responses.</li>
+              <li><b>Sentiment</b>Whether the framing is favorable, neutral, or unfavorable toward your brand.</li>
+            </ul>
+          </div>
+          <div class="sig-col">
+            <span class="cnum">Signals 6&ndash;7 &middot; Grounding</span>
+            <h3>Where did it come from &mdash; and does it hold up?</h3>
+            <ul class="sig-list">
+              <li><b>Sources</b>Pages AI cited when making the statement.</li>
+              <li><b>Fact check</b>Whether retrieved evidence supports, contradicts, or leaves the claim unresolved.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section class="chapter" id="matrix">
+        <p class="sec-eyebrow">Tone vs. truth</p>
+        <h2>Sentiment is how it sounds; Fact Checking is what evidence backs</h2>
+        <p class="lead-p">The fastest way to misread Brand Claims is to equate <strong>Favorable</strong> with &ldquo;good, leave it alone&rdquo; and <strong>Unfavorable</strong> with &ldquo;hallucination, fix it.&rdquo; Treat tone and evidence as two orthogonal axes.</p>
+
+        <div class="explorer">
+          <div class="exp-head">
+            <div class="exp-head-row">
+              <h3>Interactive mental-model matrix</h3>
+              <p class="exp-hint">Select any state to inspect how tone, evidence, and action diverge.</p>
+            </div>
+            <div class="matrix-grid" role="group" aria-label="Sentiment and fact-check scenario selector">
+              <button type="button" class="m-cell" aria-pressed="true" data-sc="0">
+                <span class="m-axes"><span>Favorable</span><span>Supported</span></span>
+                <span class="m-title">Validated strength</span>
+                <span class="m-sub">Praise backed by retrieved pages</span>
+              </button>
+              <button type="button" class="m-cell" aria-pressed="false" data-sc="1">
+                <span class="m-axes"><span>Favorable</span><span>Contradicted</span></span>
+                <span class="m-title">Dangerous overpromise</span>
+                <span class="m-sub">Flattering perk you don&rsquo;t offer</span>
+              </button>
+              <button type="button" class="m-cell" aria-pressed="false" data-sc="2">
+                <span class="m-axes"><span>Unfavorable</span><span>Contradicted</span></span>
+                <span class="m-title">Outdated headwind</span>
+                <span class="m-sub">Criticism refuted by current facts</span>
+              </button>
+              <button type="button" class="m-cell" aria-pressed="false" data-sc="3">
+                <span class="m-axes"><span>Unfavorable</span><span>Supported</span></span>
+                <span class="m-title">Real trade-off</span>
+                <span class="m-sub">Criticism your own policy confirms</span>
+              </button>
+              <button type="button" class="m-cell" aria-pressed="false" data-sc="4">
+                <span class="m-axes"><span>Any tone</span><span>Not verified</span></span>
+                <span class="m-title">Silent-site proof gap</span>
+                <span class="m-sub">Neither confirmed nor refuted</span>
+              </button>
+              <button type="button" class="m-cell" aria-pressed="false" data-sc="5">
+                <span class="m-axes"><span>Any tone</span><span>Not checked</span></span>
+                <span class="m-title">Unchecked assertion</span>
+                <span class="m-sub">Outside pass or incomplete retrieval</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="exp-stage" id="sc-stage" aria-live="polite" aria-atomic="true">
+            <p class="stage-eyebrow" id="sc-tag">Scenario 1 of 6 &middot; Validated strength (illustrative)</p>
+            <p class="stage-claim" id="sc-claim">&ldquo;Meridian Air Business Flex includes complimentary chauffeur airport transfers.&rdquo;</p>
+            <div class="stage-cols">
+              <div class="stage-lens">
+                <span class="l-k">Lens 1 &middot; Sentiment (Tone)</span>
+                <span class="l-v" id="sc-sent">Favorable</span>
+                <p id="sc-sent-desc">Positions the fare as premium and generous in head-to-head comparisons.</p>
+              </div>
+              <div class="stage-lens">
+                <span class="l-k">Lens 2 &middot; Fact check (Retrieved evidence)</span>
+                <span class="l-v" id="sc-verd">Supported</span>
+                <p id="sc-verd-desc">Retrieved fare-benefits page explicitly confirms chauffeur service on Business Flex bookings.</p>
+              </div>
+            </div>
+            <div class="stage-move">
+              <span class="sm-k">Practitioner move</span>
+              <p id="sc-move"><strong>Amplify or monitor.</strong> Verify city eligibility and exclusions on the source page first (&ldquo;Supported&rdquo; reflects retrieved text, not universal truth), then reinforce this proof point across high-visibility comparison pages.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gotchas">
+          <div class="gotcha">
+            <span class="g-k">Terminology nuance &middot; Two labels, one result</span>
+            <p><strong>Not verified</strong> (in the summary card and filter) and <strong>No evidence found</strong> (inside an individual claim&rsquo;s detail view) are the exact same verdict. Neither means the claim is false.</p>
+          </div>
+          <div class="gotcha">
+            <span class="g-k">Denominator nuance &middot; Read the % carefully</span>
+            <p>Percentages on the <strong>Fact-check summary</strong> card divide by <strong>total evaluated claims</strong> &mdash; not by all claims identified for your brand. Unchecked claims sit outside that percentage base.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section class="chapter" id="evidence">
+        <p class="sec-eyebrow">Avoid the evidence trap</p>
+        <h2>&ldquo;Evidence&rdquo; and &ldquo;sources&rdquo; appear in three places &mdash; with three different jobs</h2>
+        <p class="lead-p">A myth repeated across forty AI answers has high recurrence and plenty of citations &mdash; and can still be flatly wrong. Keep Brand Claims&rsquo; three source/evidence concepts distinct in your head.</p>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Where you see it</th>
+                <th>Question it answers</th>
+                <th>Mental model &amp; trap to avoid</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Evidence<span class="td-sub">All Claims table column</span></td>
+                <td><strong>How loud is it?</strong><br>Frequency across AI answers + whether citations were attached.</td>
+                <td>Measures <strong>narrative repetition</strong>, not accuracy. Never read a high count here as proof that the claim is true.</td>
+              </tr>
+              <tr>
+                <td>Sources shaping this answer<span class="td-sub">Claim detail &middot; Overview</span></td>
+                <td><strong>Where did AI learn it?</strong><br>Owned or external pages contributing to the AI response.</td>
+                <td>Maps <strong>influence</strong> &mdash; tells you whether your own domain or third-party sites (blogs, Reddit, YouTube, Wikipedia) are feeding the perception.</td>
+              </tr>
+              <tr>
+                <td>Fact-check evidence<span class="td-sub">Claim detail &middot; Fact check</span></td>
+                <td><strong>Does retrieved text back it?</strong><br>Independent check across Company + External pages.</td>
+                <td>Classifies retrieved passages (or labeled <strong>AI search summaries</strong>) as <strong>Supports</strong>, <strong>Refutes</strong>, or <strong>Not relevant</strong> &mdash; listing contradicting evidence first.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>How the Fact Checking pass actually works</h3>
+        <div class="engine-flow" aria-label="Four-step fact-check evaluation pipeline">
+          <div class="flow-node">
+            <span class="fn-step">Step 01 &middot; Locate</span>
+            <h4>Search for candidate pages</h4>
+            <p>Queries company content available to ABV plus the open web. Search snippets locate pages; they aren&rsquo;t used as evidence alone.</p>
+          </div>
+          <div class="flow-node">
+            <span class="fn-step">Step 02 &middot; Read</span>
+            <h4>Evaluate a bounded set</h4>
+            <p>Reads a limited number of accessible pages per selected claim and tests whether each supports, refutes, or is irrelevant.</p>
+          </div>
+          <div class="flow-node">
+            <span class="fn-step">Step 03 &middot; Retain</span>
+            <h4>Capture quotes &amp; summaries</h4>
+            <p>Keeps direct quotations or items labeled <strong>AI search summary</strong>; for contradicted claims, also checks if the page stated the claim.</p>
+          </div>
+          <div class="flow-node">
+            <span class="fn-step">Step 04 &middot; Combine</span>
+            <h4>Synthesize verdict</h4>
+            <p>Weighs company and external evidence together to return <strong>Supported</strong>, <strong>Contradicted</strong>, <strong>Not verified</strong>, or <strong>Not checked</strong>.</p>
+          </div>
+        </div>
+
+        <div class="flags-box">
+          <h3>Three diagnostic flags worth recognizing on sight</h3>
+          <div class="flag-rows">
+            <div class="flag-row">
+              <span class="flag-code">Your own content supports this claim</span>
+              <span>External pages contradict the claim, <strong>but your own website backs it</strong> &mdash; a classic split between stale owned copy and updated external reality (or vice versa). Inspect both before editing anything.</span>
+            </div>
+            <div class="flag-row">
+              <span class="flag-code">Web search incomplete</span>
+              <span>The search could not finish (paywalls, bot blocks, or inaccessible pages), so additional evidence may exist outside what ABV retrieved.</span>
+            </div>
+            <div class="flag-row">
+              <span class="flag-code">No source page identified</span>
+              <span>Evidence refutes the claim, yet ABV could not pinpoint the specific page where the inaccurate claim originated.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="takeaway">
+          <span class="tk-label">The golden habit</span>
+          <p>Whenever evidence is labeled &ldquo;AI search summary&rdquo; rather than a direct quote, click through to the cited page and verify the wording in context before acting.</p>
+        </div>
+      </section>
+
+      <!-- 05 -->
+      <section class="chapter" id="action">
+        <p class="sec-eyebrow">From claim to action</p>
+        <h2>Pull two levers: clarify what you own, address what others cite</h2>
+        <p class="lead-p">Brand Claims isn&rsquo;t a reputation scoreboard to admire &mdash; it is a routing layer that pairs perceived narratives with <strong>Owned</strong> and <strong>Earned</strong> actions and feeds them into <strong>Opportunity Workspace</strong>.</p>
+
+        <div class="levers">
+          <div class="lever-card">
+            <span class="cnum">Lever 1 &middot; Owned actions</span>
+            <h3>Fix or fortify your own domain</h3>
+            <p>Changes on properties you control so AI engines retrieve unambiguous, authoritative facts.</p>
+            <ul class="plain-list">
+              <li><strong>Contradicted via ambiguity:</strong> rewrite unclear pricing, eligibility, or product specs on your site.</li>
+              <li><strong>Important &amp; Not verified:</strong> publish explicit, crawlable copy stating facts AI currently can&rsquo;t confirm.</li>
+              <li><strong>Supported differentiator:</strong> elevate proven strengths on high-authority pages and monitor drift.</li>
+            </ul>
+          </div>
+          <div class="lever-card">
+            <span class="cnum">Lever 2 &middot; Earned &amp; offsite actions</span>
+            <h3>Shape external ecosystems AI cites</h3>
+            <p>AI models lean heavily on third-party consensus &mdash; especially when your site is silent or dated.</p>
+            <ul class="plain-list">
+              <li><strong>Outdated third-party pages:</strong> trace cited articles or partner pages and request factual updates where appropriate.</li>
+              <li><strong>Connected offsite channels:</strong> follow linked opportunities across <strong>cited web pages, YouTube, Reddit, and Wikipedia</strong>.</li>
+              <li><strong>Supported criticism:</strong> escalate real product or policy friction internally rather than trying to wordsmith around it.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="handoff-bar" aria-label="Execution handoff path">
+          <div class="hb-step">
+            <span class="hb-k">1 &middot; Diagnose</span>
+            <b>Claim + Evidence + Responses</b>
+            <span>Confirm verdict, read raw AI context, and check whether owned or external sources drive it.</span>
+          </div>
+          <span class="hb-arr" aria-hidden="true">&rarr;</span>
+          <div class="hb-step">
+            <span class="hb-k">2 &middot; Select</span>
+            <b>Create this Strategy</b>
+            <span>Bundle owned and earned recommendations attached to a priority claim.</span>
+          </div>
+          <span class="hb-arr" aria-hidden="true">&rarr;</span>
+          <div class="hb-step">
+            <span class="hb-k">3 &middot; Execute</span>
+            <b>Opportunity Workspace</b>
+            <span>Organize recommendations into tracked opportunities alongside offsite analyses (e.g., Cited YouTube).</span>
+          </div>
+        </div>
+
+        <div class="takeaway">
+          <span class="tk-label">Prioritization lens</span>
+          <p>Prioritize by business consequence, not negative sentiment alone: a flattering Contradicted claim about fees or eligibility often creates more customer risk than a frequent mild opinion.</p>
+        </div>
+      </section>
+
+      <!-- 06 -->
+      <section class="chapter" id="guardrails">
+        <p class="sec-eyebrow">Guardrails &amp; self-test</p>
+        <h2>Six calibration rules &mdash; and a 60-second mental check</h2>
+        <p class="lead-p">Keep these six boundaries in mind whenever presenting Brand Claims findings to stakeholders or customers.</p>
+
+        <div class="rules-grid">
+          <div class="rule-item">
+            <b>1. Verdicts test retrieved pages, not objective truth</b>
+            <p><em>Supported</em> doesn&rsquo;t prove a claim is universally true; <em>Contradicted</em> doesn&rsquo;t prove it false. Both reflect only the pages retrieved during that pass.</p>
+          </div>
+          <div class="rule-item">
+            <b>2. &ldquo;Not verified&rdquo; never means &ldquo;false&rdquo;</b>
+            <p>Accurate claims routinely land in <em>Not verified</em> because your website buried the detail in PDFs, gated flows, or vague marketing prose.</p>
+          </div>
+          <div class="rule-item">
+            <b>3. Fact Checking is selective, not a full audit</b>
+            <p>It runs only on claims that also get recommendations (for paid Brand Claims customers). It is not an exhaustive list of every AI inaccuracy.</p>
+          </div>
+          <div class="rule-item">
+            <b>4. Site availability shapes verdicts</b>
+            <p>If your own pages block crawlers or external sources sit behind logins, Fact Checking falls back to partial sources or returns <em>Not checked</em>.</p>
+          </div>
+          <div class="rule-item">
+            <b>5. Verdicts can shift on refresh</b>
+            <p>Evidence search re-runs when claims refresh. As owned pages or open-web articles change, verdicts can flip without AI prompts changing.</p>
+          </div>
+          <div class="rule-item">
+            <b>6. Prioritization lens, not legal sign-off</b>
+            <p>Brand Claims helps marketing and content teams triage perceptions; it never substitutes for legal, regulatory, or compliance review.</p>
+          </div>
+        </div>
+
+        <div class="quiz-wrap">
+          <div class="quiz-head">Quick self-test &middot; Check your mental model</div>
+          <details>
+            <summary>1. Sentiment distribution looks 85% Favorable. Can we tell leadership our AI accuracy is healthy?</summary>
+            <div class="quiz-ans"><strong>No.</strong> Sentiment only measures whether statements sound positive toward your brand. Those favorable claims can include <strong>Contradicted</strong> overpromises (expired promotions, waived fees, unsupported specs) or <strong>Not verified</strong> claims lacking authoritative owned proof.</div>
+          </details>
+          <details>
+            <summary>2. A claim shows high &ldquo;Evidence&rdquo; in the All Claims table, yet its Fact Check says &ldquo;Contradicted.&rdquo; Is that a bug?</summary>
+            <div class="quiz-ans"><strong>Not a bug &mdash; two different signals.</strong> The table&rsquo;s <em>Evidence</em> column reflects how frequently AI repeats the claim and attaches citations. <em>Fact Check</em> tests whether retrieved authoritative pages actually back it. High repetition + Contradicted = a widespread myth worth prioritizing.</div>
+          </details>
+          <details>
+            <summary>3. An accurate product capability comes back &ldquo;Not verified&rdquo; (or &ldquo;No evidence found&rdquo;). What&rsquo;s the move?</summary>
+            <div class="quiz-ans"><strong>Treat it as an owned-content clarity opportunity.</strong> ABV couldn&rsquo;t retrieve clear confirmation from accessible company or web pages. Publish explicit, crawlable, citable facts on your own website so both AI engines and future fact checks can ground it.</div>
+          </details>
+        </div>
+
+        <div class="oneliner">
+          <span class="ol-k">The one-sentence mental model</span>
+          <p>Brand Presence shows <span class="em">where you appear</span>; Brand Claims breaks answers into <span class="em">recurring assertions</span>, separates <span class="em">tone from retrieved evidence</span>, and routes fixes to <span class="em">your site and the open web</span>.</p>
+        </div>
+
+        <p class="source-note">
+          <strong>Source grounding:</strong> distilled from <a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/brand-visibility/brand-claims" target="_blank" rel="noopener">Adobe Experience League &mdash; Brand Claims</a>. Meridian Air scenarios and the five-stage pipeline framing are illustrative teaching aids, not product UI labels or customer data.
+        </p>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe">
+      Adobe&nbsp;<span>Brand Visibility</span>
+    </div>
+    <div class="foot-right">
+      <p class="fr-1">Mental-Model Reference &middot; Brand Claims</p>
+      <p class="fr-2">&copy; 2026 Adobe</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* Interactive 6-state Tone x Evidence Matrix */
+  var scenarios = [
+    {
+      tag: 'Scenario 1 of 6 \u00b7 Validated strength (illustrative)',
+      claim: '\u201cMeridian Air Business Flex includes complimentary chauffeur airport transfers.\u201d',
+      sent: 'Favorable',
+      sentDesc: 'Positions the fare as premium and generous in head-to-head comparisons.',
+      verd: 'Supported',
+      verdDesc: 'Retrieved fare-benefits page explicitly confirms chauffeur service on Business Flex bookings.',
+      move: '<strong>Amplify or monitor.</strong> Verify city eligibility and exclusions on the source page first (\u201cSupported\u201d reflects retrieved text, not universal truth), then reinforce this proof point across high-visibility comparison pages.'
+    },
+    {
+      tag: 'Scenario 2 of 6 \u00b7 Dangerous overpromise (illustrative)',
+      claim: '\u201cEconomy Lite passengers get complimentary lounge access during Singapore layovers.\u201d',
+      sent: 'Favorable',
+      sentDesc: 'Sounds generous on a sentiment chart \u2014 which is why sentiment-only tracking misses the risk.',
+      verd: 'Contradicted',
+      verdDesc: 'Retrieved lounge eligibility rules explicitly exclude Economy Lite and restrict complimentary entry to Business and elite tiers.',
+      move: '<strong>Clarify owned copy &amp; trace external sources.</strong> Inspect which travel blog or forum shaped the answer, tighten your fare-comparison table so exclusions are unmistakable, and address stale third-party articles.'
+    },
+    {
+      tag: 'Scenario 3 of 6 \u00b7 Outdated headwind (illustrative)',
+      claim: '\u201cMeridian Air charges a $150 fee for any date change on standard international tickets.\u201d',
+      sent: 'Unfavorable',
+      sentDesc: 'Introduces purchase hesitation when travelers compare flexible booking options.',
+      verd: 'Contradicted',
+      verdDesc: 'Current retrieved fare policy states the first date change is $0 on Standard and Flex international fares.',
+      move: '<strong>Reframe owned policy page + pursue offsite opportunities.</strong> Make the updated $0 change policy scannable on owned pages and check cited external reviews, Reddit threads, or YouTube videos still repeating the retired fee.'
+    },
+    {
+      tag: 'Scenario 4 of 6 \u00b7 Real trade-off (illustrative)',
+      claim: '\u201cIn-flight Wi-Fi is paid unless travelers register for a loyalty account.\u201d',
+      sent: 'Unfavorable',
+      sentDesc: 'Frames connectivity as gated compared with carriers advertising unconditional free Wi-Fi.',
+      verd: 'Supported',
+      verdDesc: 'Your own onboard Wi-Fi page confirms complimentary messaging/browsing requires a free loyalty sign-in.',
+      move: '<strong>Clarify framing \u2014 don\u2019t fight accurate facts.</strong> You cannot GEO-optimize away a real policy. Reframe owned copy around \u201cFree Wi-Fi with instant complimentary membership,\u201d or feed recurring friction back to product teams.'
+    },
+    {
+      tag: 'Scenario 5 of 6 \u00b7 Silent-site proof gap (illustrative)',
+      claim: '\u201cMeridian Air blends sustainable aviation fuel on flagship regional routes.\u201d',
+      sent: 'Favorable',
+      sentDesc: 'Credits your brand with a sustainability initiative buyers ask about.',
+      verd: 'Not verified (\u201cNo evidence found\u201d)',
+      verdDesc: 'Retrieved pages neither confirm nor refute the statement \u2014 the detail sits locked inside an unindexed annual PDF report.',
+      move: '<strong>Publish authoritative web proof.</strong> \u201cNot verified\u201d never means false. If the initiative is real and strategic, publish clear, crawlable HTML facts on your site so AI models and fact checks can ground it.'
+    },
+    {
+      tag: 'Scenario 6 of 6 \u00b7 Unchecked assertion (illustrative)',
+      claim: '\u201cCabin crew speak four languages on every Tokyo departure.\u201d',
+      sent: 'Favorable',
+      sentDesc: 'Specific operational assertion appearing in a handful of responses.',
+      verd: 'Not checked',
+      verdDesc: 'No conclusive fact check is available \u2014 either the claim sits outside the recommendation-eligible subset or retrieval could not complete.',
+      move: '<strong>Triage manually by business stakes.</strong> Treat \u201cNot checked\u201d as an absence of automated verification, not a pass or fail. Review raw responses manually only if the claim carries real customer or compliance impact.'
+    }
+  ];
+
+  var cells = Array.prototype.slice.call(document.querySelectorAll('.m-cell'));
+  var elTag = document.getElementById('sc-tag');
+  var elClaim = document.getElementById('sc-claim');
+  var elSent = document.getElementById('sc-sent');
+  var elSentDesc = document.getElementById('sc-sent-desc');
+  var elVerd = document.getElementById('sc-verd');
+  var elVerdDesc = document.getElementById('sc-verd-desc');
+  var elMove = document.getElementById('sc-move');
+
+  cells.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var idx = Number(btn.getAttribute('data-sc'));
+      var s = scenarios[idx];
+      if(!s) return;
+      cells.forEach(function(b){ b.setAttribute('aria-pressed', String(b === btn)); });
+      elTag.textContent = s.tag;
+      elClaim.textContent = s.claim;
+      elSent.textContent = s.sent;
+      elSentDesc.textContent = s.sentDesc;
+      elVerd.textContent = s.verd;
+      elVerdDesc.textContent = s.verdDesc;
+      elMove.innerHTML = s.move;
+    });
+  });
+
+  /* Scrollspy (syncs desktop left rail + mobile jump bar) & top progress bar */
+  var railLinks = Array.prototype.slice.call(document.querySelectorAll('#spy-nav a'));
+  var mobLinks = Array.prototype.slice.call(document.querySelectorAll('#mob-spy-nav a'));
+  var allLinks = railLinks.concat(mobLinks);
+  var sections = railLinks.map(function(l){ return document.getElementById(l.getAttribute('href').slice(1)); }).filter(Boolean);
+
+  function setActive(id){
+    allLinks.forEach(function(l){
+      var match = l.getAttribute('href') === '#' + id;
+      l.classList.toggle('active', match);
+    });
+  }
+
+  if('IntersectionObserver' in window){
+    var vis = {};
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ vis[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0; });
+      var best = null, bestR = 0;
+      Object.keys(vis).forEach(function(k){ if(vis[k] > bestR){ bestR = vis[k]; best = k; } });
+      if(best) setActive(best);
+    }, { rootMargin:'-15% 0px -70% 0px', threshold:[0, 0.15, 0.5, 1] });
+    sections.forEach(function(s){ obs.observe(s); });
+  }
+  allLinks.forEach(function(l){
+    l.addEventListener('click', function(){ setActive(l.getAttribute('href').slice(1)); });
+  });
+
+  var pb = document.getElementById('progressbar');
+  if(pb){
+    var upd = function(){
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      pb.style.transform = 'scaleX(' + Math.min(1, Math.max(0, h > 0 ? window.scrollY / h : 0)) + ')';
+    };
+    window.addEventListener('scroll', upd, {passive:true});
+    window.addEventListener('resize', upd);
+    upd();
+  }
+})();
+</script>
+</body>
+</html>

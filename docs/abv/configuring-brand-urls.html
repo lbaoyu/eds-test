@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuring Brand URLs &mdash; Adobe Brand Visibility</title>
+<meta name="description" content="Field reference for configuring Brand URLs in Adobe Brand Visibility: quick rules upfront, followed by the full breakdown of owned citations versus site onboarding, hosts versus paths, markets, and feed verification.">
+<style>
+:root{
+  /* Brand — kept for the mark and for editorial accents */
+  --adobe-red:#EB1000;
+  --adobe-red-dark:#B71000;
+  --adobe-red-tint:#FDECEA;
+  --coral-1:#F04A2E; --coral-2:#F9A392; --coral-bright:#FB6A4E;
+
+  /* Spectrum 2 interactive accent — owns links / active nav / focus / selection */
+  --s2-blue:#3B63FB; --s2-blue-down:#274DEA; --s2-blue-active:#1D3ECF;
+  --s2-blue-tint:#E5F0FE; --s2-blue-tint-faint:#F5F9FF;
+
+  /* Neutrals — Spectrum 2 gray ramp */
+  --ink:#1B1B1B;
+  --charcoal:#2C2C2C;
+  --charcoal-2:#141414;
+  --gray-900:#1F1F1F; --gray-800:#222222; --gray-700:#464646;
+  --gray-600:#6D6D6D; --gray-500:#909090; --gray-400:#B1B1B1;
+  --gray-300:#D5D5D5; --gray-200:#E6E6E6; --gray-100:#F8F8F8;
+  --gray-75:#FAFAFA;  --gray-50:#FDFDFD;  --white:#FFFFFF;
+
+  /* Dark-surface & hero tokens */
+  --hero-1:#2D2D2D; --hero-2:#1C1C1C; --hero-3:#0E0E0E;
+  --hero-kicker:#FF8F84;
+  --hero-muted:#D9D9D9; --hero-lead:#D3D3D3;
+  --dark-card-2:#1A1A1A; --dark-fg:#E8E8E8;
+  --foot-muted:#B9B9B9; --foot-dim:#8A8A8A; --foot-sub:#6F6F6F; --foot-span:#CFCFCF;
+
+  /* Spectrum 2 surface layering + borders */
+  --bg-base:#FFFFFF; --bg-layer-1:#FAFAFA; --bg-layer-2:#F4F4F5;
+  --border:#E6E6E6; --border-strong:#D5D5D5;
+
+  /* Type — Adobe Clean when present, graceful fallback offline */
+  --font:"adobe-clean","Source Sans 3","Source Sans Pro",-apple-system,
+         BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
+
+  /* Radius / shadow — S2 softer rounding + layered elevation */
+  --radius:16px; --radius-sm:8px; --radius-pill:9999px;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.06);
+  --shadow:0 2px 4px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.06);
+  --shadow-lg:0 4px 8px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.08);
+  --focus-ring:var(--s2-blue);
+
+  --maxw:1200px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;} *{animation:none!important;transition:none!important;}
+}
+body{
+  margin:0; font-family:var(--font); color:var(--gray-800);
+  background:var(--bg-base); line-height:1.6; font-size:16px;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+::selection{background:var(--s2-blue-tint); color:var(--ink);}
+a{color:var(--s2-blue-down);text-decoration:none;}
+a:hover{text-decoration:underline;}
+a:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;border-radius:3px;}
+
+/* progress */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:100;pointer-events:none;}
+.progress span{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--coral-1),var(--coral-2));will-change:transform;}
+
+/* ai band */
+.ai-note{background:var(--gray-100); border-bottom:1px solid var(--gray-200);}
+.ai-note-inner{max-width:var(--maxw); margin:0 auto; padding:9px 24px;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  font-size:12px; line-height:1.45; color:var(--gray-500);}
+.ai-note b{color:var(--gray-600); font-weight:600;}
+.ai-note svg{flex:none; color:var(--gray-400);}
+
+/* hero */
+.hero{
+  position:relative; overflow:hidden; color:var(--white);
+  background:
+    radial-gradient(1350px 720px at 90% -18%, rgba(255,255,255,.12),
+      rgba(255,255,255,.05) 42%, transparent 82%),
+    linear-gradient(135deg,var(--hero-1) 0%,var(--hero-2) 52%,var(--hero-3) 100%);
+  padding:48px 24px 56px;
+}
+.hero::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size:100% 34px; opacity:.5;
+  -webkit-mask:linear-gradient(#000, transparent 70%);
+          mask:linear-gradient(#000, transparent 70%);
+}
+.hero-inner{max-width:var(--maxw); margin:0 auto; position:relative; z-index:1;}
+.masthead{display:flex; align-items:center; justify-content:space-between;
+  gap:10px 16px; flex-wrap:wrap;
+  padding-bottom:22px; border-bottom:1px solid rgba(255,255,255,.12);}
+.brandrow{display:flex; align-items:center; gap:11px;}
+.brandrow .brand-mark{height:26px; width:auto; flex:none;
+  filter:drop-shadow(0 2px 12px rgba(255,255,255,.18));}
+.brandname{font-size:19px; font-weight:800; letter-spacing:-.02em; color:var(--white);}
+.brandname span{font-weight:400; color:var(--hero-muted);}
+.kicker{font-size:12px; letter-spacing:.2em; text-transform:uppercase;
+  font-weight:800; color:var(--hero-kicker); white-space:nowrap;}
+.hero-body{margin-top:34px;}
+.hero h1{margin:0; font-size:clamp(36px,5vw,58px); line-height:1.06;
+  font-weight:800; letter-spacing:-.025em; max-width:18ch;}
+.hero h1 .hl{
+  background:linear-gradient(100deg,var(--coral-1) 0%,var(--coral-2) 100%);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
+  -webkit-box-decoration-break:slice; box-decoration-break:slice;
+  padding-bottom:.3em;}
+.hero .lead{margin:18px 0 0; font-size:clamp(17px,1.95vw,20.5px); color:var(--hero-lead);
+  max-width:62ch; line-height:1.5;}
+.hero .lead strong{color:var(--white); font-weight:700;}
+
+/* mobile sticky jump bar (when left rail collapses) */
+.mob-nav{display:none; position:sticky; top:0; z-index:45;
+  background:rgba(255,255,255,.94); backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--border);}
+.mob-nav-inner{max-width:var(--maxw); margin:0 auto; padding:9px 16px;
+  display:flex; gap:6px; overflow-x:auto; scrollbar-width:none;}
+.mob-nav-inner::-webkit-scrollbar{display:none;}
+.mob-nav a{white-space:nowrap; padding:7px 12px; border-radius:var(--radius-sm);
+  font-size:13.5px; font-weight:600; color:var(--gray-700); transition:background .15s, color .15s;}
+.mob-nav a:hover{background:var(--gray-100); color:var(--ink); text-decoration:none;}
+.mob-nav a.active{color:var(--s2-blue-down); background:var(--s2-blue-tint);}
+
+/* shell + rail */
+.shell{max-width:var(--maxw); margin:0 auto; padding:0 24px 84px;
+  display:grid; grid-template-columns:230px minmax(0,1fr); gap:64px;}
+.rail{position:sticky; top:24px; align-self:start; padding-top:52px;}
+.rail-title{font-size:11px; font-weight:700; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--gray-500); margin:0 0 14px; padding-left:14px;}
+.rail nav{display:flex; flex-direction:column; gap:2px;}
+.rail nav a{display:flex; align-items:center; gap:11px; padding:9px 14px;
+  border-radius:var(--radius-sm); color:var(--gray-600); font-size:13.5px;
+  font-weight:600; border-left:2px solid transparent;
+  transition:background .15s, color .15s, border-color .15s;}
+.rail nav a .num{font-size:11px; font-weight:700; color:var(--gray-400);
+  min-width:18px; font-variant-numeric:tabular-nums; font-family:var(--mono);}
+.rail nav a:hover{background:var(--gray-100); color:var(--ink); text-decoration:none;}
+.rail nav a.active{color:var(--s2-blue-down); background:var(--s2-blue-tint);
+  border-left-color:var(--s2-blue);}
+.rail nav a.active .num{color:var(--s2-blue);}
+.rail nav a:focus-visible{outline:2px solid var(--focus-ring); outline-offset:-2px;}
+.content{padding-top:52px; min-width:0;}
+@media(max-width:980px){
+  .shell{grid-template-columns:1fr; gap:0;}
+  .rail{display:none;}
+  .mob-nav{display:block;}
+  .content{padding-top:36px;}
+  section{scroll-margin-top:68px;}
+}
+
+/* sections */
+main{counter-reset:sec;}
+section{scroll-margin-top:24px; padding-bottom:68px; counter-increment:sec;}
+section + section{border-top:1px solid var(--gray-200);
+  border-image:linear-gradient(90deg,transparent,var(--gray-200) 18%,var(--gray-200) 82%,transparent) 1;
+  padding-top:62px;}
+.sec-eyebrow{font-size:12px; font-weight:700; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--gray-500); margin:0 0 12px;}
+.sec-eyebrow::before{content:counter(sec,decimal-leading-zero) "  \00b7  ";
+  font-family:var(--mono); font-weight:600; letter-spacing:.02em; color:var(--adobe-red);}
+h2{font-size:clamp(25px,2.8vw,33px); line-height:1.15; letter-spacing:-.015em;
+  font-weight:800; margin:0 0 20px; color:var(--ink);}
+h3{font-size:18px; font-weight:800; letter-spacing:-.01em; margin:34px 0 12px; color:var(--ink);}
+p{margin:0 0 17px; max-width:72ch;}
+.em{color:var(--coral-1); font-weight:700;}
+
+/* opening quick-points brief */
+.qp-panel{margin:22px 0 0; background:var(--bg-layer-1); border:1px solid var(--border);
+  border-radius:var(--radius); box-shadow:var(--shadow-sm); overflow:hidden;}
+.qp-head{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 16px;
+  padding:13px 22px; background:var(--bg-layer-2); border-bottom:1px solid var(--border);}
+.qp-head-label{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--gray-600);}
+.qp-head-hint{font-size:13px; color:var(--gray-600);}
+.qp-list{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));}
+.qp-list li{padding:20px 22px; border-bottom:1px solid var(--border);
+  display:flex; gap:14px; align-items:flex-start; background:var(--bg-base);
+  transition:background .15s;}
+.qp-list li:nth-child(odd){border-right:1px solid var(--border);}
+.qp-list li:nth-last-child(-n+2){border-bottom:none;}
+.qp-list li:hover{background:var(--bg-layer-1);}
+.qp-num{font-family:var(--mono); font-size:12px; font-weight:700; color:var(--coral-1);
+  background:var(--adobe-red-tint); border-radius:var(--radius-sm);
+  min-width:28px; height:28px; display:flex; align-items:center; justify-content:center;
+  flex:none; margin-top:1px;}
+.qp-body{min-width:0;}
+.qp-body strong{display:block; font-size:15.5px; line-height:1.35; font-weight:800;
+  color:var(--ink); margin:0 0 5px; letter-spacing:-.01em;}
+.qp-body span{display:block; font-size:14.5px; line-height:1.5; color:var(--gray-700);}
+.qp-jump{display:inline-block; margin-top:7px; font-family:var(--mono); font-size:11.5px;
+  font-weight:600; color:var(--s2-blue-down);}
+@media(max-width:720px){
+  .qp-list{grid-template-columns:1fr;}
+  .qp-list li:nth-child(odd){border-right:none;}
+  .qp-list li:nth-last-child(2){border-bottom:1px solid var(--border);}
+}
+
+/* takeaway */
+.takeaway{margin:30px 0 0; padding:18px 22px; background:var(--gray-75);
+  border-left:3px solid var(--coral-1); border-radius:0 var(--radius-sm) var(--radius-sm) 0;}
+.takeaway .tk-label{font-family:var(--mono); font-size:11px; font-weight:700;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--coral-1); margin:0 0 7px;}
+.takeaway p{margin:0; font-size:15.5px; color:var(--gray-700);}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; margin:24px 0 0; border:1px solid var(--border);
+  border-radius:var(--radius); box-shadow:var(--shadow-sm); background:var(--bg-base);}
+table{border-collapse:collapse; width:100%; font-size:14.5px; min-width:640px;}
+thead th{text-align:left; padding:13px 18px; background:var(--bg-layer-2);
+  font-size:11.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--gray-600); border-bottom:1px solid var(--border);}
+tbody td{padding:14px 18px; border-bottom:1px solid var(--gray-200);
+  vertical-align:top; color:var(--gray-700);}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr{transition:background .15s;}
+tbody tr:hover td{background:var(--gray-100);}
+tbody td strong{color:var(--ink); font-weight:700;}
+code{font-family:var(--mono); font-size:.9em; background:var(--bg-layer-2);
+  padding:2px 6px; border-radius:4px; color:var(--gray-800);}
+
+/* status pills for UI badge reference */
+.badge-pill{display:inline-block; font-family:var(--mono); font-size:11.5px; font-weight:700;
+  padding:3px 9px; border-radius:var(--radius-pill); border:1px solid var(--border-strong);
+  background:var(--bg-layer-1); color:var(--ink); white-space:nowrap;}
+.badge-pill.editorial{border-color:var(--coral-2); background:var(--adobe-red-tint); color:var(--adobe-red-dark);}
+
+/* cards */
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px; margin:26px 0 0;}
+.card{background:var(--bg-base); border:1px solid var(--border);
+  border-radius:var(--radius); padding:22px; box-shadow:var(--shadow);
+  transition:border-color .15s,transform .15s,box-shadow .15s;}
+.card:hover{border-color:var(--border-strong); transform:translateY(-1px); box-shadow:var(--shadow-lg);}
+.card .cnum{font-family:var(--mono); font-size:11px; font-weight:700;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--gray-500); margin:0 0 9px;}
+.card h4{margin:0 0 9px; font-size:16px; font-weight:800; letter-spacing:-.01em; color:var(--ink);}
+.card p{margin:0; font-size:14.5px; color:var(--gray-700); max-width:none;}
+
+/* steps */
+.steps{list-style:none; counter-reset:step; padding:0; margin:26px 0 0;}
+.steps li{counter-increment:step; position:relative; padding:0 0 22px 52px;}
+.steps li::before{content:counter(step,decimal-leading-zero);
+  position:absolute; left:0; top:-2px; font-family:var(--mono); font-size:13px;
+  font-weight:700; color:var(--coral-1);
+  width:34px; height:34px; border:1px solid var(--border); border-radius:var(--radius-sm);
+  display:flex; align-items:center; justify-content:center; background:var(--bg-base);}
+.steps li strong{display:block; color:var(--ink); font-weight:800; margin-bottom:4px; font-size:16px;}
+.steps li span{color:var(--gray-700); font-size:15px;}
+
+/* checklist */
+.checks{list-style:none; padding:0; margin:26px 0 0; display:grid; gap:10px;}
+.checks li{display:flex; gap:13px; align-items:flex-start; padding:14px 18px;
+  background:var(--bg-layer-1); border:1px solid var(--border); border-radius:var(--radius-sm);
+  font-size:15px; color:var(--gray-700);}
+.checks li svg{flex:none; margin-top:3px; color:var(--coral-1);}
+.checks li strong{color:var(--ink); font-weight:700;}
+
+/* diagram */
+.diagram{margin:28px 0 0; padding:26px 22px; background:var(--bg-layer-1);
+  border:1px solid var(--border); border-radius:var(--radius); overflow-x:auto;}
+.diagram svg{display:block; margin:0 auto; max-width:100%; height:auto;}
+.dg-cap{margin:16px 0 0; font-size:13px; color:var(--gray-600); text-align:center; max-width:none;}
+
+/* oneliner */
+.oneliner{margin:30px 0 0; padding:26px 28px; border-radius:var(--radius);
+  background:linear-gradient(135deg,var(--hero-1) 0%,var(--dark-card-2) 100%); color:var(--dark-fg);
+  font-size:17px; line-height:1.5;}
+.oneliner .em{color:var(--coral-bright); font-weight:800;}
+.oneliner p{margin:0; max-width:none;}
+
+/* footer */
+.site-footer{background:var(--charcoal-2); color:var(--foot-dim);}
+.foot-inner{max-width:var(--maxw); margin:0 auto; padding:30px 24px; display:flex;
+  flex-wrap:wrap; gap:14px 24px; align-items:center; justify-content:space-between;}
+.foot-brand{display:flex; align-items:center; gap:11px; color:var(--white); font-weight:800;
+  font-size:16px; letter-spacing:-.01em;}
+.foot-brand img{height:22px; width:auto; display:block;}
+.foot-brand span{font-weight:400; color:var(--foot-span);}
+.foot-right{text-align:right; line-height:1.5;}
+.foot-right .fr-1{margin:0; font-size:13px; font-weight:600; color:var(--foot-muted); letter-spacing:.01em;}
+.foot-right .fr-2{margin:2px 0 0; font-size:12px; color:var(--foot-sub); letter-spacing:.02em;}
+@media(max-width:620px){ .foot-inner{flex-direction:column; align-items:flex-start;}
+  .foot-right{text-align:left;} }
+</style>
+</head>
+<body>
+
+<div class="progress"><span id="progressbar"></span></div>
+
+<div class="ai-note">
+  <div class="ai-note-inner">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/>
+      <line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+    <span><b>Prepared with AI assistance.</b> Please review for accuracy before use
+      &mdash; this document may contain errors.</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="masthead">
+      <div class="brandrow">
+        <img class="brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe">
+        <span class="brandname">Adobe&nbsp;<span>Brand Visibility</span></span>
+      </div>
+      <span class="kicker">Field reference &middot; Brand Visibility</span>
+    </div>
+    <div class="hero-body">
+      <h1>Configuring Brand URLs with <span class="hl">confidence</span></h1>
+      <p class="lead">What the Brand URLs panel actually governs &mdash; <strong>owned-citation attribution</strong> versus <strong>site onboarding for traffic and opportunities</strong> &mdash; and how to configure hosts without redundant work.</p>
+    </div>
+  </div>
+</header>
+
+<div class="mob-nav" aria-label="Section navigation">
+  <div class="mob-nav-inner" id="mob-spy-nav">
+    <a href="#quick-points">01 Quick points</a>
+    <a href="#controls">02 Controls</a>
+    <a href="#layers">03 Three layers</a>
+    <a href="#host">04 Host unit</a>
+    <a href="#onboarding">05 Onboarding</a>
+    <a href="#decide">06 Procedure</a>
+    <a href="#exception">07 Path exception</a>
+    <a href="#mistakes">08 Mistakes</a>
+    <a href="#checklist">09 Checklist</a>
+    <a href="#leverage">10 Leverage</a>
+  </div>
+</div>
+
+<div class="shell">
+  <aside class="rail">
+    <p class="rail-title">Contents</p>
+    <nav id="spy-nav" aria-label="Table of contents">
+      <a href="#quick-points"><span class="num">01</span> Quick points</a>
+      <a href="#controls"><span class="num">02</span> What it controls</a>
+      <a href="#layers"><span class="num">03</span> The three layers</a>
+      <a href="#host"><span class="num">04</span> The host is the unit</a>
+      <a href="#onboarding"><span class="num">05</span> What onboarding buys</a>
+      <a href="#decide"><span class="num">06</span> How to decide</a>
+      <a href="#exception"><span class="num">07</span> When paths matter</a>
+      <a href="#mistakes"><span class="num">08</span> Common mistakes</a>
+      <a href="#checklist"><span class="num">09</span> Checklist</a>
+      <a href="#leverage"><span class="num">10</span> Where the leverage is</a>
+    </nav>
+  </aside>
+
+  <div class="content">
+  <main>
+
+    <section id="quick-points">
+      <p class="sec-eyebrow">In brief</p>
+      <h2>Six rules before you touch the list</h2>
+      <p>If you only have a minute before configuring a brand or auditing an existing account, these six points cover every decision in the panel. Each one is expanded in full in the sections that follow.</p>
+      <div class="qp-panel">
+        <div class="qp-head">
+          <span class="qp-head-label">Quick reference &middot; 6 core rules</span>
+          <span class="qp-head-hint">Select any link to jump to the full explanation</span>
+        </div>
+        <ol class="qp-list">
+          <li>
+            <span class="qp-num">01</span>
+            <div class="qp-body">
+              <strong>Two jobs &mdash; zero page-by-page entry</strong>
+              <span>Adding a host marks its AI citations as <em>owned</em>; onboarding a host unlocks onsite opportunities and traffic. Mentions, sentiment, and share of voice run on the brand name and aliases, never this list.</span>
+              <a class="qp-jump" href="#controls">Expanded in &sect;02 &rarr;</a>
+            </div>
+          </li>
+          <li>
+            <span class="qp-num">02</span>
+            <div class="qp-body">
+              <strong>URLs don't split reporting by country &mdash; Markets do</strong>
+              <span>Listing <code>/de</code>, <code>/jp</code>, or <code>/fr</code> produces no regional breakdown. Per-country and per-language visibility comes from configuring Markets, each with its own prompt library.</span>
+              <a class="qp-jump" href="#layers">Expanded in &sect;03 &rarr;</a>
+            </div>
+          </li>
+          <li>
+            <span class="qp-num">03</span>
+            <div class="qp-body">
+              <strong>The unit is the host, never the path</strong>
+              <span>Coverage flows downward to every folder, page, and PDF under a host automatically &mdash; never sideways to subdomains (<code>shop.</code>, <code>help.</code>) or country domains (<code>.co.uk</code>).</span>
+              <a class="qp-jump" href="#host">Expanded in &sect;04 &rarr;</a>
+            </div>
+          </li>
+          <li>
+            <span class="qp-num">04</span>
+            <div class="qp-body">
+              <strong>&ldquo;Onboarded&rdquo; does not mean traffic feeds are live</strong>
+              <span>A host can be onboarded for public-page scanning while CDN log forwarding or Analytics is still disconnected. Always verify <em>Manage connections</em> before treating zeros as findings.</span>
+              <a class="qp-jump" href="#onboarding">Expanded in &sect;05 &rarr;</a>
+            </div>
+          </li>
+          <li>
+            <span class="qp-num">05</span>
+            <div class="qp-body">
+              <strong>Add secondary domains without onboarding for citation credit</strong>
+              <span>Keep regional, partner, or retiring hosts as <em>Site not registered</em> so their citations count as owned without CDN work &mdash; and leave legacy <em>Host onboarded</em> rows untouched.</span>
+              <a class="qp-jump" href="#decide">Expanded in &sect;06 &rarr;</a>
+            </div>
+          </li>
+          <li>
+            <span class="qp-num">06</span>
+            <div class="qp-body">
+              <strong>Only enumerate a path when two brands share one host</strong>
+              <span>Subpath entries (<code>example.com/brand-a</code> vs. <code>/brand-b</code>) exist solely to separate distinct brands benchmarked against different competitor sets on the same domain.</span>
+              <a class="qp-jump" href="#exception">Expanded in &sect;07 &rarr;</a>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="controls">
+      <p class="sec-eyebrow">Start here</p>
+      <h2>What the URL list actually controls</h2>
+      <p>Brand Visibility answers two different kinds of question, and they run on separate machinery. The first is about <strong>brand visibility</strong> in AI answers: which prompts mention your brand, how your share of voice compares with competitors, how sentiment is trending, and which pages AI assistants quote. The second is about <strong>site traffic and optimization</strong>: how AI crawlers hit your site, how many human visits arrive from AI answers, and which onsite optimization opportunities are open to you.</p>
+      <p>Within that split, the <strong>URLs</strong> tab in Brands Management does two specific jobs &mdash; and neither one requires listing individual pages:</p>
+      <p>First, <strong>owned-citation attribution</strong>. Brand mentions, share of voice, and sentiment resolve against your <strong>brand name, aliases, and tracked competitors</strong>, never this list. Cited URLs, however, have to be classified as either <em>owned</em> or <em>third-party</em>. Every page, subfolder, or PDF beneath a host listed in Brand URLs counts as owned automatically &mdash; leaving an individual page out will never hide it from citation reporting. Adding a secondary domain you own (even without onboarding it) simply tells Brand Visibility to credit citations on that host to your brand rather than to a third party.</p>
+      <p>Second, <strong>site onboarding for traffic and opportunities</strong>. Onboarding a host registers it as an active site so the product can crawl public pages for onsite opportunities and connect CDN logs, Google Search Console, and analytics feeds.</p>
+      <div class="takeaway">
+        <p class="tk-label">Takeaway</p>
+        <p>Mentions and share of voice run on the brand name and aliases. Brand URLs maps which hosts count as owned citations &mdash; and onboarding a host is what unlocks onsite opportunities and traffic.</p>
+      </div>
+    </section>
+
+    <section id="layers">
+      <p class="sec-eyebrow">Mental model</p>
+      <h2>Sites, brands, and markets</h2>
+      <p>Three layers sit behind every number in the product. Most confusion in the URL panel is really confusion about which layer a given question belongs to, so it is worth fixing them in your head before configuring anything.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Layer</th><th>What it is</th><th>What it carries</th><th>How it scopes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Site</strong></td>
+              <td>One onboarded website, identified by its base host (or brand subpath)</td>
+              <td>AI crawler (agentic) traffic, human referral visits, onsite opportunities, CDN / GSC / Analytics connections</td>
+              <td>One origin per site record. Multiple brands or markets can reference it</td>
+            </tr>
+            <tr>
+              <td><strong>Brand</strong></td>
+              <td>The business or product line you track, with its aliases, Brand URLs, and up to 5 tracked competitors (<em>Other brands</em>)</td>
+              <td>Tracked prompts, mentions, share of voice, sentiment, and owned vs. third-party citations</td>
+              <td>Can span several domains. Aliases and tracked competitors apply across all markets on the brand</td>
+            </tr>
+            <tr>
+              <td><strong>Market</strong></td>
+              <td>One country/region and language pair (with its target market website)</td>
+              <td>The prompt library and which AI engines run against it</td>
+              <td>The same prompt text in two markets is two separate tracked prompts</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Which layer answers which question</h3>
+      <p>If the question is &ldquo;how much AI crawler traffic are we getting,&rdquo; that is a site question. If it is &ldquo;are we winning share of voice against our competitors,&rdquo; that is a brand question. And if it is &ldquo;how do we look in Germany versus Japan,&rdquo; that is a market question &mdash; which is the one most often mistaken for a URL question.</p>
+      <p>Per-market reporting does not come from listing locale URLs. It comes from configuring markets, each with its own country, language, and prompt library. Teams routinely enumerate a dozen locale paths expecting a per-locale breakdown, and get nothing, because the locale paths were never the mechanism.</p>
+    </section>
+
+    <section id="host">
+      <p class="sec-eyebrow">The core rule</p>
+      <h2>The host is the unit, not the URL</h2>
+      <p>Both citation attribution and site onboarding attach to a <strong>host</strong>. Everything beneath that host is covered automatically &mdash; every path, every subfolder, every deep page. Nothing <em>beside</em> that host is covered, because a subdomain or country-code domain is a different host and has to be added (or onboarded) in its own right.</p>
+      <div class="diagram">
+        <svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing paths inheriting from an onboarded host while sibling subdomains and country domains do not">
+          <defs>
+            <style>
+              .bx{fill:var(--white);stroke:var(--border-strong);}
+              .bx-on{fill:var(--white);stroke:var(--ink);stroke-width:2;}
+              .bx-off{fill:var(--gray-50);stroke:var(--gray-400);stroke-dasharray:5 4;}
+              .t{font-family:var(--mono);font-size:13px;fill:var(--gray-800);}
+              .tl{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.1em;fill:var(--gray-500);}
+              .ok{font-family:var(--mono);font-size:11.5px;font-weight:700;fill:var(--ink);}
+              .sub-ok{font-family:var(--mono);font-size:11.5px;font-weight:600;fill:var(--gray-600);}
+              .no{font-family:var(--mono);font-size:11.5px;font-weight:700;fill:var(--coral-1);}
+              .ln{stroke:var(--gray-400);fill:none;}
+              .div{stroke:var(--border);stroke-width:1;}
+            </style>
+          </defs>
+
+          <text class="tl" x="20" y="24">ONBOARDED HOST</text>
+          <rect class="bx-on" x="20" y="36" width="310" height="44" rx="8"/>
+          <text class="t" x="38" y="63">example.com</text>
+          <text class="ok" x="232" y="63">ONBOARDED</text>
+
+          <path class="ln" d="M40 80 V 118 H 60"/>
+          <path class="ln" d="M40 80 V 162 H 60"/>
+          <path class="ln" d="M40 80 V 206 H 60"/>
+
+          <rect class="bx" x="60" y="100" width="270" height="36" rx="8"/>
+          <text class="t" x="76" y="123">example.com/de</text>
+          <text class="sub-ok" x="262" y="123">covered</text>
+
+          <rect class="bx" x="60" y="144" width="270" height="36" rx="8"/>
+          <text class="t" x="76" y="167">example.com/jp</text>
+          <text class="sub-ok" x="262" y="167">covered</text>
+
+          <rect class="bx" x="60" y="188" width="270" height="36" rx="8"/>
+          <text class="t" x="76" y="211">example.com/products/x</text>
+          <text class="sub-ok" x="262" y="211">covered</text>
+
+          <text class="tl" x="20" y="268">Paths inherit from the host above them</text>
+
+          <line class="div" x1="380" y1="20" x2="380" y2="290"/>
+
+          <text class="tl" x="420" y="24">SEPARATE HOSTS</text>
+          <rect class="bx-off" x="420" y="36" width="320" height="44" rx="8"/>
+          <text class="t" x="438" y="63">shop.example.com</text>
+          <text class="no" x="634" y="63">NOT COVERED</text>
+
+          <rect class="bx-off" x="420" y="100" width="320" height="44" rx="8"/>
+          <text class="t" x="438" y="127">help.example.com</text>
+          <text class="no" x="634" y="127">NOT COVERED</text>
+
+          <rect class="bx-off" x="420" y="164" width="320" height="44" rx="8"/>
+          <text class="t" x="438" y="191">example.co.uk</text>
+          <text class="no" x="634" y="191">NOT COVERED</text>
+
+          <text class="tl" x="420" y="246">Each is a distinct host &mdash; nothing flows</text>
+          <text class="tl" x="420" y="268">sideways from example.com</text>
+        </svg>
+        <p class="dg-cap">Inheritance runs downward from a host to its paths. It never runs sideways to a sibling host.</p>
+      </div>
+      <h3>How to read the badges on the URLs tab</h3>
+      <p>Every row in the URLs panel carries a status badge telling you what that entry is actually doing:</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Badge in UI</th><th>What it means</th><th>When you want it</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge-pill">Onboarded</span><br><small>(or <code>Integrated</code>)</small></td>
+              <td>The host is registered as an active site for content crawling, onsite opportunities, and CDN / GSC / Analytics connections, alongside owned-citation tracking.</td>
+              <td>Your primary domain and any additional owned host you actively optimize and wire to CDN or analytics feeds.</td>
+            </tr>
+            <tr>
+              <td><span class="badge-pill">Site not registered</span></td>
+              <td>Associated with the brand <strong>for owned-citation tracking only</strong>. No content crawling, onsite opportunities, or CDN traffic pipelines run on it.</td>
+              <td>Secondary, regional, partner-hosted, or retiring domains where you want citations counted as owned without onboarding the site.</td>
+            </tr>
+            <tr>
+              <td><span class="badge-pill editorial">Host onboarded</span><br><small>(or <code>Host integrated</code>)</small></td>
+              <td>The entry is a path beneath a host that is already onboarded above it, so the URL already receives the exact same analysis.</td>
+              <td>Almost never on purpose &mdash; treat this badge as the product telling you to stop adding paths under that host.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>A practical wrinkle worth knowing</h3>
+      <p>Technically, <code>www.example.com</code> is itself a subdomain of <code>example.com</code>. In practice the product normalizes bare and <code>www</code> hosts on the citation side, so a brand configured against the apex domain still credits pages cited on <code>www</code>. Don't panic if your Brand URLs entry and your cited URLs differ on <code>www</code> &mdash; just make sure the host onboarded for CDN log forwarding matches the hostname serving real traffic.</p>
+      <div class="takeaway">
+        <p class="tk-label">Takeaway</p>
+        <p>Configure one entry per distinct host. Paths beneath it are already covered; subdomains and country domains beside it are not.</p>
+      </div>
+    </section>
+
+    <section id="onboarding">
+      <p class="sec-eyebrow">What you get</p>
+      <h2>What onboarding actually buys you</h2>
+      <p>Moving a host from <em>Site not registered</em> to <em>Onboarded</em> unlocks three site-level capabilities (plus optional Google Search Console query enrichment under <strong>Manage connections</strong>). All three are about onsite action and traffic measurement &mdash; not about changing what AI answers say.</p>
+      <div class="cards">
+        <div class="card">
+          <p class="cnum">One</p>
+          <h4>Onsite opportunities</h4>
+          <p>Public-page crawling and recommended content or technical actions for that host &mdash; plus eligibility to deploy optimizations via Optimize at Edge.</p>
+        </div>
+        <div class="card">
+          <p class="cnum">Two</p>
+          <h4>AI referral traffic</h4>
+          <p>Human visits arriving from citation links in AI answers, measured once CDN log forwarding or Analytics (Adobe Analytics or GA4) is connected.</p>
+        </div>
+        <div class="card">
+          <p class="cnum">Three</p>
+          <h4>AI crawler traffic</h4>
+          <p>Agentic requests from AI crawlers and search bots against that host, broken out by platform, agent type, and HTTP status from your CDN logs.</p>
+        </div>
+      </div>
+      <h3>What onboarding does not buy you</h3>
+      <p>You do not need to onboard a domain just to have its citations counted as owned &mdash; adding the host to Brand URLs as <strong>Site not registered</strong> already does that. You never need to list individual pages under an already-configured host for them to appear in citation reporting; deep pages and PDFs that were never entered in the URL list routinely show up with substantial citation volume. And onboarding a site produces zero citation metrics on its own unless you also track prompts covering those topics.</p>
+      <h3>Onboarded does not mean data is arriving</h3>
+      <p>These are two separate conditions, and conflating them produces false findings. A host can show <strong>Onboarded</strong> (with public-page scanning active for opportunities) while its CDN log forwarding or analytics connection is still pending &mdash; leaving Agentic Traffic and Referral Traffic completely empty.</p>
+      <p>Before you report a zero as an insight, open <strong>Configuration &rsaquo; Brands Management &rsaquo; URLs &rsaquo; Manage connections</strong> on that host and confirm that CDN log forwarding and your analytics provider are actually receiving data. A genuine &ldquo;no AI crawler traffic&rdquo; finding and an unconfigured log pipeline look identical on the dashboard.</p>
+    </section>
+
+    <section id="decide">
+      <p class="sec-eyebrow">The procedure</p>
+      <h2>How to decide what to configure</h2>
+      <p>For most accounts this takes about ten minutes and produces a much shorter list than teams expect.</p>
+      <ol class="steps">
+        <li><strong>Write down every distinct host your brand owns</strong><span>Not pages, not locales &mdash; hosts. Include the main site, each subdomain you publish on (<code>shop.</code>, <code>help.</code>, <code>blog.</code>), country-code domains, and legacy domains AI assistants still cite. Check your geo-redirect or hreflang map and <code>robots.txt</code> sitemap links to catch stragglers.</span></li>
+        <li><strong>Add one entry per host &mdash; and onboard only what you optimize and measure</strong><span>Onboard the hosts where you want onsite opportunities and CDN or analytics traffic (trial accounts include one onboarded domain; enhanced plans support multiple). Add secondary or retiring hosts without onboarding so they stay <em>Site not registered</em> and still count toward owned citations.</span></li>
+        <li><strong>Stop there</strong><span>Do not enumerate locale paths, campaign landing pages, or product folders beneath a host already in the list. Every path inherits automatically, and any path under an onboarded host will simply come back badged <em>Host onboarded</em>.</span></li>
+        <li><strong>Check each subdomain separately</strong><span>This is where real gaps hide. A microsite, blog, or help center on its own subdomain gets nothing from the parent domain. Add it to Brand URLs for citation attribution, and onboard it as its own site if you want opportunities and traffic data.</span></li>
+        <li><strong>Confirm connections are actually flowing</strong><span>For each onboarded host, open <em>Manage connections</em> and verify that CDN logs (for crawler and referral traffic) and Analytics (Adobe Analytics or GA4) are actively reporting. An onboarded host with a pending feed is the number-one source of misleading zeros.</span></li>
+        <li><strong>Leave redundant legacy path entries alone</strong><span>If you inherit an account with dozens of <em>Host onboarded</em> path rows, resist the urge to delete them for neatness. An existing entry may be referenced by a configured market's website or an underlying benchmark project, and cosmetic cleanup is not worth breaking an active binding.</span></li>
+      </ol>
+    </section>
+
+    <section id="exception">
+      <p class="sec-eyebrow">The exception</p>
+      <h2>When path entries genuinely matter</h2>
+      <p>There is one case where enumerating a path is the right call, and it is worth knowing because it is the case multi-brand support was built for.</p>
+      <p>A brand is allowed to span several domains, and several distinct brands are allowed to share one corporate host. When a single host carries <strong>more than one brand</strong> &mdash; <code>example.com/brand-a</code> and <code>example.com/brand-b</code>, each managed as its own brand with its own competitor set and share of voice &mdash; the base path is the only thing that can tell them apart. Without the path-scoped entries, both brands collapse into one undifferentiated host.</p>
+      <p>The test is not &ldquo;does this path have different content.&rdquo; It is <em>&ldquo;does this path get benchmarked against a different set of competitors.&rdquo;</em> Locale paths of the same brand fail that test: a German page and a Japanese page of one brand compete with the same rivals. A distinct sub-brand or business unit with its own competitors passes it.</p>
+      <div class="oneliner">
+        <p>Enumerate a path when it belongs to a <span class="em">different brand</span>. Never enumerate a path just because it has <span class="em">different content</span>.</p>
+      </div>
+    </section>
+
+    <section id="mistakes">
+      <p class="sec-eyebrow">Pitfalls</p>
+      <h2>Common mistakes</h2>
+      <div class="cards">
+        <div class="card">
+          <p class="cnum">Mistake 01</p>
+          <h4>Listing locale paths for per-market reporting</h4>
+          <p>Markets are the mechanism, not URLs. Listing <code>/de</code>, <code>/jp</code>, and <code>/fr</code> will not produce a per-country breakdown. Configure markets instead.</p>
+        </div>
+        <div class="card">
+          <p class="cnum">Mistake 02</p>
+          <h4>Assuming a subdomain inherits</h4>
+          <p>It does not. A blog, shop, or help center on its own subdomain gets neither traffic measurement nor opportunities until that subdomain is onboarded.</p>
+        </div>
+        <div class="card">
+          <p class="cnum">Mistake 03</p>
+          <h4>Omitting secondary domains &mdash; or over-onboarding them</h4>
+          <p>Leaving an owned secondary domain out of Brand URLs misclassifies its citations as third-party. Add it as <em>Site not registered</em> if you only need citation credit.</p>
+        </div>
+        <div class="card">
+          <p class="cnum">Mistake 04</p>
+          <h4>Reading a zero as a finding</h4>
+          <p>A pending CDN or analytics connection and genuinely absent traffic look identical. Verify <em>Manage connections</em> is live before drawing conclusions from an empty chart.</p>
+        </div>
+        <div class="card">
+          <p class="cnum">Mistake 05</p>
+          <h4>Thinking <code>noindex</code> blocks AI citation</h4>
+          <p><code>noindex</code> is a search-indexing directive, not a universal AI block. Pages carrying <code>noindex</code> &mdash; and unindexed assets like PDFs &mdash; can still be fetched and cited by AI assistants.</p>
+        </div>
+        <div class="card">
+          <p class="cnum">Mistake 06</p>
+          <h4>Forgetting aliases and competitors span all markets</h4>
+          <p>In Brands Management, aliases and tracked <em>Other brands</em> apply across every market on the brand (legacy Customer Configuration setups scope them by region). Add local-language aliases, and split into a separate brand only when regional competitors diverge.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="checklist">
+      <p class="sec-eyebrow">Before you finish</p>
+      <h2>Verification checklist</h2>
+      <ul class="checks">
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>One entry per distinct owned host.</strong> Active sites onboarded; secondary or retiring domains added as <em>Site not registered</em> for owned-citation credit.</span></li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Every subdomain checked individually.</strong> Microsites, blogs, help centers, and campaign hosts each explicitly accounted for.</span></li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>No new path entries</strong> beneath an already-listed host, unless they separate two distinct brands sharing one corporate domain.</span></li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>CDN and analytics feeds confirmed live</strong> under <em>Manage connections</em> for every onboarded host before interpreting traffic charts.</span></li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Markets configured</strong> for every country and language pair you report on, each with its target market website and prompt library.</span></li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Brand aliases and tracked competitors reviewed</strong> across languages, remembering both apply brand-wide across all configured markets.</span></li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Legacy <em>Host onboarded</em> path entries left in place</strong>, documented as redundant rather than deleted for tidiness.</span></li>
+      </ul>
+    </section>
+
+    <section id="leverage">
+      <p class="sec-eyebrow">Finally</p>
+      <h2>Where the real leverage is</h2>
+      <p>If this guide has one practical consequence, it is that the URL panel deserves less of your ongoing attention than it usually gets. Configured properly, it is a short list of owned hosts that you set once and revisit only when you launch, acquire, or retire a domain.</p>
+      <p>The configuration that genuinely moves your reporting sits in two other places. The first is <strong>markets</strong> &mdash; the country and language pairs you track, each carrying its own prompt library and engine coverage. This is where a global brand's reporting either reflects how customers actually search or collapses into a single misleading average. The second is the <strong>brand profile</strong>: your brand aliases (including local-language names and product abbreviations) and the tracked competitor set (<em>Other brands</em>, up to five per brand). Share of voice is only as meaningful as the aliases and rivals you benchmark against.</p>
+      <h3>One thing worth checking on day one</h3>
+      <p>Open the cited-pages view in Brand Presence or URL Inspector and sort by citation volume. Then look at what is actually at the top. On more accounts than you would expect, one of the most-cited assets is not a marketing page at all &mdash; it is a PDF. Travel guides, fee schedules, press releases, technical datasheets, and whitepapers get quoted heavily by AI assistants, often from deep asset paths that no one on the web team considers part of the core site.</p>
+      <p>That finding usually reframes the engagement. It tells you which content AI systems are actually grounding on, and it is almost always broader than the pages the organization thought it was optimizing.</p>
+      <div class="takeaway">
+        <p class="tk-label">Takeaway</p>
+        <p>Get the owned host list and its connections right once &mdash; then spend your time on markets, your competitor set, and the pages and PDFs AI assistants are actually citing.</p>
+      </div>
+    </section>
+
+  </main>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+    <div class="foot-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe">Adobe&nbsp;<span>Brand Visibility</span></div>
+    <div class="foot-right">
+      <p class="fr-1">Technical Solutions &middot; Field reference</p>
+      <p class="fr-2">&copy; 2026 Adobe</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('#spy-nav a, #mob-spy-nav a'));
+  var sectionIds = [];
+  navLinks.forEach(function(l){
+    var id = l.getAttribute('href').slice(1);
+    if(sectionIds.indexOf(id) === -1) sectionIds.push(id);
+  });
+  var sections = sectionIds.map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  function setActive(id){
+    navLinks.forEach(function(l){
+      var match = l.getAttribute('href').slice(1) === id;
+      l.classList.toggle('active', match);
+      if(match && l.closest('#mob-spy-nav')){
+        l.scrollIntoView({block:'nearest', inline:'nearest'});
+      }
+    });
+  }
+  if(sectionIds.length) setActive(sectionIds[0]);
+  if('IntersectionObserver' in window){
+    var vis = {};
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ vis[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0; });
+      if((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 24) && sectionIds.length){
+        setActive(sectionIds[sectionIds.length - 1]);
+        return;
+      }
+      var best = null, bestR = 0;
+      Object.keys(vis).forEach(function(k){ if(vis[k] > bestR){ bestR = vis[k]; best = k; } });
+      if(best) setActive(best);
+    }, { rootMargin:'-15% 0px -68% 0px', threshold:[0,0.15,0.5,1] });
+    sections.forEach(function(s){ obs.observe(s); });
+  }
+  navLinks.forEach(function(l){
+    l.addEventListener('click', function(){ setActive(l.getAttribute('href').slice(1)); });
+  });
+  var pb = document.getElementById('progressbar');
+  if(pb){
+    var upd = function(){
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      pb.style.transform = 'scaleX(' + Math.min(1, Math.max(0, h > 0 ? window.scrollY / h : 0)) + ')';
+      if((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 24) && sectionIds.length){
+        setActive(sectionIds[sectionIds.length - 1]);
+      }
+    };
+    window.addEventListener('scroll', upd, {passive:true});
+    window.addEventListener('resize', upd);
+    upd();
+  }
+})();
+</script>
+
+</body>
+</html>

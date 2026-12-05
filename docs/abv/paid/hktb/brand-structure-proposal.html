@@ -36,10 +36,11 @@ body{margin:0;font:16.5px/1.6 var(--font);color:var(--gray-800);background:var(-
 ::selection{background:var(--s2-blue-tint);color:var(--ink)}
 a{color:var(--s2-blue-down);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--s2-blue-active)}
-a:focus-visible,summary:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px;border-radius:3px}
+a:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px;border-radius:3px}
 p{margin:0 0 14px}strong{font-weight:700;color:var(--ink)}
 ul,ol{margin:0;padding-left:22px}li+li{margin-top:8px}
-code{font:.88em/1.5 var(--mono);color:var(--ink);overflow-wrap:break-word}
+code{font:.88em/1.5 var(--mono);color:var(--ink);white-space:nowrap}
+code.wrap{white-space:normal;overflow-wrap:break-word}
 .progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:100;pointer-events:none}
 .progress span{display:block;height:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--coral-1),var(--coral-2))}
 .skip{position:fixed;top:-100px;left:16px;background:var(--bg-base);color:var(--s2-blue-down);padding:12px;z-index:110}.skip:focus{top:8px}
@@ -91,8 +92,9 @@ h3:first-child{margin-top:0}
 .small{font-size:14.5px;color:var(--gray-700)}
 
 /* Status badges */
-.st{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 7px;border-radius:var(--radius-pill);font-size:13px;font-weight:700;line-height:1.35;border:1px solid;white-space:nowrap;letter-spacing:.01em}
+.st{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:4px;font-size:13px;font-weight:700;line-height:1.35;white-space:nowrap;letter-spacing:.01em}
 .st svg{width:14px;height:14px;flex:none}
+.st .gl,.mk .gl{fill:none;stroke:var(--white);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .st-ok{color:var(--ok-fg);background:var(--ok-bg);border-color:var(--ok-line)}
 .st-rev{color:var(--rev-fg);background:var(--rev-bg);border-color:var(--rev-line)}
 .st-gap{color:var(--gap-fg);background:var(--gap-bg);border-color:var(--gap-line)}
@@ -107,14 +109,14 @@ h3:first-child{margin-top:0}
 .tbl tbody tr:hover td{background:var(--bg-layer-1)}
 .tbl td p{margin:6px 0 0}
 .tbl .sub{display:block;font-size:14px;color:var(--gray-600);margin-top:3px}
-.tbl .grp th{background:var(--bg-layer-1);color:var(--ink);font-size:14px;text-transform:none;letter-spacing:0;padding:10px 16px}
+.tbl .grp th{white-space:normal;background:var(--bg-layer-1);color:var(--ink);font-size:14px;text-transform:none;letter-spacing:0;padding:10px 16px}
 .score td:first-child{width:118px}.score td:nth-child(2){width:210px}
 .score td:nth-child(2) a{font-weight:700}
 .num{font-variant-numeric:tabular-nums;text-align:right}
 
 /* Chips */
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-.chips li{margin:0;padding:2px 9px;border:1px solid var(--border-strong);border-radius:6px;background:var(--bg-layer-1);font-size:14.5px;line-height:1.6;color:var(--gray-800)}
+.chips li{margin:0;padding:2px 9px;border-radius:4px;background:var(--bg-layer-2);font-size:14.5px;line-height:1.6;color:var(--gray-800)}
 .chips.mono li{font-family:var(--mono);font-size:13.5px}
 .chip-group{display:grid;grid-template-columns:200px minmax(0,1fr);gap:10px 20px;align-items:start;padding:14px 0;border-bottom:1px solid var(--border)}
 .chip-group:last-of-type{border-bottom:0}
@@ -137,19 +139,15 @@ h3:first-child{margin-top:0}
 .fact p{max-width:78ch}
 .facts.single{grid-template-columns:1fr}
 .checks{list-style:none;padding:0;max-width:76ch}
-.checks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;margin:0;padding:10px 0;border-bottom:1px solid var(--border)}
+.checks li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:12px;margin:0;padding:10px 0;border-bottom:1px solid var(--border)}
 .checks li:last-child{border-bottom:0}
-.checks svg{width:18px;height:18px;margin-top:3px;color:var(--gray-600)}
+.checks .dot{width:6px;height:6px;border-radius:50%;background:var(--gray-500);margin-top:11px}
 .path{display:inline-block;font-size:14px;color:var(--gray-700);background:var(--bg-layer-2);border:1px solid var(--border);border-radius:6px;padding:1px 8px;margin-top:4px}
 .options{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 24px}
 .option{border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;background:var(--bg-base)}
 .option .tag{font-size:13px;font-weight:700;color:var(--gray-600);margin:0 0 4px}
 .option h4{font-size:18px;margin:0 0 10px;color:var(--ink)}
 .option ul{font-size:15.5px}
-details{border:1px solid var(--border);border-radius:var(--radius);padding:14px 20px;background:var(--bg-layer-1);margin:0 0 8px}
-summary{cursor:pointer;font-weight:700;color:var(--ink)}
-details[open] summary{margin-bottom:10px}
-details p:last-child{margin:0}
 .evidence{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 24px;margin:0;font-size:15.5px}
 .evidence dt{font-weight:700;color:var(--ink);padding:14px 0;border-bottom:1px solid var(--border)}
 .evidence dd{margin:0;padding:14px 0;border-bottom:1px solid var(--border)}
@@ -170,6 +168,15 @@ details p:last-child{margin:0}
  .rail nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
  main{padding-top:32px}
 }
+@media(max-width:980px){
+ .stack.wide thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .stack.wide,.stack.wide tbody,.stack.wide tr,.stack.wide td,.stack.wide th{display:block;width:100%!important}
+ .stack.wide tr{padding:14px 16px;border-bottom:1px solid var(--border)}
+ .stack.wide tbody tr:last-child{border-bottom:0}
+ .stack.wide td{border:0;padding:3px 0}
+ .stack.wide td[data-label]::before{content:attr(data-label);display:block;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gray-600);margin:6px 0 2px}
+ .stack.wide .grp th{padding:10px 16px;border-bottom:1px solid var(--border)}
+}
 @media(max-width:780px){
  .stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
  .stack,.stack tbody,.stack tr,.stack td,.stack th{display:block;width:100%!important}
@@ -188,6 +195,14 @@ details p:last-child{margin:0}
  .facts,.options{grid-template-columns:1fr}
  .chip-group,.evidence{grid-template-columns:1fr}
  .evidence dt{border-bottom:0;padding-bottom:2px}.evidence dd{padding-top:0}
+}
+@media(min-width:561px) and (max-width:980px){
+ .stack.wide:not(.mkts):not(.mk) td[data-label]{position:relative;padding:5px 0 5px 184px;min-height:30px}
+ .stack.wide:not(.mkts):not(.mk) td[data-label]::before{position:absolute;left:0;top:9px;width:168px;margin:0}
+}
+@media(min-width:561px) and (max-width:780px){
+ .stack:not(.mkts):not(.mk) td[data-label]{position:relative;padding:5px 0 5px 184px;min-height:30px}
+ .stack:not(.mkts):not(.mk) td[data-label]::before{position:absolute;left:0;top:9px;width:168px;margin:0}
 }
 @media(max-width:640px){
  body{font-size:16px}
@@ -211,8 +226,8 @@ details p:last-child{margin:0}
 .brand-card dt{font-weight:700;color:var(--gray-600);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
 .brand-card dd{margin:0}
 .mk{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;white-space:nowrap}
-.mk svg{width:14px;height:14px;flex:none}
-.mk-y{color:var(--ink)}.mk-p{color:var(--gray-700)}.mk-n{color:var(--gray-600)}
+.mk svg{width:15px;height:15px;flex:none}
+.mk-y,.mk-p{color:var(--ink)}.mk-n{color:var(--gray-600)}
 .verdict{font-weight:700;color:var(--ink)}
 .tier{font-weight:800;color:var(--ink)}
 .tier-why{font-weight:400;color:var(--gray-600);margin-left:6px}
@@ -239,16 +254,10 @@ details p:last-child{margin:0}
 .decisions .opt b{color:var(--ink)}
 .ex{display:block;font-size:14px;color:var(--gray-600);font-style:italic;margin-top:3px}
 @media(max-width:900px){.org-brands{grid-template-columns:1fr}}
-@media(max-width:780px){
- .brand-card dl{grid-template-columns:1fr;gap:2px}
- .brand-card dd{margin-bottom:8px}
- .blist li{grid-template-columns:1fr;gap:4px;padding:8px 0}
- .callout{grid-template-columns:1fr}
- .callout>div+div{border-left:0;border-top:1px solid var(--border)}
- .tbl tr.total td:nth-child(2),.tbl tr.total td:nth-child(3){display:none}
+@media(max-width:980px){
  .tier-why{display:block;margin:2px 0 0}
- .stack tr.grp{padding:0}
- .stack .grp th{white-space:normal;padding:10px 16px}
+ .stack.wide tr.grp{padding:0}
+ .stack.wide .grp th{white-space:normal;padding:10px 16px}
  .mkts.stack tr:not(.grp){display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:18px;align-items:center;padding:10px 16px}
  .mkts.stack td:nth-child(1){grid-column:1;grid-row:1}
  .mkts.stack td:nth-child(2){grid-column:1;grid-row:2;font-size:14px;color:var(--gray-600);padding:0}
@@ -258,17 +267,18 @@ details p:last-child{margin:0}
  .mkts.stack td.num:nth-child(5){grid-column:3}
  .mkts.stack td.num::before{font-size:11px;margin:0 0 1px}
 }
+
+@media(max-width:780px){
+ .brand-card dl{grid-template-columns:1fr;gap:2px}
+ .brand-card dd{margin-bottom:8px}
+ .blist li{grid-template-columns:1fr;gap:4px;padding:8px 0}
+ .callout{grid-template-columns:1fr}
+ .callout>div+div{border-left:0;border-top:1px solid var(--border)}
+ .tbl tr.total td:nth-child(2),.tbl tr.total td:nth-child(3){display:none}
+}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-ok" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-rev" viewBox="0 0 16 16"><path d="M8 3.2v5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="8" cy="12.4" r="1.3" fill="currentColor"/></symbol>
-<symbol id="i-gap" viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-<symbol id="i-na" viewBox="0 0 16 16"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-<symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-<symbol id="i-step" viewBox="0 0 16 16"><path d="M6 3.5l4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-</svg>
 <a class="skip" href="#glance">Skip to proposal</a>
 <div class="progress" aria-hidden="true"><span id="progressbar"></span></div>
 <div class="ai-note"><div class="ai-note-inner"><b>Prepared with AI assistance.</b> Please review for accuracy before use &mdash; this document may contain errors.</div></div>
@@ -343,14 +353,14 @@ details p:last-child{margin:0}
 <p class="sec-eyebrow">Brands</p>
 <h2>Only MICE passes the test for its own brand</h2>
 <p class="lede">We tested each HKTB property against three questions. A separate brand makes sense only when all three answers are yes.</p>
-<div class="table-wrap"><table class="tbl stack">
+<div class="table-wrap"><table class="tbl stack wide">
 <thead><tr><th scope="col">Property</th><th scope="col">Own identity?</th><th scope="col">Different audience?</th><th scope="col">Different competitors?</th><th scope="col">Suggestion</th></tr></thead>
 <tbody>
-<tr><td><strong>Meetings &amp; Exhibitions Hong Kong</strong><span class="sub"><code>mehongkong.com</code></span></td><td data-label="Own identity?"><span class="mk mk-y"><svg aria-hidden="true"><use href="#i-ok"/></svg>Yes</span><span class="sub">MEHK name and site</span></td><td data-label="Different audience?"><span class="mk mk-y"><svg aria-hidden="true"><use href="#i-ok"/></svg>Yes</span><span class="sub">Event planners (B2B)</span></td><td data-label="Different competitors?"><span class="mk mk-y"><svg aria-hidden="true"><use href="#i-ok"/></svg>Yes</span><span class="sub">Convention bureaus</span></td><td data-label="Suggestion"><span class="verdict">Own brand, optional</span><span class="sub">See <a href="#mice">section 08</a></span></td></tr>
-<tr><td><strong>Taste Hong Kong</strong><span class="sub"><code>tastehk<wbr>.discoverhongkong<wbr>.com</code></span></td><td data-label="Own identity?"><span class="mk mk-p"><svg aria-hidden="true"><use href="#i-na"/></svg>Partly</span><span class="sub">Sub-brand of Discover Hong Kong</span></td><td data-label="Different audience?"><span class="mk mk-n"><svg aria-hidden="true"><use href="#i-gap"/></svg>No</span><span class="sub">Same travelers</span></td><td data-label="Different competitors?"><span class="mk mk-p"><svg aria-hidden="true"><use href="#i-na"/></svg>Partly</span><span class="sub">OpenRice overlaps</span></td><td data-label="Suggestion"><span class="verdict">Inside core brand</span><span class="sub">Onboarded website + Food &amp; drink category</span></td></tr>
-<tr><td><strong>Luxury travel site</strong><span class="sub"><code>travelinluxe<wbr>.discoverhongkong<wbr>.com</code></span></td><td data-label="Own identity?"><span class="mk mk-n"><svg aria-hidden="true"><use href="#i-gap"/></svg>No</span><span class="sub">Discover Hong Kong section</span></td><td data-label="Different audience?"><span class="mk mk-p"><svg aria-hidden="true"><use href="#i-na"/></svg>Partly</span><span class="sub">High-end travelers</span></td><td data-label="Different competitors?"><span class="mk mk-n"><svg aria-hidden="true"><use href="#i-gap"/></svg>No</span></td><td data-label="Suggestion"><span class="verdict">Inside core brand</span><span class="sub">Website row + Themed travel category</span></td></tr>
-<tr><td><strong>Greater Bay Area site</strong><span class="sub"><code>discovergreaterbayarea<wbr>.com</code></span></td><td data-label="Own identity?"><span class="mk mk-n"><svg aria-hidden="true"><use href="#i-gap"/></svg>No</span><span class="sub">HKTB multi-destination guide</span></td><td data-label="Different audience?"><span class="mk mk-n"><svg aria-hidden="true"><use href="#i-gap"/></svg>No</span></td><td data-label="Different competitors?"><span class="mk mk-n"><svg aria-hidden="true"><use href="#i-gap"/></svg>No</span></td><td data-label="Suggestion"><span class="verdict">Inside core brand</span><span class="sub">Website row + Multi-destination category</span></td></tr>
-<tr><td><strong>Language versions</strong><span class="sub">/jp, /kr, /tc and others</span></td><td data-label="Own identity?"><span class="mk mk-n"><svg aria-hidden="true"><use href="#i-gap"/></svg>No</span></td><td data-label="Different audience?"><span class="mk mk-n"><svg aria-hidden="true"><use href="#i-gap"/></svg>No</span><span class="sub">Same travelers, other languages</span></td><td data-label="Different competitors?"><span class="mk mk-n"><svg aria-hidden="true"><use href="#i-gap"/></svg>No</span></td><td data-label="Suggestion"><span class="verdict">Markets, not brands</span><span class="sub">See <a href="#markets">section 04</a></span></td></tr>
+<tr><td><strong>Meetings &amp; Exhibitions Hong Kong</strong><span class="sub"><code>mehongkong.com</code></span></td><td data-label="Own identity?"><span class="mk mk-y"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="currentColor" stroke="currentColor" stroke-width="1.6"/></svg>Yes</span><span class="sub">MEHK name and site</span></td><td data-label="Different audience?"><span class="mk mk-y"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="currentColor" stroke="currentColor" stroke-width="1.6"/></svg>Yes</span><span class="sub">Event planners (B2B)</span></td><td data-label="Different competitors?"><span class="mk mk-y"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="currentColor" stroke="currentColor" stroke-width="1.6"/></svg>Yes</span><span class="sub">Convention bureaus</span></td><td data-label="Suggestion"><span class="verdict">Own brand, optional</span><span class="sub">See <a href="#mice">section 08</a></span></td></tr>
+<tr><td><strong>Taste Hong Kong</strong><span class="sub"><code class="wrap">tastehk<wbr>.discoverhongkong<wbr>.com</code></span></td><td data-label="Own identity?"><span class="mk mk-p"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.4a6.6 6.6 0 0 0 0 13.2z" fill="currentColor"/></svg>Partly</span><span class="sub">Sub-brand of Discover Hong Kong</span></td><td data-label="Different audience?"><span class="mk mk-n"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>No</span><span class="sub">Same travelers</span></td><td data-label="Different competitors?"><span class="mk mk-p"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.4a6.6 6.6 0 0 0 0 13.2z" fill="currentColor"/></svg>Partly</span><span class="sub">OpenRice overlaps</span></td><td data-label="Suggestion"><span class="verdict">Inside core brand</span><span class="sub">Onboarded website + Food &amp; drink category</span></td></tr>
+<tr><td><strong>Luxury travel site</strong><span class="sub"><code class="wrap">travelinluxe<wbr>.discoverhongkong<wbr>.com</code></span></td><td data-label="Own identity?"><span class="mk mk-n"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>No</span><span class="sub">Discover Hong Kong section</span></td><td data-label="Different audience?"><span class="mk mk-p"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.4a6.6 6.6 0 0 0 0 13.2z" fill="currentColor"/></svg>Partly</span><span class="sub">High-end travelers</span></td><td data-label="Different competitors?"><span class="mk mk-n"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>No</span></td><td data-label="Suggestion"><span class="verdict">Inside core brand</span><span class="sub">Website row + Themed travel category</span></td></tr>
+<tr><td><strong>Greater Bay Area site</strong><span class="sub"><code class="wrap">discovergreaterbayarea<wbr>.com</code></span></td><td data-label="Own identity?"><span class="mk mk-n"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>No</span><span class="sub">HKTB multi-destination guide</span></td><td data-label="Different audience?"><span class="mk mk-n"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>No</span></td><td data-label="Different competitors?"><span class="mk mk-n"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>No</span></td><td data-label="Suggestion"><span class="verdict">Inside core brand</span><span class="sub">Website row + Multi-destination category</span></td></tr>
+<tr><td><strong>Language versions</strong><span class="sub">/jp, /kr, /tc and others</span></td><td data-label="Own identity?"><span class="mk mk-n"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>No</span></td><td data-label="Different audience?"><span class="mk mk-n"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>No</span><span class="sub">Same travelers, other languages</span></td><td data-label="Different competitors?"><span class="mk mk-n"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>No</span></td><td data-label="Suggestion"><span class="verdict">Markets, not brands</span><span class="sub">See <a href="#markets">section 04</a></span></td></tr>
 </tbody></table></div>
 <div class="takeaway"><p><strong>Why keep one core brand:</strong> AI answers about Hong Kong travel mention Discover Hong Kong, its dining guide, and its themed content together. One brand keeps a single share of voice and one set of benchmarks across all of it.</p></div>
 </section>
@@ -362,19 +372,19 @@ details p:last-child{margin:0}
 <div class="table-wrap"><table class="tbl stack">
 <thead><tr><th scope="col">Website</th><th scope="col">Setup</th><th scope="col">Why</th></tr></thead>
 <tbody>
-<tr><td><code>www<wbr>.discoverhongkong<wbr>.com</code></td><td data-label="Setup"><span class="st st-ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Primary &middot; Onboarded</span><span class="sub">CDN logs, Customer Journey Analytics, Search Console</span></td><td data-label="Why">Main site, used for every market except the Chinese mainland. Use the <code>www</code> host, which serves your traffic, so CDN logs match.</td></tr>
-<tr><td><code>www<wbr>.discoverhongkong<wbr>.cn</code></td><td data-label="Setup"><span class="st st-ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Onboarded</span><span class="sub">CDN logs, Search Console; analytics if used</span></td><td data-label="Why">A separate domain doesn't inherit <code>.com</code> coverage. It serves your largest visitor market.</td></tr>
-<tr><td><code>tastehk<wbr>.discoverhongkong<wbr>.com</code></td><td data-label="Setup"><span class="st st-ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Onboarded</span><span class="sub">CDN logs, Search Console</span></td><td data-label="Why">Subdomains are separate websites. ABV already detects &ldquo;Taste Hong Kong&rdquo; in AI answers, so traffic and opportunity data here is worth having.</td></tr>
-<tr><td><code>travelinluxe<wbr>.discoverhongkong<wbr>.com</code></td><td data-label="Setup"><span class="st st-na"><svg aria-hidden="true"><use href="#i-na"/></svg>Citation-only</span></td><td data-label="Why">Counts luxury-travel citations as owned without CDN setup. Onboard later if you want its traffic data.</td></tr>
-<tr><td><code>www<wbr>.discovergreaterbayarea<wbr>.com</code></td><td data-label="Setup"><span class="st st-na"><svg aria-hidden="true"><use href="#i-na"/></svg>Citation-only</span></td><td data-label="Why">Counts multi-city trip citations as owned. Partner-city sites it links to stay third-party.</td></tr>
+<tr><td><code>www.discoverhongkong.com</code></td><td data-label="Setup"><span class="st st-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="currentColor"/><path class="gl" d="M4.7 8.2l2.2 2.2 4.4-4.7"/></svg>Primary &middot; Onboarded</span><span class="sub">CDN logs, Customer Journey Analytics, Search Console</span></td><td data-label="Why">Main site, used for every market except the Chinese mainland. Use the <code>www</code> host, which serves your traffic, so CDN logs match.</td></tr>
+<tr><td><code>www.discoverhongkong.cn</code></td><td data-label="Setup"><span class="st st-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="currentColor"/><path class="gl" d="M4.7 8.2l2.2 2.2 4.4-4.7"/></svg>Onboarded</span><span class="sub">CDN logs, Search Console; analytics if used</span></td><td data-label="Why">A separate domain doesn't inherit <code>.com</code> coverage. It serves your largest visitor market.</td></tr>
+<tr><td><code class="wrap">tastehk<wbr>.discoverhongkong<wbr>.com</code></td><td data-label="Setup"><span class="st st-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="currentColor"/><path class="gl" d="M4.7 8.2l2.2 2.2 4.4-4.7"/></svg>Onboarded</span><span class="sub">CDN logs, Search Console</span></td><td data-label="Why">Subdomains are separate websites. ABV already detects &ldquo;Taste Hong Kong&rdquo; in AI answers, so traffic and opportunity data here is worth having.</td></tr>
+<tr><td><code class="wrap">travelinluxe<wbr>.discoverhongkong<wbr>.com</code></td><td data-label="Setup"><span class="st st-na">Citation-only</span></td><td data-label="Why">Counts luxury-travel citations as owned without CDN setup. Onboard later if you want its traffic data.</td></tr>
+<tr><td><code class="wrap">www<wbr>.discovergreaterbayarea<wbr>.com</code></td><td data-label="Setup"><span class="st st-na">Citation-only</span></td><td data-label="Why">Counts multi-city trip citations as owned. Partner-city sites it links to stay third-party.</td></tr>
 </tbody></table></div>
 <p class="prose small">No folder rows are needed: a website row covers everything beneath it. If ABV requires a market's website to be listed separately, add that folder row for that reason alone.</p>
 <h3>Leave these out</h3>
 <div class="table-wrap"><table class="tbl stack">
 <thead><tr><th scope="col">Item</th><th scope="col">Why not</th></tr></thead>
 <tbody>
-<tr><td><code>hkincentiveplaybook<wbr>.com</code></td><td data-label="Why not">Redirects to <code>mehongkong.com</code>, so it's covered there.</td></tr>
-<tr><td><code>partnernet<wbr>.hktb<wbr>.com</code></td><td data-label="Why not">Partner portal and image host, not public travel content.</td></tr>
+<tr><td><code>hkincentiveplaybook.com</code></td><td data-label="Why not">Redirects to <code>mehongkong.com</code>, so it's covered there.</td></tr>
+<tr><td><code>partnernet.hktb.com</code></td><td data-label="Why not">Partner portal and image host, not public travel content.</td></tr>
 <tr><td>Login, API, and staging hosts</td><td data-label="Why not">Not public content. Staging hosts belong under CDN configuration, not Brand URLs.</td></tr>
 <tr><td>Content partners, partner cities, booking platforms</td><td data-label="Why not">Third parties. Listing them would overstate owned citations.</td></tr>
 <tr><td>Social profiles and publishers</td><td data-label="Why not">They have their own sections: Social for official profiles, earned content for publishers like Wikipedia or Travel + Leisure.</td></tr>
@@ -390,11 +400,11 @@ details p:last-child{margin:0}
 <div><span class="big">38%</span><span class="cap">of today's prompts are US English. English answers vary by country, but only one is measured.</span></div>
 <div><span class="big">0</span><span class="cap">prompts for Taiwan, although HKTB runs a dedicated Taiwan Facebook page.</span></div>
 </div>
-<div class="table-wrap"><table class="tbl stack mkts">
+<div class="table-wrap"><table class="tbl stack wide mkts">
 <thead><tr><th scope="col">Market</th><th scope="col">Language</th><th scope="col">Market website</th><th scope="col" class="num">Prompts today</th><th scope="col" class="num">Proposed</th></tr></thead>
 <tbody>
 <tr class="grp"><th colspan="5" scope="rowgroup"><span class="tier">Core</span> <span class="tier-why">Largest visitor markets and long-standing localized programs. Full libraries.</span></th></tr>
-<tr><td><strong>Chinese mainland</strong></td><td data-label="Language">Simplified Chinese</td><td data-label="Market website"><code>discoverhongkong<wbr>.cn</code></td><td data-label="Today" class="num">7</td><td data-label="Proposed" class="num"><span class="up">50</span></td></tr>
+<tr><td><strong>Chinese mainland</strong></td><td data-label="Language">Simplified Chinese</td><td data-label="Market website"><code>discoverhongkong.cn</code></td><td data-label="Today" class="num">7</td><td data-label="Proposed" class="num"><span class="up">50</span></td></tr>
 <tr><td><strong>Hong Kong</strong></td><td data-label="Language">Traditional Chinese</td><td data-label="Market website"><code>/tc</code></td><td data-label="Today" class="num">59</td><td data-label="Proposed" class="num"><span class="down">50</span></td></tr>
 <tr><td><strong>Taiwan</strong></td><td data-label="Language">Traditional Chinese</td><td data-label="Market website"><code>/tc</code></td><td data-label="Today" class="num">&mdash;</td><td data-label="Proposed" class="num"><span class="up">50</span></td></tr>
 <tr><td><strong>South Korea</strong></td><td data-label="Language">Korean</td><td data-label="Market website"><code>/kr</code></td><td data-label="Today" class="num">44</td><td data-label="Proposed" class="num"><span class="up">50</span></td></tr>
@@ -417,10 +427,10 @@ details p:last-child{margin:0}
 <tr class="total"><td><strong>Total library prompts</strong></td><td></td><td></td><td data-label="Today" class="num"><strong>647</strong></td><td data-label="Proposed" class="num"><strong>630</strong></td></tr>
 </tbody></table></div>
 <ul class="checks">
-<li><svg aria-hidden="true"><use href="#i-step"/></svg><div><strong>Proposed counts are illustrative.</strong> They show the shift fits within today's 647 library prompts. Adjust them to your market plan.</div></li>
-<li><svg aria-hidden="true"><use href="#i-step"/></svg><div><strong>English stays about the same in total</strong> (247 today, 230 proposed) but is spread across six countries instead of one.</div></li>
-<li><svg aria-hidden="true"><use href="#i-step"/></svg><div><strong>For the Chinese mainland</strong>, confirm the AI assistants ABV measures there match the ones travelers use.</div></li>
-<li><svg aria-hidden="true"><use href="#i-step"/></svg><div><strong>Point each market to its local site version</strong>, such as <code>/jp</code> for Japan, so local pages are the reference.</div></li>
+<li><span class="dot" aria-hidden="true"></span><div><strong>Proposed counts are illustrative.</strong> They show the shift fits within today's 647 library prompts. Adjust them to your market plan.</div></li>
+<li><span class="dot" aria-hidden="true"></span><div><strong>English stays about the same in total</strong> (247 today, 230 proposed) but is spread across six countries instead of one.</div></li>
+<li><span class="dot" aria-hidden="true"></span><div><strong>For the Chinese mainland</strong>, confirm the AI assistants ABV measures there match the ones travelers use.</div></li>
+<li><span class="dot" aria-hidden="true"></span><div><strong>Point each market to its local site version</strong>, such as <code>/jp</code> for Japan, so local pages are the reference.</div></li>
 </ul>
 </section>
 
@@ -464,15 +474,15 @@ details p:last-child{margin:0}
 <div class="table-wrap"><table class="tbl stack">
 <thead><tr><th scope="col">Alias</th><th scope="col">Language</th><th scope="col">Proposal</th><th scope="col">Why</th></tr></thead>
 <tbody>
-<tr><td><strong>Discover Hong Kong</strong> &middot; <strong>Hong Kong Tourism Board</strong> &middot; <strong>HKTB</strong></td><td data-label="Language">English</td><td data-label="Proposal"><span class="st st-ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Keep</span></td><td data-label="Why">Core names. Your Thai and Russian sites also use the English name.</td></tr>
-<tr><td lang="zh-Hant"><strong>香港旅遊發展局</strong> &middot; <strong>旅發局</strong> &middot; <strong>香港觀光局</strong></td><td data-label="Language">Traditional Chinese</td><td data-label="Proposal"><span class="st st-ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Keep</span></td><td data-label="Why">Full name, short form, and a common variant</td></tr>
-<tr><td lang="zh-Hans"><strong>香港旅游发展局</strong></td><td data-label="Language">Simplified Chinese</td><td data-label="Proposal"><span class="st st-ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Keep</span></td><td data-label="Why">Full name</td></tr>
-<tr><td lang="zh-Hans"><strong>旅发局</strong></td><td data-label="Language">Simplified Chinese</td><td data-label="Proposal"><span class="st st-na"><svg aria-hidden="true"><use href="#i-plus"/></svg>Add</span></td><td data-label="Why">Simplified form of the short name 旅發局</td></tr>
-<tr><td lang="ja"><strong>香港政府観光局</strong></td><td data-label="Language">Japanese</td><td data-label="Proposal"><span class="st st-na"><svg aria-hidden="true"><use href="#i-plus"/></svg>Add</span></td><td data-label="Why">The name used on your Japanese site. Keep 香港観光局 as a short form.</td></tr>
-<tr><td lang="ko"><strong>홍콩관광청</strong></td><td data-label="Language">Korean</td><td data-label="Proposal"><span class="st st-na"><svg aria-hidden="true"><use href="#i-plus"/></svg>Add</span></td><td data-label="Why">The name used on your Korean site</td></tr>
-<tr><td lang="ar" dir="rtl"><strong>هيئة السياحة في هونغ كونغ</strong></td><td data-label="Language">Arabic</td><td data-label="Proposal"><span class="st st-na"><svg aria-hidden="true"><use href="#i-plus"/></svg>Add</span></td><td data-label="Why">The name used on your Arabic site</td></tr>
-<tr><td><strong>DHK</strong></td><td data-label="Language">English</td><td data-label="Proposal"><span class="st st-rev"><svg aria-hidden="true"><use href="#i-rev"/></svg>Test first</span></td><td data-label="Why">Short and possibly ambiguous. Keep it only if AI answers use it for Discover Hong Kong.</td></tr>
-<tr><td><strong>Hong Kong</strong></td><td data-label="Language">Any</td><td data-label="Proposal"><span class="st st-gap"><svg aria-hidden="true"><use href="#i-gap"/></svg>Don't add</span></td><td data-label="Why">Every destination mention would count as a brand mention, inflating results.</td></tr>
+<tr><td><strong>Discover Hong Kong</strong> &middot; <strong>Hong Kong Tourism Board</strong> &middot; <strong>HKTB</strong></td><td data-label="Language">English</td><td data-label="Proposal"><span class="st st-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="currentColor"/><path class="gl" d="M4.7 8.2l2.2 2.2 4.4-4.7"/></svg>Keep</span></td><td data-label="Why">Core names. Your Thai and Russian sites also use the English name.</td></tr>
+<tr><td lang="zh-Hant"><strong>香港旅遊發展局</strong> &middot; <strong>旅發局</strong> &middot; <strong>香港觀光局</strong></td><td data-label="Language">Traditional Chinese</td><td data-label="Proposal"><span class="st st-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="currentColor"/><path class="gl" d="M4.7 8.2l2.2 2.2 4.4-4.7"/></svg>Keep</span></td><td data-label="Why">Full name, short form, and a common variant</td></tr>
+<tr><td lang="zh-Hans"><strong>香港旅游发展局</strong></td><td data-label="Language">Simplified Chinese</td><td data-label="Proposal"><span class="st st-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="currentColor"/><path class="gl" d="M4.7 8.2l2.2 2.2 4.4-4.7"/></svg>Keep</span></td><td data-label="Why">Full name</td></tr>
+<tr><td lang="zh-Hans"><strong>旅发局</strong></td><td data-label="Language">Simplified Chinese</td><td data-label="Proposal"><span class="st st-na">Add</span></td><td data-label="Why">Simplified form of the short name 旅發局</td></tr>
+<tr><td lang="ja"><strong>香港政府観光局</strong></td><td data-label="Language">Japanese</td><td data-label="Proposal"><span class="st st-na">Add</span></td><td data-label="Why">The name used on your Japanese site. Keep 香港観光局 as a short form.</td></tr>
+<tr><td lang="ko"><strong>홍콩관광청</strong></td><td data-label="Language">Korean</td><td data-label="Proposal"><span class="st st-na">Add</span></td><td data-label="Why">The name used on your Korean site</td></tr>
+<tr><td lang="ar" dir="rtl"><strong>هيئة السياحة في هونغ كونغ</strong></td><td data-label="Language">Arabic</td><td data-label="Proposal"><span class="st st-na">Add</span></td><td data-label="Why">The name used on your Arabic site</td></tr>
+<tr><td><strong>DHK</strong></td><td data-label="Language">English</td><td data-label="Proposal"><span class="st st-rev"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l7.2 13.3H.8z" fill="currentColor"/><path class="gl" d="M8 6v3.6M8 11.9v.1"/></svg>Test first</span></td><td data-label="Why">Short and possibly ambiguous. Keep it only if AI answers use it for Discover Hong Kong.</td></tr>
+<tr><td><strong>Hong Kong</strong></td><td data-label="Language">Any</td><td data-label="Proposal"><span class="st st-gap"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="currentColor"/><path class="gl" d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8"/></svg>Don't add</span></td><td data-label="Why">Every destination mention would count as a brand mention, inflating results.</td></tr>
 </tbody></table></div>
 </section>
 

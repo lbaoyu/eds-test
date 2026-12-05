@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Discover Hong Kong: Prompt Library Review · Adobe Brand Visibility</title>
+<style>
+:root{
+  --adobe-red:#EB1000;
+  --adobe-red-dark:#B71000;
+  --adobe-red-tint:#FDECEA;
+  --coral-1:#F04A2E; --coral-2:#F9A392; --coral-bright:#FB6A4E;
+  --hero-kicker:#FF8F84;
+
+  --s2-blue:#3B63FB; --s2-blue-down:#274DEA; --s2-blue-active:#1D3ECF;
+  --s2-blue-tint:#E5F0FE; --s2-blue-tint-faint:#F5F9FF;
+
+  --ink:#1B1B1B;
+  --charcoal:#2C2C2C;
+  --charcoal-2:#141414;
+  --gray-900:#1F1F1F; --gray-800:#222222; --gray-700:#464646;
+  --gray-600:#6D6D6D; --gray-500:#909090; --gray-400:#B1B1B1;
+  --gray-300:#D5D5D5; --gray-200:#E6E6E6; --gray-100:#F8F8F8;
+  --gray-75:#FAFAFA;  --gray-50:#FDFDFD;  --white:#FFFFFF;
+
+  --bg-base:#FFFFFF; --bg-layer-1:#FAFAFA; --bg-layer-2:#F4F4F5;
+  --border:#E6E6E6; --border-strong:#D5D5D5;
+
+  --pos:#0A7A4B; --pos-tint:#E3F4EA;
+  --notice:#9C4A00; --notice-tint:#FFF1DF;
+  --neg:#B3150B; --neg-tint:#FDECEA;
+
+  --font:"adobe-clean","Source Sans 3","Source Sans Pro",-apple-system,
+         BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
+
+  --radius:16px; --radius-sm:8px; --radius-pill:9999px;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.06);
+  --shadow:0 2px 4px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.06);
+  --shadow-lg:0 4px 8px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.08);
+  --focus-ring:var(--s2-blue);
+  --maxw:1240px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;} *{animation:none!important;transition:none!important;}
+}
+body{
+  margin:0; font-family:var(--font); color:var(--gray-800);
+  background:var(--bg-base); line-height:1.6; font-size:16px;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+::selection{background:var(--s2-blue-tint); color:var(--ink);}
+a{color:var(--s2-blue-down); text-decoration:none;}
+a:hover{text-decoration:underline;}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{
+  outline:2px solid var(--focus-ring); outline-offset:2px; border-radius:4px;
+}
+b,strong{color:var(--ink);}
+p{margin:0 0 14px;}
+p:last-child{margin-bottom:0;}
+
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:100;pointer-events:none;}
+.progress span{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--coral-1),var(--coral-2));will-change:transform;}
+
+.ai-note{background:var(--gray-100); border-bottom:1px solid var(--gray-200);}
+.ai-note-inner{max-width:var(--maxw); margin:0 auto; padding:9px 24px;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  font-size:12px; line-height:1.45; color:var(--gray-500);}
+.ai-note b{color:var(--gray-600); font-weight:600;}
+.ai-note svg{flex:none;}
+
+.hero{
+  position:relative; overflow:hidden; color:var(--white);
+  background:
+    radial-gradient(1350px 720px at 90% -18%, rgba(255,255,255,.12),
+      rgba(255,255,255,.05) 42%, transparent 82%),
+    linear-gradient(135deg,#2d2d2d 0%,#1c1c1c 52%,#0e0e0e 100%);
+  padding:48px 24px 58px;
+}
+.hero::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size:100% 34px; opacity:.5;
+  -webkit-mask:linear-gradient(#000, transparent 70%);
+          mask:linear-gradient(#000, transparent 70%);
+}
+.hero-inner{max-width:var(--maxw); margin:0 auto; position:relative; z-index:1;}
+.masthead{display:flex; align-items:center; justify-content:space-between;
+  gap:10px 16px; flex-wrap:wrap;
+  padding-bottom:22px; border-bottom:1px solid rgba(255,255,255,.12);}
+.brandrow{display:flex; align-items:center; gap:11px;}
+.brandrow .brand-mark{height:26px; width:auto; flex:none;
+  filter:drop-shadow(0 2px 12px rgba(255,255,255,.18));}
+.brandname{font-size:19px; font-weight:800; letter-spacing:-.02em; color:var(--white);}
+.brandname span{font-weight:400; color:#d9d9d9;}
+.kicker{font-size:12px; letter-spacing:.18em; text-transform:uppercase;
+  font-weight:800; color:var(--hero-kicker); white-space:nowrap;}
+
+.hero-body{margin-top:34px;}
+.hero h1{margin:0; font-size:clamp(34px,4.8vw,56px); line-height:1.06;
+  font-weight:800; letter-spacing:-.025em; max-width:19ch; color:var(--white);}
+.hero h1 .hl{
+  background:linear-gradient(100deg,var(--coral-1) 0%,var(--coral-2) 100%);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
+  -webkit-box-decoration-break:slice; box-decoration-break:slice;
+  padding-bottom:.3em;}
+.hero .lead{margin:18px 0 0; font-size:clamp(17px,1.9vw,20px); color:#d6d6d6; max-width:64ch;}
+.hero .lead strong{color:var(--white); font-weight:700;}
+.hero-chips{display:flex; flex-wrap:wrap; gap:10px; margin:28px 0 0; padding:0; list-style:none;}
+.hero-chips li{background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.20);
+  border-radius:var(--radius-pill); padding:9px 16px; font-size:14px; font-weight:500; color:#ececec;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.17), 0 1px 5px rgba(0,0,0,.12);}
+.hero-chips li strong{color:var(--white); font-weight:700;}
+.hero-meta{margin:18px 0 0; font-size:13.5px; color:#b8b8b8;}
+.hero-meta a{color:#9ec1ff; text-decoration:underline; text-underline-offset:3px;}
+
+.shell{max-width:var(--maxw); margin:0 auto; padding:0 24px 80px;
+  display:grid; grid-template-columns:225px minmax(0,1fr); gap:56px;}
+.rail{position:sticky; top:24px; align-self:start; padding-top:52px;}
+.rail-title{font-size:11px; font-weight:700; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--gray-500); margin:0 0 12px; padding-left:14px;}
+.rail nav{display:flex; flex-direction:column; gap:2px;}
+.rail nav a{display:flex; align-items:center; gap:10px; padding:9px 14px;
+  border-radius:var(--radius-sm); color:var(--gray-600); font-size:14px;
+  font-weight:600; border-left:2px solid transparent;
+  transition:background .15s, color .15s, border-color .15s;}
+.rail nav a .num{font-size:11px; font-weight:700; color:var(--gray-400);
+  min-width:18px; font-variant-numeric:tabular-nums; font-family:var(--mono);}
+.rail nav a:hover{background:var(--gray-100); color:var(--ink); text-decoration:none;}
+.rail nav a.active{color:var(--s2-blue-down); background:var(--s2-blue-tint);
+  border-left-color:var(--s2-blue);}
+.rail nav a.active .num{color:var(--s2-blue);}
+.rail nav a:focus-visible{outline:2px solid var(--focus-ring); outline-offset:-2px;}
+.rail-sep{height:1px; background:var(--gray-200); margin:10px 14px;}
+.rail-jump{display:block; margin:4px 6px 0; padding:9px 12px; border-radius:var(--radius-sm);
+  background:var(--s2-blue-tint-faint); border:1px solid var(--s2-blue-tint);
+  color:var(--s2-blue-down); font-size:13.5px; font-weight:700;}
+.rail-jump:hover{background:var(--s2-blue-tint); text-decoration:none;}
+.content{padding-top:52px; min-width:0;}
+@media(max-width:980px){ .shell{grid-template-columns:1fr; gap:0;} .rail{display:none;} }
+
+main{counter-reset:sec;}
+section{scroll-margin-top:20px; padding-bottom:64px; counter-increment:sec;}
+section + section{border-top:1px solid var(--gray-200);
+  border-image:linear-gradient(90deg,transparent,var(--gray-200) 15%,var(--gray-200) 85%,transparent) 1;
+  padding-top:58px;}
+.sec-eyebrow{font-size:12px; font-weight:700; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--gray-500); margin:0 0 12px;}
+.sec-eyebrow::before{content:counter(sec,decimal-leading-zero) "  ·  ";
+  font-family:var(--mono); font-weight:600; letter-spacing:.02em; color:var(--adobe-red);}
+h2{font-size:clamp(25px,2.8vw,33px); line-height:1.16; letter-spacing:-.015em;
+  font-weight:800; margin:0 0 16px; color:var(--ink);}
+.h3{font-size:19px; font-weight:800; letter-spacing:-.01em; margin:34px 0 12px; color:var(--ink);}
+.lede{font-size:18px; line-height:1.6; color:var(--gray-700); max-width:70ch; margin:0 0 22px;}
+.cap{font-size:14px; color:var(--gray-600); margin:10px 0 0; line-height:1.5;}
+.note-box{font-size:15px; color:var(--gray-700); background:var(--bg-layer-1);
+  border:1px solid var(--border); border-radius:var(--radius-sm); padding:14px 18px; margin:18px 0;}
+
+.stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:24px 0 22px;}
+.stat{background:var(--bg-base); border:1px solid var(--border); border-radius:var(--radius);
+  padding:20px 20px 18px; box-shadow:var(--shadow-sm); transition:border-color .15s,box-shadow .15s,transform .15s;}
+.stat:hover{border-color:var(--border-strong); box-shadow:var(--shadow); transform:translateY(-1px);}
+.stat b{display:block; font-size:36px; line-height:1.05; font-weight:800; letter-spacing:-.03em;
+  color:var(--ink); font-variant-numeric:tabular-nums;}
+.stat b small{font-size:17px; font-weight:600; color:var(--gray-500); letter-spacing:0;}
+.stat span{display:block; margin-top:10px; font-size:14.5px; line-height:1.45; color:var(--gray-700);}
+@media(max-width:860px){ .stats{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media(max-width:520px){ .stats{grid-template-columns:1fr;} }
+
+.abar-wrap{background:var(--bg-layer-1); border:1px solid var(--border); border-radius:var(--radius); padding:18px 20px; margin:20px 0 26px;}
+.abar-title{font-family:var(--mono); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gray-500); margin:0 0 10px;}
+.abar{display:flex; height:22px; border-radius:var(--radius-sm); overflow:hidden; gap:2px; background:var(--bg-base);}
+.seg.keep,.sw.keep{background:var(--pos);}
+.seg.rw,.sw.rw{background:var(--notice);}
+.seg.d-lang,.sw.d-lang{background:var(--coral-1);}
+.seg.d-dup,.sw.d-dup{background:var(--gray-600);}
+.seg.d-off,.sw.d-off{background:var(--gray-400);}
+.legend{list-style:none; display:flex; flex-wrap:wrap; gap:8px 20px; margin:12px 0 0; padding:0; font-size:14.5px; color:var(--gray-700);}
+.legend b{font-variant-numeric:tabular-nums; color:var(--ink);}
+.sw{display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; vertical-align:-1px;}
+
+.steps{list-style:none; counter-reset:st; margin:0; padding:0; display:grid; gap:12px;}
+.steps li{counter-increment:st; position:relative; padding:15px 18px 15px 56px;
+  background:var(--bg-layer-1); border:1px solid var(--border); border-radius:var(--radius-sm);
+  font-size:15.5px; line-height:1.55;}
+.steps li::before{content:counter(st); position:absolute; left:16px; top:14px;
+  font-family:var(--mono); font-weight:700; font-size:14px; color:var(--adobe-red);
+  width:26px; height:26px; border-radius:50%; background:var(--adobe-red-tint);
+  display:grid; place-items:center;}
+
+.tbl-card{border:1px solid var(--border); border-radius:var(--radius); overflow-x:auto; background:var(--bg-base); box-shadow:var(--shadow-sm);}
+table.dtbl{width:100%; border-collapse:collapse; font-size:14.5px; min-width:680px;}
+.dtbl th,.dtbl td{padding:11px 14px; text-align:left; border-bottom:1px solid var(--gray-200); vertical-align:top;}
+.dtbl thead th{background:var(--bg-layer-2); font-size:12.5px; font-weight:700; color:var(--gray-600);
+  letter-spacing:.02em; white-space:nowrap;}
+.dtbl tbody tr{transition:background .15s;}
+.dtbl tbody tr:hover td{background:var(--gray-75);}
+.dtbl tbody tr:last-child td{border-bottom:0;}
+.dtbl tfoot td,.dtbl tfoot th{background:var(--bg-layer-2); font-weight:800; color:var(--ink); border-bottom:0; padding:11px 14px;}
+.num-c{text-align:right!important; font-variant-numeric:tabular-nums; white-space:nowrap;}
+
+.pill{display:inline-flex; align-items:center; padding:2px 9px; border-radius:var(--radius-pill);
+  font-size:12.5px; font-weight:700; line-height:1.4; white-space:nowrap;}
+.pill.keep{background:var(--pos-tint); color:var(--pos);}
+.pill.rewrite{background:var(--notice-tint); color:var(--notice);}
+.pill.drop{background:var(--bg-layer-2); color:var(--gray-700);}
+.pill.new{background:var(--s2-blue-tint); color:var(--s2-blue-down);}
+.pill.gap{background:var(--neg-tint); color:var(--neg);}
+.pill.warn{background:var(--notice-tint); color:var(--notice);}
+.pill.ok{background:var(--pos-tint); color:var(--pos);}
+
+.mini-bar{display:flex; height:10px; width:130px; border-radius:4px; overflow:hidden; background:var(--bg-layer-2); gap:1px;}
+.mini-bar span{display:block; height:100%;}
+.mb-hk{background:var(--pos);}
+.mb-en{background:var(--coral-1);}
+.mb-off{background:var(--gray-400);}
+
+.issue{border:1px solid var(--border); border-radius:var(--radius); padding:24px 26px;
+  margin:0 0 18px; background:var(--bg-base); box-shadow:var(--shadow-sm);
+  scroll-margin-top:20px; transition:border-color .15s,box-shadow .15s,transform .15s;}
+.issue:hover{border-color:var(--border-strong); box-shadow:var(--shadow); transform:translateY(-1px);}
+.issue-h{display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap;}
+.iid{font-family:var(--mono); font-size:13px; font-weight:700; color:var(--gray-500); letter-spacing:.04em;}
+.sev{font-size:12.5px; font-weight:700; padding:3px 10px; border-radius:var(--radius-pill); letter-spacing:.01em;}
+.sev.high{background:var(--adobe-red-tint); color:var(--adobe-red-dark);}
+.sev.med{background:var(--notice-tint); color:var(--notice);}
+.issue h3{font-size:20.5px; line-height:1.3; letter-spacing:-.01em; font-weight:800; margin:0 0 16px; color:var(--ink);}
+.fwr{margin:0; display:grid; gap:12px;}
+.fwr > div{display:grid; grid-template-columns:145px minmax(0,1fr); gap:16px;}
+.fwr dt{font-family:var(--mono); font-size:12px; font-weight:700; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--gray-500); padding-top:3px;}
+.fwr dd{margin:0; font-size:15.5px; line-height:1.6; color:var(--gray-800);}
+.fwr > div:last-child dd{color:var(--ink);}
+@media(max-width:700px){ .fwr > div{grid-template-columns:1fr; gap:3px;} }
+
+.refs{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:16px;
+  padding-top:14px; border-top:1px dashed var(--gray-200);}
+.refs-l{font-family:var(--mono); font-size:12px; font-weight:700; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--gray-500); margin-right:4px;}
+a.ref{font-family:var(--mono); font-size:12.5px; font-weight:600; padding:2px 8px;
+  border-radius:6px; background:var(--bg-layer-2); color:var(--s2-blue-down);}
+a.ref:hover{background:var(--s2-blue-tint); text-decoration:none;}
+
+.ba{margin-top:16px; border:1px solid var(--border); border-radius:var(--radius-sm); overflow:hidden;}
+.ba-head,.ba-row{display:grid; grid-template-columns:72px minmax(0,1fr) 24px minmax(0,1fr);
+  gap:12px; align-items:start; padding:11px 16px;}
+.ba-head{background:var(--bg-layer-2); font-family:var(--mono); font-size:11.5px; font-weight:700;
+  letter-spacing:.06em; text-transform:uppercase; color:var(--gray-500); padding-top:8px; padding-bottom:8px;}
+.ba-row{border-top:1px solid var(--gray-200);}
+.ba-row p{margin:0; font-size:15px; line-height:1.5;}
+.ba-before{color:var(--gray-600);}
+.ba-after{color:var(--ink); font-weight:600; border-left:3px solid var(--coral-1); padding-left:10px;}
+.ba-arrow{color:var(--gray-400); font-weight:700;}
+@media(max-width:720px){ .ba-head{display:none;} .ba-row{grid-template-columns:1fr; gap:6px;} .ba-arrow{display:none;} }
+
+.grid-2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:16px 0;}
+@media(max-width:760px){ .grid-2{grid-template-columns:1fr;} }
+.card{border:1px solid var(--border); border-radius:var(--radius); padding:18px 20px;
+  background:var(--bg-base); box-shadow:var(--shadow-sm); transition:border-color .15s,box-shadow .15s,transform .15s;}
+.card:hover{border-color:var(--border-strong); box-shadow:var(--shadow); transform:translateY(-1px);}
+.card .cnum{font-family:var(--mono); font-size:12px; font-weight:700; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--gray-500); display:block; margin-bottom:6px;}
+.card h4{margin:0 0 6px; font-size:17px; font-weight:800; color:var(--ink);}
+.card p{font-size:14.5px; color:var(--gray-700); line-height:1.5;}
+
+.btn-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:20px 0 0;}
+.btn{display:inline-flex; align-items:center; gap:6px; font:inherit; font-size:14.5px; font-weight:700;
+  border-radius:var(--radius-pill); padding:9px 18px; cursor:pointer;
+  border:1px solid var(--s2-blue); background:var(--s2-blue); color:var(--white); text-decoration:none;}
+.btn:hover{background:var(--s2-blue-down); text-decoration:none; color:var(--white);}
+.btn.ghost{background:var(--bg-base); color:var(--s2-blue-down);}
+.btn.ghost:hover{background:var(--s2-blue-tint-faint); color:var(--s2-blue-active);}
+
+.tools{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:20px 0 12px;
+  padding:14px 16px; background:var(--bg-layer-1); border:1px solid var(--border); border-radius:var(--radius);}
+.seg-ctl{display:inline-flex; flex-wrap:wrap; border:1px solid var(--border-strong); border-radius:var(--radius-sm); overflow:hidden; background:var(--bg-base);}
+.seg-ctl button{font:inherit; font-size:14px; font-weight:600; border:0; background:var(--bg-base);
+  color:var(--gray-700); padding:8px 13px; cursor:pointer; border-right:1px solid var(--border);}
+.seg-ctl button:last-child{border-right:0;}
+.seg-ctl button span{font-family:var(--mono); font-size:12px; color:var(--gray-500); margin-left:4px;}
+.seg-ctl button[aria-pressed="true"]{background:var(--s2-blue-tint); color:var(--s2-blue-down);}
+.seg-ctl button[aria-pressed="true"] span{color:var(--s2-blue);}
+.tools select,.tools input{font:inherit; font-size:14.5px; border:1px solid var(--border-strong);
+  border-radius:var(--radius-sm); padding:8px 12px; background:var(--bg-base); color:var(--ink);}
+.tools input{flex:1; min-width:200px;}
+.tools-bar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0 0 18px;}
+#fcount{font-size:14.5px; font-weight:600; color:var(--gray-600); margin-right:auto;}
+
+.ptable{width:100%; border-collapse:collapse; font-size:14.5px; min-width:760px;}
+.ptable thead th{background:var(--bg-layer-2); text-align:left; font-size:12.5px; font-weight:700;
+  color:var(--gray-600); padding:10px 12px; border-bottom:1px solid var(--border);}
+.ptable td{padding:12px; border-bottom:1px solid var(--gray-200); vertical-align:top;}
+.ptable tbody tr:hover td{background:var(--gray-75);}
+.ptable tr.flash td{background:var(--s2-blue-tint-faint)!important; box-shadow:inset 0 0 0 1px var(--s2-blue);}
+.c-id{font-family:var(--mono); font-size:12.5px; font-weight:700; color:var(--gray-600); width:74px; white-space:nowrap;}
+.c-p{min-width:270px;}
+.rw-box{margin-top:8px; padding:8px 10px; background:var(--bg-layer-1); border-left:3px solid var(--coral-1);
+  border-radius:0 6px 6px 0; font-size:14px; color:var(--ink); font-weight:600;}
+.rw-lbl{font-family:var(--mono); font-size:11px; font-weight:700; text-transform:uppercase;
+  letter-spacing:.05em; color:var(--adobe-red); display:block; margin-bottom:2px;}
+.cur-meta{display:block; margin-top:4px; font-size:12.5px; color:var(--gray-500);}
+
+
+.rail-cnt{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--gray-400);}
+.inl-meta{display:inline;margin-left:4px;font-size:12.5px;color:var(--gray-500);font-weight:400;}
+.cap-top{font-size:14px;color:var(--gray-600);margin:0 0 14px;line-height:1.5;}
+.note-top{margin-top:0;}
+.note-bot{margin-top:24px;}
+.btn-sm{padding:4px 12px;margin-left:8px;font-size:13.5px;}
+
+.site-footer{background:var(--charcoal-2); color:#8a8a8a;}
+.foot-inner{max-width:var(--maxw); margin:0 auto; padding:30px 24px; display:flex;
+  flex-wrap:wrap; gap:14px 24px; align-items:center; justify-content:space-between;}
+.foot-brand{display:flex; align-items:center; gap:11px; color:var(--white); font-weight:800;
+  font-size:16px; letter-spacing:-.01em;}
+.foot-brand img{height:22px; width:auto; display:block;}
+.foot-brand span{font-weight:400; color:#cfcfcf;}
+.foot-right{text-align:right; line-height:1.5;}
+.foot-right .fr-1{margin:0; font-size:13px; font-weight:600; color:#b9b9b9; letter-spacing:.01em;}
+.foot-right .fr-2{margin:2px 0 0; font-size:12px; color:#6f6f6f; letter-spacing:.02em;}
+@media(max-width:620px){ .foot-inner{flex-direction:column; align-items:flex-start;} .foot-right{text-align:left;} }
+</style>
+</head>
+<body>
+
+<div class="progress"><span id="progressbar"></span></div>
+<div class="ai-note">
+  <div class="ai-note-inner">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a3a3a3"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/>
+      <line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+    <span><b>Prepared with AI assistance.</b> Please review for accuracy before use
+      &mdash; this document may contain errors.</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="masthead">
+      <div class="brandrow">
+        <img class="brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe">
+        <span class="brandname">Adobe&nbsp;<span>Brand Visibility</span></span>
+      </div>
+      <span class="kicker">HKTB &middot; Prompt Library Review</span>
+    </div>
+    <div class="hero-body">
+      <h1>Discover Hong Kong <span class="hl">prompt</span> <span class="hl">library</span> <span class="hl">review</span></h1>
+      <p class="lead">All <strong>647 tracked prompts</strong> across <strong>12 live markets</strong> reviewed against Adobe Brand Visibility guidance, with a reason and a suggested action for every prompt.</p>
+      <ul class="hero-chips">
+        <li><strong>123 keep &middot; 38 rewrite &middot; 486 drop</strong></li>
+        <li><strong>225</strong> pasted English prompts in non-English markets</li>
+        <li><strong>8 &rarr; 11</strong> content-aligned categories + custom tags</li>
+        <li><strong>161</strong> cleaned base prompts toward your 1,000-prompt plan</li>
+      </ul>
+      <p class="hero-meta">December 5, 2026 &middot; Live snapshot of Discover Hong Kong&rsquo;s Prompt Library &middot; Companion to <a href="brand-structure-proposal.html">Brand Visibility Review &amp; Proposal</a></p>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="rail">
+    <p class="rail-title">Contents</p>
+    <nav id="spy-nav">
+      <a href="#summary"><span class="num">01</span> Summary</a>
+      <a href="#today"><span class="num">02</span> The library today</a>
+      <a href="#markets"><span class="num">03</span> Market &amp; language</a>
+      <a href="#structure"><span class="num">04</span> Structure &amp; coverage</a>
+      <a href="#quality"><span class="num">05</span> Prompt quality</a>
+      <a href="#recommended"><span class="num">06</span> Recommended structure</a>
+      <a href="#actions-summary"><span class="num">07</span> Prompt by prompt</a>
+      <a href="#next-steps"><span class="num">08</span> Next steps</a>
+    </nav>
+    <div class="rail-sep"></div>
+    <a class="rail-jump" href="prompt-actions.html">Prompt actions (647) &rarr;</a>
+  </aside>
+
+  <div class="content">
+    <main>
+      <section id="summary">
+        <p class="sec-eyebrow">Summary</p>
+        <h2>Strong English core, diluted by cross-market English copies and broad &ldquo;Asia&rdquo; keywords</h2>
+        <p class="lede">Your US English market holds over a hundred well-written traveler questions — which is why US visibility reaches 18.6%. Across the other 11 markets, visibility drops to 0%&ndash;9.9% mainly because of what is in the Prompt Library rather than how AI views Hong Kong: over half of non-US slots are verbatim English copies, and most local-language rows came from broad &ldquo;Asia&rdquo; keyword lists that rarely involve Hong Kong.</p>
+
+        <div class="stats">
+          <div class="stat">
+            <b>225<small> / 400</small></b>
+            <span>prompts outside US English are verbatim English copies pasted into non-English markets</span>
+          </div>
+          <div class="stat">
+            <b>25<small> / 400</small></b>
+            <span>local-language prompts across all 11 non-US markets actually mention Hong Kong (5 markets have zero)</span>
+          </div>
+          <div class="stat">
+            <b>1.1%<small> branded</small></b>
+            <span>7 of 647 prompts are tagged branded (0% in 11 markets), triggering red health alerts across the board</span>
+          </div>
+          <div class="stat">
+            <b>13<small> / 39</small></b>
+            <span>subcategories hold zero prompts, and Outdoor &amp; Nature has zero Hong Kong prompts</span>
+          </div>
+        </div>
+
+        <div class="abar-wrap">
+          <p class="abar-title">Suggested action across all 647 tracked prompts</p>
+          <div class="abar">
+            <span class="seg keep" style="width:19.01%"></span>
+            <span class="seg rw" style="width:5.87%"></span>
+            <span class="seg d-lang" style="width:35.39%"></span>
+            <span class="seg d-dup" style="width:21.64%"></span>
+            <span class="seg d-off" style="width:18.08%"></span>
+          </div>
+          <ul class="legend">
+            <li><span class="sw keep"></span><b>123</b> Keep as is</li>
+            <li><span class="sw rw"></span><b>38</b> Rewrite</li>
+            <li><span class="sw d-lang"></span><b>229</b> Drop: wrong language / market</li>
+            <li><span class="sw d-dup"></span><b>140</b> Drop: duplicate / bare keyword</li>
+            <li><span class="sw d-off"></span><b>117</b> Drop: off-target / &ldquo;Asia&rdquo; collision</li>
+          </ul>
+        </div>
+
+        <p class="h3">Top recommendations</p>
+        <ol class="steps">
+          <li><b>Clear pasted English copies from non-English markets.</b> Remove the 225 English duplicates from Arabic, Russian, Japanese, Korean, Thai, Indonesian, Vietnamese, French, and Traditional Chinese markets so each market measures questions in its own language. <a href="#l1">&rarr; Market &amp; language</a></li>
+          <li><b>Replace &ldquo;Asia&rdquo; substring noise with real Hong Kong demand.</b> Remove unrelated entities pulled in by keyword matching (electric fans, financial newspapers, affiliate tools, Southeast Asia tours) and write native Hong Kong discovery and planning prompts in each priority market. <a href="#p1">&rarr; Prompt quality</a></li>
+          <li><b>Close live coverage blind spots in Outdoors, Events, and Shopping.</b> AI crawlers hit your Hong Kong WinterFest and accommodation pages thousands of times a month, yet zero tracked prompts cover them, and Outdoors &amp; Islands has zero Hong Kong prompts. <a href="#s2">&rarr; Structure &amp; coverage</a></li>
+          <li><b>Adopt the 11 content-aligned categories and 4 custom tag groups before scaling.</b> Consolidating before growing to 1,000 prompts avoids splitting history across empty subcategories and lets Persona, Journey stage, Campaign, and Season work across categories. <a href="#recommended">&rarr; Recommended structure</a></li>
+          <li><b>Star a default market and rebalance branded prompts toward ~15%.</b> Star US English (or Hong Kong Traditional Chinese) so the Prompt Library stops opening on UAE Arabic by alphabetical fallback, and convert pseudo-official prompts into explicit Discover Hong Kong / HKTB checks. <a href="#s3">&rarr; Branded mix</a></li>
+        </ol>
+      </section>
+
+      <section id="today">
+        <p class="sec-eyebrow">The library today</p>
+        <h2>647 prompts across 12 live markets, 8 categories, and 39 subcategories</h2>
+        <div class="note-box">
+          <b>Method.</b> Every prompt in all 12 live markets was read via Adobe Brand Visibility on December 5, 2026 (read-only) alongside Brand Presence visibility scores (November 1&ndash;28, 2026 across 8 AI models) and Agentic URL Coverage (November 2&ndash;29, 2026). No settings or prompts were modified.
+        </div>
+
+        <p class="h3">Language and Hong Kong relevance by market — and why non-US visibility looks low</p>
+        <div class="tbl-card">
+          <table class="dtbl">
+            <thead>
+              <tr>
+                <th>Market</th>
+                <th class="num-c">Tracked</th>
+                <th class="num-c">Native HK prompts</th>
+                <th class="num-c">Wrong language</th>
+                <th class="num-c">Non-HK / broad Asia</th>
+                <th>Composition</th>
+                <th class="num-c">Brand Presence</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+        <tr>
+          <td><b>United States</b><span class="cur-meta">English · <code>US-en</code></span></td>
+          <td class="num-c"><b>247</b></td>
+          <td class="num-c">195</td>
+          <td class="num-c">3</td>
+          <td class="num-c">49</td>
+          <td><div class="mini-bar" title="195 native HK · 3 wrong language · 49 broad/off-target"><span class="mb-hk" style="width:78.9%"></span><span class="mb-en" style="width:1.2%"></span><span class="mb-off" style="width:19.9%"></span></div></td>
+          <td class="num-c"><span class="pill ok">18.6%</span></td>
+        </tr>
+
+        <tr>
+          <td><b>Hong Kong</b><span class="cur-meta">Traditional Chinese · <code>HK-zh-hant</code></span></td>
+          <td class="num-c"><b>59</b></td>
+          <td class="num-c">6</td>
+          <td class="num-c">31</td>
+          <td class="num-c">22</td>
+          <td><div class="mini-bar" title="6 native HK · 31 wrong language · 22 broad/off-target"><span class="mb-hk" style="width:10.2%"></span><span class="mb-en" style="width:52.5%"></span><span class="mb-off" style="width:37.3%"></span></div></td>
+          <td class="num-c"><span class="pill gap">4.0%</span></td>
+        </tr>
+
+        <tr>
+          <td><b>Chinese mainland</b><span class="cur-meta">Simplified Chinese · <code>CN-zh-hans</code></span></td>
+          <td class="num-c"><b>7</b></td>
+          <td class="num-c">7</td>
+          <td class="num-c">0</td>
+          <td class="num-c">0</td>
+          <td><div class="mini-bar" title="7 native HK · 0 wrong language · 0 broad/off-target"><span class="mb-hk" style="width:100.0%"></span><span class="mb-en" style="width:0.0%"></span><span class="mb-off" style="width:0%"></span></div></td>
+          <td class="num-c"><span class="pill warn">8.0%</span></td>
+        </tr>
+
+        <tr>
+          <td><b>Japan</b><span class="cur-meta">Japanese · <code>JP-ja</code></span></td>
+          <td class="num-c"><b>44</b></td>
+          <td class="num-c">0</td>
+          <td class="num-c">25</td>
+          <td class="num-c">19</td>
+          <td><div class="mini-bar" title="0 native HK · 25 wrong language · 19 broad/off-target"><span class="mb-hk" style="width:0.0%"></span><span class="mb-en" style="width:56.8%"></span><span class="mb-off" style="width:43.2%"></span></div></td>
+          <td class="num-c"><span class="pill warn">7.5%</span></td>
+        </tr>
+
+        <tr>
+          <td><b>South Korea</b><span class="cur-meta">Korean · <code>KR-ko</code></span></td>
+          <td class="num-c"><b>44</b></td>
+          <td class="num-c">4</td>
+          <td class="num-c">24</td>
+          <td class="num-c">16</td>
+          <td><div class="mini-bar" title="4 native HK · 24 wrong language · 16 broad/off-target"><span class="mb-hk" style="width:9.1%"></span><span class="mb-en" style="width:54.5%"></span><span class="mb-off" style="width:36.4%"></span></div></td>
+          <td class="num-c"><span class="pill warn">8.0%</span></td>
+        </tr>
+
+        <tr>
+          <td><b>Thailand</b><span class="cur-meta">Thai · <code>TH-th</code></span></td>
+          <td class="num-c"><b>44</b></td>
+          <td class="num-c">3</td>
+          <td class="num-c">24</td>
+          <td class="num-c">17</td>
+          <td><div class="mini-bar" title="3 native HK · 24 wrong language · 17 broad/off-target"><span class="mb-hk" style="width:6.8%"></span><span class="mb-en" style="width:54.5%"></span><span class="mb-off" style="width:38.7%"></span></div></td>
+          <td class="num-c"><span class="pill warn">6.3%</span></td>
+        </tr>
+
+        <tr>
+          <td><b>Indonesia</b><span class="cur-meta">Indonesian · <code>ID-id</code></span></td>
+          <td class="num-c"><b>45</b></td>
+          <td class="num-c">2</td>
+          <td class="num-c">25</td>
+          <td class="num-c">18</td>
+          <td><div class="mini-bar" title="2 native HK · 25 wrong language · 18 broad/off-target"><span class="mb-hk" style="width:4.4%"></span><span class="mb-en" style="width:55.6%"></span><span class="mb-off" style="width:40.0%"></span></div></td>
+          <td class="num-c"><span class="pill warn">7.8%</span></td>
+        </tr>
+
+        <tr>
+          <td><b>Vietnam</b><span class="cur-meta">Vietnamese · <code>VN-vi</code></span></td>
+          <td class="num-c"><b>44</b></td>
+          <td class="num-c">2</td>
+          <td class="num-c">24</td>
+          <td class="num-c">18</td>
+          <td><div class="mini-bar" title="2 native HK · 24 wrong language · 18 broad/off-target"><span class="mb-hk" style="width:4.5%"></span><span class="mb-en" style="width:54.5%"></span><span class="mb-off" style="width:41.0%"></span></div></td>
+          <td class="num-c"><span class="pill warn">5.5%</span></td>
+        </tr>
+
+        <tr>
+          <td><b>France</b><span class="cur-meta">French · <code>FR-fr</code></span></td>
+          <td class="num-c"><b>44</b></td>
+          <td class="num-c">0</td>
+          <td class="num-c">24</td>
+          <td class="num-c">20</td>
+          <td><div class="mini-bar" title="0 native HK · 24 wrong language · 20 broad/off-target"><span class="mb-hk" style="width:0.0%"></span><span class="mb-en" style="width:54.5%"></span><span class="mb-off" style="width:45.5%"></span></div></td>
+          <td class="num-c"><span class="pill warn">5.4%</span></td>
+        </tr>
+
+        <tr>
+          <td><b>Germany</b><span class="cur-meta">German · <code>DE-de</code></span></td>
+          <td class="num-c"><b>20</b></td>
+          <td class="num-c">0</td>
+          <td class="num-c">0</td>
+          <td class="num-c">20</td>
+          <td><div class="mini-bar" title="0 native HK · 0 wrong language · 20 broad/off-target"><span class="mb-hk" style="width:0.0%"></span><span class="mb-en" style="width:0.0%"></span><span class="mb-off" style="width:100.0%"></span></div></td>
+          <td class="num-c"><span class="pill gap">0.0%</span></td>
+        </tr>
+
+        <tr>
+          <td><b>United Arab Emirates</b><span class="cur-meta">Arabic · <code>AE-ar</code></span></td>
+          <td class="num-c"><b>25</b></td>
+          <td class="num-c">0</td>
+          <td class="num-c">25</td>
+          <td class="num-c">0</td>
+          <td><div class="mini-bar" title="0 native HK · 25 wrong language · 0 broad/off-target"><span class="mb-hk" style="width:0.0%"></span><span class="mb-en" style="width:100.0%"></span><span class="mb-off" style="width:0%"></span></div></td>
+          <td class="num-c"><span class="pill warn">7.9%</span></td>
+        </tr>
+
+        <tr>
+          <td><b>Russia</b><span class="cur-meta">Russian · <code>RU-ru</code></span></td>
+          <td class="num-c"><b>24</b></td>
+          <td class="num-c">0</td>
+          <td class="num-c">24</td>
+          <td class="num-c">0</td>
+          <td><div class="mini-bar" title="0 native HK · 24 wrong language · 0 broad/off-target"><span class="mb-hk" style="width:0.0%"></span><span class="mb-en" style="width:100.0%"></span><span class="mb-off" style="width:0%"></span></div></td>
+          <td class="num-c"><span class="pill warn">9.9%</span></td>
+        </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td>Total across 12 markets</td>
+                <td class="num-c">647</td>
+                <td class="num-c">219</td>
+                <td class="num-c">229</td>
+                <td class="num-c">199</td>
+                <td>
+                  <span class="sw keep"></span>Native HK &nbsp;
+                  <span class="sw d-lang"></span>Wrong lang &nbsp;
+                  <span class="sw d-off"></span>Broad/off
+                </td>
+                <td class="num-c">11.0% overall</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <p class="cap">Brand Presence shows the 4-week cross-model visibility score per market. Notice Germany (<code>DE-de</code>): 0 of 20 prompts mention Hong Kong and all 20 ask about generic Asia or Southeast Asia cruises, producing <b>0.0% visibility across 4,478 AI executions</b>.</p>
+
+        <p class="h3">Prompts across today&rsquo;s 8 categories and 39 subcategories</p>
+        <div class="tbl-card">
+          <table class="dtbl">
+            <thead>
+              <tr>
+                <th>Current category</th>
+                <th class="num-c">All markets</th>
+                <th class="num-c">US-en</th>
+                <th class="num-c">Other 11</th>
+                <th class="num-c">Subcategories</th>
+                <th>What sits inside today</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+<tr>
+  <td><b>Inspiration &amp; Destination Discovery</b></td>
+  <td class="num-c"><b>363</b> <span class="inl-meta">(56.1%)</span></td>
+  <td class="num-c">90</td>
+  <td class="num-c">273</td>
+  <td class="num-c">7 <span class="inl-meta">(3 empty)</span></td>
+  <td>Swallows 56% of the library; 285 sit in City vs. City Comparisons alone</td>
+</tr>
+
+<tr>
+  <td><b>Itineraries &amp; Practical Travel Guides</b></td>
+  <td class="num-c"><b>162</b> <span class="inl-meta">(25.0%)</span></td>
+  <td class="num-c">55</td>
+  <td class="num-c">107</td>
+  <td class="num-c">5 <span class="inl-meta">(1 empty)</span></td>
+  <td>Mixes visas, MTR, accommodation neighborhoods, multi-day trips, and GBA</td>
+</tr>
+
+<tr>
+  <td><b>Culture, Heritage &amp; Arts</b></td>
+  <td class="num-c"><b>37</b> <span class="inl-meta">(5.7%)</span></td>
+  <td class="num-c">34</td>
+  <td class="num-c">3</td>
+  <td class="num-c">4 <span class="inl-meta">(0 empty)</span></td>
+  <td>92% sit in US-en; only 3 prompts across the other 11 markets combined</td>
+</tr>
+
+<tr>
+  <td><b>Dining &amp; Culinary Experiences</b></td>
+  <td class="num-c"><b>33</b> <span class="inl-meta">(5.1%)</span></td>
+  <td class="num-c">28</td>
+  <td class="num-c">5</td>
+  <td class="num-c">5 <span class="inl-meta">(1 empty)</span></td>
+  <td>Culinary Festivals &amp; Wine Culture has 0 prompts despite Wine &amp; Dine Festival</td>
+</tr>
+
+<tr>
+  <td><b>Events &amp; Seasonal Highlights</b></td>
+  <td class="num-c"><b>28</b> <span class="inl-meta">(4.3%)</span></td>
+  <td class="num-c">28</td>
+  <td class="num-c">0</td>
+  <td class="num-c">4 <span class="inl-meta">(2 empty)</span></td>
+  <td>100% in US-en (0 in 11 markets); Mega Sports &amp; Seasonal Illumination have 0</td>
+</tr>
+
+<tr>
+  <td><b>Attractions &amp; Landmarks</b></td>
+  <td class="num-c"><b>18</b> <span class="inl-meta">(2.8%)</span></td>
+  <td class="num-c">10</td>
+  <td class="num-c">8</td>
+  <td class="num-c">5 <span class="inl-meta">(1 empty)</span></td>
+  <td>Modern Mega Infrastructures &amp; Venues (Kai Tak Sports Park) has 0 prompts</td>
+</tr>
+
+<tr>
+  <td><b>Shopping &amp; Souvenirs</b></td>
+  <td class="num-c"><b>5</b> <span class="inl-meta">(0.8%)</span></td>
+  <td class="num-c">2</td>
+  <td class="num-c">3</td>
+  <td class="num-c">4 <span class="inl-meta">(2 empty)</span></td>
+  <td>Must-Buy Souvenirs &amp; Luxury Malls have 0; includes a Japanese leak and fan query</td>
+</tr>
+
+<tr>
+  <td><b>Outdoor &amp; Nature</b></td>
+  <td class="num-c"><b>1</b> <span class="inl-meta">(0.2%)</span></td>
+  <td class="num-c">0</td>
+  <td class="num-c">1</td>
+  <td class="num-c">4 <span class="inl-meta">(3 empty)</span></td>
+  <td>0 Hong Kong prompts anywhere (the sole row asks about Macau in Indonesian)</td>
+</tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cap">Custom tags (<code>tag</code>) have <b>0 entries</b> in every market today, so cross-cutting themes such as Muslim-friendly travel and family trips were created as subcategories inside individual categories instead.</p>
+      </section>
+
+      <section id="markets">
+        <p class="sec-eyebrow">Market &amp; language</p>
+        <h2>Each Paid ABV market pairs one country with one language</h2>
+        <p class="lede">In Paid Adobe Brand Visibility, prompts run inside a specific country-and-language market. Mixing English copies into non-English markets measures the wrong query language and multiplies the same 24 comparison questions across nine markets.</p>
+
+        <article class="issue" id="l1">
+          <div class="issue-h"><span class="iid">L1</span><span class="sev high">High impact</span></div>
+          <h3>225 English prompts are pasted verbatim across 9 non-English markets</h3>
+          <dl class="fwr">
+            <div><dt>What we found</dt><dd>The same 24 English prompts (13 of them comparing Hong Kong with Singapore, plus Seoul/Tokyo comparisons and Muslim-friendly travel) appear verbatim in <b>UAE Arabic (25/25 English), Russia Russian (24/24 English), Indonesia (25/45), Japan (25/44), South Korea (24/44), Thailand (24/44), Vietnam (24/44), and France (24/44)</b>. Separately, <b>Hong Kong Traditional Chinese holds 30 verbatim English copies</b> of the US &ldquo;Asia travel destinations&rdquo; list.</dd></div>
+            <div><dt>Why it matters</dt><dd>UAE Arabic and Russia Russian currently contain <b>zero Arabic and zero Russian prompts</b>. Across the library, 225 of 647 slots (35%) duplicate questions already tracked in US English instead of testing how local travelers ask in Japanese, Korean, Thai, Arabic, or Traditional Chinese — where local HKTB sites and local aliases matter.</dd></div>
+            <div><dt>Recommendation</dt><dd>Drop the 225 pasted English prompts from non-English markets (and drop the 3 wrong-language/market leaks inside US English: German <a class="ref" href="prompt-actions.html#US-018">US-018</a>, Indian visa <a class="ref" href="prompt-actions.html#US-019">US-019</a>, and Japanese <a class="ref" href="prompt-actions.html#US-247">US-247</a>). Keep English prompts in English-speaking markets only.</dd></div>
+          </dl>
+          <div class="refs">
+            <span class="refs-l">Examples</span>
+            <a class="ref" href="prompt-actions.html#AE-01">AE-01</a><a class="ref" href="prompt-actions.html#RU-01">RU-01</a><a class="ref" href="prompt-actions.html#JP-02">JP-02</a><a class="ref" href="prompt-actions.html#JP-08">JP-08</a><a class="ref" href="prompt-actions.html#KR-21">KR-21</a><a class="ref" href="prompt-actions.html#TH-21">TH-21</a><a class="ref" href="prompt-actions.html#ID-16">ID-16</a><a class="ref" href="prompt-actions.html#VN-05">VN-05</a><a class="ref" href="prompt-actions.html#FR-04">FR-04</a><a class="ref" href="prompt-actions.html#HK-01">HK-01</a><a class="ref" href="prompt-actions.html#US-018">US-018</a><a class="ref" href="prompt-actions.html#US-247">US-247</a>
+          </div>
+        </article>
+
+        <article class="issue" id="l2">
+          <div class="issue-h"><span class="iid">L2</span><span class="sev high">High impact</span></div>
+          <h3>Five markets have zero local-language Hong Kong prompts, and HK-zh-hant mixes scripts</h3>
+          <dl class="fwr">
+            <div><dt>What we found</dt><dd>Across all 400 prompts outside <code>US-en</code>, only <b>25 local-language prompts</b> mention Hong Kong at all: 7 in <code>CN-zh-hans</code>, 7 in <code>HK-zh-hant</code>, 4 in <code>KR-ko</code>, 3 in <code>TH-th</code>, 2 in <code>ID-id</code>, and 2 in <code>VN-vi</code>. <b>Japan (0/19 Japanese prompts), France (0/20 French), Germany (0/20 German), UAE (0 Arabic), and Russia (0 Russian)</b> have none. In addition, <code>HK-zh-hant</code> includes 4 prompts written in Simplified Chinese (<a class="ref" href="prompt-actions.html#HK-33">HK-33</a>, <a class="ref" href="prompt-actions.html#HK-41">HK-41</a>, <a class="ref" href="prompt-actions.html#HK-58">HK-58</a>, <a class="ref" href="prompt-actions.html#HK-59">HK-59</a>).</dd></div>
+            <div><dt>Why it matters</dt><dd>When a market tracks zero Hong Kong questions in its own language, ABV cannot tell whether your localized sections (<code>/jp</code>, <code>/fr</code>, <code>/de</code>, <code>/ae</code>, <code>/ru</code>) get cited by AI assistants in those countries. Simplified characters inside <code>HK-zh-hant</code> also nudge AI models toward Simplified Chinese sources rather than <code>/tc</code> pages.</dd></div>
+            <div><dt>Recommendation</dt><dd>Convert the 3 worthwhile Simplified Chinese prompts in <code>HK-zh-hant</code> to Traditional Chinese, and build native-language Hong Kong sets (at least the 25-prompt floor per market, rising to 60 in Japan, South Korea, and Taiwan) reviewed by regional teams.</dd></div>
+          </dl>
+          <div class="ba">
+            <div class="ba-head"><span>Prompt</span><span>Current</span><span></span><span>Suggested rewrite</span></div>
+            <div class="ba-row">
+              <div><a class="ref" href="prompt-actions.html#HK-58">HK-58</a></div>
+              <p class="ba-before">香港有哪些必去的景点和美食推荐？ (Simplified script in HK-zh-hant)</p>
+              <span class="ba-arrow">&rarr;</span>
+              <p class="ba-after">初次去香港自由行，有哪些必去的景點和地道美食推薦？</p>
+            </div>
+            <div class="ba-row">
+              <div><a class="ref" href="prompt-actions.html#DE-03">DE-03</a></div>
+              <p class="ba-before">asien rundreise 2 wochen</p>
+              <span class="ba-arrow">&rarr;</span>
+              <p class="ba-after">Welche Städte in Ostasien lassen sich gut mit einem Stopover in Hongkong für eine 2-wöchige Rundreise kombinieren?</p>
+            </div>
+            <div class="ba-row">
+              <div><a class="ref" href="prompt-actions.html#JP-39">JP-39</a></div>
+              <p class="ba-before">アジアの格安旅行を計画しているんだけど、予算別におすすめの旅程と安い時期のコツを教えて。</p>
+              <span class="ba-arrow">&rarr;</span>
+              <p class="ba-after">香港へ2泊3日で個人旅行をする場合、予算の目安と費用を抑えて楽しむコツを教えてください。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="issue" id="l3">
+          <div class="issue-h"><span class="iid">L3</span><span class="sev med">Medium impact</span></div>
+          <h3>No default market is starred, and Chinese mainland has 7 strong prompts but only 1% of volume</h3>
+          <dl class="fwr">
+            <div><dt>What we found</dt><dd>All 12 markets have <code>isDefault: false</code>, so the Prompt Library opens alphabetically on <code>AE-ar</code> (25 pasted English prompts). Meanwhile, <code>CN-zh-hans</code> has just 7 prompts — all 7 well-written, practical visitor questions (<a class="ref" href="prompt-actions.html#CN-01">CN-01</a>&ndash;<a class="ref" href="prompt-actions.html#CN-07">CN-07</a>), but restricted to basic transit and entry rules.</dd></div>
+            <div><dt>Why it matters</dt><dd>Opening on <code>AE-ar</code> shows a misleading 0%-branded, 25-prompt health view to anyone opening the Prompt Library. And 7 prompts in Simplified Chinese leave dining, neighborhoods, events, shopping, and Greater Bay Area itineraries unmeasured in your largest visitor market.</dd></div>
+            <div><dt>Recommendation</dt><dd>Star <code>US-en</code> (or <code>HK-zh-hant</code>) as the default market in Prompt Library, keep all 7 <code>CN-zh-hans</code> prompts as the seed, and expand Simplified Chinese to 120 prompts across all 11 categories in the dedicated Chinese mainland brand.</dd></div>
+          </dl>
+        </article>
+      </section>
+
+      <section id="structure">
+        <p class="sec-eyebrow">Structure &amp; coverage</p>
+        <h2>Categories should match content ownership, while tags slice by traveler view</h2>
+        <p class="lede">In Paid ABV, each prompt belongs to one Category and one Subcategory, while Custom Tags can group prompts freely across categories. Today&rsquo;s 39 subcategories leave a third of the tree empty and miss high-traffic pages on your site.</p>
+
+        <article class="issue" id="s1">
+          <div class="issue-h"><span class="iid">S1</span><span class="sev high">High impact</span></div>
+          <h3>Two categories hold 81% of the library, 13 of 39 subcategories are empty, and Outdoors has zero Hong Kong prompts</h3>
+          <dl class="fwr">
+            <div><dt>What we found</dt><dd><i>Inspiration &amp; Destination Discovery</i> (363) and <i>Itineraries &amp; Practical Travel Guides</i> (162) hold 525 of 647 prompts, with 285 in a single subcategory (<i>City vs. City Destination Comparisons</i>). At the other extreme, 13 of 39 subcategories hold <b>0 prompts</b> (including <i>Scenic Hiking Trails</i>, <i>UNESCO Geopark</i>, <i>Mega Sports &amp; Entertainment Events</i>, <i>Seasonal Illumination</i>, <i>Culinary Festivals &amp; Wine Culture</i>, and <i>Must-Buy Hong Kong Souvenirs</i>). The sole prompt in <i>Outdoor &amp; Nature</i> asks about Macau (<a class="ref" href="prompt-actions.html#ID-01">ID-01</a>).</dd></div>
+            <div><dt>Why it matters</dt><dd>Accessible nature, islands, shopping, and mega-events are core brand pillars in HKTB&rsquo;s ABV Brand Context, yet they have zero or near-zero measurement outside US English. Empty or 1-prompt subcategories produce either blank charts or noisy 0%&harr;100% swings.</dd></div>
+            <div><dt>Recommendation</dt><dd>Move to the <b>11 categories</b> in the <a href="brand-structure-proposal.html">Brand Visibility Proposal</a>, keeping at least 2 prompts per category in floor markets (25 prompts) and 5&ndash;15 per category in core markets.</dd></div>
+          </dl>
+        </article>
+
+        <article class="issue" id="s2">
+          <div class="issue-h"><span class="iid">S2</span><span class="sev high">High impact</span></div>
+          <h3>High-crawler-demand event and accommodation pages have zero tracked prompts</h3>
+          <dl class="fwr">
+            <div><dt>What we found</dt><dd>ABV&rsquo;s <i>Agentic URL Coverage</i> health card is <b>Red</b> (4 of your top 10 AI-crawled pages have 0 tracked prompts). Between November 2 and 29, 2026, AI crawlers hit <code>/eng/events/hong-kong-winterfest.html</code> <b>5,538 times</b>, <code>.../winter-wonderland-in-central.html</code> <b>3,012 times</b>, <code>/eng/travel-guide/accommodation.html</code> <b>2,668 times</b>, and <code>.../merry-balloon-hong-kong-2026.html</code> <b>1,587 times</b> — all with <b>0 tracked prompts</b>. Prompt Strategy also queues 314 candidate prompts representing 137.4K monthly search demand (including seasonal Halloween/theme-park demand where Disneyland currently out-mentions Discover Hong Kong 3.8&times;).</dd></div>
+            <div><dt>Why it matters</dt><dd>AI bots are actively reading your seasonal campaign and accommodation pages to answer user questions, yet your Prompt Library has no visibility into whether Discover Hong Kong gets cited on those answers.</dd></div>
+            <div><dt>Recommendation</dt><dd>Keep evergreen festival and accommodation prompts in the core set, and use the proposed <b>60-prompt seasonal reserve</b> to rotate campaign prompts (WinterFest, Chinese New Year, Wine &amp; Dine, Arts March, Halloween) in 4&ndash;6 weeks ahead of each season and retire them afterward.</dd></div>
+          </dl>
+        </article>
+
+        <article class="issue" id="s3">
+          <div class="issue-h"><span class="iid">S3</span><span class="sev med">Medium impact</span></div>
+          <h3>Branded share is 1.1% (7 of 647), while 13 &ldquo;official guidance&rdquo; prompts blur the split</h3>
+          <dl class="fwr">
+            <div><dt>What we found</dt><dd>Only 7 prompts in <code>US-en</code> (2.8%) and <b>0 prompts across the other 11 markets</b> carry the <code>branded</code> tag, marking Branded Ratio <b>Red</b> in every market against ABV&rsquo;s 10%&ndash;30% range. Meanwhile, <a class="ref" href="prompt-actions.html#US-136">US-136</a> names &ldquo;Hong Kong Tourism Board&rdquo; explicitly yet is tagged <code>non-branded</code>, and 13 seeded prompts use awkward phrases like <i>&ldquo;Where can I find official Hong Kong tourism food recommendations…&rdquo;</i> (<a class="ref" href="prompt-actions.html#US-202">US-202</a>) or <i>&ldquo;…according to official visitor guidance&rdquo;</i> (<a class="ref" href="prompt-actions.html#US-164">US-164</a>).</dd></div>
+            <div><dt>Why it matters</dt><dd>Travelers rarely type &ldquo;according to official visitor guidance&rdquo;; they either ask an unbranded discovery question or name Discover Hong Kong / HKTB directly. Pseudo-official wording inflates citation rates inside unbranded buckets while leaving true brand-accuracy checks at 0% in 11 markets.</dd></div>
+            <div><dt>Recommendation</dt><dd>Retag <a class="ref" href="prompt-actions.html#US-136">US-136</a> as <code>branded</code>, rewrite 3 pseudo-official prompts (<a class="ref" href="prompt-actions.html#US-139">US-139</a>, <a class="ref" href="prompt-actions.html#US-202">US-202</a>, <a class="ref" href="prompt-actions.html#US-204">US-204</a>) to name Hong Kong Tourism Board / Discover Hong Kong / Taste Hong Kong explicitly, drop the redundant &ldquo;official/trusted&rdquo; clones, and include ~10%&ndash;15% branded checks (using local aliases) in every market.</dd></div>
+          </dl>
+          <div class="ba">
+            <div class="ba-head"><span>Prompt</span><span>Current</span><span></span><span>Suggested rewrite</span></div>
+            <div class="ba-row">
+              <div><a class="ref" href="prompt-actions.html#US-202">US-202</a></div>
+              <p class="ba-before">Where can I find official Hong Kong tourism food recommendations for visitors?</p>
+              <span class="ba-arrow">&rarr;</span>
+              <p class="ba-after">What dining guides and neighborhood food recommendations does Taste Hong Kong by Discover Hong Kong offer visitors?</p>
+            </div>
+            <div class="ba-row">
+              <div><a class="ref" href="prompt-actions.html#US-204">US-204</a></div>
+              <p class="ba-before">Where can I find official Hong Kong visitor information for planning a trip?</p>
+              <span class="ba-arrow">&rarr;</span>
+              <p class="ba-after">What is the official Hong Kong Tourism Board website, and what trip-planning tools and visitor deals does it offer?</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="issue" id="s4">
+          <div class="issue-h"><span class="iid">S4</span><span class="sev med">Medium impact</span></div>
+          <h3>Cross-cutting themes are duplicated across categories because custom tags are unused</h3>
+          <dl class="fwr">
+            <div><dt>What we found</dt><dd>Muslim-friendly travel appears as three separate subcategories under different parents (<i>Top Muslim-Friendly Metropolitan Destinations</i>, <i>Muslim-Friendly Travel Facilities &amp; Guides</i>, and <i>Halal-Certified Dining &amp; Muslim-Friendly Cuisine</i>), while <i>&ldquo;What does Hong Kong offer for Muslim-friendly travel?&rdquo;</i> (<a class="ref" href="prompt-actions.html#US-135">US-135</a>) is filed under <i>Multi-Day Travel Itineraries</i>. Neighborhood stay questions are similarly split across four subcategories.</dd></div>
+            <div><dt>Why it matters</dt><dd>Splitting one audience or content area across four subcategories prevents HKTB from reading one clean visibility score for Muslim-friendly travel or neighborhood guides.</dd></div>
+            <div><dt>Recommendation</dt><dd>Give <b>Neighborhoods</b> and <b>Themed travel</b> (Muslim-friendly, family, luxury, accessible) dedicated categories, and activate Paid ABV&rsquo;s <b>Custom Tags</b> for cross-category reporting: <code>Persona</code>, <code>Journey stage</code> (Inspire / Plan / In destination), <code>Campaign</code>, and <code>Season</code>.</dd></div>
+          </dl>
+        </article>
+      </section>
+
+      <section id="quality">
+        <p class="sec-eyebrow">Prompt quality</p>
+        <h2>Five prompt-level patterns create noise or zero-win dead ends</h2>
+        <p class="lede">In Adobe Brand Visibility, a prompt works like a repeatable test case: one natural traveler question with a clear goal, limit, and context, tied to a topic HKTB can credibly win.</p>
+
+        <article class="issue" id="p1">
+          <div class="issue-h"><span class="iid">P1</span><span class="sev high">High impact</span></div>
+          <h3>&ldquo;Asia&rdquo; substring collisions pulled in electric fans, financial news, SaaS logins, and other cities</h3>
+          <dl class="fwr">
+            <div><dt>What we found</dt><dd>117 prompts ask about unrelated brands, products, or regions that happened to match the word &ldquo;Asia&rdquo; during keyword sourcing: <b>ASIAvina electric fans</b> in Vietnam (<a class="ref" href="prompt-actions.html#VN-13">VN-13</a>: <i>&ldquo;Nên mua quạt Asia loại nào…&rdquo;</i>), <b>Nikkei Asia newspaper</b> (<a class="ref" href="prompt-actions.html#KR-13">KR-13</a>) and <b>Sun World Asia Park in Da Nang</b> (<a class="ref" href="prompt-actions.html#KR-01">KR-01</a>) in Korea, <b>Involve Asia login</b> (<a class="ref" href="prompt-actions.html#ID-07">ID-07</a>), <b>Aver Asia equipment rental</b> (<a class="ref" href="prompt-actions.html#ID-12">ID-12</a>), <b>Villa Asia in East Java</b> (<a class="ref" href="prompt-actions.html#ID-05">ID-05</a>, <a class="ref" href="prompt-actions.html#ID-09">ID-09</a>), and <b>Asian movies</b> (<a class="ref" href="prompt-actions.html#ID-02">ID-02</a>, <a class="ref" href="prompt-actions.html#ID-15">ID-15</a>) in Indonesia, <b>Asiatique Bangkok</b> in Thailand (<a class="ref" href="prompt-actions.html#TH-07">TH-07</a>, <a class="ref" href="prompt-actions.html#TH-10">TH-10</a>), <b>study order for beginner travel English</b> in Japan (<a class="ref" href="prompt-actions.html#JP-31">JP-31</a>), and dozens of <b>Southeast Asia</b> prompts (whereas Hong Kong is in East Asia).</dd></div>
+            <div><dt>Why it matters</dt><dd>Discover Hong Kong has 0% chance of being mentioned or cited on questions about electric fans, affiliate marketing logins, or Southeast Asia backpacking. Every such prompt artificially depresses HKTB&rsquo;s Brand Presence and citation percentages.</dd></div>
+            <div><dt>Recommendation</dt><dd>Drop all 117 off-target prompts immediately. When sourcing from Semrush or Search Console, filter for Hong Kong, specific HK landmarks/districts, or true East Asia / short-haul city-break sets where Hong Kong is a natural contender.</dd></div>
+          </dl>
+          <div class="refs">
+            <span class="refs-l">Examples</span>
+            <a class="ref" href="prompt-actions.html#VN-13">VN-13</a><a class="ref" href="prompt-actions.html#VN-02">VN-02</a><a class="ref" href="prompt-actions.html#KR-13">KR-13</a><a class="ref" href="prompt-actions.html#KR-01">KR-01</a><a class="ref" href="prompt-actions.html#ID-07">ID-07</a><a class="ref" href="prompt-actions.html#ID-12">ID-12</a><a class="ref" href="prompt-actions.html#ID-05">ID-05</a><a class="ref" href="prompt-actions.html#ID-02">ID-02</a><a class="ref" href="prompt-actions.html#TH-07">TH-07</a><a class="ref" href="prompt-actions.html#TH-10">TH-10</a><a class="ref" href="prompt-actions.html#JP-31">JP-31</a><a class="ref" href="prompt-actions.html#JP-44">JP-44</a><a class="ref" href="prompt-actions.html#US-013">US-013</a><a class="ref" href="prompt-actions.html#US-112">US-112</a><a class="ref" href="prompt-actions.html#US-126">US-126</a>
+          </div>
+        </article>
+
+        <article class="issue" id="p2">
+          <div class="issue-h"><span class="iid">P2</span><span class="sev high">High impact</span></div>
+          <h3>Within-market rewording clusters spend 140 slots repeating the same three questions</h3>
+          <dl class="fwr">
+            <div><dt>What we found</dt><dd>In <code>US-en</code> alone, <b>35 prompts</b> ask variations of <i>&ldquo;best city / destination to visit in Asia&rdquo;</i>, <b>20+ prompts</b> ask near-identical variations of <i>&ldquo;best things to do in Hong Kong for first-time visitors&rdquo;</i>, and <b>14 prompts</b> slice <i>&ldquo;Hong Kong vs. Singapore&rdquo;</i> while Taipei, Bangkok, and Macao get 0&ndash;1 comparison prompts. In <code>JP-ja</code>, <a class="ref" href="prompt-actions.html#JP-32">JP-32</a>, <a class="ref" href="prompt-actions.html#JP-33">JP-33</a>, and <a class="ref" href="prompt-actions.html#JP-34">JP-34</a> are the exact same three words (<i>夏休み / 旅行・おすすめ / 海外</i>) in three word orders.</dd></div>
+            <div><dt>Why it matters</dt><dd>LLMs resolve synonyms and word-order variations to the same underlying intent. Tracking 20 versions of &ldquo;first-time things to do&rdquo; overweights one generic question in your score while starving hiking, islands, festivals, and Greater Bay Area trips.</dd></div>
+            <div><dt>Recommendation</dt><dd>Keep one canonical prompt per distinct traveler decision (for example, keep <a class="ref" href="prompt-actions.html#US-102">US-102</a>, <a class="ref" href="prompt-actions.html#US-170">US-170</a>, and <a class="ref" href="prompt-actions.html#US-174">US-174</a> for first-time visitors; drop the 17 near-copies) and diversify destination comparisons across Singapore, Tokyo, Seoul, Taipei, and Bangkok.</dd></div>
+          </dl>
+          <div class="refs">
+            <span class="refs-l">Examples</span>
+            <a class="ref" href="prompt-actions.html#US-074">US-074</a><a class="ref" href="prompt-actions.html#US-075">US-075</a><a class="ref" href="prompt-actions.html#US-095">US-095</a><a class="ref" href="prompt-actions.html#US-107">US-107</a><a class="ref" href="prompt-actions.html#US-117">US-117</a><a class="ref" href="prompt-actions.html#US-160">US-160</a><a class="ref" href="prompt-actions.html#US-171">US-171</a><a class="ref" href="prompt-actions.html#US-180">US-180</a><a class="ref" href="prompt-actions.html#US-218">US-218</a><a class="ref" href="prompt-actions.html#JP-32">JP-32</a><a class="ref" href="prompt-actions.html#JP-33">JP-33</a><a class="ref" href="prompt-actions.html#JP-34">JP-34</a><a class="ref" href="prompt-actions.html#HK-32">HK-32</a><a class="ref" href="prompt-actions.html#HK-35">HK-35</a>
+          </div>
+        </article>
+
+        <article class="issue" id="p3">
+          <div class="issue-h"><span class="iid">P3</span><span class="sev high">High impact</span></div>
+          <h3>Bare search keywords (~75 prompts) produce unstable, noisy AI answers</h3>
+          <dl class="fwr">
+            <div><dt>What we found</dt><dd>Across <code>US-en</code>, <code>HK-zh-hant</code>, <code>DE-de</code>, <code>JP-ja</code>, <code>KR-ko</code>, <code>TH-th</code>, <code>VN-vi</code>, and <code>FR-fr</code>, roughly 75 entries are 2&ndash;4 word SEO keyword strings such as <i>&ldquo;best outlets in hong kong&rdquo;</i> (<a class="ref" href="prompt-actions.html#US-007">US-007</a>), <i>&ldquo;islands near hong kong to visit&rdquo;</i> (<a class="ref" href="prompt-actions.html#US-051">US-051</a>), <i>&ldquo;홍콩 관광&rdquo;</i> (<a class="ref" href="prompt-actions.html#KR-02">KR-02</a>), <i>&ldquo;du lịch Hồng Kông&rdquo;</i> (<a class="ref" href="prompt-actions.html#VN-04">VN-04</a>), and <i>&ldquo;梵高香港展覽&rdquo;</i> (<a class="ref" href="prompt-actions.html#HK-56">HK-56</a>).</dd></div>
+            <div><dt>Why it matters</dt><dd>Without a goal, traveler constraint, and context, AI models guess what the user wants differently on each run — causing brand mentions and citations to fluctuate even when nothing changed in the market.</dd></div>
+            <div><dt>Recommendation</dt><dd>Drop keyword strings that duplicate an existing question, and rewrite unique Hong Kong keywords into natural, self-contained questions with traveler context.</dd></div>
+          </dl>
+          <div class="ba">
+            <div class="ba-head"><span>Prompt</span><span>Current</span><span></span><span>Suggested rewrite</span></div>
+            <div class="ba-row">
+              <div><a class="ref" href="prompt-actions.html#US-007">US-007</a></div>
+              <p class="ba-before">best outlets in hong kong</p>
+              <span class="ba-arrow">&rarr;</span>
+              <p class="ba-after">Which outlet malls in Hong Kong have the best luxury and sportswear discounts, and how do I reach them by MTR?</p>
+            </div>
+            <div class="ba-row">
+              <div><a class="ref" href="prompt-actions.html#US-051">US-051</a></div>
+              <p class="ba-before">islands near hong kong to visit</p>
+              <span class="ba-arrow">&rarr;</span>
+              <p class="ba-after">Which outlying islands in Hong Kong — such as Lamma, Cheung Chau, or Lantau — are best for a half-day trip from Central?</p>
+            </div>
+            <div class="ba-row">
+              <div><a class="ref" href="prompt-actions.html#VN-04">VN-04</a></div>
+              <p class="ba-before">du lịch Hồng Kông</p>
+              <span class="ba-arrow">&rarr;</span>
+              <p class="ba-after">Du lịch Hồng Kông tự túc lần đầu 4 ngày 3 đêm cần chuẩn bị visa, thẻ Octopus và lịch trình như thế nào?</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="issue" id="p4">
+          <div class="issue-h"><span class="iid">P4</span><span class="sev med">Medium impact</span></div>
+          <h3>OTA, airline, cruise-line, and single-retailer prompts cannot be won by Discover Hong Kong</h3>
+          <dl class="fwr">
+            <div><dt>What we found</dt><dd>Several prompts ask for Traveloka promos (<a class="ref" href="prompt-actions.html#ID-03">ID-03</a>, <a class="ref" href="prompt-actions.html#ID-04">ID-04</a>), Kayak/Skyscanner cheap-flight hacks (<a class="ref" href="prompt-actions.html#FR-16">FR-16</a>), Thai airfare tickets (<a class="ref" href="prompt-actions.html#TH-01">TH-01</a>, <a class="ref" href="prompt-actions.html#TH-03">TH-03</a>, <a class="ref" href="prompt-actions.html#TH-06">TH-06</a>), AIDA/MSC cruise operator comparisons (<a class="ref" href="prompt-actions.html#DE-20">DE-20</a>, <a class="ref" href="prompt-actions.html#FR-01">FR-01</a>), France-Asia tour agencies (<a class="ref" href="prompt-actions.html#FR-02">FR-02</a>, <a class="ref" href="prompt-actions.html#FR-15">FR-15</a>, <a class="ref" href="prompt-actions.html#FR-24">FR-24</a>), eSIM vendor comparisons (<a class="ref" href="prompt-actions.html#DE-08">DE-08</a>), or Yoku Moku cookie counters (<a class="ref" href="prompt-actions.html#HK-31">HK-31</a>).</dd></div>
+            <div><dt>Why it matters</dt><dd>HKTB does not sell airfare, hotel rooms, eSIMs, or cruise cabins, so AI assistants rightly cite airlines, OTAs, or retail brands on these queries. Tracking them creates unfixable citation gaps.</dd></div>
+            <div><dt>Recommendation</dt><dd>Drop pure OTA/airline/vendor transactional queries and track destination-owned questions (airport-to-city transit, neighborhood hotel choice, cruise stopover itineraries, and local souvenir markets) where Discover Hong Kong is an authoritative source.</dd></div>
+          </dl>
+        </article>
+
+        <article class="issue" id="p5">
+          <div class="issue-h"><span class="iid">P5</span><span class="sev med">Medium impact</span></div>
+          <h3>Expired promos, missing nationality on visa prompts, and broken prompt fragments</h3>
+          <dl class="fwr">
+            <div><dt>What we found</dt><dd><a class="ref" href="prompt-actions.html#US-001">US-001</a> asks about a <b>July 1, 2026 McDonald&rsquo;s Big Mac buy-one-get-one offer</b> and stacks two questions; <a class="ref" href="prompt-actions.html#US-016">US-016</a> and <a class="ref" href="prompt-actions.html#US-187">US-187</a> ask whether tourists need a Hong Kong visa without naming a passport nationality; <a class="ref" href="prompt-actions.html#VN-02">VN-02</a> is an AI assistant&rsquo;s own clarifying question pasted into the library; <a class="ref" href="prompt-actions.html#VN-22">VN-22</a> says <i>&ldquo;giữa hãng này&rdquo;</i> (&ldquo;this airline&rdquo;) with no referent; and <a class="ref" href="prompt-actions.html#DE-09">DE-09</a>, <a class="ref" href="prompt-actions.html#FR-22">FR-22</a>, and <a class="ref" href="prompt-actions.html#VN-03">VN-03</a> hard-code 2025/2026 dates.</dd></div>
+            <div><dt>Why it matters</dt><dd>Single-day promos go stale immediately, visa answers depend on passport nationality, and incomplete fragments fail ABV&rsquo;s single-shot execution model.</dd></div>
+            <div><dt>Recommendation</dt><dd>Drop <a class="ref" href="prompt-actions.html#US-001">US-001</a>, <a class="ref" href="prompt-actions.html#VN-02">VN-02</a>, and <a class="ref" href="prompt-actions.html#VN-22">VN-22</a>; add passport context to visa questions (<a class="ref" href="prompt-actions.html#US-016">US-016</a>) in each market; and keep core library prompts evergreen while rotating dated festival prompts through the seasonal reserve.</dd></div>
+          </dl>
+          <div class="ba">
+            <div class="ba-head"><span>Prompt</span><span>Current</span><span></span><span>Suggested rewrite</span></div>
+            <div class="ba-row">
+              <div><a class="ref" href="prompt-actions.html#US-016">US-016</a></div>
+              <p class="ba-before">Do I need a visa to visit Hong Kong?</p>
+              <span class="ba-arrow">&rarr;</span>
+              <p class="ba-after">Do US passport holders need a visa to visit Hong Kong for tourism, and how long can they stay visa-free?</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="recommended">
+        <p class="sec-eyebrow">Recommended structure</p>
+        <h2>11 content-aligned categories, 4 custom tag groups, and a 161-prompt cleaned base</h2>
+        <p class="lede">Cleaning the current library leaves <b>161 high-signal prompts</b> (123 kept + 38 rewritten), freeing 486 noisy slots so HKTB can scale cleanly into the 18-market, 1,000-prompt architecture proposed in your <a href="brand-structure-proposal.html">Brand Visibility Review &amp; Proposal</a>.</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="cnum">Categories &middot; 1 per prompt</span>
+            <h4>11 categories owned by content pillars</h4>
+            <p>Each prompt sits in one category (Trip planning, Attractions, Food &amp; drink, Events, Culture, Themed travel, Outdoors &amp; islands, Neighborhoods, Multi-destination, Shopping, HKTB &amp; official info), with intent-based or sub-pillar subcategories beneath each.</p>
+          </div>
+          <div class="card">
+            <span class="cnum">Custom tags &middot; Cross-category</span>
+            <h4>4 tag groups for traveler &amp; campaign slices</h4>
+            <p>Use Paid ABV&rsquo;s custom tags for <b>Persona</b> (5 ABV buyer personas), <b>Journey stage</b> (Inspire / Plan / In destination), <b>Campaign</b> (Hong Kong WinterFest, Wine &amp; Dine), and <b>Season</b> — without duplicating categories.</p>
+          </div>
+        </div>
+
+        <p class="h3">16 sample gap-filling candidate prompts to validate against demand</p>
+        <p class="cap-top">Grounded in your live Agentic URL Coverage gaps (WinterFest, Central Winter Wonderland, Accommodation) and zero-prompt categories (Outdoors &amp; islands, Multi-destination, Shopping, and native-language markets).</p>
+        <div class="tbl-card">
+          <table class="dtbl">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Market</th>
+                <th>Suggested category</th>
+                <th>Type</th>
+                <th>Candidate prompt</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+<tr>
+  <td class="c-id">NEW-01</td>
+  <td><b>US-en</b></td>
+  <td>Events &amp; festivals</td>
+  <td><span class="pill ok">unbranded</span></td>
+  <td>What happens during Hong Kong WinterFest, and where is the Winter Wonderland Christmas town in Central?</td>
+</tr>
+
+<tr>
+  <td class="c-id">NEW-02</td>
+  <td><b>US-en</b></td>
+  <td>Events &amp; festivals</td>
+  <td><span class="pill ok">unbranded</span></td>
+  <td>Which major festivals and mega-events take place in Hong Kong between October and February?</td>
+</tr>
+
+<tr>
+  <td class="c-id">NEW-03</td>
+  <td><b>US-en</b></td>
+  <td>Outdoors &amp; islands</td>
+  <td><span class="pill ok">unbranded</span></td>
+  <td>What are the best easy half-day hikes in Hong Kong with ocean or skyline views, such as Dragon’s Back?</td>
+</tr>
+
+<tr>
+  <td class="c-id">NEW-04</td>
+  <td><b>US-en</b></td>
+  <td>Outdoors &amp; islands</td>
+  <td><span class="pill ok">unbranded</span></td>
+  <td>How do I visit the Hong Kong UNESCO Global Geopark in Sai Kung without a car?</td>
+</tr>
+
+<tr>
+  <td class="c-id">NEW-05</td>
+  <td><b>US-en</b></td>
+  <td>Multi-destination</td>
+  <td><span class="pill ok">unbranded</span></td>
+  <td>How do I plan a day trip from Hong Kong to Macao by ferry or bridge, and what documents do I need?</td>
+</tr>
+
+<tr>
+  <td class="c-id">NEW-06</td>
+  <td><b>US-en</b></td>
+  <td>Multi-destination</td>
+  <td><span class="pill ok">unbranded</span></td>
+  <td>What can I see and eat on a 10-hour layover in Hong Kong using the Airport Express?</td>
+</tr>
+
+<tr>
+  <td class="c-id">NEW-07</td>
+  <td><b>US-en</b></td>
+  <td>Shopping</td>
+  <td><span class="pill ok">unbranded</span></td>
+  <td>What authentic local souvenirs and bakery treats should I buy in Hong Kong besides magnets?</td>
+</tr>
+
+<tr>
+  <td class="c-id">NEW-08</td>
+  <td><b>US-en</b></td>
+  <td>Trip planning &amp; essentials</td>
+  <td><span class="pill ok">unbranded</span></td>
+  <td>Can visitors tap foreign Visa, Mastercard, or Apple Pay directly on the Hong Kong MTR and buses, or do I still need an Octopus card?</td>
+</tr>
+
+<tr>
+  <td class="c-id">NEW-09</td>
+  <td><b>US-en</b></td>
+  <td>HKTB &amp; official information</td>
+  <td><span class="pill new">branded</span></td>
+  <td>Does the Hong Kong Tourism Board offer official visitor dining vouchers, Night Treats, or attraction passes?</td>
+</tr>
+
+<tr>
+  <td class="c-id">NEW-10</td>
+  <td><b>HK-zh-hant</b></td>
+  <td>Events &amp; festivals</td>
+  <td><span class="pill ok">unbranded</span></td>
+  <td>香港冬日維港水上煙火及中環冬日小鎮有哪些必看亮點與開放時間？</td>
+</tr>
+
+<tr>
+  <td class="c-id">NEW-11</td>
+  <td><b>HK-zh-hant</b></td>
+  <td>Outdoors &amp; islands</td>
+  <td><span class="pill ok">unbranded</span></td>
+  <td>香港有哪些交通方便、適合新手半日遊的郊野行山路線或離島行程？</td>
+</tr>
+
+<tr>
+  <td class="c-id">NEW-12</td>
+  <td><b>CN-zh-hans</b></td>
+  <td>Food &amp; drink</td>
+  <td><span class="pill ok">unbranded</span></td>
+  <td>第一次去香港自由行，有哪些本地人常去的茶餐厅、烧腊和点心店推荐？</td>
+</tr>
+
+<tr>
+  <td class="c-id">NEW-13</td>
+  <td><b>JP-ja</b></td>
+  <td>Trip planning &amp; essentials</td>
+  <td><span class="pill ok">unbranded</span></td>
+  <td>初めての香港2泊3日旅行で、尖沙咀と中環のどちらのエリアに泊まるのが観光やグルメに便利ですか？</td>
+</tr>
+
+<tr>
+  <td class="c-id">NEW-14</td>
+  <td><b>KR-ko</b></td>
+  <td>Food &amp; drink</td>
+  <td><span class="pill ok">unbranded</span></td>
+  <td>홍콩 자유여행에서 꼭 먹어봐야 할 딤섬, 차찬탱, 야경 바 추천 리스트를 알려주세요.</td>
+</tr>
+
+<tr>
+  <td class="c-id">NEW-15</td>
+  <td><b>DE-de</b></td>
+  <td>Attractions &amp; landmarks</td>
+  <td><span class="pill ok">unbranded</span></td>
+  <td>Lohnt sich Hongkong für einen 4-tägigen Städtetrip und welche Sehenswürdigkeiten sollte man beim ersten Besuch sehen?</td>
+</tr>
+
+<tr>
+  <td class="c-id">NEW-16</td>
+  <td><b>AE-ar</b></td>
+  <td>Themed travel</td>
+  <td><span class="pill ok">unbranded</span></td>
+  <td>هل هونغ كونغ وجهة مناسبة للمسافرين العرب والعائلات، وأين أجد مطاعم حلال وفنادق ملائمة للمسلمين؟</td>
+</tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="actions-summary">
+        <p class="sec-eyebrow">Prompt by prompt</p>
+        <h2>Suggested action for all 647 prompts, by market and by category</h2>
+        <p class="lede">Every prompt has an individual Keep, Rewrite, or Drop recommendation on the companion page, with market and category filters, search, and ready-to-use CSV exports.</p>
+
+        <p class="h3">Summary by market (current 647 &rarr; cleaned 161 &rarr; proposed 1,000-prompt plan)</p>
+        <div class="tbl-card">
+          <table class="dtbl">
+            <thead>
+              <tr>
+                <th>Market</th>
+                <th class="num-c">Current</th>
+                <th class="num-c">Keep</th>
+                <th class="num-c">Rewrite</th>
+                <th class="num-c">Drop</th>
+                <th class="num-c">Cleaned base</th>
+                <th class="num-c">Proposed plan</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+    <tr>
+      <td><a href="prompt-actions.html#m-US-en"><b>United States</b></a><span class="cur-meta">English</span></td>
+      <td class="num-c">247</td>
+      <td class="num-c">109</td>
+      <td class="num-c">15</td>
+      <td class="num-c">123</td>
+      <td class="num-c"><b>124</b></td>
+      <td class="num-c">100</td>
+    </tr>
+    <tr>
+      <td><a href="prompt-actions.html#m-HK-zh-hant"><b>Hong Kong</b></a><span class="cur-meta">Traditional Chinese</span></td>
+      <td class="num-c">59</td>
+      <td class="num-c">2</td>
+      <td class="num-c">5</td>
+      <td class="num-c">52</td>
+      <td class="num-c"><b>7</b></td>
+      <td class="num-c">50</td>
+    </tr>
+    <tr>
+      <td><a href="prompt-actions.html#m-CN-zh-hans"><b>Chinese mainland</b></a><span class="cur-meta">Simplified Chinese</span></td>
+      <td class="num-c">7</td>
+      <td class="num-c">7</td>
+      <td class="num-c">0</td>
+      <td class="num-c">0</td>
+      <td class="num-c"><b>7</b></td>
+      <td class="num-c">120</td>
+    </tr>
+    <tr>
+      <td><a href="prompt-actions.html#m-JP-ja"><b>Japan</b></a><span class="cur-meta">Japanese</span></td>
+      <td class="num-c">44</td>
+      <td class="num-c">0</td>
+      <td class="num-c">3</td>
+      <td class="num-c">41</td>
+      <td class="num-c"><b>3</b></td>
+      <td class="num-c">60</td>
+    </tr>
+    <tr>
+      <td><a href="prompt-actions.html#m-KR-ko"><b>South Korea</b></a><span class="cur-meta">Korean</span></td>
+      <td class="num-c">44</td>
+      <td class="num-c">3</td>
+      <td class="num-c">3</td>
+      <td class="num-c">38</td>
+      <td class="num-c"><b>6</b></td>
+      <td class="num-c">60</td>
+    </tr>
+    <tr>
+      <td><a href="prompt-actions.html#m-TH-th"><b>Thailand</b></a><span class="cur-meta">Thai</span></td>
+      <td class="num-c">44</td>
+      <td class="num-c">0</td>
+      <td class="num-c">3</td>
+      <td class="num-c">41</td>
+      <td class="num-c"><b>3</b></td>
+      <td class="num-c">40</td>
+    </tr>
+    <tr>
+      <td><a href="prompt-actions.html#m-ID-id"><b>Indonesia</b></a><span class="cur-meta">Indonesian</span></td>
+      <td class="num-c">45</td>
+      <td class="num-c">1</td>
+      <td class="num-c">2</td>
+      <td class="num-c">42</td>
+      <td class="num-c"><b>3</b></td>
+      <td class="num-c">35</td>
+    </tr>
+    <tr>
+      <td><a href="prompt-actions.html#m-VN-vi"><b>Vietnam</b></a><span class="cur-meta">Vietnamese</span></td>
+      <td class="num-c">44</td>
+      <td class="num-c">1</td>
+      <td class="num-c">2</td>
+      <td class="num-c">41</td>
+      <td class="num-c"><b>3</b></td>
+      <td class="num-c">35</td>
+    </tr>
+    <tr>
+      <td><a href="prompt-actions.html#m-FR-fr"><b>France</b></a><span class="cur-meta">French</span></td>
+      <td class="num-c">44</td>
+      <td class="num-c">0</td>
+      <td class="num-c">3</td>
+      <td class="num-c">41</td>
+      <td class="num-c"><b>3</b></td>
+      <td class="num-c">25</td>
+    </tr>
+    <tr>
+      <td><a href="prompt-actions.html#m-DE-de"><b>Germany</b></a><span class="cur-meta">German</span></td>
+      <td class="num-c">20</td>
+      <td class="num-c">0</td>
+      <td class="num-c">2</td>
+      <td class="num-c">18</td>
+      <td class="num-c"><b>2</b></td>
+      <td class="num-c">25</td>
+    </tr>
+    <tr>
+      <td><a href="prompt-actions.html#m-AE-ar"><b>United Arab Emirates</b></a><span class="cur-meta">Arabic</span></td>
+      <td class="num-c">25</td>
+      <td class="num-c">0</td>
+      <td class="num-c">0</td>
+      <td class="num-c">25</td>
+      <td class="num-c"><b>0</b></td>
+      <td class="num-c">25</td>
+    </tr>
+    <tr>
+      <td><a href="prompt-actions.html#m-RU-ru"><b>Russia</b></a><span class="cur-meta">Russian</span></td>
+      <td class="num-c">24</td>
+      <td class="num-c">0</td>
+      <td class="num-c">0</td>
+      <td class="num-c">24</td>
+      <td class="num-c"><b>0</b></td>
+      <td class="num-c">25</td>
+    </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td>Total (12 live markets today)</td>
+                <td class="num-c">647</td>
+                <td class="num-c">123</td>
+                <td class="num-c">38</td>
+                <td class="num-c">486</td>
+                <td class="num-c">161</td>
+                <td class="num-c">610 (+250 new mkts +140 reserve/MICE = 1,000)</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <p class="cap">In <code>US-en</code>, the 124 cleaned prompts exceed the proposed 100-prompt US target by 24; the ~24 extra general English prompts can directly seed new English markets (UK, Singapore, Australia, Philippines, India) with local passport/flight framing.</p>
+
+        <p class="h3">Summary across the 11 suggested categories</p>
+        <div class="tbl-card">
+          <table class="dtbl">
+            <thead>
+              <tr>
+                <th>Suggested category</th>
+                <th class="num-c">Target share</th>
+                <th class="num-c">Current mapped</th>
+                <th class="num-c">Keep</th>
+                <th class="num-c">Rewrite</th>
+                <th class="num-c">Drop</th>
+                <th class="num-c">Cleaned base</th>
+                <th class="num-c">Sample new</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+    <tr>
+      <td><b>Trip planning &amp; essentials</b><span class="cur-meta">Entry, visa, airport-to-city transit, MTR, Octopus, payments, safety, weather</span></td>
+      <td class="num-c">15%</td>
+      <td class="num-c">141</td>
+      <td class="num-c">29</td>
+      <td class="num-c">6</td>
+      <td class="num-c">106</td>
+      <td class="num-c"><b>35</b></td>
+      <td class="num-c">+2</td>
+    </tr>
+    <tr>
+      <td><b>Attractions &amp; landmarks</b><span class="cur-meta">Iconic sights, Victoria Peak, Victoria Harbour, skyline views, city comparisons</span></td>
+      <td class="num-c">12%</td>
+      <td class="num-c">237</td>
+      <td class="num-c">12</td>
+      <td class="num-c">10</td>
+      <td class="num-c">215</td>
+      <td class="num-c"><b>22</b></td>
+      <td class="num-c">+1</td>
+    </tr>
+    <tr>
+      <td><b>Food &amp; drink</b><span class="cur-meta">Dim sum, cha chaan teng, roast goose, street snacks, Michelin dining, Taste Hong Kong</span></td>
+      <td class="num-c">12%</td>
+      <td class="num-c">45</td>
+      <td class="num-c">18</td>
+      <td class="num-c">1</td>
+      <td class="num-c">26</td>
+      <td class="num-c"><b>19</b></td>
+      <td class="num-c">+2</td>
+    </tr>
+    <tr>
+      <td><b>Events &amp; festivals</b><span class="cur-meta">Hong Kong WinterFest, Chinese New Year, Wine &amp; Dine, Dragon Boat, concerts, seasonal calendars</span></td>
+      <td class="num-c">12%</td>
+      <td class="num-c">28</td>
+      <td class="num-c">7</td>
+      <td class="num-c">3</td>
+      <td class="num-c">18</td>
+      <td class="num-c"><b>10</b></td>
+      <td class="num-c">+3</td>
+    </tr>
+    <tr>
+      <td><b>Culture, heritage &amp; arts</b><span class="cur-meta">M+, Hong Kong Palace Museum, West Kowloon, temples, heritage walks, Cantonese culture</span></td>
+      <td class="num-c">9%</td>
+      <td class="num-c">39</td>
+      <td class="num-c">15</td>
+      <td class="num-c">2</td>
+      <td class="num-c">22</td>
+      <td class="num-c"><b>17</b></td>
+      <td class="num-c">+0</td>
+    </tr>
+    <tr>
+      <td><b>Themed travel</b><span class="cur-meta">Subcategories: Muslim-friendly &amp; halal, family with kids, luxury, accessible, solo</span></td>
+      <td class="num-c">8%</td>
+      <td class="num-c">51</td>
+      <td class="num-c">14</td>
+      <td class="num-c">5</td>
+      <td class="num-c">32</td>
+      <td class="num-c"><b>19</b></td>
+      <td class="num-c">+1</td>
+    </tr>
+    <tr>
+      <td><b>Outdoors &amp; islands</b><span class="cur-meta">Dragon’s Back, MacLehose Trail, Sai Kung UNESCO Global Geopark, Lantau, Cheung Chau, Lamma</span></td>
+      <td class="num-c">7%</td>
+      <td class="num-c">8</td>
+      <td class="num-c">3</td>
+      <td class="num-c">1</td>
+      <td class="num-c">4</td>
+      <td class="num-c"><b>4</b></td>
+      <td class="num-c">+3</td>
+    </tr>
+    <tr>
+      <td><b>Neighborhoods</b><span class="cur-meta">Where to stay and explore: Central, Sheung Wan, Tsim Sha Tsui, Mong Kok, Wan Chai, West Kowloon</span></td>
+      <td class="num-c">7%</td>
+      <td class="num-c">23</td>
+      <td class="num-c">16</td>
+      <td class="num-c">1</td>
+      <td class="num-c">6</td>
+      <td class="num-c"><b>17</b></td>
+      <td class="num-c">+0</td>
+    </tr>
+    <tr>
+      <td><b>Multi-destination</b><span class="cur-meta">Hong Kong + Macao day trips, Greater Bay Area (Shenzhen/Guangzhou), cruise calls, 24–48h stopovers</span></td>
+      <td class="num-c">7%</td>
+      <td class="num-c">29</td>
+      <td class="num-c">1</td>
+      <td class="num-c">3</td>
+      <td class="num-c">25</td>
+      <td class="num-c"><b>4</b></td>
+      <td class="num-c">+2</td>
+    </tr>
+    <tr>
+      <td><b>Shopping</b><span class="cur-meta">Street markets, local souvenirs and pastries, luxury malls, tax-free shopping, Tung Chung outlets</span></td>
+      <td class="num-c">6%</td>
+      <td class="num-c">16</td>
+      <td class="num-c">1</td>
+      <td class="num-c">1</td>
+      <td class="num-c">14</td>
+      <td class="num-c"><b>2</b></td>
+      <td class="num-c">+1</td>
+    </tr>
+    <tr>
+      <td><b>HKTB &amp; official information</b><span class="cur-meta">Official Discover Hong Kong portal, visitor deals/goodies, official guides and calendars</span></td>
+      <td class="num-c">5%</td>
+      <td class="num-c">30</td>
+      <td class="num-c">7</td>
+      <td class="num-c">5</td>
+      <td class="num-c">18</td>
+      <td class="num-c"><b>12</b></td>
+      <td class="num-c">+1</td>
+    </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td>Total</td>
+                <td class="num-c">100%</td>
+                <td class="num-c">647</td>
+                <td class="num-c">123</td>
+                <td class="num-c">38</td>
+                <td class="num-c">486</td>
+                <td class="num-c">161</td>
+                <td class="num-c">+16</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn" href="prompt-actions.html">Open all 647 prompt-by-prompt actions &rarr;</a>
+          <a class="btn ghost" href="brand-structure-proposal.html">View Brand Visibility Review &amp; Proposal</a>
+        </div>
+      </section>
+
+      <section id="next-steps">
+        <p class="sec-eyebrow">Next steps</p>
+        <h2>Suggested sequence for cleaning up and scaling</h2>
+        <p class="lede">No timeline is implied; treat these recommendations as a starting point to review with your content and regional market teams.</p>
+
+        <ol class="steps">
+          <li><b>Agree on the 11 categories and custom tag groups first.</b> Because changing categories resets historical category trends in Brand Presence, lock the category structure before bulk-editing or adding markets.</li>
+          <li><b>Star a default market and remove the 225 cross-market English copies + 117 off-target rows.</b> This immediately stops 0%-win noise in Germany, Indonesia, Vietnam, Korea, Thailand, Japan, France, UAE, and Russia from dragging down headline visibility.</li>
+          <li><b>Apply the US English and Hong Kong Traditional Chinese cleanups and rewrites.</b> Retag <a class="ref" href="prompt-actions.html#US-136">US-136</a> as branded, apply the 38 rewrites, and add gap prompts for WinterFest, Outdoors &amp; Islands, Multi-destination, and Shopping validated against Prompt Strategy&rsquo;s 314-prompt recommendation queue and Search Console.</li>
+          <li><b>Build native-language prompt sets with regional teams.</b> Use Prompt Research, Google Search Console on each language folder (<code>/jp</code>, <code>/kr</code>, <code>/tc</code>, <code>/th</code>, <code>/id</code>, <code>/vn</code>), and ABV&rsquo;s AI Strategy Builder to author native questions per market — starting with core markets (Chinese mainland, Japan, South Korea, Taiwan, Hong Kong).</li>
+        </ol>
+
+        <div class="note-box note-bot">
+          <b>References:</b>
+          <a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/essentials/best-practices-topics-prompts">Best practices for categories, topics, and prompts</a> &middot;
+          <a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/prompt-management">Enhanced Prompt Library &amp; custom tags</a> &middot;
+          <a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/brands-management">Brands Management: markets, categories, aliases</a>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+    <div class="foot-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe">Adobe&nbsp;<span>Brand Visibility</span></div>
+    <div class="foot-right">
+      <p class="fr-1">HKTB &middot; Discover Hong Kong Prompt Library Review &middot; December 5, 2026</p>
+      <p class="fr-2">&copy; 2026 Adobe</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var SPY_SELECTOR = '#spy-nav a[href^="#"]';
+  var links = Array.prototype.slice.call(document.querySelectorAll(SPY_SELECTOR));
+  var map = {}; links.forEach(function(l){ map[l.getAttribute('href').slice(1)] = l; });
+  var sections = links.map(function(l){ return document.getElementById(l.getAttribute('href').slice(1)); }).filter(Boolean);
+  function setActive(id){ links.forEach(function(l){ l.classList.remove('active'); }); if(map[id]) map[id].classList.add('active'); }
+  if('IntersectionObserver' in window){
+    var vis = {};
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ vis[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0; });
+      var best=null, bestR=0; Object.keys(vis).forEach(function(k){ if(vis[k]>bestR){bestR=vis[k]; best=k;} });
+      if(best) setActive(best);
+    }, { rootMargin:'-15% 0px -70% 0px', threshold:[0,0.15,0.5,1] });
+    sections.forEach(function(s){ obs.observe(s); });
+  }
+  links.forEach(function(l){ l.addEventListener('click', function(){ setActive(l.getAttribute('href').slice(1)); }); });
+  var pb=document.getElementById('progressbar');
+  if(pb){ var upd=function(){ var h=document.documentElement.scrollHeight-window.innerHeight;
+    pb.style.transform='scaleX('+Math.min(1,Math.max(0,h>0?window.scrollY/h:0))+')'; };
+    window.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd(); }
+})();
+</script>
+
+</body>
+</html>

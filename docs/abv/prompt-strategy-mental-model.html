@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Adobe Brand Visibility Prompt Strategy: Mental Model.">
+<title>Prompt Strategy: Mental Model | Adobe Brand Visibility</title>
+<style>
+:root {
+  --adobe-red:#eb1000; --adobe-red-ink:#a62218; --coral-1:#f04a2e;
+  --coral-2:#f9a392; --coral-bright:#fb6a4e;
+  --s2-blue:#3b63fb; --s2-blue-down:#274dea; --s2-blue-tint:#e5f0fe;
+  --ink:#1b1b1b; --charcoal:#2c2c2c; --charcoal-2:#141414;
+  --gray-900:#1f1f1f; --gray-800:#222; --gray-700:#464646; --gray-600:#6d6d6d;
+  --gray-400:#b1b1b1; --gray-300:#d5d5d5; --gray-200:#e6e6e6; --gray-100:#f8f8f8;
+  --white:#fff; --bg-base:#fff; --bg-layer-1:#fafafa; --bg-layer-2:#f4f4f5;
+  --border:var(--gray-200); --border-strong:var(--gray-300);
+  --hero-edge:#0e0e0e; --on-dark:#dedede;
+  --lift:rgba(255,255,255,.12); --lift-fade:rgba(255,255,255,.05);
+  --scanline:rgba(255,255,255,.03);
+  --font:"adobe-clean","Source Sans 3","Source Sans Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
+  --radius:16px; --radius-sm:8px;
+  --shadow:0 2px 4px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.06);
+  --shadow-lg:0 4px 8px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.08);
+  --maxw:1200px; --gutter:clamp(18px,4vw,36px);
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; color:var(--gray-800); background:var(--bg-base); font:1rem/1.6 var(--font); }
+a { color:var(--s2-blue-down); text-underline-offset:.18em; }
+a:focus-visible { outline:2px solid var(--s2-blue); outline-offset:3px; border-radius:3px; }
+::selection { color:var(--ink); background:var(--s2-blue-tint); }
+p { margin:0 0 .85rem; }
+h2,h3 { color:var(--ink); }
+h2 { font-size:clamp(1.7rem,3.8vw,2.25rem); letter-spacing:-.032em; line-height:1.13; margin:0 0 1rem; text-wrap:balance; }
+h3 { font-size:1.17rem; line-height:1.32; margin:0 0 .45rem; }
+img { display:block; }
+time { white-space:nowrap; }
+.frame { max-width:var(--maxw); margin-inline:auto; padding-inline:var(--gutter); }
+.skip { position:fixed; z-index:20; left:1rem; top:1rem; padding:.55rem .9rem; background:var(--white); transform:translateY(-200%); }
+.skip:focus { transform:none; }
+.progress { position:fixed; inset:0 0 auto; height:2px; z-index:10; pointer-events:none; }
+.progress span { display:block; height:100%; transform:scaleX(0); transform-origin:left; background:linear-gradient(90deg,var(--coral-1),var(--coral-2)); }
+.ai-note { background:var(--gray-100); border-bottom:1px solid var(--border); }
+.ai-note .frame { display:flex; align-items:center; justify-content:center; gap:9px; padding-block:8px; color:var(--gray-600); font-size:.8125rem; line-height:1.42; }
+.ai-note svg { flex:none; }
+.hero { position:relative; isolation:isolate; color:var(--white); background:
+  radial-gradient(1350px 720px at 90% -18%,var(--lift),var(--lift-fade) 42%,transparent 82%),
+  linear-gradient(135deg,var(--charcoal),var(--gray-900) 52%,var(--hero-edge)); }
+.hero::after { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(var(--scanline) 1px,transparent 1px) 0 0 / 100% 34px; mask:linear-gradient(var(--ink),transparent 80%); }
+.hero .frame { padding-block:clamp(21px,4vw,42px) clamp(30px,5vw,56px); }
+.masthead,.foot-row { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.masthead { padding-bottom:19px; border-bottom:1px solid var(--lift); }
+.brand { display:flex; align-items:center; gap:10px; white-space:nowrap; font-size:1.07rem; font-weight:800; }
+.brand span { color:var(--on-dark); font-weight:400; }
+.brand img { height:26px; width:auto; flex:none; filter:drop-shadow(0 2px 12px var(--lift)); }
+.kicker,.meta { font:700 .77rem/1.4 var(--mono); letter-spacing:.075em; text-transform:uppercase; }
+.kicker { color:var(--coral-2); text-align:right; }
+.hero h1 { margin:clamp(24px,4vw,42px) 0 12px; max-width:25ch; font-size:clamp(2.2rem,5.25vw,3.75rem); line-height:1.08; letter-spacing:-.046em; text-wrap:balance; }
+.hero h1 .hl { background:linear-gradient(100deg,var(--coral-bright),var(--coral-2)); background-clip:text; -webkit-background-clip:text; color:transparent; padding-bottom:.3em; }
+.hero p { margin:0; max-width:68ch; color:var(--on-dark); font-size:clamp(1.035rem,2vw,1.22rem); }
+.pair-band { background:var(--bg-layer-1); border-bottom:1px solid var(--border); }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding-block:12px; }
+.pair-item { display:flex; align-items:center; gap:.68rem; min-width:0; line-height:1.3; border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px 12px; }
+.pair-item .meta { min-width:max-content; }
+.pair-item[aria-current] { color:var(--ink); background:var(--bg-layer-2); }
+.pair-item[aria-current] .meta { color:var(--adobe-red-ink); }
+a.pair-item { background:var(--bg-base); text-decoration:none; }
+a.pair-item:hover { border-color:var(--s2-blue); text-decoration:underline; }
+.shell { display:grid; grid-template-columns:minmax(155px,192px) minmax(0,1fr); gap:clamp(24px,5vw,62px); padding-block:34px 58px; }
+.rail { position:sticky; top:24px; align-self:start; }
+.rail h2 { font:700 .78rem/1.5 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--gray-600); margin:0 0 8px 11px; }
+.rail nav { display:grid; gap:3px; }
+.rail a { display:flex; align-items:baseline; gap:9px; padding:8px 9px; border-radius:var(--radius-sm); border-left:2px solid transparent; font-size:.92rem; color:var(--gray-700); text-decoration:none; }
+.rail a span { font:600 .78rem/1.5 var(--mono); color:var(--gray-600); }
+.rail a:hover { background:var(--gray-100); text-decoration:underline; }
+.rail a[aria-current] { background:var(--s2-blue-tint); color:var(--s2-blue-down); border-left-color:var(--s2-blue); font-weight:700; }
+.rail a[aria-current] span { color:inherit; }
+main { min-width:0; counter-reset:section; }
+section { scroll-margin-top:24px; counter-increment:section; }
+section + section { margin-top:clamp(28px,5vw,50px); padding-top:clamp(25px,4vw,39px); border-top:1px solid var(--border); border-image:linear-gradient(90deg,var(--border),var(--border),transparent) 1; }
+.sec-eyebrow { margin:0 0 .65rem; color:var(--gray-600); }
+.sec-eyebrow::before { content:counter(section,decimal-leading-zero) " / "; color:var(--adobe-red-ink); }
+.section-lead { max-width:75ch; font-size:1.05rem; }
+.cap { margin:0 0 .45rem; color:var(--gray-600); }
+.muted { color:var(--gray-600); }
+.note { margin-block:1.2rem 0; padding:12px 16px; border-left:3px solid var(--coral-1); background:var(--bg-layer-1); border-radius:0 var(--radius-sm) var(--radius-sm) 0; }
+.note p:last-child { margin:0; }
+.flow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px; margin:1.3rem 0; padding:0; list-style:none; }
+.flow li { position:relative; display:flex; flex-direction:column; gap:4px; padding:13px 12px; background:var(--bg-layer-1); border:1px solid var(--border); border-radius:var(--radius); }
+.flow li:hover,.example:hover { border-color:var(--border-strong); box-shadow:var(--shadow-lg); }
+.flow li.focus-step { background:var(--bg-layer-2); border-color:var(--border-strong); }
+.flow li:not(:last-child)::after { content:""; position:absolute; top:50%; right:-13px; width:8px; height:8px; border:solid var(--gray-600); border-width:1px 1px 0 0; transform:rotate(45deg); }
+.flow strong { line-height:1.3; }
+.flow .meta { color:var(--adobe-red-ink); }
+.flow p { margin:0; }
+.rows { margin:1rem 0; }
+.row { display:grid; grid-template-columns:minmax(145px,1fr) minmax(0,2.65fr); align-items:start; gap:8px 20px; padding:13px 0; border-top:1px solid var(--border); }
+.row:last-child { border-bottom:1px solid var(--border); }
+.row dt { font-weight:750; line-height:1.35; }
+.row dd { margin:0; }
+.row dd p:last-child { margin-bottom:0; }
+.example { margin-block:1.25rem; padding:clamp(14px,3vw,24px); background:var(--bg-layer-1); border:1px solid var(--border); border-radius:var(--radius); }
+.example .rows { margin-bottom:0; }
+.example blockquote { margin:.75rem 0; padding:0 0 0 .85rem; border-left:2px solid var(--border-strong); font-size:1.06rem; font-weight:650; }
+.example > p:last-child { margin-bottom:0; }
+.split { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(18px,3vw,26px); margin-block:1.3rem; }
+.split > div { border-top:1px solid var(--border); padding-top:12px; }
+.split p:last-child { margin-bottom:0; }
+.steps { counter-reset:steps; margin:1.1rem 0; padding:0; list-style:none; }
+.steps li { counter-increment:steps; display:grid; grid-template-columns:2rem minmax(0,1fr); gap:.2rem .55rem; padding:13px 0; border-top:1px solid var(--border); }
+.steps li::before { content:counter(steps,decimal-leading-zero); font:750 .85rem/1.7 var(--mono); color:var(--adobe-red-ink); }
+.steps li:last-child { border-bottom:1px solid var(--border); }
+.steps strong { display:block; line-height:1.35; }
+.steps p { margin:.3rem 0 0; }
+.refs { margin:.85rem 0 0; color:var(--gray-600); font-size:.875rem; }
+.refs a { white-space:nowrap; }
+.source-list { columns:2 235px; padding-left:1.5rem; margin-bottom:0; }
+.source-list li { margin-bottom:.45rem; break-inside:avoid; padding-left:.2rem; }
+.next { display:inline-block; margin-top:1.25rem; font-weight:750; }
+.site-footer { color:var(--on-dark); background:var(--charcoal-2); }
+.foot-row { padding-block:22px; }
+.foot-row .brand img { height:22px; }
+.foot-note { font-size:.875rem; text-align:right; }
+@media (max-width:860px) {
+  .shell { display:block; }
+  .rail { position:static; margin-bottom:26px; padding:10px 12px; border:1px solid var(--border); border-radius:var(--radius); }
+  .rail h2 { margin:0 0 4px 5px; }
+  .rail nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .rail a { padding:5px 6px; }
+}
+@media (max-width:650px) {
+  .masthead { flex-wrap:wrap; gap:8px; }
+  .kicker { text-align:left; }
+  .pair-item { align-items:flex-start; flex-direction:column; gap:3px; padding:8px 10px; }
+  .flow { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .flow li:nth-child(2)::after { display:none; }
+  .row { grid-template-columns:minmax(0,1fr); gap:5px; }
+  .foot-row { align-items:flex-start; flex-direction:column; gap:7px; }
+  .foot-note { text-align:left; }
+}
+@media (max-width:500px) { .split { grid-template-columns:minmax(0,1fr); gap:12px; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+@media print {
+  @page { margin:15mm; }
+  .progress,.skip,.rail,.pair-band,.next,.site-footer { display:none; }
+  .frame { max-width:none; padding:0; }
+  .hero,.ai-note,.example,.flow li,.note { background:var(--white); color:var(--ink); }
+  .hero .frame { padding:8px 0; }
+  .hero::after { display:none; }
+  .hero h1 { font-size:28pt; margin-top:10px; }
+  .hero h1 .hl { background:none; color:var(--ink); }
+  .hero p,.hero .brand span,.kicker { color:var(--ink); }
+  .shell { display:block; padding:14px 0 0; }
+  section + section { margin-top:16px; padding-top:14px; }
+  h2,h3 { break-after:avoid; }
+  .row,.steps li,.flow li,.note,blockquote { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"><span id="progressbar"></span></div>
+<div class="ai-note"><div class="frame">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+       stroke-width="2" stroke-linecap="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><path d="M12 12v4m0-8v.01"/>
+  </svg>
+  <span><b>Prepared with AI assistance.</b> Please review for accuracy before use
+  &mdash; this document may contain errors.</span>
+</div></div>
+<header class="hero"><div class="frame">
+  <div class="masthead"><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="">Adobe <span>Brand Visibility</span></div><span class="kicker">Prompt Strategy &middot; Mental Model</span></div>
+  <h1>Choose what is worth <span class="hl">tracking</span></h1>
+  <p>Prompt Strategy recommends what to monitor. You decide what is worth measuring.</p>
+</div></header>
+<div class="pair-band"><nav class="frame pair" aria-label="Companion guides"><span class="pair-item" aria-current="page"><span class="meta">Part 01</span><strong>Mental Model</strong></span><a class="pair-item" href="prompt-strategy-action-guide.html"><span class="meta">Part 02</span><strong>Customer Action Guide &rarr;</strong></a></nav></div>
+<div class="frame shell">
+  <aside class="rail"><h2>Contents</h2><nav aria-label="On this page"><a href="#model"><span aria-hidden="true">01</span>The model</a><a href="#sources"><span aria-hidden="true">02</span>Four inputs</a><a href="#anatomy"><span aria-hidden="true">03</span>One recommendation</a><a href="#signals"><span aria-hidden="true">04</span>Read the signal</a><a href="#boundaries"><span aria-hidden="true">05</span>Boundaries</a><a href="#references"><span aria-hidden="true">06</span>Sources</a></nav></aside>
+  <main id="content" tabindex="-1"><section id="model" aria-labelledby="model-heading">
+<p class="sec-eyebrow meta">The model</p>
+<h2 id="model-heading">A recommendation is not yet a measurement</h2>
+
+     <p class="section-lead">Adobe Brand Visibility (ABV) <strong>suggests questions worth monitoring</strong>.
+     Your team decides which questions become part of the monitored set. Changing that set changes
+     what Brand Presence measures; it does not, by itself, change what an AI engine says.</p>
+     <ol class="flow"><li><span class="meta">01 / Explore</span><strong>AI Visibility</strong><p>Find relevant conversations in Semrush's shared data. No custom prompt set required.</p></li><li class="focus-step"><span class="meta">02 / Decide</span><strong>Prompt Strategy</strong><p>Review the recommendation, its evidence, and which prompts would add coverage.</p></li><li><span class="meta">03 / Define</span><strong>Prompt Library</strong><p>Track the selected prompts and keep the monitored set organized.</p></li><li><span class="meta">04 / Measure</span><strong>Brand Presence</strong><p>See how your brand appears across recurring runs of processed prompts.</p></li></ol>
+     <p><strong>Think of a prompt as a question you ask repeatedly.</strong> Prompt Strategy helps choose
+     the questions; Brand Presence shows the resulting observations. AI Visibility can also send relevant
+     discoveries directly to tracking, so the four stages are a useful way to think, not a mandatory click path.</p>
+     <p class="refs">Sources: <a href="#source-1">Prompt Management</a> &middot; <a href="#source-2">AI Visibility</a> &middot; <a href="#source-7">Brand Presence</a></p>
+</section>
+<section id="sources" aria-labelledby="sources-heading">
+<p class="sec-eyebrow meta">Four inputs</p>
+<h2 id="sources-heading">The source tells you why the suggestion exists</h2>
+
+     <p class="section-lead">Read the source before reading the prompt. Different sources can point to
+     the same business issue, but each supplies a different kind of evidence.</p>
+     <dl class="rows"><div class="row"><dt>Semrush</dt><dd><strong>Where do we show up relative to competitors?</strong> Its AI visibility data surfaces topics to grow or defend. Start with the category, market, and rationale; review the observed queries before tracking.</dd></div><div class="row"><dt>Google Search Console</dt><dd><strong>What does our existing search audience ask?</strong> Connected search data grounds suggestions in real web queries. The conversational prompt is an adaptation, not proof someone asked an AI system those exact words.</dd></div><div class="row"><dt>Synthetic Personas</dt><dd><strong>Which audience needs are missing?</strong> ABV derives audience segments from existing search data, then generates questions using the persona and site content. It requires a Google Search Console connection; it is not a survey of AI users.</dd></div><div class="row"><dt>Citation Attempt</dt><dd><strong>Which AI-accessed pages are not represented in our library?</strong> ABV uses Agentic Traffic signals and page content to suggest prompts for coverage gaps. A page access indicates a potential source, not a confirmed citation in an answer.</dd></div></dl><p class="refs">Sources: <a href="#source-1">Prompt Management</a> &middot; <a href="#source-3">Semrush Suggestions</a> &middot; <a href="#source-4">Google Search Console integration</a> &middot; <a href="#source-5">Synthetic Personas</a> &middot; <a href="#source-6">Citation Attempt</a></p>
+</section>
+<section id="anatomy" aria-labelledby="anatomy-heading">
+<p class="sec-eyebrow meta">One recommendation</p>
+<h2 id="anatomy-heading">Read the card as a hypothesis to test</h2>
+
+     <div class="example">
+       <p class="meta cap">Illustrative example &middot; fictional Asterline Mobile</p>
+       <h3>Semrush &middot; Coverage Gap &middot; Singapore</h3>
+       <p><strong>Topic:</strong> Japan travel eSIMs (digital SIMs) with hotspot support. Competitors appear in the sampled AI answers for this
+       topic; Asterline does not. Singapore is the audience market; Japan is the travel destination.</p>
+       <blockquote>Which Japan eSIMs support hotspot tethering for travelers from Singapore?</blockquote>
+       <p>The word <em>Japan</em> is not a reason to file the prompt under the Japan audience. Check the
+       market and language in context, then decide whether this question is missing from what you already track.</p>
+     </div>
+     <dl class="rows"><div class="row"><dt>Topic vs. prompt</dt><dd>The <strong>topic</strong> groups a conversation. The <strong>prompt</strong> is the exact question you select for ongoing runs. One topic can contain multiple prompts; similar wording does not necessarily mean distinct coverage.</dd></div><div class="row"><dt>Evidence on the card</dt><dd><strong>Volume</strong> describes topic-level search interest, not executions of your library prompts or proof of demand for one exact wording. Semrush cards show brand mentions by topic or, for AI Engine Gaps, positions by engine.</dd></div><div class="row"><dt>Two meanings of category</dt><dd><strong>Coverage Gap</strong> explains why Semrush recommended a topic. It is not the category you use to organize your Prompt Library. For example, a relevant library category could be <em>Travel connectivity</em>.</dd></div></dl><p class="refs">Sources: <a href="#source-1">Prompt Management</a> &middot; <a href="#source-3">Semrush Suggestions</a> &middot; <a href="#source-8">Release Notes</a></p>
+</section>
+<section id="signals" aria-labelledby="signals-heading">
+<p class="sec-eyebrow meta">Read the signal</p>
+<h2 id="signals-heading">Not every gap asks the same question</h2>
+
+     <p class="section-lead">Semrush's five recommendation categories are reasons to investigate,
+     not measures from your already-tracked prompt set.</p>
+     <dl class="rows"><div class="row"><dt>Coverage Gap</dt><dd>Competitors appear on a topic where your brand is absent in the source data. Ask whether discovery on that topic matters.</dd></div><div class="row"><dt>Topics You Win</dt><dd>Your brand already leads on a topic. Keep a representative prompt if the position is worth protecting.</dd></div><div class="row"><dt>Losing Ground</dt><dd>A competitor is outranking you on a topic. Inspect the example answers and your own comparable tracked results before assuming a decline.</dd></div><div class="row"><dt>AI Engine Gaps</dt><dd>Your brand shows up on some engines but is missing on others where a competitor appears. Compare engines instead of treating visibility as a single yes/no.</dd></div><div class="row"><dt>Citation Gaps</dt><dd>Your brand is mentioned, but your own pages aren't cited as sources. A mention measures presence; a citation points to a source. This is different from the site-access signal behind Citation Attempt.</dd></div></dl><p class="refs">Sources: <a href="#source-3">Semrush Suggestions</a> &middot; <a href="#source-6">Citation Attempt</a></p>
+</section>
+<section id="boundaries" aria-labelledby="boundaries-heading">
+<p class="sec-eyebrow meta">Boundaries</p>
+<h2 id="boundaries-heading">Your prompt library defines what you can observe</h2>
+
+     <div class="split">
+       <div><h3>No suggestion does not mean no opportunity</h3><p>Recommendations depend on available
+       signals, coverage, and market. A conversation outside those inputs can still be worth tracking.</p></div>
+       <div><h3>No mention is not a universal absence</h3><p>Brand Presence measures the prompts you track
+       on supported platforms. An absence applies to the observed answers, not every AI conversation.</p></div>
+     </div>
+     <div class="note"><p><strong>Quick self-check:</strong> ABV suggests a question because an AI system
+     accessed a help page. Is the page cited? Is the question tracked? <strong>Neither follows.</strong>
+     Check answer-level citation evidence for the first, and the Prompt Library and processed Brand Presence
+     data for the second.</p></div>
+     <p class="refs">Sources: <a href="#source-1">Prompt Management</a> &middot; <a href="#source-6">Citation Attempt</a> &middot; <a href="#source-7">Brand Presence</a> &middot; <a href="#source-8">Release Notes</a></p>
+</section>
+<section id="references" aria-labelledby="references-heading">
+<p class="sec-eyebrow meta">Sources</p>
+<h2 id="references-heading">Product references</h2>
+<p>Adobe Experience League documentation checked <time datetime="2026-12-09">December 9, 2026</time>. Examples are fictional; use your account&rsquo;s actual market, permissions, and available views.</p><ul class="source-list"><li id="source-1"><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/prompt-management">Prompt Management</a></li><li id="source-2"><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/ai-visibility">AI Visibility</a></li><li id="source-3"><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/resources/semrush-suggestions">Semrush Suggestions</a></li><li id="source-4"><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/customer-configuration#google-console">Google Search Console integration</a></li><li id="source-5"><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/resources/synthetic-personas">Synthetic Personas</a></li><li id="source-6"><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/resources/citation-attempt">Citation Attempt</a></li><li id="source-7"><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/brand-visibility/brand-visibility-overview#brand-presence">Brand Presence</a></li><li id="source-8"><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/essentials/release-notes">Release Notes</a></li></ul><a class="next" href="prompt-strategy-action-guide.html#triage">Part 02: Customer Action Guide &mdash; See how to choose and track prompts &rarr;</a>
+</section></main>
+</div>
+<footer class="site-footer"><div class="frame foot-row">
+  <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="">Adobe <span>Brand Visibility</span></div><div class="foot-note">Prompt Strategy &middot; Mental Model<br>&copy; 2026 Adobe</div>
+</div></footer>
+<script>
+(() => {
+  const links = [...document.querySelectorAll('.rail a')];
+  const sections = links.map(a => document.getElementById(a.hash.slice(1)));
+  const bar = document.getElementById('progressbar');
+  let active = -1;
+  let pending = false;
+  function update() {
+    pending = false;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0;
+    let next = 0;
+    if (max > 0 && ratio >= .999) {
+      next = sections.length - 1;
+    } else {
+      sections.forEach((section, index) => {
+        if (section.getBoundingClientRect().top <= Math.min(125, window.innerHeight * .24)) next = index;
+      });
+    }
+    if (next !== active) {
+      if (active >= 0) links[active].removeAttribute('aria-current');
+      links[next].setAttribute('aria-current', 'location');
+      active = next;
+    }
+    bar.style.transform = `scaleX(${ratio})`;
+  }
+  function refresh() {
+    if (!pending) {
+      pending = true;
+      requestAnimationFrame(update);
+    }
+  }
+  window.addEventListener('scroll', refresh, { passive: true });
+  window.addEventListener('resize', refresh);
+  window.addEventListener('pageshow', refresh);
+  update();
+})();
+</script>
+</body>
+</html>

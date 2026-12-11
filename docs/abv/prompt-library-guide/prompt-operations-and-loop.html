@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Part 04: CSV Import, Health Tiles &amp; GEO Loop | ABV Paid Prompt Library Design Guide</title>
+<style>
+:root{
+  /* Brand — kept for mark and editorial emphasis */
+  --adobe-red:#EB1000;
+  --adobe-red-dark:#B71000;
+  --adobe-red-tint:#FDECEA;
+  --coral-1:#F04A2E; --coral-2:#F9A392; --coral-bright:#FB6A4E;
+
+  /* Spectrum 2 interactive accent — links / active nav / focus / selection */
+  --s2-blue:#3B63FB; --s2-blue-down:#274DEA; --s2-blue-active:#1D3ECF;
+  --s2-blue-tint:#E5F0FE; --s2-blue-tint-faint:#F5F9FF;
+
+  /* Neutrals — Spectrum 2 gray ramp */
+  --ink:#1B1B1B;
+  --charcoal:#2C2C2C;
+  --charcoal-2:#141414;
+  --gray-900:#1F1F1F; --gray-800:#222222; --gray-700:#464646;
+  --gray-600:#6D6D6D; --gray-500:#909090; --gray-400:#B1B1B1;
+  --gray-300:#D5D5D5; --gray-200:#E6E6E6; --gray-100:#F8F8F8;
+  --gray-75:#FAFAFA;  --gray-50:#FDFDFD;  --white:#FFFFFF;
+
+  /* Spectrum 2 surface layering + borders */
+  --bg-base:#FFFFFF; --bg-layer-1:#FAFAFA; --bg-layer-2:#F4F4F5;
+  --border:#E6E6E6; --border-strong:#D5D5D5;
+
+  /* Semantic status tokens (tables/badges only, not decorative) */
+  --pos:#0B6E4F; --pos-tint:#E7F5EE; --pos-border:#BFE3D0;
+  --notice:#9A4B00; --notice-tint:#FFF1DE;
+  --neg:#B40F0A; --neg-tint:#FDECEA; --neg-border:#F2C4BD;
+  --neutral-tint:#F1F1F2;
+
+  /* Typography */
+  --font:"adobe-clean","Source Sans 3","Source Sans Pro",-apple-system,
+         BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
+
+  /* Radius & elevation */
+  --radius:16px; --radius-sm:8px; --radius-pill:9999px;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.06);
+  --shadow:0 2px 4px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.06);
+  --shadow-lg:0 4px 8px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.08);
+  --focus-ring:var(--s2-blue);
+  --maxw:1240px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;} *{animation:none!important;transition:none!important;}
+}
+body{
+  margin:0; font-family:var(--font); color:var(--gray-800);
+  background:var(--bg-base); line-height:1.6; font-size:16px;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  overflow-wrap:break-word;
+}
+::selection{background:var(--s2-blue-tint);}
+a{color:var(--s2-blue-down);text-decoration:none;}
+a:hover{text-decoration:underline;}
+a:focus-visible,button:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;border-radius:4px;}
+
+.skip{position:absolute;left:-9999px;top:8px;background:var(--white);padding:8px 14px;border-radius:var(--radius-sm);z-index:200;font-weight:700;}
+.skip:focus{left:8px;}
+
+/* 2px coral scroll-progress bar */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:100;pointer-events:none;}
+.progress span{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--coral-1),var(--coral-2));will-change:transform;}
+
+/* AI-disclosure band (fixed wording) */
+.ai-note{background:var(--gray-100); border-bottom:1px solid var(--gray-200);}
+.ai-note-inner{max-width:var(--maxw); margin:0 auto; padding:9px 24px;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  font-size:12px; line-height:1.45; color:var(--gray-500);}
+.ai-note b{color:var(--gray-600); font-weight:600;}
+.ai-note svg{flex:none;}
+
+/* Signature charcoal gradient hero with neutral top-right corner lift + scanline */
+.hero{
+  position:relative; overflow:hidden; color:var(--white);
+  background:
+    radial-gradient(1350px 720px at 90% -18%, rgba(255,255,255,.12),
+      rgba(255,255,255,.05) 42%, transparent 82%),
+    linear-gradient(135deg,#2d2d2d 0%,#1c1c1c 52%,#0e0e0e 100%);
+  padding:52px 24px 62px;
+}
+.hero::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size:100% 34px; opacity:.5;
+  -webkit-mask:linear-gradient(#000, transparent 70%);
+          mask:linear-gradient(#000, transparent 70%);
+}
+.hero-inner{max-width:var(--maxw); margin:0 auto; position:relative; z-index:1;}
+
+.masthead{display:flex; align-items:center; justify-content:space-between;
+  gap:10px 16px; flex-wrap:wrap;
+  padding-bottom:22px; border-bottom:1px solid rgba(255,255,255,.12);}
+.brandrow{display:flex; align-items:center; gap:11px;}
+.brandrow .brand-mark{height:26px; width:auto; flex:none;
+  filter:drop-shadow(0 2px 12px rgba(255,255,255,.18));}
+.brandname{font-size:19px; font-weight:800; letter-spacing:-.02em; color:var(--white);}
+.brandname span{font-weight:400; color:#d9d9d9;}
+.kicker{font-size:12px; letter-spacing:.2em; text-transform:uppercase;
+  font-weight:800; color:#ff8f84;}
+
+.hero-body{margin-top:36px;}
+.hero h1{margin:0; font-size:clamp(34px,4.8vw,54px); line-height:1.06;
+  font-weight:800; letter-spacing:-.025em; max-width:19ch;}
+.hero h1 .hl{
+  background:linear-gradient(100deg,var(--coral-1) 0%,var(--coral-2) 100%);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
+  -webkit-box-decoration-break:slice; box-decoration-break:slice;
+  padding-bottom:.3em;}
+.hero .lead{margin:18px 0 0; font-size:clamp(17px,1.9vw,20px); color:#d3d3d3; max-width:66ch;}
+.hero .lead strong{color:var(--white); font-weight:700;}
+
+.hero-chips{display:flex; flex-wrap:wrap; gap:10px; margin:26px 0 0; padding:0; list-style:none;}
+.hero-chips li{background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.20);
+  border-radius:var(--radius-pill); padding:8px 15px; font-size:13.5px; font-weight:500; color:#ececec;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.17), 0 1px 5px rgba(0,0,0,.12);}
+.hero-chips li strong{color:var(--white); font-weight:700;}
+
+/* Suite strip inside hero so multi-page navigation is immediate */
+.suite-bar{margin:28px 0 0; padding-top:20px; border-top:1px solid rgba(255,255,255,.12);
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px;}
+.suite-link{display:block; padding:11px 13px; border-radius:var(--radius-sm);
+  background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.14);
+  color:#e4e4e4; transition:background .15s, border-color .15s;}
+.suite-link:hover{background:rgba(255,255,255,.11); border-color:rgba(255,255,255,.32); text-decoration:none;}
+.suite-link.current{background:rgba(59,99,251,.24); border-color:#7898ff; color:var(--white);}
+.suite-link .sp-num{display:block; font-family:var(--mono); font-size:11px; font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase; color:#ff9d93; margin-bottom:3px;}
+.suite-link.current .sp-num{color:#b3c7ff;}
+.suite-link .sp-title{display:block; font-size:14px; font-weight:700; line-height:1.28; color:var(--white);}
+.suite-link .sp-sub{display:block; font-size:12px; line-height:1.35; color:#bdbdbd; margin-top:3px;}
+
+/* Two-column shell with persistent vertical TOC (stays vertical on mobile too!) */
+.shell{max-width:var(--maxw); margin:0 auto; padding:0 24px 84px;
+  display:grid; grid-template-columns:248px minmax(0,1fr); gap:56px;}
+.rail{position:sticky; top:20px; align-self:start; padding-top:48px;
+  max-height:calc(100vh - 28px); overflow-y:auto;}
+.rail-title{font-size:11px; font-weight:700; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--gray-500); margin:0 0 10px; padding-left:14px;}
+.rail nav{display:flex; flex-direction:column; gap:2px;}
+.rail nav a{display:flex; align-items:flex-start; gap:10px; padding:8px 13px;
+  border-radius:var(--radius-sm); color:var(--gray-600); font-size:13.5px; line-height:1.35;
+  font-weight:600; border-left:2px solid transparent;
+  transition:background .15s, color .15s, border-color .15s;}
+.rail nav a .num{font-size:11px; font-weight:700; color:var(--gray-400);
+  min-width:18px; padding-top:1px; font-variant-numeric:tabular-nums; font-family:var(--mono);}
+.rail nav a:hover{background:var(--gray-100); color:var(--ink); text-decoration:none;}
+.rail nav a.active{color:var(--s2-blue-down); background:var(--s2-blue-tint);
+  border-left-color:var(--s2-blue);}
+.rail nav a.active .num{color:var(--s2-blue);}
+.rail nav a:focus-visible{outline:2px solid var(--focus-ring); outline-offset:-2px;}
+
+.rail-group{margin-top:22px; padding-top:16px; border-top:1px solid var(--gray-200);}
+.rail-suite{display:flex; flex-direction:column; gap:4px;}
+.rail-suite a{display:block; padding:7px 13px; border-radius:var(--radius-sm);
+  font-size:13px; line-height:1.35; color:var(--gray-600); font-weight:600;
+  border-left:2px solid transparent;}
+.rail-suite a:hover{background:var(--gray-100); color:var(--ink); text-decoration:none;}
+.rail-suite a.current{color:var(--s2-blue-down); background:var(--s2-blue-tint-faint);
+  border-left-color:var(--s2-blue); font-weight:700;}
+.rail-suite a .rs-p{font-family:var(--mono); font-size:11px; color:var(--gray-500); margin-right:6px;}
+.rail-suite a.current .rs-p{color:var(--s2-blue);}
+
+.content{padding-top:48px; min-width:0;}
+main{counter-reset:sec;}
+section{scroll-margin-top:24px; padding-bottom:64px; counter-increment:sec;}
+section + section{border-top:1px solid var(--gray-200);
+  border-image:linear-gradient(90deg,transparent,var(--gray-200) 15%,var(--gray-200) 85%,transparent) 1;
+  padding-top:58px;}
+
+.sec-eyebrow{font-size:12px; font-weight:700; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--gray-500); margin:0 0 12px;}
+.sec-eyebrow::before{content:counter(sec,decimal-leading-zero) "  ·  ";
+  font-family:var(--mono); font-weight:600; letter-spacing:.02em; color:var(--adobe-red);}
+h2{font-size:clamp(24px,2.7vw,32px); line-height:1.16; letter-spacing:-.015em;
+  font-weight:800; margin:0 0 16px; color:var(--ink);}
+h3{font-size:20px; line-height:1.28; letter-spacing:-.01em; font-weight:800;
+  margin:28px 0 10px; color:var(--ink);}
+h4{font-size:16px; line-height:1.35; font-weight:700; margin:18px 0 6px; color:var(--ink);}
+p{margin:0 0 14px;}
+.intro{font-size:17.5px; color:var(--gray-700); max-width:72ch; margin-bottom:22px;}
+
+/* Cards, grids, callouts, flows */
+.card{background:var(--bg-base); border:1px solid var(--border); border-radius:var(--radius);
+  padding:22px 24px; box-shadow:var(--shadow); min-width:0;
+  transition:border-color .15s, transform .15s, box-shadow .15s;}
+.card:hover{border-color:var(--border-strong); transform:translateY(-1px); box-shadow:var(--shadow-lg);}
+.card h3{margin-top:0;}
+.cnum{display:block; font-family:var(--mono); font-size:11.5px; font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--gray-500); margin-bottom:6px;}
+.cnum .step-red{color:var(--adobe-red);}
+
+.grid-2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin:18px 0;}
+.grid-3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:18px 0;}
+.grid-4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:18px 0;}
+
+/* Dark statement / formula block */
+.oneliner{background:var(--charcoal); color:var(--white); border-radius:var(--radius);
+  padding:22px 26px; margin:20px 0; box-shadow:var(--shadow);}
+.oneliner .ol-lbl{display:block; font-family:var(--mono); font-size:11px; font-weight:700;
+  letter-spacing:.14em; text-transform:uppercase; color:#b8b8b8; margin-bottom:6px;}
+.oneliner p{margin:0; font-size:18px; line-height:1.5; color:#f1f1f1;}
+.oneliner .em{color:var(--coral-bright); font-weight:800;}
+
+/* Editorial takeaway callout */
+.takeaway{border-left:3px solid var(--adobe-red); background:var(--bg-layer-1);
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0; padding:14px 18px; margin:18px 0;}
+.takeaway .tk-lbl{display:block; font-family:var(--mono); font-size:11px; font-weight:700;
+  letter-spacing:.13em; text-transform:uppercase; color:var(--adobe-red); margin-bottom:4px;}
+.takeaway p{margin:0; font-size:15.5px; color:var(--gray-800);}
+
+.warn-box{border:1px solid var(--neg-border); background:var(--neg-tint); border-radius:var(--radius-sm);
+  padding:14px 18px; margin:16px 0; font-size:15px; color:var(--ink);}
+.warn-box strong{color:var(--neg);}
+
+.info-box{border:1px solid var(--border); background:var(--bg-layer-1); border-radius:var(--radius-sm);
+  padding:14px 18px; margin:16px 0; font-size:15px; color:var(--gray-800);}
+
+/* Lifecycle / step flow */
+.flow{display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; margin:18px 0;}
+.flow-node{background:var(--bg-layer-1); border:1px solid var(--border); border-radius:var(--radius-sm);
+  padding:16px 16px; transition:border-color .15s, transform .15s, box-shadow .15s;}
+.flow-node:hover{border-color:var(--border-strong); transform:translateY(-1px); box-shadow:var(--shadow);}
+.flow-node .fn-step{display:block; font-family:var(--mono); font-size:11px; font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--adobe-red); margin-bottom:5px;}
+.flow-node strong{display:block; font-size:15.5px; color:var(--ink); margin-bottom:4px;}
+.flow-node p{margin:0; font-size:14px; color:var(--gray-700); line-height:1.45;}
+
+/* Tables */
+.tbl-wrap{margin:16px 0 22px; border:1px solid var(--border); border-radius:var(--radius);
+  overflow-x:auto; background:var(--bg-base); box-shadow:var(--shadow-sm);}
+table.rt{width:100%; border-collapse:collapse; font-size:14.5px; line-height:1.5;}
+table.rt th{text-align:left; font-size:11.5px; letter-spacing:.09em; text-transform:uppercase;
+  color:var(--gray-600); font-weight:700; background:var(--bg-layer-2);
+  padding:11px 14px; border-bottom:1px solid var(--border); vertical-align:bottom;}
+table.rt td{padding:12px 14px; border-bottom:1px solid var(--gray-200); vertical-align:top;}
+table.rt tbody tr:last-child td{border-bottom:none;}
+table.rt tbody tr{transition:background .15s;}
+table.rt tbody tr:hover td{background:var(--gray-100);}
+table.rt td.num, table.rt th.num{text-align:right; font-variant-numeric:tabular-nums;}
+
+/* Badges / pills */
+.pill{display:inline-block; font-size:12px; font-weight:700; border-radius:var(--radius-pill);
+  padding:2px 9px; white-space:nowrap; line-height:1.5;}
+.pill-pos{background:var(--pos-tint); color:var(--pos);}
+.pill-warn{background:var(--notice-tint); color:var(--notice);}
+.pill-neg{background:var(--neg-tint); color:var(--neg);}
+.pill-neu{background:var(--neutral-tint); color:var(--gray-700);}
+.pill-paid{background:var(--charcoal); color:var(--white);}
+
+/* Before / After prompt comparison */
+.ba-pair{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0;}
+.ba{border-radius:var(--radius-sm); padding:12px 15px; font-size:15px;}
+.ba .t{display:block; font-family:var(--mono); font-size:11px; letter-spacing:.12em;
+  text-transform:uppercase; font-weight:700; margin-bottom:4px;}
+.ba.before{background:var(--bg-layer-2); border:1px solid var(--border); color:var(--gray-700);}
+.ba.before .t{color:var(--neg);}
+.ba.after{background:var(--pos-tint); border:1px solid var(--pos-border); color:var(--ink);}
+.ba.after .t{color:var(--pos);}
+
+code{font-family:var(--mono); font-size:.9em; background:var(--bg-layer-2);
+  padding:1px 6px; border-radius:5px; color:var(--ink); overflow-wrap:anywhere;}
+pre.codeblock{background:var(--charcoal-2); color:#f2f2f2; padding:16px 18px;
+  border-radius:var(--radius-sm); overflow-x:auto; font-family:var(--mono);
+  font-size:13.5px; line-height:1.55; margin:12px 0;}
+
+ul.clean, ol.clean{margin:0 0 14px; padding-left:20px;}
+ul.clean li, ol.clean li{margin:5px 0;}
+
+/* Checklist list */
+ul.chk{list-style:none; margin:10px 0 16px; padding:0; border:1px solid var(--border);
+  border-radius:var(--radius); overflow:hidden; background:var(--bg-base);}
+ul.chk li{display:flex; align-items:flex-start; gap:12px; padding:12px 16px;
+  border-top:1px solid var(--gray-200); font-size:15px;}
+ul.chk li:first-child{border-top:none;}
+ul.chk .box{font-family:var(--mono); font-size:12px; font-weight:700; color:var(--pos);
+  background:var(--pos-tint); border-radius:5px; padding:1px 7px; flex:none; margin-top:2px;}
+
+/* Toolbar buttons (e.g., CSV copy/download) */
+.btn-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:12px 0;}
+.btn{font:inherit; font-size:14px; font-weight:600; border:1px solid var(--s2-blue);
+  background:var(--s2-blue-tint-faint); color:var(--s2-blue-down);
+  border-radius:var(--radius-pill); padding:7px 16px; cursor:pointer;
+  transition:background .15s, border-color .15s;}
+.btn:hover{background:var(--s2-blue-tint);}
+
+/* Next/Prev page pager at bottom of main */
+.pager{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px;
+  margin-top:28px; padding-top:28px; border-top:1px solid var(--gray-200);}
+.pager a{display:block; padding:16px 20px; border:1px solid var(--border);
+  border-radius:var(--radius); background:var(--bg-layer-1);
+  transition:border-color .15s, box-shadow .15s, transform .15s;}
+.pager a:hover{border-color:var(--s2-blue); box-shadow:var(--shadow); transform:translateY(-1px); text-decoration:none;}
+.pager .pg-dir{display:block; font-family:var(--mono); font-size:11px; font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--gray-500); margin-bottom:4px;}
+.pager .pg-t{display:block; font-size:16px; font-weight:800; color:var(--s2-blue-down);}
+.pager .pg-d{display:block; font-size:13.5px; color:var(--gray-600); margin-top:3px;}
+
+/* Source list */
+.src-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--gray-200);}
+.src-list li{border-bottom:1px solid var(--gray-200); padding:11px 4px; font-size:14px; color:var(--gray-700);}
+.src-list .sid{font-family:var(--mono); font-size:12px; font-weight:700; color:var(--gray-500); margin-right:8px;}
+.src-list .sdate{color:var(--gray-500); font-size:13px; margin-left:6px;}
+
+/* Footer */
+.site-footer{background:var(--charcoal-2); color:#8a8a8a;}
+.foot-inner{max-width:var(--maxw); margin:0 auto; padding:30px 24px; display:flex;
+  flex-wrap:wrap; gap:14px 24px; align-items:center; justify-content:space-between;}
+.foot-brand{display:flex; align-items:center; gap:11px; color:var(--white); font-weight:800;
+  font-size:16px; letter-spacing:-.01em;}
+.foot-brand img{height:22px; width:auto; display:block;}
+.foot-brand span{font-weight:400; color:#cfcfcf;}
+.foot-right{text-align:right; line-height:1.5;}
+.foot-right .fr-1{margin:0; font-size:13px; font-weight:600; color:#b9b9b9; letter-spacing:.01em;}
+.foot-right .fr-2{margin:2px 0 0; font-size:12px; color:#7f7f7f; letter-spacing:.02em;}
+
+/* Responsive — ALWAYS keep vertical TOC visible above content on mobile/tablet */
+@media(max-width:1020px){
+  .suite-bar{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:980px){
+  .shell{grid-template-columns:1fr; gap:0;}
+  .rail{position:static; padding:26px 0 20px; max-height:none; overflow:visible;
+    border-bottom:1px solid var(--border);}
+  .content{padding-top:32px;}
+}
+@media(max-width:760px){
+  .suite-bar, .grid-2, .grid-3, .grid-4, .ba-pair{grid-template-columns:minmax(0,1fr);}
+  table.rt thead{display:none;}
+  table.rt, table.rt tbody, table.rt tr, table.rt td{display:block; width:100%;}
+  table.rt tr{border-bottom:1px solid var(--border); padding:8px 0;}
+  table.rt td{border:none; padding:5px 14px; text-align:left!important;}
+  table.rt td[data-label]::before{content:attr(data-label); display:block;
+    font-size:11px; letter-spacing:.09em; text-transform:uppercase;
+    color:var(--gray-500); font-weight:700; margin-bottom:2px;}
+  .hero{padding:40px 20px 48px;}
+  .shell{padding:0 18px 60px;}
+  .foot-inner{flex-direction:column; align-items:flex-start;}
+  .foot-right{text-align:left;}
+}
+@media print{
+  .progress{display:none;}
+  .shell{display:block;}
+  .rail{position:static; max-height:none; page-break-after:avoid;}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<div class="progress" aria-hidden="true"><span id="progressbar"></span></div>
+
+<div class="ai-note">
+  <div class="ai-note-inner">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a3a3a3"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/>
+      <line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+    <span><b>Prepared with AI assistance.</b> Please review for accuracy before use
+      &mdash; this document may contain errors.</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="masthead">
+      <div class="brandrow">
+        <img class="brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe">
+        <span class="brandname">Adobe&nbsp;<span>Brand Visibility</span></span>
+      </div>
+      <span class="kicker">Prompt Library Design Guide · Part 04</span>
+    </div>
+    <div class="hero-body">
+      <h1>Operate, validate, and close the <span class="hl">GEO</span> <span class="hl">loop</span></h1>
+      <p class="lead">How to execute clean Paid CSV imports, diagnose all four Prompt Library Health Tiles, connect tracked prompts to Brand Claims and the Impact Measurement Engine, and govern refreshes without losing history.</p>
+      <ul class="hero-chips"><li><strong>CSV schema:</strong> prompt &middot; category &middot; subcategory &middot; tags</li><li><strong>Diagnostics:</strong> 4 market-scoped Health Tiles</li><li><strong>Proof:</strong> Zero-quota Impact Measurement Engine</li></ul>
+      <nav class="suite-bar" aria-label="Prompt Library Design Guide parts">
+        <a class="suite-link" href="prompt-library-architecture.html"><span class="sp-num">Part 01</span><span class="sp-title">Architecture, Brand Setup &amp; Taxonomy</span><span class="sp-sub">Foundation, quota, KPIs, categories, subcategories &amp; tags</span></a><a class="suite-link" href="prompt-discovery-and-strategy.html"><span class="sp-num">Part 02</span><span class="sp-title">Discovery, AI Visibility &amp; Prompt Strategy</span><span class="sp-sub">Semrush AIO views, 4 suggestion engines, triage &amp; Ask ABV</span></a><a class="suite-link" href="prompt-authoring-and-quality.html"><span class="sp-num">Part 03</span><span class="sp-title">Prompt Craft, Quality &amp; Localization</span><span class="sp-sub">Test-case formula, 17-point rubric, market anchoring &amp; rewrites</span></a><a class="suite-link current" href="prompt-operations-and-loop.html" aria-current="page"><span class="sp-num">Part 04</span><span class="sp-title">CSV Import, Health Tiles &amp; GEO Loop</span><span class="sp-sub">CSV spec, health diagnostics, governance &amp; closed-loop proof</span></a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="rail" aria-label="Table of contents">
+    <p class="rail-title">On this page</p>
+    <nav id="spy-nav">
+      <a href="#csv-and-workspace"><span class="num">01</span><span>Prompt Library UI &amp; CSV import spec</span></a>
+      <a href="#health-tiles"><span class="num">02</span><span>Diagnosing the 4 Health Tiles</span></a>
+      <a href="#downstream-loop"><span class="num">03</span><span>Downstream GEO loop &amp; proof</span></a>
+      <a href="#governance"><span class="num">04</span><span>Governance, roles &amp; refresh cadence</span></a>
+      <a href="#launch-checklist"><span class="num">05</span><span>Pre-launch sign-off checklist</span></a>
+      <a href="#sources"><span class="num">06</span><span>Sources &amp; doc reconciliations</span></a>
+    </nav>
+    <div class="rail-group">
+      <p class="rail-title">Guide volumes</p>
+      <nav class="rail-suite" aria-label="All guide volumes">
+        <a class="" href="prompt-library-architecture.html"><span class="rs-p">Part 01</span>Architecture, Brand Setup &amp; Taxonomy</a><a class="" href="prompt-discovery-and-strategy.html"><span class="rs-p">Part 02</span>Discovery, AI Visibility &amp; Prompt Strategy</a><a class="" href="prompt-authoring-and-quality.html"><span class="rs-p">Part 03</span>Prompt Craft, Quality &amp; Localization</a><a class="current" href="prompt-operations-and-loop.html" aria-current="page"><span class="rs-p">Part 04</span>CSV Import, Health Tiles &amp; GEO Loop</a>
+      </nav>
+    </div>
+  </aside>
+  <div class="content">
+    <main id="main-content">
+
+<section id="csv-and-workspace">
+  <p class="sec-eyebrow">Workspace &amp; CSV specification</p>
+  <h2>Operate the Paid Prompt Library and bulk CSV pipeline cleanly</h2>
+  <p class="intro">In <strong>Prompt Management &rsaquo; Prompt Library</strong>, Paid ABV presents a flat, filterable inventory scoped by your top <strong>Brand</strong> and <strong>Market / Language</strong> selectors, paired with an organization-wide contracted quota bar showing active usage and remaining capacity across brands and markets.</p>
+
+  <h3>Paid Prompt Library columns, filters &amp; bulk-tagging mechanics</h3>
+  <div class="grid-2">
+    <div class="card">
+      <span class="cnum">Table &amp; filter behavior</span>
+      <h3>What appears in the Paid table</h3>
+      <ul class="clean">
+        <li><strong>Columns:</strong> Selection checkbox, <code>Prompt</code>, <code>Origin</code> (User, Semrush, GSC, Synthetic Persona, Citation Attempt), <code>Category</code>, <code>Subcategory</code>, <code>Tags</code> (collapsing overflow into <code>+ more</code>), <code>Last modified</code>, <code>Updated by</code>, and <code>Actions</code> (<code>Edit</code>, <code>Delete</code>).</li>
+        <li><strong>Multi-tag filter:</strong> Select up to <strong>50 Custom Tags</strong> at once (matches any selected tag via OR logic; selecting a parent tag like <code>Stage</code> automatically includes all child sub-tags).</li>
+        <li><strong>Industry Prompt Library starter:</strong> Adobe also offers a downloadable <em>Industry Prompt Library</em> (vetted across 6,000+ customers in Auto, Financial Services, Healthcare, Telecom, and Airline/Travel). Treat it as a structure reference &mdash; localize and prune before importing.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="cnum">High-leverage UI shortcuts &amp; traps</span>
+      <h3>Bulk actions &amp; background processing</h3>
+      <ul class="clean">
+        <li><strong>Unchecked bulk-tag rule:</strong> Selecting <em>N</em> checkboxes updates toolbar buttons to <code>Assign tags (N)</code> / <code>Remove tags (N)</code>. <strong>If zero checkboxes are selected</strong>, clicking <code>Assign tags</code> or <code>Remove tags</code> applies the change to <strong>every prompt matching your current search and dropdown filters</strong> &mdash; verify active filters first!</li>
+        <li><strong>Tracked background jobs:</strong> Bulk CSV imports, tag writes, and prompt deletions run as recoverable background jobs with progress indicators.</li>
+        <li><strong>24-hour processing window:</strong> Newly imported or tracked prompts take <strong>up to 24 hours</strong> to execute across supported LLMs and populate Brand Presence.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Exact Paid CSV Import &amp; Export schema</h3>
+  <p>Before importing, select the target <strong>Brand</strong> and <strong>Market / Language</strong> in Prompt Library, then click <strong>Import CSV</strong>. Save spreadsheets as <strong>UTF-8 CSV</strong> using these exact lowercase headers:</p>
+
+  <div class="tbl-wrap">
+    <table class="rt">
+      <thead>
+        <tr>
+          <th>CSV column header</th>
+          <th>Import status</th>
+          <th>Export status</th>
+          <th>Formatting rules &amp; platform behavior</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Column"><code>prompt</code></td>
+          <td data-label="Import"><span class="pill pill-pos">Required</span></td>
+          <td data-label="Export">Included</td>
+          <td data-label="Rules">Natural-language customer question (quote-escape strings containing commas).</td>
+        </tr>
+        <tr>
+          <td data-label="Column"><code>category</code></td>
+          <td data-label="Import"><span class="pill pill-neu">Optional*</span><br>(Strongly recommended)</td>
+          <td data-label="Export">Included</td>
+          <td data-label="Rules">Optional technically since Oct 30, 2026, but <strong>always populate at import</strong> so Brand Presence history builds cleanly without later resets.</td>
+        </tr>
+        <tr>
+          <td data-label="Column"><code>subcategory</code></td>
+          <td data-label="Import"><span class="pill pill-neu">Optional</span><br>(Recommended)</td>
+          <td data-label="Export">Included</td>
+          <td data-label="Rules">At most one per prompt, nested under its parent <code>category</code>.</td>
+        </tr>
+        <tr>
+          <td data-label="Column"><code>tags</code></td>
+          <td data-label="Import"><span class="pill pill-paid">Optional (Paid)</span></td>
+          <td data-label="Export">Included</td>
+          <td data-label="Rules">Separate multiple tags with <code>;</code> and hierarchy levels with <code>&gt;</code> (for example <code>Stage &gt; Consideration; Priority &gt; P1 Hero</code>). Non-existent tags auto-create on import. Avoid reserved words (<code>category, tag, intent, origin, type, source</code>).</td>
+        </tr>
+        <tr>
+          <td data-label="Column"><code>source</code></td>
+          <td data-label="Import">Not used on import</td>
+          <td data-label="Export">Included on export</td>
+          <td data-label="Rules">Added on export to preserve provenance (User, Semrush, GSC, Synthetic Persona, Citation Attempt) for offline audits.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Ready-to-use UTF-8 CSV template (fictional HarborBank Singapore example)</h4>
+  <div class="btn-row">
+    <button type="button" class="btn" id="copy-csv-btn">Copy CSV template</button>
+    <button type="button" class="btn" id="dl-csv-btn">Download sample .csv</button>
+  </div>
+  <pre class="codeblock">category,subcategory,tags,prompt
+Business Banking,Multi-Currency Accounts,"Stage &gt; Consideration; Segment &gt; SME Exporter; Tier &gt; Recover; Priority &gt; P1 Hero",Which business bank account in Singapore has the lowest FX conversion spread for an SME paying suppliers in USD and CNY?
+Business Banking,Multi-Currency Accounts,"Stage &gt; Planning; Segment &gt; Startup; Tier &gt; Expand",What documents and minimum initial deposit are required to open a multi-currency corporate account in Singapore for a newly incorporated Pte Ltd?
+Business Banking,Working Capital &amp; Loans,"Stage &gt; Consideration; Segment &gt; Mid-Market; Tier &gt; Recover",Compare unsecured working capital loans in Singapore for established SMEs needing fast approval under SGD 300000.
+Business Banking,Digital Banking &amp; Approvals,"Stage &gt; Onboarding; Segment &gt; Finance Ops; Tier &gt; Defend",How do I configure dual-approver batch supplier payments and Xero bank feeds in HarborBank Business Online?
+Credit Cards,Travel &amp; Miles,"Stage &gt; Consideration; Segment &gt; Frequent Flyer; Tier &gt; Recover; Priority &gt; P1 Hero",Which miles credit card in Singapore earns the highest miles per dollar on overseas flights and hotel bookings with complimentary lounge access?
+Credit Cards,Fees &amp; Waivers,"Stage &gt; Retention; Tier &gt; Defend",How do I request an annual fee waiver for my HarborBank Altitude Visa card through the mobile app?</pre>
+</section>
+
+<section id="health-tiles">
+  <p class="sec-eyebrow">Health diagnostics</p>
+  <h2>Read and act on the four Prompt Library Health Tiles</h2>
+  <p class="intro">Four dynamic diagnostic cards sit above the Paid Prompt Library table and recalculate automatically for your selected <strong>Market</strong>. Treat their flags as engineering diagnostics &mdash; understand what triggers each warning and when an intentional business goal justifies overriding a default ratio.</p>
+
+  <div class="tbl-wrap">
+    <table class="rt">
+      <thead>
+        <tr>
+          <th>Health indicator tile</th>
+          <th>What it measures &amp; healthy target</th>
+          <th>When <code>Needs attention</code> / <code>Action required</code> fires</th>
+          <th>Practitioner action (and valid exceptions)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Tile"><strong>1. Branded / Unbranded</strong></td>
+          <td data-label="Target">Share of prompts containing your Brand or configured <strong>Aliases</strong>.<br><strong>Default target: 10%&ndash;30% Branded</strong> (70%&ndash;90% Unbranded).</td>
+          <td data-label="When flagged">Below 10% Branded (for example <code>0% Branded &mdash; 10pp below minimum</code>) or above 30% Branded (for example <code>45% Branded &mdash; 15pp above maximum</code>).</td>
+          <td data-label="Practitioner action">First check <strong>Brands Management &rsaquo; Aliases</strong> &mdash; missing product names make branded prompts look unbranded! Note: 10&ndash;30% is calibrated for full 1,000+ prompt paid libraries; if a specific market or category is dedicated to <strong>Brand Claims accuracy</strong>, a higher branded share is deliberate and valid.</td>
+        </tr>
+        <tr>
+          <td data-label="Tile"><strong>2. Intent Coverage &amp; Topic Intent Alignment</strong></td>
+          <td data-label="Target">Balance across the 6 customer intents (<em>Informational, Comparative, Transactional, Instructional, Planning, Delegation</em>) and alignment between top topics&rsquo; expected vs. actual prompt intents.</td>
+          <td data-label="When flagged">Prompts cluster overwhelmingly in one intent (such as 90% Informational definitions) or prompts filed inside a topic contradict that topic&rsquo;s primary intent.</td>
+          <td data-label="Practitioner action">Open the per-topic prompt drilldown: move misfiled pricing/comparison prompts to the right Subcategory, and add missing <em>Comparative</em> and <em>Planning</em> prompts via Synthetic Personas or Semrush research.</td>
+        </tr>
+        <tr>
+          <td data-label="Tile"><strong>3. Agentic URL Coverage</strong><br>(<code>URL coverage</code>)</td>
+          <td data-label="Target">How many of your domain&rsquo;s <strong>top 10 AI-agent-visited URLs</strong> (from CDN logs) are covered by at least one tracked prompt in Prompt Library.</td>
+          <td data-label="When flagged">CDN log forwarding is disconnected, or top bot-crawled pages lack matching tracked prompts (for example <code>1 of 10 top URLs are tracked</code>).</td>
+          <td data-label="Practitioner action">Connect CDN logs in Brands Management if locked; otherwise open <strong>Prompt Strategy &rsaquo; Citation Attempt</strong> (and <strong>Domain &rsaquo; URL Inspector</strong>) to promote prompts covering those high-traffic pages.</td>
+        </tr>
+        <tr>
+          <td data-label="Tile"><strong>4. Strategic Recommendations</strong></td>
+          <td data-label="Target">Live backlog count of untriaged prompt suggestions and aggregate search demand waiting in Prompt Strategy.</td>
+          <td data-label="When flagged">Informational counter showing open queue volume (for example <code>612 recommended prompts &middot; 189.4K total volume</code>).</td>
+          <td data-label="Practitioner action">Click straight into Prompt Strategy during monthly backlog triage; <code>Track</code> high-fit gaps into your 10&ndash;15% quota reserve and <code>Dismiss</code> irrelevant topics so the signal stays clean.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="downstream-loop">
+  <p class="sec-eyebrow">Downstream GEO loop</p>
+  <h2>How your Prompt Library powers Brand Presence, Claims, Opportunities &amp; Proof</h2>
+  <p class="intro">Success in Paid ABV is never &ldquo;we uploaded 1,000 prompts and watched a score.&rdquo; Success is closing the end-to-end loop: <strong>Prompt Library &rarr; Brand Presence &amp; Brand Claims &rarr; Opportunity Workspace &rarr; Edge/Source Deployment &rarr; Verified Impact &amp; Revenue</strong>.</p>
+
+  <div class="flow">
+    <div class="flow-node">
+      <span class="fn-step">Stage 01</span>
+      <strong>Brand Presence</strong>
+      <p>Daily runs across up to 10 LLMs measure Share of Voice, Brand Visibility, Source Visibility &amp; Sentiment.</p>
+    </div>
+    <div class="flow-node">
+      <span class="fn-step">Stage 02</span>
+      <strong>Brand Claims</strong>
+      <p>Extracts assertions from tracked answers and runs Fact Checking against owned &amp; web evidence.</p>
+    </div>
+    <div class="flow-node">
+      <span class="fn-step">Stage 03</span>
+      <strong>URL Inspector &amp; Traffic</strong>
+      <p>Links cited URLs and rival URLs with CDN bot hits and Analytics conversions/revenue.</p>
+    </div>
+    <div class="flow-node">
+      <span class="fn-step">Stage 04</span>
+      <strong>Opportunities</strong>
+      <p>Generates 17 onsite, technical, commerce &amp; offsite plays; ships via Edge or AEM Source.</p>
+    </div>
+    <div class="flow-node">
+      <span class="fn-step">Stage 05</span>
+      <strong>Impact Engine</strong>
+      <p>Runs zero-quota pre/post measurement prompts (~2 weeks) and promotes proven winners to Library.</p>
+    </div>
+  </div>
+
+  <h3>1. Reading Brand Presence (powered by Semrush) accurately</h3>
+  <p>Paid Brand Presence replaces Trial&rsquo;s composite visibility score with sharper, demand-aware metrics filterable by <code>Date Range</code> (with preceding-period comparison), <code>Models</code> (up to 10 LLMs), <code>Markets</code>, <code>Category/Subcategory</code>, <code>Intent</code>, and <code>Tags</code>:</p>
+  <ul class="clean">
+    <li><strong>Share of Voice (%):</strong> Competitive visibility weighted by <strong>actual topic search demand and ranking position</strong> &mdash; your headline commercial KPI for unbranded and comparative cohorts.</li>
+    <li><strong>Brand Visibility (%):</strong> Clean response-based mention rate &mdash; percentage of tracked prompt responses mentioning your brand or aliases (each response counts once if your brand appears).</li>
+    <li><strong>Source Visibility (%):</strong> Percentage of responses citing an <strong>owned URL</strong> (both <code>Onboarded</code> domains and <code>Site not registered</code> properties). High Brand Visibility with low Source Visibility means third parties control your narrative.</li>
+    <li><strong>Aspect-level Sentiment:</strong> Scores sentiment per product/service attribute inside an answer (so an answer praising reliability while criticizing fees records both signals cleanly).</li>
+    <li><strong>Manual quality layer (Recommendation, Accuracy &amp; Rank):</strong> Because raw AI answers are inspectable and exportable, layer a periodic human or Ask ABV sample audit on P1 Hero prompts to verify whether your brand is <em>actively recommended first</em> versus merely listed fourth.</li>
+  </ul>
+
+  <h3>2. Brand Claims + Paid Fact Checking depend entirely on library scope</h3>
+  <p><strong>Brand Visibility &rsaquo; Brand Claims</strong> extracts and clusters recurring factual statements, comparisons, and opinions from your <strong>Brand Presence tracked prompt responses</strong>. If your Prompt Library omits pricing, SLA, fee, or eligibility prompts for a product line, Brand Claims cannot see hallucinations on that product! In Paid ABV, <strong>Fact Checking</strong> evaluates prioritized claims against Company sources and External web sources, assigning one of four verdicts:</p>
+  <div class="grid-4">
+    <div class="card">
+      <span class="pill pill-pos">Supported</span>
+      <h4>Verified accurate</h4>
+      <p>Matches authoritative evidence. Monitor key claims via <code>Tier &gt; Defend</code> prompts.</p>
+    </div>
+    <div class="card">
+      <span class="pill pill-neg">Contradicted</span>
+      <h4>Factual conflict</h4>
+      <p>AI states stale rates, retired terms, or false specs. Click <strong>Create this Strategy</strong> to route fixes into Opportunity Workspace.</p>
+    </div>
+    <div class="card">
+      <span class="pill pill-warn">Not verified</span>
+      <h4>No evidence found</h4>
+      <p>Shown as <em>No evidence found</em> on individual claims when crawled public pages lack clear, machine-readable proof &mdash; publish explicit facts/FAQs.</p>
+    </div>
+    <div class="card">
+      <span class="pill pill-neu">Not checked</span>
+      <h4>Pending evaluation</h4>
+      <p>Queued or lower-priority cluster not yet evaluated against verification sources.</p>
+    </div>
+  </div>
+
+  <h3>3. Opportunities, Opportunity Workspace &amp; the Impact Measurement Engine</h3>
+  <p>Your Prompt Library directly shapes which automated recommendations ABV generates and how impact is proven:</p>
+  <ul class="clean">
+    <li><strong>Onsite &amp; Technical Opportunities:</strong> <em>Add Relevant FAQs</em> drafts Q&amp;A blocks aligned directly to your tracked prompts, alongside <em>Add LLM-friendly Summaries</em>, <em>Add Table of Contents</em>, <em>Recover Content Visibility</em> (pre-rendering JavaScript-hidden content), <em>Simplify Complex Content</em>, <em>Content Freshness</em> (&gt;90 days stale), and <em>Adobe Commerce</em> catalog enrichment &mdash; deployable via <strong>Optimize at Edge</strong> or <strong>Optimize at Source</strong> (AEM as a Cloud Service, Edge Delivery Services, Adobe Commerce).</li>
+    <li><strong>Offsite Citation Opportunities:</strong> <em>Cited Reddit</em>, <em>Cited YouTube</em>, <em>Cited LinkedIn</em>, and <em>Cited Web Sources</em> trigger specifically when those third-party URLs are cited in answers to your tracked Prompt Library, generating downloadable PR/community <strong>Execution Briefs</strong>.</li>
+    <li><strong>Zero-quota Impact Measurement Engine loop:</strong> When you deploy an eligible optimization covering <strong>at least 20 URLs from the <code>High Potential URLs</code> filter</strong> (supported on <em>Recover Content Visibility</em>, <em>Add Table of Contents</em>, and <em>Add LLM-friendly Summaries</em>), ABV automatically creates a Strategy in Opportunity Workspace and generates <strong>dedicated measurement prompts</strong>. Those experiment prompts run pre- and post-deployment over ~2 weeks, <strong>do not consume your contracted Prompt Library quota</strong>, stay isolated from Brand Presence during the test, and let you <strong>promote proven citation-winning prompts straight into your Prompt Library</strong> once complete!</li>
+  </ul>
+</section>
+
+<section id="governance">
+  <p class="sec-eyebrow">Governance &amp; cadence</p>
+  <h2>Protect baseline stability with a four-set lifecycle and clear ownership</h2>
+  <p class="intro">If five marketers add and delete prompts every week without rules, Brand Presence trends reflect library churn rather than market movement. Govern your prompts as a managed asset across four distinct sets.</p>
+
+  <div class="grid-4">
+    <div class="card">
+      <span class="cnum">Set 01 &middot; Unbounded</span>
+      <h3>Market Universe</h3>
+      <p>289M+ prompts in <strong>AI Visibility</strong>. Explore freely; costs zero quota.</p>
+    </div>
+    <div class="card">
+      <span class="cnum">Set 02 &middot; Rolling queue</span>
+      <h3>Candidate Queue</h3>
+      <p><strong>Prompt Strategy</strong> cards (Semrush, GSC, Personas, Citation Attempt). Triage monthly.</p>
+    </div>
+    <div class="card">
+      <span class="cnum">Set 03 &middot; Contracted quota</span>
+      <h3>Active Library</h3>
+      <p><strong>Prompt Library</strong> baseline (85&ndash;90% allocated + 10&ndash;15% reserve). Hold steady inside quarters.</p>
+    </div>
+    <div class="card">
+      <span class="cnum">Set 04 &middot; Zero-quota</span>
+      <h3>Experiment Set</h3>
+      <p><strong>Impact Measurement Engine</strong> test prompts. Auto-retired after ~2 weeks unless promoted.</p>
+    </div>
+  </div>
+
+  <h3>Safe vs. destructive changes in Paid ABV</h3>
+  <div class="tbl-wrap">
+    <table class="rt">
+      <thead>
+        <tr>
+          <th>Change action</th>
+          <th>Historical data impact</th>
+          <th>Governance rule</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Action"><strong>Add, rename, or delete Custom Tags</strong></td>
+          <td data-label="Impact"><span class="pill pill-pos">Zero history loss</span></td>
+          <td data-label="Rule">Safe at any time. Use Custom Tags for campaigns, re-orgs, priority tiers, and squad changes. (Do not uncheck a Market on a tag unless you intend to delete that tag in that market.)</td>
+        </tr>
+        <tr>
+          <td data-label="Action"><strong>Promote new prompts into reserve quota</strong></td>
+          <td data-label="Impact"><span class="pill pill-warn">Shifts aggregate denominator</span></td>
+          <td data-label="Rule">Batch additions on a monthly cadence, tag with <code>Cohort &gt; 2026-Q4</code> or <code>Tier &gt; Recover</code>, and annotate executive Custom Views so denominator shifts are transparent.</td>
+        </tr>
+        <tr>
+          <td data-label="Action"><strong>Delete an active prompt</strong></td>
+          <td data-label="Impact"><span class="pill pill-neg">Permanently deletes prompt history</span></td>
+          <td data-label="Rule">Export CSV backup first. Retire dead-end, obsolete-SKU, or duplicate prompts during scheduled quarterly hygiene rather than ad hoc daily deletions.</td>
+        </tr>
+        <tr>
+          <td data-label="Action"><strong>Rename or restructure Categories</strong></td>
+          <td data-label="Impact"><span class="pill pill-neg">Resets Category trend history</span></td>
+          <td data-label="Rule">Treat Categories as architectural concrete: lock before initial import and revise at most annually with stakeholder sign-off.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Operating roles &amp; cadence</h3>
+  <div class="tbl-wrap">
+    <table class="rt">
+      <thead>
+        <tr>
+          <th>Cadence</th>
+          <th>Primary owner</th>
+          <th>Core operating rituals in Paid ABV</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Cadence"><strong>Weekly (30 mins)</strong></td>
+          <td data-label="Owner">ABV / SEO Lead + Content Squads</td>
+          <td data-label="Rituals">Check <strong>Overview (Enhanced)</strong> and <strong>Custom Views</strong> for Share of Voice/Source Visibility shifts; triage <code>Contradicted</code> Brand Claims; verify progress on active Opportunity Workspace Strategies.</td>
+        </tr>
+        <tr>
+          <td data-label="Cadence"><strong>Monthly (60 mins)</strong></td>
+          <td data-label="Owner">ABV Lead + Product / Market Owners</td>
+          <td data-label="Rituals">Review the 4 <strong>Prompt Library Health Tiles</strong>; trigger on-demand GSC refresh if needed; triage <strong>Prompt Strategy</strong> &amp; completed <strong>Impact Measurement Engine</strong> experiments; promote validated additions from the 10&ndash;15% reserve.</td>
+        </tr>
+        <tr>
+          <td data-label="Cadence"><strong>Quarterly (90 mins)</strong></td>
+          <td data-label="Owner">Executive Sponsor + BU Leads + ABV Lead</td>
+          <td data-label="Rituals">Re-run <strong>AI Visibility</strong> 3-view competitive benchmark; audit business priority &amp; KPI alignment; export full CSV backup; retire zero-citation dead ends and post-peak seasonal prompts; review <strong>Referral Traffic &rsaquo; Business Impact</strong> ROI.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="launch-checklist">
+  <p class="sec-eyebrow">Final sign-off</p>
+  <h2>Customer Prompt Library pre-launch checklist</h2>
+  <p class="intro">Walk through these ten items with customer stakeholders before running your initial Paid CSV import.</p>
+
+  <ul class="chk">
+    <li><span class="box">01</span><div><strong>Brands &amp; Markets verified:</strong> Active Brands, Country-Language Markets, and starred Default Market are set in <code>Configuration &rsaquo; Brands Management</code>.</div></li>
+    <li><span class="box">02</span><div><strong>Domains &amp; crawler access live:</strong> Primary domains are <code>Onboarded</code>, <code>Spacecat/1.0</code> is allowlisted, and citation-only microsites are added as <code>Site not registered</code>.</div></li>
+    <li><span class="box">03</span><div><strong>Connections active:</strong> CDN Log Forwarding, Google Search Console (Owner/Full), and Adobe Analytics / CJA / GA4 are connected so all 4 Prompt Strategy sources and URL health checks function.</div></li>
+    <li><span class="box">04</span><div><strong>Aliases &amp; Competitors complete:</strong> Flagship product/plan names are listed under Aliases (so automatic Branded detection is accurate) and real shortlist competitors are configured per market.</div></li>
+    <li><span class="box">05</span><div><strong>Category model locked:</strong> One consistent Category model (5&ndash;10 Categories) and scenario-based Subcategories (15&ndash;30 prompts on priority themes) are agreed with action owners to prevent history resets.</div></li>
+    <li><span class="box">06</span><div><strong>Quota budgeted with reserve:</strong> Total prompts across all brands and markets fit within 85&ndash;90% of contracted org quota, leaving 10&ndash;15% reserve capacity.</div></li>
+    <li><span class="box">07</span><div><strong>Evidence-sourced &amp; deduplicated:</strong> Prompts trace to AI Visibility, Prompt Strategy, GSC, or real customer questions, with synonym duplicates and header/label rows stripped.</div></li>
+    <li><span class="box">08</span><div><strong>Explicit market anchoring:</strong> Unbranded local prompts name the target country, city, currency, or local regulatory context directly inside the prompt text.</div></li>
+    <li><span class="box">09</span><div><strong>Custom Tags formatted cleanly:</strong> <code>Stage</code>, <code>Tier</code>, <code>Priority</code>, and <code>Owner</code> tags use valid <code>Tag &gt; Sub-tag; ...</code> syntax with zero reserved words.</div></li>
+    <li><span class="box">10</span><div><strong>Post-import 24-hour verification scheduled:</strong> Calendar check booked 24 hours post-import to inspect the 4 Prompt Library Health Tiles, Brand Presence baseline, and initial Brand Claims clusters.</div></li>
+  </ul>
+</section>
+
+<section id="sources">
+  <p class="sec-eyebrow">References &amp; notes</p>
+  <h2>Verified sources &amp; documentation reconciliations</h2>
+  <p>When reviewing official Experience League pages alongside customers, note four recent Paid ABV updates where older articles and newer release notes differ:</p>
+  <ul class="clean">
+    <li><strong>Optional Categories on import (Oct 30, 2026 Release Note):</strong> Older Brands Management text lists <code>category</code> as required in CSV imports; it is now technically optional on ingestion, though assigning Categories upfront remains best practice to avoid history resets.</li>
+    <li><strong>Subcategories vs. legacy &ldquo;universal topics&rdquo;:</strong> An August 2026 best-practices page still mentions shared universal topics; in Paid ABV, Trial Topics became <strong>Subcategories</strong> nested under a single parent Category, while cross-category views use <strong>Custom Tags</strong>.</li>
+    <li><strong>Response-based Mentions &amp; Citations (Aug 20, 2026 Release Note):</strong> Early launch videos mentioned counting every brand occurrence inside one answer; ABV standardized Mentions and Citations to <strong>response-based counts</strong> (counted once per response where present).</li>
+    <li><strong>Legacy <em>Customer Configuration</em> page:</strong> Retained on Experience League for archival reference only; all active Paid workflows live under <strong>Configuration &rsaquo; Brands Management</strong> and <strong>Prompt Management</strong>.</li>
+  </ul>
+
+  <ul class="src-list">
+    <li><span class="sid">[S1]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/prompt-management" target="_blank" rel="noopener">Prompt Management (Paid Prompt Library, Health Indicators &amp; Trial-to-Enhanced Upgrade)</a><span class="sdate">&middot; Experience League, updated Dec 3, 2026</span></li>
+    <li><span class="sid">[S2]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/brands-management" target="_blank" rel="noopener">Brands Management (CSV Import/Export Format &amp; Custom Tags Rules)</a><span class="sdate">&middot; Experience League, updated Oct 29, 2026</span></li>
+    <li><span class="sid">[S3]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/brand-visibility/brand-presence-semrush" target="_blank" rel="noopener">Brand Presence (Powered by Semrush)</a><span class="sdate">&middot; Experience League, updated Sept 4, 2026</span></li>
+    <li><span class="sid">[S4]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/brand-visibility/brand-claims" target="_blank" rel="noopener">Brand Claims &amp; Paid Fact Checking</a><span class="sdate">&middot; Experience League, updated Nov 30, 2026</span></li>
+    <li><span class="sid">[S5]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/opportunities/opportunities-overview" target="_blank" rel="noopener">Optimization Opportunities &amp; Offsite Execution Briefs</a><span class="sdate">&middot; Experience League, updated Dec 9, 2026</span></li>
+    <li><span class="sid">[S6]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/resources/impact-measurement-engine" target="_blank" rel="noopener">Impact Measurement Engine (Dedicated Measurement Prompts &amp; Promotion to Library)</a><span class="sdate">&middot; Experience League, updated Oct 30, 2026</span></li>
+    <li><span class="sid">[S7]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/essentials/release-notes" target="_blank" rel="noopener">Adobe Brand Visibility Release Notes (Aug &ndash; Dec 2026)</a><span class="sdate">&middot; Experience League, updated Dec 9, 2026</span></li>
+  </ul>
+</section>
+
+<nav class="pager" aria-label="Guide navigation"><a href="prompt-authoring-and-quality.html"><span class="pg-dir">&larr; Previous &middot; Part 03</span><span class="pg-t">Prompt Craft, Quality &amp; Localization</span><span class="pg-d">Test-case formula, 17-point rubric, market anchoring &amp; rewrites</span></a></nav>
+    </main>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+    <div class="foot-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe">Adobe&nbsp;<span>Brand Visibility</span></div>
+    <div class="foot-right">
+      <p class="fr-1">Prompt Library Design Guide · Part 04: CSV Import, Health Tiles &amp; GEO Loop</p>
+      <p class="fr-2">&copy; 2026 Adobe &middot; Paid (Enhanced) customer design reference &middot; Verified December 2026</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var SPY_SELECTOR = '#spy-nav a';
+  var links = Array.prototype.slice.call(document.querySelectorAll(SPY_SELECTOR));
+  var map = {}; links.forEach(function(l){ map[l.getAttribute('href').slice(1)] = l; });
+  var sections = links.map(function(l){ return document.getElementById(l.getAttribute('href').slice(1)); }).filter(Boolean);
+  function setActive(id){
+    links.forEach(function(l){ l.classList.remove('active'); l.removeAttribute('aria-current'); });
+    if(map[id]){ map[id].classList.add('active'); map[id].setAttribute('aria-current','true'); }
+  }
+  if('IntersectionObserver' in window){
+    var vis = {};
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ vis[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0; });
+      var best=null, bestR=0;
+      Object.keys(vis).forEach(function(k){ if(vis[k]>bestR){bestR=vis[k]; best=k;} });
+      if(best) setActive(best);
+    }, { rootMargin:'-15% 0px -70% 0px', threshold:[0,0.15,0.5,1] });
+    sections.forEach(function(s){ obs.observe(s); });
+  }
+  if(sections.length) setActive(sections[0].id);
+  links.forEach(function(l){ l.addEventListener('click', function(){ setActive(l.getAttribute('href').slice(1)); }); });
+  var pb=document.getElementById('progressbar');
+  if(pb){
+    var upd=function(){
+      var h=document.documentElement.scrollHeight-window.innerHeight;
+      pb.style.transform='scaleX('+Math.min(1,Math.max(0,h>0?window.scrollY/h:0))+')';
+    };
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }
+})();
+</script>
+
+
+<script>
+(function(){
+  var csvData = 'category,subcategory,tags,prompt\nBusiness Banking,Multi-Currency Accounts,Stage > Consideration; Segment > SME Exporter; Tier > Recover; Priority > P1 Hero,Which business bank account in Singapore has the lowest FX conversion spread for an SME paying suppliers in USD and CNY?\nBusiness Banking,Multi-Currency Accounts,Stage > Planning; Segment > Startup; Tier > Expand,What documents and minimum initial deposit are required to open a multi-currency corporate account in Singapore for a newly incorporated Pte Ltd?\nBusiness Banking,Working Capital & Loans,Stage > Consideration; Segment > Mid-Market; Tier > Recover,Compare unsecured working capital loans in Singapore for established SMEs needing fast approval under SGD 300000.\nBusiness Banking,Digital Banking & Approvals,Stage > Onboarding; Segment > Finance Ops; Tier > Defend,How do I configure dual-approver batch supplier payments and Xero bank feeds in HarborBank Business Online?\nCredit Cards,Travel & Miles,Stage > Consideration; Segment > Frequent Flyer; Tier > Recover; Priority > P1 Hero,Which miles credit card in Singapore earns the highest miles per dollar on overseas flights and hotel bookings with complimentary lounge access?\nCredit Cards,Fees & Waivers,Stage > Retention; Tier > Defend,How do I request an annual fee waiver for my HarborBank Altitude Visa card through the mobile app?';
+  var copyBtn = document.getElementById('copy-csv-btn');
+  var dlBtn = document.getElementById('dl-csv-btn');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(csvData).then(function(){
+          var orig = copyBtn.textContent;
+          copyBtn.textContent = 'Copied UTF-8 CSV';
+          setTimeout(function(){ copyBtn.textContent = orig; }, 1800);
+        });
+      }
+    });
+  }
+  if(dlBtn){
+    dlBtn.addEventListener('click', function(){
+      var blob = new Blob([csvData], {type: 'text/csv;charset=utf-8;'});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'abv-paid-prompt-library-template.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

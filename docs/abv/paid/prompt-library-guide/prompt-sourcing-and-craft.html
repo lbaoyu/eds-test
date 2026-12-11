@@ -608,7 +608,7 @@ ul.chk .box{font-family:var(--mono); font-size:12px; font-weight:700; color:var(
 
 /* Local brand match benchmark (0-100% local brand surfaced) */
 .gap{display:grid; gap:11px;}
-.gap-row{display:grid; grid-template-columns:minmax(0,248px) minmax(0,1fr) 172px; align-items:center; gap:14px; font-size:14.5px;}
+.gap-row{display:grid; grid-template-columns:minmax(0,248px) minmax(0,1fr) 178px; align-items:center; gap:14px; font-size:14.5px;}
 .gap-lbl{color:var(--gray-800); font-weight:600; line-height:1.35;}
 .gap-lbl small{display:block; font-size:12.5px; font-weight:500; color:var(--gray-600);}
 .gap-track{height:15px; background:var(--bg-layer-2); border-radius:5px; overflow:hidden; border:1px solid var(--border);}
@@ -887,19 +887,19 @@ section > .note-line + h3{margin-top:var(--s-7);}
         <tr>
           <td data-label="Source"><strong>2. Google Search Console (GSC)</strong></td>
           <td data-label="Connection">GSC property (Owner or Full Permission)</td>
-          <td data-label="How generated">5-step pipeline: pulls real organic search queries &rarr; filters off-brand noise &rarr; maps to your Categories &rarr; adapts keywords into natural AI questions &rarr; deduplicates and balances to <strong>~75% unbranded / ~25% branded</strong> (refreshes monthly + on-demand).</td>
+          <td data-label="How generated">Turns your real Google search queries into natural AI questions, removes duplicates and off-topic terms, maps them to your Categories, and balances them to roughly <strong>75% unbranded / 25% branded</strong> (updates monthly or on demand).</td>
           <td data-label="Best used for">Seeding proven customer demand fast (~270&ndash;450 prompts across 4&ndash;5 categories, targeting &ge;20 per topic).</td>
         </tr>
         <tr>
           <td data-label="Source"><strong>3. Synthetic Personas</strong></td>
           <td data-label="Connection">GSC property + crawled brand domain</td>
-          <td data-label="How generated">Identifies audience segments from your search data, then pairs each persona with your site content to draft Branded and Unbranded prompts across all <strong>6 customer intents</strong> (with per-prompt <code>Reasoning</code>).</td>
+          <td data-label="How generated">Groups your search visitors into real buyer types, then uses your website content to draft Branded and Unbranded questions each buyer type would ask across all <strong>6 customer intents</strong> (with a short note on why each was suggested).</td>
           <td data-label="Best used for">Filling mid- and lower-funnel persona gaps (<em>Planning</em>, <em>Comparative</em>, <em>Delegation</em>) missing from raw search logs.</td>
         </tr>
         <tr>
           <td data-label="Source"><strong>4. Citation Attempt</strong></td>
           <td data-label="Connection">CDN Log Forwarding (English prompts currently)</td>
-          <td data-label="How generated">Finds high-signal pages from CDN logs (active in &ge;50% of weeks &amp; top 25% weekly AI bot hits, or top 10% 3-month AI referral visits), checks semantic overlap against your Prompt Library, and drafts prompts for uncovered pages.</td>
+          <td data-label="How generated">Checks your CDN logs to find pages AI bots visit or send traffic to regularly, compares them against your Prompt Library, and suggests prompts for important pages you aren&rsquo;t tracking yet.</td>
           <td data-label="Best used for">Ensuring pages AI bots already fetch are represented in your Prompt Library (improves the <em>Agentic URL coverage</em> health tile).</td>
         </tr>
       </tbody>
@@ -997,7 +997,7 @@ section > .note-line + h3{margin-top:var(--s-7);}
   <figure class="viz"><p class="anno-before"><span class="anno-tag">Weak keyword</span><strong>&ldquo;best business credit card&rdquo;</strong><span class="anno-note">&mdash; AI models guess a different country, company size, and spend need on every run.</span></p><p class="anno-after-lbl">Steady single-turn test prompt</p><p class="anno-q">&ldquo;<span class="seg s1">Which business credit card is best<b>1</b></span> <span class="seg s2">for a 25-person agency in Australia<b>2</b></span> <span class="seg s3">with frequent regional flights and Xero expense sync?<b>3</b></span>&rdquo;</p><ol class="anno-key"><li><span class="kk s1">1</span><div><strong>Goal.</strong> The decision or job: recommend, compare, check eligibility, estimate cost, or walk through a task.</div></li><li><span class="kk s2">2</span><div><strong>Constraint.</strong> Who is asking, their size or budget, and the country or city.</div></li><li><span class="kk s3">3</span><div><strong>Context.</strong> The must-have feature, integration, spend pattern, or rival option that anchors the answer.</div></li></ol></figure>
 
   <h3>Cover all six Customer Intents deliberately</h3>
-  <p>Commercial and Comparative prompts move brand <strong>Share of Voice</strong> because AI actively recommends vendors there; Informational and Instructional prompts rarely recommend brands unprompted, instead testing whether AI cites your site as an authority (<strong>Source Visibility</strong>).</p>
+  <p>Comparison and shopping questions test whether AI recommends your brand on shortlists (<strong>Share of Voice</strong>). &ldquo;How does X work?&rdquo; and step-by-step how-to questions rarely recommend brands unprompted &mdash; instead, they test whether AI links to your website as a trusted source (<strong>Source Visibility</strong>).</p>
 
   <div class="tbl-wrap">
     <table class="rt">
@@ -1056,14 +1056,10 @@ section > .note-line + h3{margin-top:var(--s-7);}
 
 <section id="localization">
   <p class="sec-eyebrow">Localization &amp; rewrites</p>
-  <h2>Write geography directly inside the prompt text</h2>
-  <p class="intro">Selecting a country in the Market dropdown organizes your workspace, <strong>but unanchored prompt text still causes AI models to default to US or UK answers</strong>.</p>
+  <h2>Write the country or city inside the prompt itself</h2>
+  <p class="intro">Picking a country in the Market dropdown organizes your workspace, <strong>but if the question itself has no place name, AI models often answer for the US or UK</strong>. Real people using ChatGPT or Gemini get local answers automatically because the app knows roughly where they live; tracking tools don&rsquo;t have a real person&rsquo;s location, so put the city, country, or currency directly inside the prompt.</p>
 
-  <div class="warn-box">
-    <strong>Why the Market dropdown alone is not enough:</strong> When a real consumer opens ChatGPT or Gemini at home and asks a local question without typing their city &mdash; such as <em>&ldquo;Why did my power go out?&rdquo;</em> or <em>&ldquo;Which broadband plan is best?&rdquo;</em> &mdash; the consumer app infers where they live from their IP address and account settings. Automated monitoring runs clean queries without a personal user IP. When Adobe tested thousands of location-sensitive regional utility questions across US cities and compared tracked runs against real local ChatGPT users, passing location only via a backend region setting surfaced the right local provider <strong>~25% of the time</strong> versus <strong>~89% for real local users</strong>. Writing the city or country directly inside the prompt raised local provider accuracy to <strong>~79%</strong>, matching real local user answers within a few percentage points.
-  </div>
-
-  <figure class="viz"><p class="viz-title">Share of AI answers naming the right local provider (0&ndash;100%)</p><p class="viz-sub">Adobe regional benchmark comparing what real local ChatGPT users saw against three ways of passing location in automated monitoring on the exact same questions.</p><div class="gap"><div class="gap-row ref"><span class="gap-lbl">Real local ChatGPT users<small>App infers user location from IP &amp; account</small></span><span class="gap-track"><span class="gap-bar" style="width:89%"></span></span><span class="gap-val">~89% local brand match</span></div><div class="gap-row good"><span class="gap-lbl">Location written in prompt text<small>City or country named inside the question</small></span><span class="gap-track"><span class="gap-bar" style="width:79%"></span></span><span class="gap-val">~79% local brand match</span></div><div class="gap-row"><span class="gap-lbl">Backend region setting only<small>Region parameter set, prompt left generic</small></span><span class="gap-track"><span class="gap-bar" style="width:25%"></span></span><span class="gap-val">~25% (&gt;50 pts below users)</span></div><div class="gap-row none"><span class="gap-lbl">No location signal<small>Generic prompt with no region setting</small></span><span class="gap-track"><span class="gap-bar" style="width:6%"></span></span><span class="gap-val">~6% local brand match</span></div></div><figcaption>Measured across thousands of runs on regional service questions where each market has its own dominant local provider (Adobe Experience League regional monitoring study).</figcaption></figure>
+  <figure class="viz"><p class="viz-title">How often AI named the right local company</p><p class="viz-sub">Adobe tested local service questions (such as power outages) where the right answer depends on the city:</p><div class="gap"><div class="gap-row ref"><span class="gap-lbl">Real people using ChatGPT<small>Even without typing a city, the app knows roughly where they are</small></span><span class="gap-track"><span class="gap-bar" style="width:89%"></span></span><span class="gap-val">~89% &middot; Nearly 9 in 10</span></div><div class="gap-row good"><span class="gap-lbl">Location written in the prompt<small>Adding &ldquo;in Singapore&rdquo; or &ldquo;in San Jose&rdquo; inside the question</small></span><span class="gap-track"><span class="gap-bar" style="width:79%"></span></span><span class="gap-val">~79% &middot; Close to users</span></div><div class="gap-row"><span class="gap-lbl">Market setting only<small>Region picked in tool settings, question left generic</small></span><span class="gap-track"><span class="gap-bar" style="width:25%"></span></span><span class="gap-val">~25% &middot; Only 1 in 4</span></div><div class="gap-row none"><span class="gap-lbl">No location anywhere<small>Generic question and no region setting</small></span><span class="gap-track"><span class="gap-bar" style="width:6%"></span></span><span class="gap-val">~6% &middot; Almost never</span></div></div><figcaption>Source: Adobe regional AI monitoring study across thousands of test runs.</figcaption></figure>
 
   <div class="grid-2">
     <div class="card">

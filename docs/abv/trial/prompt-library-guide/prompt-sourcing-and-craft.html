@@ -606,15 +606,20 @@ ul.chk .box{font-family:var(--mono); font-size:12px; font-weight:700; color:var(
 .anno-key strong{color:var(--ink);}
 .kk{width:24px; height:24px; border-radius:50%; border:0; color:var(--white); font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; margin-top:1px;}
 
-/* Location accuracy gap meter */
-.gap{display:grid; gap:14px;}
-.gap-row{display:grid; grid-template-columns:minmax(0,240px) minmax(0,1fr) 156px; align-items:center; gap:16px; font-size:14.5px;}
-.gap-lbl{color:var(--gray-800); font-weight:600;}
-.gap-track{height:16px; background:var(--bg-layer-2); border-radius:5px; overflow:hidden; border:1px solid var(--border);}
+/* Local brand match benchmark (0-100% local brand surfaced) */
+.gap{display:grid; gap:11px;}
+.gap-row{display:grid; grid-template-columns:minmax(0,248px) minmax(0,1fr) 172px; align-items:center; gap:14px; font-size:14.5px;}
+.gap-lbl{color:var(--gray-800); font-weight:600; line-height:1.35;}
+.gap-lbl small{display:block; font-size:12.5px; font-weight:500; color:var(--gray-600);}
+.gap-track{height:15px; background:var(--bg-layer-2); border-radius:5px; overflow:hidden; border:1px solid var(--border);}
 .gap-bar{display:block; height:100%; border-radius:4px; background:var(--neg);}
+.gap-row.ref .gap-bar{background:var(--charcoal);}
 .gap-row.good .gap-bar{background:var(--pos);}
-.gap-val{font-weight:700; color:var(--neg); font-variant-numeric:tabular-nums;}
+.gap-row.none .gap-bar{background:var(--gray-400);}
+.gap-val{font-weight:700; color:var(--neg); font-variant-numeric:tabular-nums; font-size:13.5px;}
+.gap-row.ref .gap-val{color:var(--ink);}
 .gap-row.good .gap-val{color:var(--pos);}
+.gap-row.none .gap-val{color:var(--gray-600);}
 
 /* 4 Prompt Library Health Tiles */
 .tiles{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;}
@@ -959,10 +964,10 @@ section > .note-line + h3{margin-top:var(--s-7);}
   <p class="intro">A common gap in trial uploads is leaving unbranded prompts without a location &mdash; for example, <em>&ldquo;How do I port my number to a new provider?&rdquo;</em> or <em>&ldquo;Best family mobile plan.&rdquo;</em></p>
 
   <div class="warn-box">
-    <strong>Why region settings alone aren&rsquo;t enough (&gt;50-point gap):</strong> Adobe testing found a <strong>more than 50 percentage-point difference</strong> between relying solely on backend region settings versus writing the location directly inside the prompt text. Unanchored prompts often pull US or UK answers. In Trial Brand Presence, <strong>Sentiment only appears when your brand is mentioned</strong>, so off-market answers also leave Sentiment empty.
+    <strong>What the &gt;50 percentage-point gap means:</strong> Real consumers get localized AI answers via IP and account signals. In Adobe testing measuring <strong>how often AI answers named the right local brand (0&ndash;100%)</strong>, relying only on a backend region parameter scored <strong>more than 50 percentage points lower</strong> than what real local users saw &mdash; while writing the location inside the prompt closed that gap to within a few percentage points. In Trial Brand Presence, <strong>Sentiment only appears when your brand is mentioned</strong>, so off-market US/UK answers leave Sentiment empty too.
   </div>
 
-  <figure class="viz"><p class="viz-title">How far tracked answers sit from what real local users see</p><div class="gap"><div class="gap-row"><span class="gap-lbl">Location set only in the Market setting</span><span class="gap-track"><span class="gap-bar" style="width:100%"></span></span><span class="gap-val">More than 50 points</span></div><div class="gap-row good"><span class="gap-lbl">Location written into the prompt</span><span class="gap-track"><span class="gap-bar" style="width:7%"></span></span><span class="gap-val">Within a few points</span></div></div><figcaption>From Adobe&rsquo;s regional testing of AI brand responses. Bar lengths are indicative.</figcaption></figure>
+  <figure class="viz"><p class="viz-title">How often AI answers named the right local brand (San Jose benchmark)</p><p class="viz-sub">Real consumers get localized answers via IP and account signals. In automated monitoring, passing a backend region parameter alone missed real local user results by <strong>more than 50 percentage points</strong>; writing location into the prompt closed that gap.</p><div class="gap"><div class="gap-row ref"><span class="gap-lbl">Real local ChatGPT users<small>Consumer app infers IP &amp; user location</small></span><span class="gap-track"><span class="gap-bar" style="width:89%"></span></span><span class="gap-val">~89% local brand match</span></div><div class="gap-row good"><span class="gap-lbl">Location written in prompt text<small>e.g., &ldquo;...in San Jose&rdquo; or &ldquo;...in Singapore&rdquo;</small></span><span class="gap-track"><span class="gap-bar" style="width:79%"></span></span><span class="gap-val">~79% (within a few pts)</span></div><div class="gap-row"><span class="gap-lbl">Region parameter only<small>Prompt text left generic / unanchored</small></span><span class="gap-track"><span class="gap-bar" style="width:25%"></span></span><span class="gap-val">~25% (&gt;50-pt drop)</span></div><div class="gap-row none"><span class="gap-lbl">No location signal at all<small>Generic prompt + no region parameter</small></span><span class="gap-track"><span class="gap-bar" style="width:6%"></span></span><span class="gap-val">~6% local brand match</span></div></div><figcaption>Source: Adobe Experience League controlled regional study (<em>How to Monitor Regional Differences in AI Brand Responses</em>), measuring the % of runs (0&ndash;100%) that surfaced the right local brand across thousands of location-sensitive queries.</figcaption></figure>
 
   <div class="grid-2">
     <div class="card">
@@ -1053,7 +1058,7 @@ section > .note-line + h3{margin-top:var(--s-7);}
   <ul class="src-list">
     <li><span class="sid">[S1]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/prompt-management" target="_blank" rel="noopener">Prompt Management (Prompt Strategy &amp; Prompt Library Trial)</a><span class="sdate">&middot; Adobe Experience League, updated Dec 3, 2026</span></li>
     <li><span class="sid">[S2]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/resources/semrush-suggestions" target="_blank" rel="noopener">Semrush Suggestions, Synthetic Personas &amp; Citation Attempt</a><span class="sdate">&middot; Adobe Experience League, updated Jul &ndash; Aug 2026</span></li>
-    <li><span class="sid">[S3]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility-learn/tutorials/foundations/how-do-you-write-prompts-that-give-you-reliable-repeatable-geo-insights" target="_blank" rel="noopener">Writing Prompts for Reliable, Repeatable GEO Insights &amp; Regional Differences</a><span class="sdate">&middot; Adobe Experience League Tutorials, Nov 8, 2026</span></li>
+    <li><span class="sid">[S3]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility-learn/tutorials/foundations/how-do-you-write-prompts-that-give-you-reliable-repeatable-geo-insights" target="_blank" rel="noopener">Writing Prompts for Reliable, Repeatable GEO Insights</a> &amp; <a href="https://experienceleague.adobe.com/en/docs/brand-visibility-learn/tutorials/brand-presence/how-to-monitor-regional-differences-in-ai-brand-responses" target="_blank" rel="noopener">How to Monitor Regional Differences in AI Brand Responses</a><span class="sdate">&middot; Adobe Experience League Tutorials, Nov 8, 2026</span></li>
     <li><span class="sid">[S4]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/mcp/abv-mcp" target="_blank" rel="noopener">Ask ABV &amp; Adobe Brand Visibility MCP (Paid Edition)</a><span class="sdate">&middot; Adobe Experience League, updated Nov 30, 2026</span></li>
   </ul>
 </section>

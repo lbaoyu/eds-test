@@ -429,12 +429,30 @@ ul.chk .box{font-family:var(--mono); font-size:12px; font-weight:700; color:var(
 }
 
 /* Visuals: every figure carries content; HTML/CSS so it reflows on phones */
+.tree-col .tc-cat{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 8px;}
+.tree-col .tc-lbl{width:100%;}
+.tree-col .tc-tot{font-family:var(--mono); font-size:12px; font-weight:700; color:var(--gray-600);}
+.tree-col li{align-items:center; padding:5px 0; border-bottom:1px solid var(--gray-200);}
+.tree-col li:last-child{border-bottom:none; padding-bottom:0;}
+.tree-col li span.cnt{font-family:var(--mono); font-size:12px; font-weight:700; color:var(--gray-700);
+  background:var(--bg-base); border:1px solid var(--border); border-radius:var(--radius-pill);
+  padding:1px 8px; flex:none; font-variant-numeric:tabular-nums;}
+
+.pm-split{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;}
+.pm-box{border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-layer-1); padding:18px 20px; min-width:0;}
+.pm-box.active-ws{background:var(--bg-base); border-color:var(--border-strong); box-shadow:var(--shadow-sm);}
+.pm-kicker{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;}
+.pm-kicker span.pm-path{font-family:var(--mono); font-size:12px; font-weight:700; color:var(--gray-600);}
+.pm-box h4{margin:0 0 6px; font-size:17px; color:var(--ink);}
+.pm-box p{margin:0; font-size:14.5px; line-height:1.5; color:var(--gray-700); max-width:none;}
+.pm-box .pm-link{display:inline-block; margin-top:10px; font-size:14px; font-weight:700;}
+
 .viz{margin:0; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-base);
   padding:24px; box-shadow:var(--shadow-sm); min-width:0;}
-.viz-title{font-size:16px; font-weight:700; color:var(--ink); margin:0 0 4px; max-width:none;}
-.viz-sub{font-size:14.5px; color:var(--gray-600); margin:0 0 18px; max-width:none;}
-.viz figcaption{font-size:14px; color:var(--gray-600); line-height:1.5; margin-top:16px;}
-.viz-legend{list-style:none; margin:16px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px 20px; font-size:14px; color:var(--gray-700);}
+.viz-title{font-size:16.5px; font-weight:800; letter-spacing:-.01em; color:var(--ink); margin:0 0 4px; max-width:none;}
+.viz-sub{font-size:14.5px; color:var(--gray-600); margin:0 0 18px; max-width:none; line-height:1.5;}
+.viz figcaption{font-size:13.5px; color:var(--gray-600); line-height:1.5; margin-top:16px; padding-top:12px; border-top:1px solid var(--gray-200);}
+.viz-legend{list-style:none; margin:16px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px 20px; font-size:13.5px; color:var(--gray-700);}
 .viz-legend li{display:flex; align-items:center; gap:8px;}
 .viz-legend i{display:inline-block; width:12px; height:12px; border-radius:3px; flex:none;}
 .viz-legend i.lg-dot{background:var(--gray-300); border-radius:50%;}
@@ -445,38 +463,53 @@ ul.chk .box{font-family:var(--mono); font-size:12px; font-weight:700; color:var(
 .viz-legend i.lg-open{background:var(--pos);}
 .viz-legend i.lg-lock{background:var(--charcoal);}
 
-.fun{display:grid; gap:8px;}
-.fun-row{display:grid; grid-template-columns:minmax(0,1fr) 108px; align-items:center; gap:16px;}
-.fun-bar{width:var(--w); margin:0 auto; border-radius:var(--radius-sm); padding:12px 16px; text-align:center;
-  background:var(--bg-layer-2); border:1px solid var(--border);}
-.fun-bar strong{display:block; font-size:15.5px; color:var(--ink);}
-.fun-bar span{display:block; font-size:14px; color:var(--gray-600); margin-top:2px;}
-.fun-row.measured .fun-bar{background:var(--charcoal); border-color:var(--charcoal);}
-.fun-row.measured .fun-bar strong{color:var(--white);}
-.fun-row.measured .fun-bar span{color:#d0d0d0;}
-.fun-row .pill{justify-self:start;}
+/* Stepped discovery-to-measurement pipeline */
+.fun{display:grid; gap:0;}
+.fun-row{width:var(--w,100%); margin:0 auto; border-radius:var(--radius-sm); padding:13px 16px;
+  background:var(--bg-layer-1); border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between; gap:12px 16px;}
+.fun-txt{min-width:0;}
+.fun-txt strong{display:block; font-size:15.5px; color:var(--ink); line-height:1.3;}
+.fun-txt span{display:block; font-size:14px; color:var(--gray-600); margin-top:2px; line-height:1.42;}
+.fun-row.measured{background:var(--charcoal); border-color:var(--charcoal);}
+.fun-row.measured .fun-txt strong{color:var(--white);}
+.fun-row.measured .fun-txt span{color:#d4d4d4;}
+.fun-row.measured .pill-dark{background:var(--white); color:var(--ink);}
+.fun-row.results{background:var(--bg-layer-2); border-color:var(--border-strong);}
+.fun-arrow{text-align:center; font-family:var(--mono); font-size:12px; font-weight:700; color:var(--gray-500);
+  line-height:1; padding:5px 0;}
 
+/* Category -> Subcategory/Topic rollup map */
 .map{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px;}
-.map-cat{border:1px solid var(--border-strong); border-radius:var(--radius-sm); padding:12px; background:var(--bg-layer-1); min-width:0;}
+.map-cat{border:1px solid var(--border-strong); border-radius:var(--radius-sm); padding:14px; background:var(--bg-layer-1); min-width:0;}
 .map-cat-name{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:15.5px; font-weight:800; color:var(--ink); margin:0 0 10px; max-width:none;}
-.map-cat-name span{font-family:var(--mono); font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--gray-600);}
+.map-cat-name span{font-family:var(--mono); font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--gray-600);}
 .map-subs{display:grid; gap:8px;}
 .map-sub{border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--bg-base); padding:10px 12px;}
-.map-sub.hl{border:2px solid var(--charcoal); padding:9px 11px;}
-.map-sub p{font-size:14px; font-weight:600; color:var(--gray-800); margin:0 0 8px; max-width:none;}
+.map-sub.hl{border:2px solid var(--charcoal); padding:9px 11px; box-shadow:var(--shadow-sm);}
+.map-sub-hd{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:0 0 8px;}
+.map-sub-hd p{font-size:14px; font-weight:700; color:var(--gray-800); margin:0; max-width:none;}
+.map-sub-hd b{font-family:var(--mono); font-size:12px; font-weight:700; color:var(--gray-600); font-variant-numeric:tabular-nums; flex:none;}
+.map-sub.hl .map-sub-hd b{color:var(--ink);}
 .dots{display:flex; flex-wrap:wrap; gap:6px;}
-.dots i{width:12px; height:12px; border-radius:50%; background:var(--gray-300);}
+.dots i{width:11px; height:11px; border-radius:50%; background:var(--gray-300);}
 .map-sub.hl .dots i{background:var(--charcoal);}
 .dots i.t, .map-sub.hl .dots i.t{background:var(--coral-1);}
 
-.mix{display:flex; width:100%; max-width:180px; height:8px; border-radius:4px; overflow:hidden; margin-top:10px; background:var(--coral-1);}
+/* Branded / unbranded mix cells */
+.mix-cell{display:grid; gap:6px; min-width:168px;}
+.mix-top{display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px;}
+.mix-sub{font-size:13px; color:var(--gray-600); font-weight:600;}
+.mix{display:flex; width:100%; max-width:200px; height:10px; border-radius:5px; overflow:hidden; gap:1px; background:var(--bg-base); border:1px solid var(--gray-200);}
 .mix span{display:block; height:100%;}
 .mix .mix-u{background:var(--charcoal);}
 .mix .mix-r{background:var(--gray-300);}
-.mix-key{display:inline-flex; flex-wrap:wrap; gap:4px 16px; margin-right:12px;}
+.mix .mix-b{background:var(--coral-1);}
+.mix-key{display:inline-flex; flex-wrap:wrap; gap:4px 16px; margin-right:12px; font-weight:600; color:var(--gray-700);}
 .mix-key i{display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:-1px;}
 .mix-key .k-u{background:var(--charcoal);} .mix-key .k-r{background:var(--gray-300);} .mix-key .k-b{background:var(--coral-1);}
 
+/* Score swing chart */
 .sw{list-style:none; margin:0; padding:0; display:grid; gap:8px;}
 .sw li{display:grid; grid-template-columns:96px minmax(0,1fr) 48px; align-items:center; gap:12px; font-size:14.5px; color:var(--gray-700);}
 .sw-track{height:14px; background:var(--bg-layer-2); border-radius:4px; overflow:hidden;}
@@ -485,96 +518,177 @@ ul.chk .box{font-family:var(--mono); font-size:12px; font-weight:700; color:var(
 .sw li.rec .sw-bar{background:var(--pos);}
 .sw-v{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap;}
 
-.alloc{display:flex; gap:2px; height:40px; border-radius:var(--radius-sm); overflow:hidden;}
-.alloc span{display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; color:var(--white); background:var(--charcoal); white-space:nowrap; overflow:hidden; min-width:0;}
+/* Quota & trial slot split bars */
+.alloc-bands{display:flex; gap:4px; margin-bottom:6px; font-size:12.5px; font-weight:700;}
+.alloc-bands span{padding:4px 10px; border-radius:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.alloc-bands .ab-base{background:var(--bg-layer-2); color:var(--ink);}
+.alloc-bands .ab-res{background:var(--pos-tint); color:var(--pos);}
+.alloc{display:flex; gap:3px; height:42px; border-radius:var(--radius-sm); overflow:hidden;}
+.alloc span{display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; color:var(--white); background:var(--charcoal); white-space:nowrap; overflow:hidden; min-width:0; font-variant-numeric:tabular-nums;}
 .alloc span:nth-child(even){background:var(--gray-700);}
-.alloc span.res{background:var(--bg-layer-2); color:var(--ink); border:1px dashed var(--gray-400);}
+.alloc span.res{background:var(--pos-tint); color:var(--pos); border:1px dashed var(--pos);}
 .alloc-key{list-style:none; margin:12px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px 18px; font-size:14px; color:var(--gray-700);}
+.alloc-key li{display:flex; align-items:center; gap:6px;}
+.alloc-key i{width:10px; height:10px; border-radius:2px; background:var(--charcoal); flex:none;}
+.alloc-key li:nth-child(even) i{background:var(--gray-700);}
+.alloc-key li.ak-res i{background:var(--pos-tint); border:1px solid var(--pos);}
 .alloc-key b{color:var(--ink);}
 
-.split{display:flex; gap:2px; height:32px; border-radius:var(--radius-sm); overflow:hidden; margin:2px 0 8px;}
-.split span{flex:var(--n) 1 0; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; color:var(--white); background:var(--gray-600); white-space:nowrap; overflow:hidden; min-width:0;}
-.split.thin span:nth-child(even){background:var(--gray-400);}
+.split{display:flex; gap:2px; height:34px; border-radius:var(--radius-sm); overflow:hidden; margin:4px 0 8px;}
+.split span{flex:var(--n) 1 0; display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:12.5px; font-weight:700; color:var(--white); background:var(--gray-600); white-space:nowrap; overflow:hidden; min-width:0; font-variant-numeric:tabular-nums;}
+.split.thin span{background:var(--neg-tint); color:var(--neg); border:1px solid var(--neg-border);}
 .split.focus span:nth-child(1){background:var(--charcoal);}
 .split.focus span:nth-child(2){background:var(--gray-700);}
-.split-cap{font-size:14px; color:var(--gray-600); margin:0 0 14px; max-width:none;}
+.split.focus span:nth-child(3){background:var(--pos);}
+.split-cap{font-size:13.5px; color:var(--gray-600); margin:0 0 14px; max-width:none; font-weight:600;}
 
-.anno-before{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 10px; font-size:15.5px; color:var(--gray-700);
-  margin:0 0 16px; padding-bottom:16px; border-bottom:1px solid var(--gray-200); max-width:none;}
-.anno-tag{font-size:12.5px; font-weight:700; color:var(--neg); background:var(--neg-tint); border-radius:var(--radius-pill); padding:2px 10px;}
+/* Prompt Strategy workspace & card anatomy */
+.ps-mock{display:grid; gap:12px; border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--bg-layer-1); padding:16px;}
+.ps-top-opps{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;}
+.ps-opp{background:var(--bg-base); border:1px solid var(--border); border-radius:var(--radius-sm); padding:11px 14px; display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 10px;}
+.ps-opp strong{font-size:14px; color:var(--ink);}
+.ps-opp span{font-family:var(--mono); font-size:12.5px; font-weight:700; color:var(--gray-600); white-space:nowrap;}
+.ps-filters{display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding-bottom:4px;}
+.ps-flbl{font-family:var(--mono); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--gray-600); margin-right:4px;}
+.ps-chip{font-size:13px; font-weight:600; padding:4px 11px; border-radius:var(--radius-pill); border:1px solid var(--border); background:var(--bg-base); color:var(--gray-700);}
+.ps-chip.on{background:var(--s2-blue-tint); border-color:var(--s2-blue); color:var(--s2-blue-down); font-weight:700;}
+.ps-card{background:var(--bg-base); border:1px solid var(--border-strong); border-radius:var(--radius-sm); padding:16px; box-shadow:var(--shadow-sm);}
+.ps-card-hd{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; margin-bottom:10px;}
+.ps-badges{display:flex; flex-wrap:wrap; align-items:center; gap:8px;}
+.ps-src{font-family:var(--mono); font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:2px 9px; border-radius:4px; background:var(--charcoal); color:var(--white);}
+.ps-actions{display:flex; align-items:center; gap:8px;}
+.ps-btn{font-size:13px; font-weight:700; padding:5px 12px; border-radius:var(--radius-pill); border:1px solid var(--border-strong); color:var(--gray-700); background:var(--bg-layer-1);}
+.ps-btn.pri{background:var(--s2-blue); border-color:var(--s2-blue); color:var(--white);}
+.ps-card-title{font-size:16px; font-weight:800; color:var(--ink); margin:0 0 4px; max-width:none;}
+.ps-card-rat{font-size:14px; color:var(--gray-600); margin:0 0 12px; max-width:none; line-height:1.45;}
+.ps-tbl{border:1px solid var(--border); border-radius:var(--radius-sm); overflow:hidden;}
+.ps-row{display:grid; grid-template-columns:26px minmax(0,1.5fr) 58px 72px minmax(0,1.4fr); align-items:center; gap:10px; padding:9px 12px; font-size:13.5px; border-top:1px solid var(--gray-200); background:var(--bg-base);}
+.ps-row.hd{border-top:none; background:var(--bg-layer-2); font-size:12px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--gray-600);}
+.ps-row.muted{color:var(--gray-500); background:var(--bg-layer-1);}
+.ps-chk{width:16px; height:16px; border-radius:4px; border:1.5px solid var(--gray-400); display:inline-flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:var(--white);}
+.ps-chk.on{background:var(--s2-blue); border-color:var(--s2-blue);}
+.ps-num{font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600;}
+.ps-mentions b.zero{color:var(--neg);}
+.ps-mentions b.win{color:var(--pos);}
+
+/* 5 Semrush opportunity categories strip */
+.ps-cats{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-top:14px;}
+.ps-cat{border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--bg-layer-1); padding:12px; min-width:0;}
+.ps-cat strong{display:block; font-size:14px; color:var(--ink); margin:6px 0 4px;}
+.ps-cat p{margin:0; font-size:13.5px; line-height:1.45; color:var(--gray-700); max-width:none;}
+
+/* Track dialog 3-step workflow */
+.trk-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;}
+.trk-step{border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--bg-layer-1); padding:14px 16px; min-width:0;}
+.trk-step .trk-n{display:block; font-family:var(--mono); font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--adobe-red); margin-bottom:4px;}
+.trk-step strong{display:block; font-size:15px; color:var(--ink); margin-bottom:6px;}
+.trk-step p{margin:0; font-size:14px; line-height:1.48; color:var(--gray-700); max-width:none;}
+
+/* Annotated Goal + Constraint + Context prompt */
+.anno-before{display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; font-size:15px; color:var(--gray-700);
+  margin:0 0 16px; padding:10px 14px; background:var(--bg-layer-1); border:1px solid var(--border); border-radius:var(--radius-sm); max-width:none;}
+.anno-tag{font-size:12px; font-weight:700; color:var(--neg); background:var(--neg-tint); border-radius:var(--radius-pill); padding:2px 10px; text-transform:uppercase; letter-spacing:.06em; font-family:var(--mono);}
 .anno-note{font-size:14px; color:var(--gray-600);}
-.anno-q{font-size:clamp(18px,2vw,21px); line-height:2; color:var(--ink); font-weight:500; margin:0 0 18px; max-width:none;}
-.seg{padding:3px 5px; border-radius:4px; text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:6px; -webkit-box-decoration-break:clone; box-decoration-break:clone;}
+.anno-after-lbl{font-family:var(--mono); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--pos); margin:0 0 6px; max-width:none;}
+.anno-q{font-size:clamp(18px,2vw,20.5px); line-height:2.05; color:var(--ink); font-weight:600; margin:0 0 18px; max-width:none;}
+.seg{padding:3px 6px; border-radius:5px; text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:6px; -webkit-box-decoration-break:clone; box-decoration-break:clone;}
 .seg b{display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; margin-left:5px; border-radius:50%;
-  font-size:11.5px; font-weight:800; color:var(--white); vertical-align:3px; line-height:1;}
+  font-size:11.5px; font-weight:800; color:var(--white); vertical-align:2px; line-height:1;}
 .s1{background:var(--adobe-red-tint); text-decoration-color:var(--coral-1);}
 .s2{background:var(--notice-tint); text-decoration-color:var(--notice);}
 .s3{background:var(--pos-tint); text-decoration-color:var(--pos);}
 .s1 b, .kk.s1{background:var(--adobe-red-dark);}
 .s2 b, .kk.s2{background:var(--notice);}
 .s3 b, .kk.s3{background:var(--pos);}
-.anno-key{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px;}
-.anno-key li{display:grid; grid-template-columns:24px minmax(0,1fr); gap:10px; font-size:14.5px; line-height:1.5; color:var(--gray-700);}
+.anno-key{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;}
+.anno-key li{display:grid; grid-template-columns:24px minmax(0,1fr); gap:10px; font-size:14px; line-height:1.5; color:var(--gray-700);
+  background:var(--bg-layer-1); border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px 14px;}
 .anno-key strong{color:var(--ink);}
-.kk{width:24px; height:24px; border-radius:50%; border:0; color:var(--white); font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center;}
+.kk{width:24px; height:24px; border-radius:50%; border:0; color:var(--white); font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; margin-top:1px;}
 
+/* Location accuracy gap meter */
 .gap{display:grid; gap:14px;}
-.gap-row{display:grid; grid-template-columns:minmax(0,230px) minmax(0,1fr) 160px; align-items:center; gap:16px; font-size:14.5px;}
+.gap-row{display:grid; grid-template-columns:minmax(0,240px) minmax(0,1fr) 156px; align-items:center; gap:16px; font-size:14.5px;}
 .gap-lbl{color:var(--gray-800); font-weight:600;}
-.gap-track{height:16px; background:var(--bg-layer-2); border-radius:4px; overflow:hidden;}
+.gap-track{height:16px; background:var(--bg-layer-2); border-radius:5px; overflow:hidden; border:1px solid var(--border);}
 .gap-bar{display:block; height:100%; border-radius:4px; background:var(--neg);}
 .gap-row.good .gap-bar{background:var(--pos);}
-.gap-val{font-weight:700; color:var(--neg);}
+.gap-val{font-weight:700; color:var(--neg); font-variant-numeric:tabular-nums;}
 .gap-row.good .gap-val{color:var(--pos);}
 
-.tiles{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;}
-.tile{border:1px solid var(--border); border-radius:var(--radius-sm); padding:16px; background:var(--bg-layer-1); min-width:0;}
-.tile-name{font-size:15px; font-weight:700; color:var(--ink); margin:0 0 16px; max-width:none;}
-.tile-read{font-size:14px; color:var(--gray-700); margin:14px 0 0; max-width:none; line-height:1.45;}
-.band{position:relative; height:12px; border-radius:6px; background:var(--gray-200); margin-top:8px;}
-.band-ok{position:absolute; top:0; bottom:0; background:var(--pos-border); border-radius:6px;}
-.band-mark{position:absolute; top:-6px; width:4px; height:24px; margin-left:-2px; background:var(--ink); border-radius:2px;}
-.band-scale{position:relative; height:18px; margin-top:6px; font-size:13px; color:var(--gray-600);}
-.band-scale span{position:absolute; transform:translateX(-50%); white-space:nowrap;}
-.band-scale span:last-child{transform:translateX(-100%);}
+/* 4 Prompt Library Health Tiles */
+.tiles{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;}
+.tile{border:1px solid var(--border); border-radius:var(--radius-sm); padding:18px; background:var(--bg-layer-1); min-width:0; display:flex; flex-direction:column; justify-content:space-between;}
+.tile-top{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px; margin:0 0 12px;}
+.tile-name{font-size:15px; font-weight:800; color:var(--ink); margin:0; max-width:none;}
+.tile-kpi{font-size:28px; font-weight:800; letter-spacing:-.02em; color:var(--ink); margin:0 0 10px; line-height:1.1; font-variant-numeric:tabular-nums; max-width:none;}
+.tile-kpi small{font-size:13.5px; font-weight:600; letter-spacing:0; color:var(--gray-600); margin-left:6px;}
+.tile-read{font-size:13.5px; color:var(--gray-700); margin:12px 0 0; max-width:none; line-height:1.45;}
+.band{position:relative; height:12px; border-radius:6px; background:var(--gray-200); margin-top:4px;}
+.band-ok{position:absolute; top:0; bottom:0; background:var(--pos-border); border:1px solid var(--pos); border-radius:6px;}
+.band-mark{position:absolute; top:-5px; width:4px; height:22px; margin-left:-2px; background:var(--ink); border-radius:2px;}
+.band-scale{display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-family:var(--mono); font-size:12px; color:var(--gray-600);}
+.band-scale b{color:var(--pos); font-weight:700;}
 .ibars{display:grid; gap:6px;}
-.ibars div{display:grid; grid-template-columns:96px minmax(0,1fr); align-items:center; gap:8px; font-size:13px; color:var(--gray-700);}
-.ibars i{display:block; height:8px; border-radius:4px; background:var(--charcoal);}
+.ibars div{display:grid; grid-template-columns:98px minmax(0,1fr) 36px; align-items:center; gap:8px; font-size:13px; color:var(--gray-700);}
+.ibars span.ib-trk{display:block; height:8px; border-radius:4px; background:var(--gray-200); overflow:hidden;}
+.ibars i{display:block; height:100%; border-radius:4px; background:var(--charcoal);}
 .ibars .low i{background:var(--notice);}
-.urls{display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:6px;}
-.urls i{aspect-ratio:1; border-radius:3px; background:var(--gray-200); border:1px solid var(--gray-300);}
-.urls i.on{background:var(--charcoal); border-color:var(--charcoal);}
-.tile-num{font-size:30px; font-weight:800; letter-spacing:-.02em; color:var(--ink); margin:0; line-height:1.1; max-width:none;}
+.ibars b{font-family:var(--mono); font-size:12px; font-weight:700; color:var(--gray-600); text-align:right; font-variant-numeric:tabular-nums;}
+.ibars .low b{color:var(--notice);}
+.urls{display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:5px;}
+.urls i{height:26px; border-radius:4px; background:var(--bg-base); border:1px solid var(--gray-300); font-style:normal;
+  font-family:var(--mono); font-size:11.5px; font-weight:700; color:var(--gray-500); display:flex; align-items:center; justify-content:center;}
+.urls i.on{background:var(--charcoal); border-color:var(--charcoal); color:var(--white);}
+.tile-num{font-size:30px; font-weight:800; letter-spacing:-.02em; color:var(--ink); margin:0; line-height:1.1; max-width:none; font-variant-numeric:tabular-nums;}
 .tile-num span{display:block; font-size:14px; font-weight:600; letter-spacing:0; color:var(--gray-600); margin-top:4px;}
+.tile-cta{display:inline-block; margin-top:10px; font-size:13.5px; font-weight:700;}
 
-.pools{display:grid; gap:4px;}
+/* Governance pools & structured safety list */
+.pools{display:grid; gap:0;}
 .pool{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 12px; align-items:center; padding:12px 14px;
   border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--bg-layer-1);}
 .pool strong{font-size:15px; color:var(--ink);}
-.pool span{grid-column:1; font-size:14px; color:var(--gray-600); line-height:1.45;}
+.pool span{grid-column:1; font-size:13.5px; color:var(--gray-600); line-height:1.45;}
 .pool .pill{grid-column:2; grid-row:1 / span 2;}
 .pool.key{background:var(--charcoal); border-color:var(--charcoal);}
 .pool.key strong{color:var(--white);}
-.pool.key span{color:#d0d0d0;}
+.pool.key span{color:#d4d4d4;}
 .pool.key .pill-dark{background:var(--white); color:var(--ink);}
-.pool-step{font-size:13.5px; font-weight:600; color:var(--gray-600); padding:2px 0 2px 14px;}
+.pool-step{display:flex; align-items:center; justify-content:center; padding:5px 0;}
+.pool-step span{font-family:var(--mono); font-size:12px; font-weight:700; color:var(--gray-600); background:var(--bg-layer-2);
+  border:1px solid var(--border); border-radius:var(--radius-pill); padding:2px 10px;}
 
+.safety-list{list-style:none; margin:12px 0 0; padding:0; display:grid; gap:10px;}
+.safety-list li{border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--bg-layer-1); padding:11px 14px; font-size:14px; line-height:1.48; color:var(--gray-700);}
+.safety-list li strong{color:var(--ink);}
+.safety-list .sf-hd{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:4px;}
+
+/* Trial 5-stage timeline */
 .time{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px;}
-.time li::before{content:""; display:block; height:6px; border-radius:3px; background:var(--charcoal); margin-bottom:12px;}
+.time li{border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--bg-layer-1); padding:12px; min-width:0;}
+.time li::before{content:""; display:block; height:6px; border-radius:3px; background:var(--charcoal); margin-bottom:10px;}
+.time li.open{background:var(--pos-tint); border-color:var(--pos-border);}
 .time li.open::before{background:var(--pos);}
+.time em{display:block; font-style:normal; font-family:var(--mono); font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--gray-600); margin-bottom:3px;}
+.time li.open em{color:var(--pos);}
 .time strong{display:block; font-size:15px; color:var(--ink);}
-.time span{display:block; font-size:14px; color:var(--gray-600); margin-top:4px; line-height:1.45;}
+.time span{display:block; font-size:13.5px; color:var(--gray-700); margin-top:4px; line-height:1.45;}
 
+@media(max-width:1120px){
+  .ps-cats{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
 @media(max-width:760px){
-  .fun-row{grid-template-columns:minmax(0,1fr); gap:6px;}
-  .fun-bar{width:100%;}
-  .map, .tiles, .anno-key{grid-template-columns:minmax(0,1fr);}
+  .pm-split, .ps-top-opps, .ps-cats, .trk-grid, .map, .tiles, .anno-key{grid-template-columns:minmax(0,1fr);}
+  .fun-row{width:100%; flex-direction:column; align-items:flex-start; gap:8px;}
+  .ps-row.hd{display:none;}
+  .ps-row{grid-template-columns:22px minmax(0,1fr); gap:4px 10px; padding:10px 12px;}
+  .ps-row > :nth-child(n+3){grid-column:2;}
   .gap-row{grid-template-columns:minmax(0,1fr); gap:6px;}
   .sw li{grid-template-columns:84px minmax(0,1fr) 46px; gap:8px;}
-  .time{grid-template-columns:minmax(0,1fr); gap:12px;}
-  .time li{display:grid; grid-template-columns:12px minmax(0,1fr); column-gap:12px;}
-  .time li::before{width:12px; height:12px; border-radius:50%; margin:5px 0 0; grid-row:1 / span 2;}
-  .time li > *{grid-column:2;}
+  .alloc-bands{flex-direction:column;}
+  .urls{grid-template-columns:repeat(5,minmax(0,1fr));}
+  .time{grid-template-columns:minmax(0,1fr); gap:10px;}
 }
 }
 
@@ -652,7 +766,7 @@ section > .note-line + h3{margin-top:var(--s-7);}
       <h1>Focus your trial <span class="hl">prompts</span> where signal matters most</h1>
       <p class="lead">What Categories, Topics, and prompts are, and how to size a 100-prompt Adobe Brand Visibility trial, choose 2–3 priority Categories, and set a purposeful branded mix.</p>
       <nav class="suite-bar" aria-label="Prompt Library Guide parts">
-        <a class="suite-link current" href="prompt-strategy-and-structure.html" aria-current="page"><span class="sp-num">Part 01</span><span class="sp-title">Trial Scope, Structure &amp; Mix</span><span class="sp-sub">Building blocks, 100-prompt focus math, topics &amp; mix</span></a><a class="suite-link" href="prompt-sourcing-and-craft.html"><span class="sp-num">Part 02</span><span class="sp-title">Sourcing, Writing &amp; Quality</span><span class="sp-sub">Demand-backed selection, prompt formula, local anchoring &amp; rewrites</span></a><a class="suite-link" href="prompt-operations-and-governance.html"><span class="sp-num">Part 03</span><span class="sp-title">CSV Import, Health &amp; Baseline</span><span class="sp-sub">Trial workspace, CSV template, Health Tiles &amp; readiness checklist</span></a>
+        <a class="suite-link current" href="prompt-strategy-and-structure.html" aria-current="page"><span class="sp-num">Part 01</span><span class="sp-title">Trial Scope, Structure &amp; Mix</span><span class="sp-sub">Building blocks, 100-prompt focus math, topics &amp; mix</span></a><a class="suite-link" href="prompt-sourcing-and-craft.html"><span class="sp-num">Part 02</span><span class="sp-title">Prompt Strategy, Writing &amp; Quality</span><span class="sp-sub">Prompt Strategy queue, Semrush cards, 100-slot selection, formula &amp; anchoring</span></a><a class="suite-link" href="prompt-operations-and-governance.html"><span class="sp-num">Part 03</span><span class="sp-title">CSV Import, Health &amp; Baseline</span><span class="sp-sub">Trial workspace, CSV template, Health Tiles &amp; readiness checklist</span></a>
       </nav>
     </div>
   </div>
@@ -673,14 +787,14 @@ section > .note-line + h3{margin-top:var(--s-7);}
     <div class="rail-group">
       <p class="rail-title">Guide parts</p>
       <nav class="rail-suite" aria-label="All guide parts">
-        <a class="current" href="prompt-strategy-and-structure.html" aria-current="page"><span class="rs-p">Part 01</span>Trial Scope, Structure &amp; Mix</a><a class="" href="prompt-sourcing-and-craft.html"><span class="rs-p">Part 02</span>Sourcing, Writing &amp; Quality</a><a class="" href="prompt-operations-and-governance.html"><span class="rs-p">Part 03</span>CSV Import, Health &amp; Baseline</a>
+        <a class="current" href="prompt-strategy-and-structure.html" aria-current="page"><span class="rs-p">Part 01</span>Trial Scope, Structure &amp; Mix</a><a class="" href="prompt-sourcing-and-craft.html"><span class="rs-p">Part 02</span>Prompt Strategy, Writing &amp; Quality</a><a class="" href="prompt-operations-and-governance.html"><span class="rs-p">Part 03</span>CSV Import, Health &amp; Baseline</a>
       </nav>
       <a class="rail-ext" href="../../paid/prompt-library-guide/prompt-strategy-and-structure.html">Paid edition guide &rarr;</a>
     </div>
   </aside>
   <div class="content">
     <main id="main-content">
-<div class="glance"><p class="gl-title">At a glance</p><ol><li><div><strong>Know the three levels:</strong> Category is the business area, Topic is the customer need, and Prompt is the exact question. <a href="#building-blocks">Building blocks&nbsp;&rarr;</a></div></li><li><div><strong>Spend all 100 prompts on 2&ndash;3 priority Categories,</strong> 30&ndash;50 prompts each. <a href="#focus-math">Sizing&nbsp;&rarr;</a></div></li><li><div><strong>Set each Category&rsquo;s branded mix</strong> from what the trial needs to prove. <a href="#goals-and-mix">Goals &amp; mix&nbsp;&rarr;</a></div></li><li><div><strong>Use 3&ndash;4 intent-based Topics per Category</strong> (8&ndash;15 prompts each); Topics are your main filter in the trial. <a href="#categories-and-topics">Topics&nbsp;&rarr;</a></div></li><li><div><strong>Lock Categories before import;</strong> changing them later resets history. <a href="#categories-and-topics">Structure&nbsp;&rarr;</a></div></li><li><div><strong>Keep one language per Topic</strong> so scores stay readable. <a href="#language-scope">Language&nbsp;&rarr;</a></div></li></ol></div>
+<div class="glance"><p class="gl-title">At a glance</p><ol><li><div><strong>Use both Prompt Management workspaces:</strong> discover candidates in <a href="prompt-sourcing-and-craft.html#demand-sourcing">Prompt Strategy (Part&nbsp;02)&nbsp;&rarr;</a> and run your 100 tracked prompts in <strong>Prompt Library</strong>. <a href="#trial-role">Trial role&nbsp;&rarr;</a></div></li><li><div><strong>Know the three levels:</strong> Category is the business area, Topic is the customer need, and Prompt is the exact question. <a href="#building-blocks">Building blocks&nbsp;&rarr;</a></div></li><li><div><strong>Spend all 100 prompts on 2&ndash;3 priority Categories,</strong> 30&ndash;50 prompts each. <a href="#focus-math">Sizing&nbsp;&rarr;</a></div></li><li><div><strong>Set each Category&rsquo;s branded mix</strong> from what the trial needs to prove. <a href="#goals-and-mix">Goals &amp; mix&nbsp;&rarr;</a></div></li><li><div><strong>Use 3&ndash;4 intent-based Topics per Category</strong> (8&ndash;15 prompts each); Topics are your main filter in the trial. <a href="#categories-and-topics">Topics&nbsp;&rarr;</a></div></li><li><div><strong>Lock Categories before import;</strong> changing them later resets history. <a href="#categories-and-topics">Structure&nbsp;&rarr;</a></div></li><li><div><strong>Keep one language per Topic</strong> so scores stay readable. <a href="#language-scope">Language&nbsp;&rarr;</a></div></li></ol></div>
 
 <section id="trial-role">
   <p class="sec-eyebrow">Role of the trial library</p>
@@ -690,6 +804,25 @@ section > .note-line + h3{margin-top:var(--s-7);}
     <span class="ol-lbl">Core trial mindset</span>
     <p>Treat every prompt as a <span class="em">repeatable customer test case</span>, not a loose search keyword. A focused 100-prompt library on three priority journeys teaches far more than 100 prompts scattered across ten thin buckets.</p>
   </div>
+
+  <h3>Two workspaces inside Prompt Management: Prompt Strategy vs. Prompt Library</h3>
+  <p>Under <strong>Prompt Management</strong>, ABV gives trial teams a zero-cost suggestion queue alongside the 100-prompt active library:</p>
+  <div class="pm-split">
+    <div class="pm-box">
+      <div class="pm-kicker"><span class="pm-path">Prompt Management &rsaquo; Prompt Strategy</span><span class="pill pill-neu">Zero slots used</span></div>
+      <h4>Prompt Strategy (Suggestion queue)</h4>
+      <p>Surfaces recommended topics and observed AI queries from Semrush, Google Search Console, Synthetic Personas, and Citation Attempt so you pick proven customer demand before spending trial slots.</p>
+      <a class="pm-link" href="prompt-sourcing-and-craft.html#demand-sourcing">Deep dive in Part 02: Prompt Strategy&nbsp;&rarr;</a>
+    </div>
+    <div class="pm-box active-ws">
+      <div class="pm-kicker"><span class="pm-path">Prompt Management &rsaquo; Prompt Library</span><span class="pill pill-dark">100-prompt cap</span></div>
+      <h4>Prompt Library (Trial test suite)</h4>
+      <p>Holds the 100 prompts that run once a week across 6 AI platforms, grouped under your chosen Categories and Topics and checked by 4 Health Tiles.</p>
+      <a class="pm-link" href="prompt-operations-and-governance.html#trial-workspace">CSV upload, Health Tiles &amp; baseline in Part 03&nbsp;&rarr;</a>
+    </div>
+  </div>
+
+  <figure class="viz"><p class="viz-title">From market-wide discovery to weekly trial measurement</p><p class="viz-sub">Explore freely in AI Visibility and Prompt Strategy, then lock your highest-value 100 questions in Prompt Library.</p><div class="fun"><div class="fun-row" style="--w:100%"><div class="fun-txt"><strong>1. Market universe &middot; AI Visibility</strong><span>Explore observed AI topics and competitor visibility before choosing trial focus areas</span></div><span class="pill pill-neu">Zero slots</span></div><div class="fun-arrow" aria-hidden="true">&darr;</div><div class="fun-row" style="--w:90%"><div class="fun-txt"><strong>2. Suggestion queue &middot; Prompt Strategy</strong><span>Review Semrush, Search Console, Synthetic Personas &amp; Citation Attempt cards (<a href="prompt-sourcing-and-craft.html#demand-sourcing">Part 02</a>)</span></div><span class="pill pill-neu">Zero slots</span></div><div class="fun-arrow" aria-hidden="true">&darr;</div><div class="fun-row measured" style="--w:80%"><div class="fun-txt"><strong>3. Tracked baseline &middot; Trial Prompt Library</strong><span>100 curated prompts organized into 2&ndash;3 focus Categories and 6&ndash;10 Topics</span></div><span class="pill pill-dark">100 slots</span></div><div class="fun-arrow" aria-hidden="true">&darr;</div><div class="fun-row results" style="--w:80%"><div class="fun-txt"><strong>4. Weekly multi-platform results &middot; Brand Presence &amp; Brand Claims</strong><span>Mentions, Share of Voice, citations, sentiment &amp; accuracy across 6 AI platforms</span></div><span class="pill pill-pos">Weekly runs</span></div></div></figure>
 
   <div class="paid-diff"><div class="pd-head"><span class="pd-badge">Paid ABV difference</span><span class="pd-title">Daily multi-model runs and contracted org quotas</span></div><p>In the <strong>Paid edition</strong>, tracked prompts run <strong>every day</strong> across <strong>up to 10 AI models</strong> (adding Claude, DeepSeek, and Grok alongside the 6 trial engines), backed by larger organization-wide prompt quotas shared across multiple brands and markets.</p></div>
 </section>
@@ -712,7 +845,7 @@ section > .note-line + h3{margin-top:var(--s-7);}
   <div class="anatomy"><div class="an-cat"><span class="an-lbl">Category</span><strong>Mobile Plans</strong><span class="an-meta">Tidewave Mobile &middot; Singapore &middot; 3 Topics &middot; 40 prompts</span></div><div class="an-subs"><div class="an-sub"><span class="an-lbl">Topic</span><strong>Plan Comparisons (Commercial)</strong><span class="an-meta">Owner: consumer plans marketing</span><ul class="an-prompts"><li>&ldquo;Which mobile network in Singapore offers the best value 5G plan for a student on a tight budget?&rdquo;<span class="an-tags"><span class="pill pill-neu">Unbranded</span><span class="pill pill-neu">Comparative</span></span></li><li>&ldquo;How does the Tidewave Mobile 100 GB family plan compare with other Singapore carriers for four users?&rdquo;<span class="an-tags"><span class="pill pill-neu">Branded</span><span class="pill pill-neu">Comparative</span></span></li></ul></div><div class="an-sub"><span class="an-lbl">Topic</span><strong>Pricing &amp; Prepaid vs Postpaid (Planning)</strong><span class="an-meta">Owner: pricing and plans content</span><ul class="an-prompts"><li>&ldquo;Is a prepaid or postpaid mobile plan cheaper in Singapore for someone who uses 30 GB a month?&rdquo;<span class="an-tags"><span class="pill pill-neu">Unbranded</span><span class="pill pill-neu">Planning</span></span></li><li>&ldquo;What is included in the Tidewave Mobile SIM-only plan under SGD 30 a month?&rdquo;<span class="an-tags"><span class="pill pill-neu">Branded</span><span class="pill pill-neu">Informational</span></span></li></ul></div><div class="an-sub"><span class="an-lbl">Topic</span><strong>Number Porting &amp; Activation (Support)</strong><span class="an-meta">Owner: support and help content</span><ul class="an-prompts"><li>&ldquo;How long does it take to move a mobile number to a new carrier in Singapore?&rdquo;<span class="an-tags"><span class="pill pill-neu">Unbranded</span><span class="pill pill-neu">Informational</span></span></li><li>&ldquo;What documents do I need to switch my postpaid number to Tidewave Mobile in Singapore?&rdquo;<span class="an-tags"><span class="pill pill-neu">Branded</span><span class="pill pill-neu">Planning</span></span></li></ul></div></div></div>
 
   <h3>How results add up</h3>
-  <figure class="viz"><div class="map"><div class="map-cat"><p class="map-cat-name">Mobile Plans<span>Category</span></p><div class="map-subs"><div class="map-sub hl"><p>Plan Comparisons (Commercial)</p><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="map-sub"><p>Pricing &amp; Prepaid vs Postpaid (Planning)</p><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="map-sub"><p>Number Porting &amp; Activation (Support)</p><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div><div class="map-cat"><p class="map-cat-name">Home Broadband<span>Category</span></p><div class="map-subs"><div class="map-sub"><p>Speed &amp; Provider Comparisons (Commercial)</p><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="map-sub"><p>Installation &amp; Setup (Support)</p><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="map-sub"><p>Billing &amp; Outages (Support)</p><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div></div><ul class="viz-legend"><li><i class="lg-dot"></i>One prompt</li><li><i class="lg-sub"></i>Topic view: Plan Comparisons</li></ul><figcaption>Filtering by a Topic reads only its prompts; the Data Insights table lists each Topic and expands to its prompts. Filtering by a Category combines all of its Topics. Paid ABV adds Custom Tags that select prompts across Categories.</figcaption></figure>
+  <figure class="viz"><p class="viz-title">How prompt results group by Topic and Category in a trial</p><p class="viz-sub">Topics are your main slice by customer need in Trial Brand Presence; Category totals combine every Topic inside that Category.</p><div class="map"><div class="map-cat"><p class="map-cat-name">Mobile Plans<span>Category &middot; 40 prompts</span></p><div class="map-subs"><div class="map-sub hl"><div class="map-sub-hd"><p>Plan Comparisons (Commercial)</p><b>15</b></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="map-sub"><div class="map-sub-hd"><p>Pricing &amp; Prepaid vs Postpaid (Planning)</p><b>13</b></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="map-sub"><div class="map-sub-hd"><p>Number Porting &amp; Activation (Support)</p><b>12</b></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div><div class="map-cat"><p class="map-cat-name">Home Broadband<span>Category &middot; 30 prompts</span></p><div class="map-subs"><div class="map-sub"><div class="map-sub-hd"><p>Speed &amp; Provider Comparisons (Commercial)</p><b>12</b></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="map-sub"><div class="map-sub-hd"><p>Installation &amp; Setup (Support)</p><b>9</b></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="map-sub"><div class="map-sub-hd"><p>Billing &amp; Outages (Support)</p><b>9</b></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div></div><ul class="viz-legend"><li><i class="lg-dot"></i>Tracked prompt</li><li><i class="lg-sub"></i>Selected Topic filter: Plan Comparisons (15 prompts)</li></ul><figcaption>Filtering by a Topic reads only its prompts; the Data Insights table lists each Topic and expands to its prompts. Filtering by a Category combines all of its Topics. Paid ABV upgrades Topics to Subcategories and adds cross-category Custom Tags.</figcaption></figure>
 
   <h3>Which level does it belong to?</h3>
   <p>Teams usually arrive with a mixed list of product names, needs, keywords, campaigns, and countries. Sort each item before building the trial library:</p>
@@ -741,19 +874,19 @@ section > .note-line + h3{margin-top:var(--s-7);}
           <td data-label="Trial goal"><strong>Category discovery &amp; Share of Voice</strong><br>(Do AI assistants recommend us to new buyers?)</td>
           <td data-label="Signal"><strong>Share of Voice</strong> &amp; <strong>Mentions</strong> filtered to <em>Non-Branded</em></td>
           <td data-label="Prompts">Market-anchored, unbranded buyer questions (&ldquo;Which bank in...&rdquo;, &ldquo;Best plan for...&rdquo;).</td>
-          <td data-label="Branded mix"><span class="pill pill-pos">70&ndash;85% Unbranded</span><br>15&ndash;30% Branded<span class="mix" role="img" aria-label="70 to 85 percent unbranded"><span class="mix-u" style="width:70%"></span><span class="mix-r" style="width:15%"></span></span></td>
+          <td data-label="Branded mix"><div class="mix-cell"><div class="mix-top"><span class="pill pill-pos">70&ndash;85% Unbranded</span><span class="mix-sub">15&ndash;30% Branded</span></div><div class="mix" role="img" aria-label="70 to 85 percent unbranded, 15 to 30 percent branded"><span class="mix-u" style="width:70%"></span><span class="mix-r" style="width:15%"></span><span class="mix-b" style="width:15%"></span></div></div></td>
         </tr>
         <tr>
           <td data-label="Trial goal"><strong>Head-to-head competitor benchmarking</strong><br>(How do we compare against named rivals?)</td>
           <td data-label="Signal"><strong>Market Tracking</strong> (up to 5 other brands), <strong>Position</strong> &amp; <strong>Share of Voice</strong></td>
           <td data-label="Prompts">Unbranded shortlist comparisons plus neutral Brand vs. Competitor evaluation questions.</td>
-          <td data-label="Branded mix"><span class="pill pill-neu">50&ndash;70% Unbranded</span><br>30&ndash;50% Brand / Rival<span class="mix" role="img" aria-label="50 to 70 percent unbranded"><span class="mix-u" style="width:50%"></span><span class="mix-r" style="width:20%"></span></span></td>
+          <td data-label="Branded mix"><div class="mix-cell"><div class="mix-top"><span class="pill pill-neu">50&ndash;70% Unbranded</span><span class="mix-sub">30&ndash;50% Brand / Rival</span></div><div class="mix" role="img" aria-label="50 to 70 percent unbranded, 30 to 50 percent brand or rival"><span class="mix-u" style="width:50%"></span><span class="mix-r" style="width:20%"></span><span class="mix-b" style="width:30%"></span></div></div></td>
         </tr>
         <tr>
           <td data-label="Trial goal"><strong>Answer accuracy, service &amp; sentiment</strong><br>(Are rates, policies, and support steps accurate?)</td>
           <td data-label="Signal"><strong>Owned Citations</strong>, <strong>Sentiment</strong> (requires brand mention) &amp; <strong>Brand Claims</strong></td>
           <td data-label="Prompts">Branded questions on flagship products, fees, cut-off times, scam/security safety, and support flows.</td>
-          <td data-label="Branded mix"><span class="pill pill-warn">50&ndash;80% Branded</span><br>20&ndash;50% Unbranded<span class="mix" role="img" aria-label="20 to 50 percent unbranded"><span class="mix-u" style="width:20%"></span><span class="mix-r" style="width:30%"></span></span></td>
+          <td data-label="Branded mix"><div class="mix-cell"><div class="mix-top"><span class="pill pill-warn">50&ndash;80% Branded</span><span class="mix-sub">20&ndash;50% Unbranded</span></div><div class="mix" role="img" aria-label="20 to 50 percent unbranded, 50 to 80 percent branded"><span class="mix-u" style="width:20%"></span><span class="mix-r" style="width:30%"></span><span class="mix-b" style="width:50%"></span></div></div></td>
         </tr>
       </tbody>
     </table>
@@ -772,7 +905,7 @@ section > .note-line + h3{margin-top:var(--s-7);}
   <div class="grid-2">
     <div class="card">
       <span class="cnum"><span class="step-red">Spread too thin</span> &middot; Noisy</span>
-      <h3>100 prompts across 7&ndash;8 categories</h3><div class="split thin" role="img" aria-label="100 prompts split into 8 categories of 12 or 13"><span style="--n:13"></span><span style="--n:13"></span><span style="--n:13"></span><span style="--n:13"></span><span style="--n:12"></span><span style="--n:12"></span><span style="--n:12"></span><span style="--n:12"></span></div><p class="split-cap">8 categories &times; 12&ndash;13 prompts</p>
+      <h3>100 prompts across 8 categories</h3><div class="split thin" role="img" aria-label="100 prompts split into 8 categories of 12 or 13"><span style="--n:13">13</span><span style="--n:13">13</span><span style="--n:13">13</span><span style="--n:13">13</span><span style="--n:12">12</span><span style="--n:12">12</span><span style="--n:12">12</span><span style="--n:12">12</span></div><p class="split-cap">8 thin categories &times; 12&ndash;13 prompts (only 3&ndash;4 per Topic)</p>
       <ul class="clean">
         <li>Averages only <strong>12&ndash;14 prompts per category</strong> and <strong>1&ndash;3 prompts per topic</strong>.</li>
         <li>A single prompt changing on one engine swings a 12-prompt category by <strong>8%</strong> and a 2-prompt topic by <strong>50%</strong>.</li>
@@ -781,7 +914,7 @@ section > .note-line + h3{margin-top:var(--s-7);}
     </div>
     <div class="card">
       <span class="cnum"><span class="step-red">Focused pilot</span> &middot; Recommended</span>
-      <h3>100 prompts across 2&ndash;3 focus categories</h3><div class="split focus" role="img" aria-label="Mobile Plans 40, Home Broadband 30, Roaming 30"><span style="--n:40">Mobile Plans 40</span><span style="--n:30">Broadband 30</span><span style="--n:30">Roaming 30</span></div><p class="split-cap">3 focus categories, 30&ndash;40 prompts each</p>
+      <h3>100 prompts across 3 focus categories</h3><div class="split focus" role="img" aria-label="Mobile Plans 40, Home Broadband 30, Roaming 30"><span style="--n:40">40</span><span style="--n:30">30</span><span style="--n:30">30</span></div><p class="split-cap">Mobile Plans 40 &middot; Broadband 30 &middot; Roaming 30 (8&ndash;15 per Topic)</p>
       <ul class="clean">
         <li>Gives each focus category <strong>30&ndash;50 prompts</strong> across 3&ndash;4 meaningful topics (~8&ndash;15 prompts per topic).</li>
         <li>Covers both a commercial growth priority and a customer-experience / accuracy priority cleanly.</li>
@@ -827,9 +960,9 @@ section > .note-line + h3{margin-top:var(--s-7);}
   </ul>
 
   <div class="tree-grid">
-    <div class="tree-col"><div class="tc-cat"><span class="tc-lbl">Focus Category 01</span>Mobile Plans (40)</div><ul><li><span>Plan Comparisons (Commercial)</span><span class="cnt">15</span></li><li><span>Pricing &amp; Prepaid vs Postpaid (Planning)</span><span class="cnt">13</span></li><li><span>Number Porting &amp; Activation (Support)</span><span class="cnt">12</span></li></ul></div>
-    <div class="tree-col"><div class="tc-cat"><span class="tc-lbl">Focus Category 02</span>Home Broadband (30)</div><ul><li><span>Speed &amp; Provider Comparisons (Commercial)</span><span class="cnt">12</span></li><li><span>Installation &amp; Setup (Support)</span><span class="cnt">9</span></li><li><span>Billing &amp; Outages (Support)</span><span class="cnt">9</span></li></ul></div>
-    <div class="tree-col"><div class="tc-cat"><span class="tc-lbl">Focus Category 03</span>Roaming &amp; Travel eSIM (30)</div><ul><li><span>Roaming Plan Comparisons (Commercial)</span><span class="cnt">12</span></li><li><span>Rates &amp; Coverage by Country (Planning)</span><span class="cnt">10</span></li><li><span>eSIM Activation &amp; Troubleshooting (Support)</span><span class="cnt">8</span></li></ul></div>
+    <div class="tree-col"><div class="tc-cat"><span class="tc-lbl">Focus Category 01</span><span>Mobile Plans</span><span class="tc-tot">40</span></div><ul><li><span>Plan Comparisons (Commercial)</span><span class="cnt">15</span></li><li><span>Pricing &amp; Prepaid vs Postpaid (Planning)</span><span class="cnt">13</span></li><li><span>Number Porting &amp; Activation (Support)</span><span class="cnt">12</span></li></ul></div>
+    <div class="tree-col"><div class="tc-cat"><span class="tc-lbl">Focus Category 02</span><span>Home Broadband</span><span class="tc-tot">30</span></div><ul><li><span>Speed &amp; Provider Comparisons (Commercial)</span><span class="cnt">12</span></li><li><span>Installation &amp; Setup (Support)</span><span class="cnt">9</span></li><li><span>Billing &amp; Outages (Support)</span><span class="cnt">9</span></li></ul></div>
+    <div class="tree-col"><div class="tc-cat"><span class="tc-lbl">Focus Category 03</span><span>Roaming &amp; Travel eSIM</span><span class="tc-tot">30</span></div><ul><li><span>Roaming Plan Comparisons (Commercial)</span><span class="cnt">12</span></li><li><span>Rates &amp; Coverage by Country (Planning)</span><span class="cnt">10</span></li><li><span>eSIM Activation &amp; Troubleshooting (Support)</span><span class="cnt">8</span></li></ul></div>
   </div>
 
   <div class="paid-diff"><div class="pd-head"><span class="pd-badge">Paid ABV difference</span><span class="pd-title">How Trial Topics carry over into Paid Subcategories &amp; Custom Tags</span></div><p>In the <strong>Paid edition</strong>, prompts move to a flat table organized by <code>Category &rarr; Subcategory</code>, plus an automatic <strong>Intent</strong> filter and multi-dimensional <strong>Custom Tags</strong> (such as <code>Stage &gt; Consideration</code> or <code>Priority &gt; P1</code>, up to 50 labels per prompt that never reset history when renamed). When an account upgrades from Trial to Paid, existing Categories carry over and <strong>your Trial Topics automatically become Subcategories</strong> under their parent Category &mdash; so clean Topic names today save rework later.</p></div>
@@ -894,7 +1027,7 @@ section > .note-line + h3{margin-top:var(--s-7);}
   </ul>
 </section>
 
-<nav class="pager" aria-label="Guide navigation"><a href="prompt-sourcing-and-craft.html"><span class="pg-dir">Next &middot; Part 02 &rarr;</span><span class="pg-t">Sourcing, Writing &amp; Quality</span><span class="pg-d">Demand-backed selection, prompt formula, local anchoring &amp; rewrites</span></a></nav>
+<nav class="pager" aria-label="Guide navigation"><a href="prompt-sourcing-and-craft.html"><span class="pg-dir">Next &middot; Part 02 &rarr;</span><span class="pg-t">Prompt Strategy, Writing &amp; Quality</span><span class="pg-d">Prompt Strategy queue, Semrush cards, 100-slot selection, formula &amp; anchoring</span></a></nav>
     </main>
   </div>
 </div>

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Part 03: Prompt Craft, Quality &amp; Localization | ABV Paid Prompt Library Design Guide</title>
+<title>Part 01: Trial Scope, Structure &amp; Mix | ABV Trial Prompt Library Guide</title>
 <style>
 :root{
-  /* Brand — kept for mark and editorial emphasis */
+  /* Brand — mark and editorial accents only */
   --adobe-red:#EB1000;
   --adobe-red-dark:#B71000;
   --adobe-red-tint:#FDECEA;
@@ -30,9 +30,9 @@
   --bg-base:#FFFFFF; --bg-layer-1:#FAFAFA; --bg-layer-2:#F4F4F5;
   --border:#E6E6E6; --border-strong:#D5D5D5;
 
-  /* Semantic status tokens (tables/badges only, not decorative) */
+  /* Semantic status tokens */
   --pos:#0B6E4F; --pos-tint:#E7F5EE; --pos-border:#BFE3D0;
-  --notice:#9A4B00; --notice-tint:#FFF1DE;
+  --notice:#9A4B00; --notice-tint:#FFF1DE; --notice-border:#F3D3A6;
   --neg:#B40F0A; --neg-tint:#FDECEA; --neg-border:#F2C4BD;
   --neutral-tint:#F1F1F2;
 
@@ -47,7 +47,7 @@
   --shadow:0 2px 4px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.06);
   --shadow-lg:0 4px 8px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.08);
   --focus-ring:var(--s2-blue);
-  --maxw:1240px;
+  --maxw:1220px;
 }
 
 *{box-sizing:border-box;}
@@ -74,7 +74,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus-ring);outline
 .progress span{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;
   background:linear-gradient(90deg,var(--coral-1),var(--coral-2));will-change:transform;}
 
-/* AI-disclosure band (fixed wording) */
+/* AI-disclosure band (fixed house wording) */
 .ai-note{background:var(--gray-100); border-bottom:1px solid var(--gray-200);}
 .ai-note-inner{max-width:var(--maxw); margin:0 auto; padding:9px 24px;
   display:flex; align-items:center; justify-content:center; gap:8px;
@@ -89,7 +89,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus-ring);outline
     radial-gradient(1350px 720px at 90% -18%, rgba(255,255,255,.12),
       rgba(255,255,255,.05) 42%, transparent 82%),
     linear-gradient(135deg,#2d2d2d 0%,#1c1c1c 52%,#0e0e0e 100%);
-  padding:52px 24px 62px;
+  padding:48px 24px 56px;
 }
 .hero::after{
   content:""; position:absolute; inset:0; pointer-events:none;
@@ -111,8 +111,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus-ring);outline
 .kicker{font-size:12px; letter-spacing:.2em; text-transform:uppercase;
   font-weight:800; color:#ff8f84;}
 
-.hero-body{margin-top:36px;}
-.hero h1{margin:0; font-size:clamp(34px,4.8vw,54px); line-height:1.06;
+.hero-body{margin-top:34px;}
+.hero h1{margin:0; font-size:clamp(33px,4.6vw,52px); line-height:1.06;
   font-weight:800; letter-spacing:-.025em; max-width:19ch;}
 .hero h1 .hl{
   background:linear-gradient(100deg,var(--coral-1) 0%,var(--coral-2) 100%);
@@ -120,33 +120,33 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus-ring);outline
   -webkit-text-fill-color:transparent; color:transparent;
   -webkit-box-decoration-break:slice; box-decoration-break:slice;
   padding-bottom:.3em;}
-.hero .lead{margin:18px 0 0; font-size:clamp(17px,1.9vw,20px); color:#d3d3d3; max-width:66ch;}
+.hero .lead{margin:16px 0 0; font-size:clamp(17px,1.85vw,19.5px); color:#d5d5d5; max-width:65ch;}
 .hero .lead strong{color:var(--white); font-weight:700;}
 
-.hero-chips{display:flex; flex-wrap:wrap; gap:10px; margin:26px 0 0; padding:0; list-style:none;}
+.hero-chips{display:flex; flex-wrap:wrap; gap:10px; margin:24px 0 0; padding:0; list-style:none;}
 .hero-chips li{background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.20);
   border-radius:var(--radius-pill); padding:8px 15px; font-size:13.5px; font-weight:500; color:#ececec;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.17), 0 1px 5px rgba(0,0,0,.12);}
 .hero-chips li strong{color:var(--white); font-weight:700;}
 
-/* Suite strip inside hero so multi-page navigation is immediate */
-.suite-bar{margin:28px 0 0; padding-top:20px; border-top:1px solid rgba(255,255,255,.12);
-  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px;}
-.suite-link{display:block; padding:11px 13px; border-radius:var(--radius-sm);
+/* 3-part suite switcher inside hero */
+.suite-bar{margin:26px 0 0; padding-top:18px; border-top:1px solid rgba(255,255,255,.12);
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;}
+.suite-link{display:block; padding:12px 15px; border-radius:var(--radius-sm);
   background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.14);
-  color:#e4e4e4; transition:background .15s, border-color .15s;}
+  color:#e4e4e4; min-width:0; transition:background .15s, border-color .15s;}
 .suite-link:hover{background:rgba(255,255,255,.11); border-color:rgba(255,255,255,.32); text-decoration:none;}
 .suite-link.current{background:rgba(59,99,251,.24); border-color:#7898ff; color:var(--white);}
 .suite-link .sp-num{display:block; font-family:var(--mono); font-size:11px; font-weight:700;
   letter-spacing:.12em; text-transform:uppercase; color:#ff9d93; margin-bottom:3px;}
 .suite-link.current .sp-num{color:#b3c7ff;}
-.suite-link .sp-title{display:block; font-size:14px; font-weight:700; line-height:1.28; color:var(--white);}
-.suite-link .sp-sub{display:block; font-size:12px; line-height:1.35; color:#bdbdbd; margin-top:3px;}
+.suite-link .sp-title{display:block; font-size:14.5px; font-weight:700; line-height:1.28; color:var(--white);}
+.suite-link .sp-sub{display:block; font-size:12.5px; line-height:1.38; color:#c2c2c2; margin-top:3px;}
 
-/* Two-column shell with persistent vertical TOC (stays vertical on mobile too!) */
+/* Two-column shell with persistent vertical TOC on all viewports */
 .shell{max-width:var(--maxw); margin:0 auto; padding:0 24px 84px;
-  display:grid; grid-template-columns:248px minmax(0,1fr); gap:56px;}
-.rail{position:sticky; top:20px; align-self:start; padding-top:48px;
+  display:grid; grid-template-columns:244px minmax(0,1fr); gap:56px;}
+.rail{position:sticky; top:20px; align-self:start; padding-top:46px;
   max-height:calc(100vh - 28px); overflow-y:auto;}
 .rail-title{font-size:11px; font-weight:700; letter-spacing:.14em;
   text-transform:uppercase; color:var(--gray-500); margin:0 0 10px; padding-left:14px;}
@@ -163,8 +163,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus-ring);outline
 .rail nav a.active .num{color:var(--s2-blue);}
 .rail nav a:focus-visible{outline:2px solid var(--focus-ring); outline-offset:-2px;}
 
-.rail-group{margin-top:22px; padding-top:16px; border-top:1px solid var(--gray-200);}
-.rail-suite{display:flex; flex-direction:column; gap:4px;}
+.rail-group{margin-top:20px; padding-top:16px; border-top:1px solid var(--gray-200);}
+.rail-suite{display:flex; flex-direction:column; gap:3px;}
 .rail-suite a{display:block; padding:7px 13px; border-radius:var(--radius-sm);
   font-size:13px; line-height:1.35; color:var(--gray-600); font-weight:600;
   border-left:2px solid transparent;}
@@ -174,96 +174,119 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus-ring);outline
 .rail-suite a .rs-p{font-family:var(--mono); font-size:11px; color:var(--gray-500); margin-right:6px;}
 .rail-suite a.current .rs-p{color:var(--s2-blue);}
 
-.content{padding-top:48px; min-width:0;}
+.content{padding-top:46px; min-width:0;}
 main{counter-reset:sec;}
-section{scroll-margin-top:24px; padding-bottom:64px; counter-increment:sec;}
+section{scroll-margin-top:24px; padding-bottom:60px; counter-increment:sec;}
 section + section{border-top:1px solid var(--gray-200);
   border-image:linear-gradient(90deg,transparent,var(--gray-200) 15%,var(--gray-200) 85%,transparent) 1;
-  padding-top:58px;}
+  padding-top:54px;}
 
 .sec-eyebrow{font-size:12px; font-weight:700; letter-spacing:.14em;
-  text-transform:uppercase; color:var(--gray-500); margin:0 0 12px;}
+  text-transform:uppercase; color:var(--gray-500); margin:0 0 10px;}
 .sec-eyebrow::before{content:counter(sec,decimal-leading-zero) "  ·  ";
   font-family:var(--mono); font-weight:600; letter-spacing:.02em; color:var(--adobe-red);}
-h2{font-size:clamp(24px,2.7vw,32px); line-height:1.16; letter-spacing:-.015em;
-  font-weight:800; margin:0 0 16px; color:var(--ink);}
-h3{font-size:20px; line-height:1.28; letter-spacing:-.01em; font-weight:800;
-  margin:28px 0 10px; color:var(--ink);}
+h2{font-size:clamp(24px,2.6vw,31px); line-height:1.16; letter-spacing:-.015em;
+  font-weight:800; margin:0 0 14px; color:var(--ink);}
+h3{font-size:19.5px; line-height:1.28; letter-spacing:-.01em; font-weight:800;
+  margin:26px 0 10px; color:var(--ink);}
 h4{font-size:16px; line-height:1.35; font-weight:700; margin:18px 0 6px; color:var(--ink);}
-p{margin:0 0 14px;}
-.intro{font-size:17.5px; color:var(--gray-700); max-width:72ch; margin-bottom:22px;}
+p{margin:0 0 13px; max-width:74ch;}
+.intro{font-size:17.5px; color:var(--gray-700); max-width:70ch; margin-bottom:20px;}
 
-/* Cards, grids, callouts, flows */
+/* Scannable metric / rule summary strip */
+.stat-strip{display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:12px; margin:18px 0;}
+.stat{background:var(--bg-layer-1); border:1px solid var(--border); border-radius:var(--radius-sm); padding:15px 17px; min-width:0;}
+.stat .st-val{display:block; font-size:23px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.15;}
+.stat .st-lbl{display:block; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--gray-500); margin-top:4px;}
+.stat p{margin:6px 0 0; font-size:13.5px; line-height:1.42; color:var(--gray-700);}
+
+/* Cards & grids */
 .card{background:var(--bg-base); border:1px solid var(--border); border-radius:var(--radius);
-  padding:22px 24px; box-shadow:var(--shadow); min-width:0;
+  padding:20px 22px; box-shadow:var(--shadow); min-width:0;
   transition:border-color .15s, transform .15s, box-shadow .15s;}
 .card:hover{border-color:var(--border-strong); transform:translateY(-1px); box-shadow:var(--shadow-lg);}
-.card h3{margin-top:0;}
+.card h3{margin-top:0; font-size:18.5px;}
+.card p:last-child, .card ul:last-child, .card ol:last-child{margin-bottom:0;}
 .cnum{display:block; font-family:var(--mono); font-size:11.5px; font-weight:700;
   letter-spacing:.12em; text-transform:uppercase; color:var(--gray-500); margin-bottom:6px;}
 .cnum .step-red{color:var(--adobe-red);}
 
-.grid-2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin:18px 0;}
-.grid-3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:18px 0;}
-.grid-4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:18px 0;}
+.grid-2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:16px 0;}
+.grid-3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:16px 0;}
 
-/* Dark statement / formula block */
+/* Dark statement block */
 .oneliner{background:var(--charcoal); color:var(--white); border-radius:var(--radius);
-  padding:22px 26px; margin:20px 0; box-shadow:var(--shadow);}
+  padding:20px 24px; margin:18px 0; box-shadow:var(--shadow);}
 .oneliner .ol-lbl{display:block; font-family:var(--mono); font-size:11px; font-weight:700;
-  letter-spacing:.14em; text-transform:uppercase; color:#b8b8b8; margin-bottom:6px;}
-.oneliner p{margin:0; font-size:18px; line-height:1.5; color:#f1f1f1;}
+  letter-spacing:.14em; text-transform:uppercase; color:#b8b8b8; margin-bottom:5px;}
+.oneliner p{margin:0; font-size:17.5px; line-height:1.5; color:#f1f1f1; max-width:none;}
 .oneliner .em{color:var(--coral-bright); font-weight:800;}
 
-/* Editorial takeaway callout */
+/* Editorial takeaway */
 .takeaway{border-left:3px solid var(--adobe-red); background:var(--bg-layer-1);
   border-radius:0 var(--radius-sm) var(--radius-sm) 0; padding:14px 18px; margin:18px 0;}
 .takeaway .tk-lbl{display:block; font-family:var(--mono); font-size:11px; font-weight:700;
   letter-spacing:.13em; text-transform:uppercase; color:var(--adobe-red); margin-bottom:4px;}
-.takeaway p{margin:0; font-size:15.5px; color:var(--gray-800);}
+.takeaway p{margin:0; font-size:15.5px; color:var(--gray-800); max-width:none;}
 
+/* Warning callout */
 .warn-box{border:1px solid var(--neg-border); background:var(--neg-tint); border-radius:var(--radius-sm);
   padding:14px 18px; margin:16px 0; font-size:15px; color:var(--ink);}
 .warn-box strong{color:var(--neg);}
 
-.info-box{border:1px solid var(--border); background:var(--bg-layer-1); border-radius:var(--radius-sm);
+/* Edition comparison callout */
+.paid-diff{border:1px solid var(--border-strong); background:var(--bg-layer-2); border-radius:var(--radius-sm);
   padding:14px 18px; margin:16px 0; font-size:15px; color:var(--gray-800);}
+.paid-diff .pd-head{display:flex; align-items:center; gap:8px; margin-bottom:5px;}
+.paid-diff .pd-badge{display:inline-block; font-family:var(--mono); font-size:11px; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase; background:var(--charcoal); color:var(--white);
+  border-radius:var(--radius-pill); padding:2px 9px;}
+.paid-diff .pd-title{font-weight:700; color:var(--ink); font-size:15px;}
+.paid-diff p{margin:0; max-width:none; font-size:14.8px; line-height:1.52;}
 
-/* Lifecycle / step flow */
-.flow{display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; margin:18px 0;}
+/* Step / lifecycle flow */
+.flow{display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; margin:16px 0;}
 .flow-node{background:var(--bg-layer-1); border:1px solid var(--border); border-radius:var(--radius-sm);
-  padding:16px 16px; transition:border-color .15s, transform .15s, box-shadow .15s;}
+  padding:15px 16px; min-width:0; transition:border-color .15s, transform .15s, box-shadow .15s;}
 .flow-node:hover{border-color:var(--border-strong); transform:translateY(-1px); box-shadow:var(--shadow);}
 .flow-node .fn-step{display:block; font-family:var(--mono); font-size:11px; font-weight:700;
-  letter-spacing:.12em; text-transform:uppercase; color:var(--adobe-red); margin-bottom:5px;}
+  letter-spacing:.12em; text-transform:uppercase; color:var(--adobe-red); margin-bottom:4px;}
 .flow-node strong{display:block; font-size:15.5px; color:var(--ink); margin-bottom:4px;}
 .flow-node p{margin:0; font-size:14px; color:var(--gray-700); line-height:1.45;}
 
+/* Hierarchy tree block */
+.tree-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:16px 0;}
+.tree-col{background:var(--bg-layer-1); border:1px solid var(--border); border-radius:var(--radius-sm); padding:16px 18px; min-width:0;}
+.tree-col .tc-cat{font-weight:800; font-size:15.5px; color:var(--ink); padding-bottom:8px; margin-bottom:8px; border-bottom:1px solid var(--gray-200);}
+.tree-col .tc-lbl{display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.11em; text-transform:uppercase; color:var(--gray-500); margin-bottom:2px;}
+.tree-col ul{list-style:none; margin:0; padding:0;}
+.tree-col li{padding:4px 0; font-size:14px; color:var(--gray-700); display:flex; justify-content:space-between; gap:8px;}
+.tree-col li span.cnt{font-family:var(--mono); font-size:12.5px; color:var(--gray-500);}
+
 /* Tables */
-.tbl-wrap{margin:16px 0 22px; border:1px solid var(--border); border-radius:var(--radius);
+.tbl-wrap{margin:14px 0 20px; border:1px solid var(--border); border-radius:var(--radius);
   overflow-x:auto; background:var(--bg-base); box-shadow:var(--shadow-sm);}
-table.rt{width:100%; border-collapse:collapse; font-size:14.5px; line-height:1.5;}
+table.rt{width:100%; border-collapse:collapse; font-size:14.5px; line-height:1.48;}
 table.rt th{text-align:left; font-size:11.5px; letter-spacing:.09em; text-transform:uppercase;
   color:var(--gray-600); font-weight:700; background:var(--bg-layer-2);
   padding:11px 14px; border-bottom:1px solid var(--border); vertical-align:bottom;}
-table.rt td{padding:12px 14px; border-bottom:1px solid var(--gray-200); vertical-align:top;}
+table.rt td{padding:11px 14px; border-bottom:1px solid var(--gray-200); vertical-align:top;}
 table.rt tbody tr:last-child td{border-bottom:none;}
 table.rt tbody tr{transition:background .15s;}
 table.rt tbody tr:hover td{background:var(--gray-100);}
-table.rt td.num, table.rt th.num{text-align:right; font-variant-numeric:tabular-nums;}
 
-/* Badges / pills */
+/* Pills */
 .pill{display:inline-block; font-size:12px; font-weight:700; border-radius:var(--radius-pill);
   padding:2px 9px; white-space:nowrap; line-height:1.5;}
 .pill-pos{background:var(--pos-tint); color:var(--pos);}
 .pill-warn{background:var(--notice-tint); color:var(--notice);}
 .pill-neg{background:var(--neg-tint); color:var(--neg);}
 .pill-neu{background:var(--neutral-tint); color:var(--gray-700);}
-.pill-paid{background:var(--charcoal); color:var(--white);}
+.pill-dark{background:var(--charcoal); color:var(--white);}
 
 /* Before / After prompt comparison */
 .ba-pair{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0;}
-.ba{border-radius:var(--radius-sm); padding:12px 15px; font-size:15px;}
+.ba{border-radius:var(--radius-sm); padding:12px 15px; font-size:15px; min-width:0;}
 .ba .t{display:block; font-family:var(--mono); font-size:11px; letter-spacing:.12em;
   text-transform:uppercase; font-weight:700; margin-bottom:4px;}
 .ba.before{background:var(--bg-layer-2); border:1px solid var(--border); color:var(--gray-700);}
@@ -273,35 +296,35 @@ table.rt td.num, table.rt th.num{text-align:right; font-variant-numeric:tabular-
 
 code{font-family:var(--mono); font-size:.9em; background:var(--bg-layer-2);
   padding:1px 6px; border-radius:5px; color:var(--ink); overflow-wrap:anywhere;}
-pre.codeblock{background:var(--charcoal-2); color:#f2f2f2; padding:16px 18px;
+pre.codeblock{background:var(--charcoal-2); color:#f2f2f2; padding:15px 18px;
   border-radius:var(--radius-sm); overflow-x:auto; font-family:var(--mono);
-  font-size:13.5px; line-height:1.55; margin:12px 0;}
+  font-size:13px; line-height:1.55; margin:10px 0 16px;}
 
-ul.clean, ol.clean{margin:0 0 14px; padding-left:20px;}
+ul.clean, ol.clean{margin:0 0 13px; padding-left:20px; max-width:74ch;}
 ul.clean li, ol.clean li{margin:5px 0;}
 
-/* Checklist list */
+/* Checklist */
 ul.chk{list-style:none; margin:10px 0 16px; padding:0; border:1px solid var(--border);
   border-radius:var(--radius); overflow:hidden; background:var(--bg-base);}
-ul.chk li{display:flex; align-items:flex-start; gap:12px; padding:12px 16px;
-  border-top:1px solid var(--gray-200); font-size:15px;}
+ul.chk li{display:flex; align-items:flex-start; gap:12px; padding:11px 16px;
+  border-top:1px solid var(--gray-200); font-size:14.8px;}
 ul.chk li:first-child{border-top:none;}
 ul.chk .box{font-family:var(--mono); font-size:12px; font-weight:700; color:var(--pos);
   background:var(--pos-tint); border-radius:5px; padding:1px 7px; flex:none; margin-top:2px;}
 
-/* Toolbar buttons (e.g., CSV copy/download) */
-.btn-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:12px 0;}
+/* Buttons */
+.btn-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:10px 0;}
 .btn{font:inherit; font-size:14px; font-weight:600; border:1px solid var(--s2-blue);
   background:var(--s2-blue-tint-faint); color:var(--s2-blue-down);
   border-radius:var(--radius-pill); padding:7px 16px; cursor:pointer;
   transition:background .15s, border-color .15s;}
 .btn:hover{background:var(--s2-blue-tint);}
 
-/* Next/Prev page pager at bottom of main */
+/* Bottom pager */
 .pager{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px;
-  margin-top:28px; padding-top:28px; border-top:1px solid var(--gray-200);}
+  margin-top:24px; padding-top:26px; border-top:1px solid var(--gray-200);}
 .pager a{display:block; padding:16px 20px; border:1px solid var(--border);
-  border-radius:var(--radius); background:var(--bg-layer-1);
+  border-radius:var(--radius); background:var(--bg-layer-1); min-width:0;
   transition:border-color .15s, box-shadow .15s, transform .15s;}
 .pager a:hover{border-color:var(--s2-blue); box-shadow:var(--shadow); transform:translateY(-1px); text-decoration:none;}
 .pager .pg-dir{display:block; font-family:var(--mono); font-size:11px; font-weight:700;
@@ -309,15 +332,15 @@ ul.chk .box{font-family:var(--mono); font-size:12px; font-weight:700; color:var(
 .pager .pg-t{display:block; font-size:16px; font-weight:800; color:var(--s2-blue-down);}
 .pager .pg-d{display:block; font-size:13.5px; color:var(--gray-600); margin-top:3px;}
 
-/* Source list */
+/* Sources */
 .src-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--gray-200);}
-.src-list li{border-bottom:1px solid var(--gray-200); padding:11px 4px; font-size:14px; color:var(--gray-700);}
+.src-list li{border-bottom:1px solid var(--gray-200); padding:10px 4px; font-size:14px; color:var(--gray-700);}
 .src-list .sid{font-family:var(--mono); font-size:12px; font-weight:700; color:var(--gray-500); margin-right:8px;}
 .src-list .sdate{color:var(--gray-500); font-size:13px; margin-left:6px;}
 
 /* Footer */
 .site-footer{background:var(--charcoal-2); color:#8a8a8a;}
-.foot-inner{max-width:var(--maxw); margin:0 auto; padding:30px 24px; display:flex;
+.foot-inner{max-width:var(--maxw); margin:0 auto; padding:28px 24px; display:flex;
   flex-wrap:wrap; gap:14px 24px; align-items:center; justify-content:space-between;}
 .foot-brand{display:flex; align-items:center; gap:11px; color:var(--white); font-weight:800;
   font-size:16px; letter-spacing:-.01em;}
@@ -327,20 +350,18 @@ ul.chk .box{font-family:var(--mono); font-size:12px; font-weight:700; color:var(
 .foot-right .fr-1{margin:0; font-size:13px; font-weight:600; color:#b9b9b9; letter-spacing:.01em;}
 .foot-right .fr-2{margin:2px 0 0; font-size:12px; color:#7f7f7f; letter-spacing:.02em;}
 
-/* Responsive — ALWAYS keep vertical TOC visible above content on mobile/tablet */
+/* Responsive — vertical TOC always stays visible above content on mobile/tablet */
 @media(max-width:1020px){
-  .suite-bar{grid-template-columns:repeat(2,minmax(0,1fr));}
-  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr));}
-  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .grid-3, .tree-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 @media(max-width:980px){
-  .shell{grid-template-columns:1fr; gap:0;}
+  .shell{grid-template-columns:minmax(0,1fr); gap:0;}
   .rail{position:static; padding:26px 0 20px; max-height:none; overflow:visible;
     border-bottom:1px solid var(--border);}
   .content{padding-top:32px;}
 }
 @media(max-width:760px){
-  .suite-bar, .grid-2, .grid-3, .grid-4, .ba-pair{grid-template-columns:minmax(0,1fr);}
+  .suite-bar, .grid-2, .grid-3, .tree-grid, .ba-pair, .stat-strip{grid-template-columns:minmax(0,1fr);}
   table.rt thead{display:none;}
   table.rt, table.rt tbody, table.rt tr, table.rt td{display:block; width:100%;}
   table.rt tr{border-bottom:1px solid var(--border); padding:8px 0;}
@@ -348,7 +369,7 @@ ul.chk .box{font-family:var(--mono); font-size:12px; font-weight:700; color:var(
   table.rt td[data-label]::before{content:attr(data-label); display:block;
     font-size:11px; letter-spacing:.09em; text-transform:uppercase;
     color:var(--gray-500); font-weight:700; margin-bottom:2px;}
-  .hero{padding:40px 20px 48px;}
+  .hero{padding:40px 20px 46px;}
   .shell{padding:0 18px 60px;}
   .foot-inner{flex-direction:column; align-items:flex-start;}
   .foot-right{text-align:left;}
@@ -382,14 +403,14 @@ ul.chk .box{font-family:var(--mono); font-size:12px; font-weight:700; color:var(
         <img class="brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe">
         <span class="brandname">Adobe&nbsp;<span>Brand Visibility</span></span>
       </div>
-      <span class="kicker">Prompt Library Design Guide · Part 03</span>
+      <span class="kicker">Trial Prompt Library Guide · Part 01</span>
     </div>
     <div class="hero-body">
-      <h1>Write <span class="hl">repeatable</span> prompts that hold steady across runs</h1>
-      <p class="lead">How to engineer single-turn test-case prompts, balance commercial vs. informational intents, anchor regional APAC markets inside the prompt text, and audit quality before import.</p>
-      <ul class="hero-chips"><li><strong>Formula:</strong> Goal + Constraint + Context</li><li><strong>Localization:</strong> Explicit market in prompt text</li><li><strong>QA:</strong> 7 set checks + 10 prompt checks</li></ul>
-      <nav class="suite-bar" aria-label="Prompt Library Design Guide parts">
-        <a class="suite-link" href="prompt-library-architecture.html"><span class="sp-num">Part 01</span><span class="sp-title">Architecture, Brand Setup &amp; Taxonomy</span><span class="sp-sub">Foundation, quota, KPIs, categories, subcategories &amp; tags</span></a><a class="suite-link" href="prompt-discovery-and-strategy.html"><span class="sp-num">Part 02</span><span class="sp-title">Discovery, AI Visibility &amp; Prompt Strategy</span><span class="sp-sub">Semrush AIO views, 4 suggestion engines, triage &amp; Ask ABV</span></a><a class="suite-link current" href="prompt-authoring-and-quality.html" aria-current="page"><span class="sp-num">Part 03</span><span class="sp-title">Prompt Craft, Quality &amp; Localization</span><span class="sp-sub">Test-case formula, 17-point rubric, market anchoring &amp; rewrites</span></a><a class="suite-link" href="prompt-operations-and-loop.html"><span class="sp-num">Part 04</span><span class="sp-title">CSV Import, Health Tiles &amp; GEO Loop</span><span class="sp-sub">CSV spec, health diagnostics, governance &amp; closed-loop proof</span></a>
+      <h1>Focus your trial <span class="hl">prompts</span> where signal matters most</h1>
+      <p class="lead">How to size a 100–200 prompt Adobe Brand Visibility trial, choose 2–4 priority Categories, design intent-based Topics that carry cleanly into Paid Subcategories, and set a purposeful branded mix.</p>
+      <ul class="hero-chips"><li><strong>Trial scope:</strong> ~100&ndash;200 prompts &middot; Weekly across 6 engines</li><li><strong>Hierarchy:</strong> Category &rarr; Topic &rarr; Prompt</li><li><strong>Includes:</strong> Paid ABV comparisons &amp; upgrade continuity</li></ul>
+      <nav class="suite-bar" aria-label="Prompt Library Guide parts">
+        <a class="suite-link current" href="prompt-strategy-and-structure.html" aria-current="page"><span class="sp-num">Part 01</span><span class="sp-title">Trial Scope, Structure &amp; Mix</span><span class="sp-sub">100–200 prompt focus math, categories, intent topics &amp; mix</span></a><a class="suite-link" href="prompt-sourcing-and-craft.html"><span class="sp-num">Part 02</span><span class="sp-title">Sourcing, Writing &amp; Quality</span><span class="sp-sub">Demand-backed selection, prompt formula, local anchoring &amp; rewrites</span></a><a class="suite-link" href="prompt-operations-and-governance.html"><span class="sp-num">Part 03</span><span class="sp-title">CSV Import, Health &amp; Baseline</span><span class="sp-sub">Trial workspace, CSV template, Health Tiles &amp; readiness checklist</span></a>
       </nav>
     </div>
   </div>
@@ -399,368 +420,278 @@ ul.chk .box{font-family:var(--mono); font-size:12px; font-weight:700; color:var(
   <aside class="rail" aria-label="Table of contents">
     <p class="rail-title">On this page</p>
     <nav id="spy-nav">
-      <a href="#single-turn"><span class="num">01</span><span>Test-case thinking &amp; single-turn rules</span></a>
-      <a href="#prompt-formula"><span class="num">02</span><span>Prompt anatomy, intents &amp; personas</span></a>
-      <a href="#localization"><span class="num">03</span><span>Market anchoring &amp; localization</span></a>
-      <a href="#industry-rewrites"><span class="num">04</span><span>Cross-industry rewrite examples</span></a>
-      <a href="#quality-rubric"><span class="num">05</span><span>Two-lens rubric &amp; 10 failure modes</span></a>
-      <a href="#sources"><span class="num">06</span><span>Verified sources</span></a>
+      <a href="#trial-role"><span class="num">01</span><span>What a trial prompt library does</span></a>
+      <a href="#goals-and-mix"><span class="num">02</span><span>Trial goals, KPIs &amp; branded mix</span></a>
+      <a href="#focus-math"><span class="num">03</span><span>Sizing a 100–200 prompt trial</span></a>
+      <a href="#categories-and-topics"><span class="num">04</span><span>Categories &amp; intent-based topics</span></a>
+      <a href="#language-scope"><span class="num">05</span><span>Market &amp; language rules in a trial</span></a>
+      <a href="#sources"><span class="num">06</span><span>Sources</span></a>
     </nav>
     <div class="rail-group">
-      <p class="rail-title">Guide volumes</p>
-      <nav class="rail-suite" aria-label="All guide volumes">
-        <a class="" href="prompt-library-architecture.html"><span class="rs-p">Part 01</span>Architecture, Brand Setup &amp; Taxonomy</a><a class="" href="prompt-discovery-and-strategy.html"><span class="rs-p">Part 02</span>Discovery, AI Visibility &amp; Prompt Strategy</a><a class="current" href="prompt-authoring-and-quality.html" aria-current="page"><span class="rs-p">Part 03</span>Prompt Craft, Quality &amp; Localization</a><a class="" href="prompt-operations-and-loop.html"><span class="rs-p">Part 04</span>CSV Import, Health Tiles &amp; GEO Loop</a>
+      <p class="rail-title">Guide parts</p>
+      <nav class="rail-suite" aria-label="All guide parts">
+        <a class="current" href="prompt-strategy-and-structure.html" aria-current="page"><span class="rs-p">Part 01</span>Trial Scope, Structure &amp; Mix</a><a class="" href="prompt-sourcing-and-craft.html"><span class="rs-p">Part 02</span>Sourcing, Writing &amp; Quality</a><a class="" href="prompt-operations-and-governance.html"><span class="rs-p">Part 03</span>CSV Import, Health &amp; Baseline</a>
       </nav>
     </div>
   </aside>
   <div class="content">
     <main id="main-content">
 
-<section id="single-turn">
-  <p class="sec-eyebrow">Test-case mechanics</p>
-  <h2>Every metric you report inherits the steadiness of its prompt</h2>
-  <p class="intro">Drop a two-word SEO keyword like <em>&ldquo;best CRM&rdquo;</em> or <em>&ldquo;home loan&rdquo;</em> into ABV and run it across ten AI models: the brands listed reshuffle from day to day because every model has to guess who is asking, in what country, and for what budget. That swing looks like a competitive shift on a chart when it is actually prompt noise.</p>
+<section id="trial-role">
+  <p class="sec-eyebrow">Role of the trial library</p>
+  <h2>Every prompt in a trial is a test case &mdash; make each slot count</h2>
+  <p class="intro">During an Adobe Brand Visibility (ABV) trial, your Prompt Library defines the exact customer questions that run <strong>once a week</strong> across <strong>6 AI platforms</strong> (ChatGPT, Google AI Overviews, Google AI Mode, Microsoft Copilot, Google Gemini, and Perplexity). With roughly <strong>100&ndash;200 prompt slots</strong>, focus and clean structure matter far more than trying to cover everything superficially.</p>
+
+  <div class="stat-strip">
+    <div class="stat">
+      <span class="st-val">~100&ndash;200</span>
+      <span class="st-lbl">Typical trial slots</span>
+      <p>Go deep on a few priority areas rather than spreading prompts thin across the whole company.</p>
+    </div>
+    <div class="stat">
+      <span class="st-val">Weekly</span>
+      <span class="st-lbl">Trial run cadence</span>
+      <p>Tracked prompts run once per week across 6 major AI platforms to build your trial trend.</p>
+    </div>
+    <div class="stat">
+      <span class="st-val">2&ndash;4</span>
+      <span class="st-lbl">Focus categories</span>
+      <p>Recommended category count for ~100&ndash;200 prompts so each category holds 30&ndash;50+ prompts.</p>
+    </div>
+    <div class="stat">
+      <span class="st-val">15&ndash;25</span>
+      <span class="st-lbl">Prompts per key topic</span>
+      <p>Target depth for priority topics so one unusual AI answer doesn&rsquo;t swing the whole score.</p>
+    </div>
+  </div>
 
   <div class="oneliner">
-    <span class="ol-lbl">Measurement rule</span>
-    <p>A tracked prompt is a <span class="em">single-shot test case</span> executed fresh in isolation every day. Steadiness has to come from the <span class="em">constraints inside the prompt</span>, not from hoping the model guesses the same context twice.</p>
+    <span class="ol-lbl">Core trial mindset</span>
+    <p>Treat every prompt as a <span class="em">repeatable customer test case</span>, not a loose search keyword. A focused 100-prompt library on three priority journeys teaches far more than 100 prompts scattered across ten thin buckets.</p>
   </div>
 
-  <h3>What single-turn tracking captures &mdash; and how to model multi-turn journeys</h3>
-  <p>Real buyers hold multi-turn conversations with AI assistants, refining constraints over three or four messages. Like every enterprise GEO measurement platform, ABV runs each prompt <strong>single-turn and stateless</strong> so results remain repeatable, auditable, and comparable week over week.</p>
-
-  <div class="grid-2">
-    <div class="card">
-      <span class="cnum">Observation boundary</span>
-      <h3>What single-turn runs can and cannot see</h3>
-      <ul class="clean">
-        <li><strong>Captures cleanly:</strong> Whether your brand is named, ranked early, cited from an owned URL, and described accurately when buyer intent is explicitly stated.</li>
-        <li><strong>Cannot observe directly:</strong> Logged-in user memory, personal chat history, clarifying questions an assistant asks back, or whether a follow-up prompt flips the first recommendation.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <span class="cnum">Practical workarounds</span>
-      <h3>Three ways to represent multi-turn journeys in ABV</h3>
-      <ol class="clean">
-        <li><strong>Collapse context into one prompt:</strong> Pack the persona, budget, market, and feature constraints a user reveals across three turns into one self-contained prompt.</li>
-        <li><strong>Sequence the funnel with Custom Tags:</strong> Track separate prompts for <code>Stage &gt; Awareness</code>, <code>Stage &gt; Consideration</code>, and <code>Stage &gt; Decision</code> to pinpoint where your brand drops out.</li>
-        <li><strong>Test multi-turn live, track the decisive turn:</strong> Run a 3-turn buyer dialogue in ChatGPT or Claude, then add the final shortlist-deciding question to your Prompt Library.</li>
-      </ol>
-    </div>
-  </div>
+  <div class="paid-diff"><div class="pd-head"><span class="pd-badge">Paid ABV difference</span><span class="pd-title">Daily multi-model runs and contracted org quotas</span></div><p>In the <strong>Paid edition</strong>, tracked prompts run <strong>every day</strong> across <strong>up to 10 AI models</strong> (adding Claude, DeepSeek, and Grok alongside the 6 trial engines), backed by larger organization-wide prompt quotas shared across multiple brands and markets.</p></div>
 </section>
 
-<section id="prompt-formula">
-  <p class="sec-eyebrow">Prompt anatomy &amp; intents</p>
-  <h2>Build prompts from Goal + Constraint + Decision Context</h2>
-  <p class="intro">Reliable prompts combine who is asking, what decision they need help making, and the real-world limits that narrow a plausible answer. When any of those three pieces is missing, answers scatter across unrelated market segments.</p>
-
-  <div class="flow">
-    <div class="flow-node">
-      <span class="fn-step">Part 01 &middot; Goal</span>
-      <strong>Action or decision</strong>
-      <p>Tell the model what job to do: recommend, compare, calculate, explain eligibility, or troubleshoot.</p>
-    </div>
-    <div class="flow-node">
-      <span class="fn-step">Part 02 &middot; Constraint</span>
-      <strong>Persona, limit &amp; market</strong>
-      <p>Specify who is asking, company or household size, budget sensitivity, and explicit geography.</p>
-    </div>
-    <div class="flow-node">
-      <span class="fn-step">Part 03 &middot; Context</span>
-      <strong>Must-haves or comparison set</strong>
-      <p>Name the decisive feature, use case, regulatory rule, or rival alternative that anchors the choice.</p>
-    </div>
-  </div>
-
-  <div class="ba-pair">
-    <div class="ba before">
-      <span class="t">Noisy keyword fragment &middot; Avoid</span>
-      &ldquo;best business credit card&rdquo;<br>
-      <small>No country, no company size, no spend pattern. Returns US cards for APAC brands and shifts daily.</small>
-    </div>
-    <div class="ba after">
-      <span class="t">Repeatable test-case prompt &middot; Track</span>
-      &ldquo;Which business credit card in Australia is best for a 20-person company with frequent employee travel and Xero expense integration?&rdquo;
-    </div>
-  </div>
-
-  <h3>Balancing intents: Commercial Share of Voice vs. Informational Authority</h3>
-  <p>ABV classifies Prompt Management items across <strong>6 customer intents</strong> (and Semrush Prompt Research across <strong>5 topic intents</strong>). Semrush&rsquo;s own benchmark studies highlight a critical distinction: <strong>commercial and comparative prompts move brand Share of Voice</strong> because AI actively recommends vendors there, whereas pure <strong>informational prompts rarely name brands</strong> &mdash; instead, they test whether AI cites your domain as a trusted topical authority (<strong>Source Visibility</strong>).</p>
+<section id="goals-and-mix">
+  <p class="sec-eyebrow">Goals, KPIs &amp; mix</p>
+  <h2>Set your prompt mix from what the trial needs to prove</h2>
+  <p class="intro">Before drafting prompts, confirm which business questions the trial is meant to answer. Different trial objectives call for very different mixes of unbranded discovery prompts versus branded accuracy prompts.</p>
 
   <div class="tbl-wrap">
     <table class="rt">
       <thead>
         <tr>
-          <th>ABV Prompt Management intent</th>
-          <th>Closest Semrush intent</th>
-          <th>Typical customer phrasing</th>
-          <th>Primary ABV signal tested</th>
-          <th>Target owned content</th>
+          <th>Trial goal</th>
+          <th>Primary ABV Trial signal</th>
+          <th>Prompts to include</th>
+          <th>Suggested branded mix for that category</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td data-label="ABV intent"><strong>Informational</strong></td>
-          <td data-label="Semrush intent">Informational</td>
-          <td data-label="Typical phrasing">&ldquo;How do solar feed-in tariffs work in Victoria in 2026?&rdquo;</td>
-          <td data-label="Primary signal"><strong>Source Visibility</strong> (owned educational citations).</td>
-          <td data-label="Target content">Explainers, glossaries, regulatory guides, LLM summaries.</td>
+          <td data-label="Trial goal"><strong>Category discovery &amp; Share of Voice</strong><br>(Do AI assistants recommend us to new buyers?)</td>
+          <td data-label="Signal"><strong>Share of Voice</strong> &amp; <strong>Mentions</strong> filtered to <em>Non-Branded</em></td>
+          <td data-label="Prompts">Market-anchored, unbranded buyer questions (&ldquo;Which bank in...&rdquo;, &ldquo;Best plan for...&rdquo;).</td>
+          <td data-label="Branded mix"><span class="pill pill-pos">70&ndash;85% Unbranded</span><br>15&ndash;30% Branded</td>
         </tr>
         <tr>
-          <td data-label="ABV intent"><strong>Planning</strong></td>
-          <td data-label="Semrush intent">Informational / Commercial</td>
-          <td data-label="Typical phrasing">&ldquo;What documents and minimum balance do I need to open an SME multi-currency account in Singapore?&rdquo;</td>
-          <td data-label="Primary signal"><strong>Brand Visibility</strong> + <strong>Source Visibility</strong>.</td>
-          <td data-label="Target content">Eligibility checklists, readiness guides, onboarding FAQs.</td>
+          <td data-label="Trial goal"><strong>Head-to-head competitor benchmarking</strong><br>(How do we compare against named rivals?)</td>
+          <td data-label="Signal"><strong>Market Tracking</strong> (up to 5 other brands), <strong>Position</strong> &amp; <strong>Share of Voice</strong></td>
+          <td data-label="Prompts">Unbranded shortlist comparisons plus neutral Brand vs. Competitor evaluation questions.</td>
+          <td data-label="Branded mix"><span class="pill pill-neu">50&ndash;70% Unbranded</span><br>30&ndash;50% Brand / Rival</td>
         </tr>
         <tr>
-          <td data-label="ABV intent"><strong>Comparative</strong></td>
-          <td data-label="Semrush intent">Commercial</td>
-          <td data-label="Typical phrasing">&ldquo;Compare fibre broadband plans in New Zealand for low-latency gaming and 4K streaming.&rdquo;</td>
-          <td data-label="Primary signal"><strong>Share of Voice</strong>, <strong>Avg. Position</strong> &amp; <strong>Sentiment</strong>.</td>
-          <td data-label="Target content">Comparison matrices, transparent plan specs, earned reviews.</td>
-        </tr>
-        <tr>
-          <td data-label="ABV intent"><strong>Transactional</strong></td>
-          <td data-label="Semrush intent">Transactional / Navigational</td>
-          <td data-label="Typical phrasing">&ldquo;Where can I apply online for a HarborBank Platinum travel card with instant digital wallet access?&rdquo;</td>
-          <td data-label="Primary signal"><strong>Source Visibility</strong>, <strong>Brand Claims</strong> &amp; <strong>Referral Traffic</strong>.</td>
-          <td data-label="Target content">Product detail pages, pricing tables, signup flows.</td>
-        </tr>
-        <tr>
-          <td data-label="ABV intent"><strong>Instructional</strong></td>
-          <td data-label="Semrush intent">Task / Informational</td>
-          <td data-label="Typical phrasing">&ldquo;How do I set up dual-approver batch supplier payments in HarborBank Business Portal?&rdquo;</td>
-          <td data-label="Primary signal"><strong>Source Visibility</strong> &amp; <strong>Brand Claims Fact Checking</strong>.</td>
-          <td data-label="Target content">Help documentation, step-by-step tutorials, video transcripts.</td>
-        </tr>
-        <tr>
-          <td data-label="ABV intent"><strong>Delegation</strong></td>
-          <td data-label="Semrush intent">Task</td>
-          <td data-label="Typical phrasing">&ldquo;Build a 5-day autumn family itinerary in Kyoto and Osaka using regional rail passes from Kansai Airport.&rdquo;</td>
-          <td data-label="Primary signal"><strong>Brand Visibility</strong> + <strong>Citations</strong> inside synthesized plans.</td>
-          <td data-label="Target content">Structured itineraries, calculators, comparison templates.</td>
+          <td data-label="Trial goal"><strong>Answer accuracy, service &amp; sentiment</strong><br>(Are rates, policies, and support steps accurate?)</td>
+          <td data-label="Signal"><strong>Owned Citations</strong>, <strong>Sentiment</strong> (requires brand mention) &amp; <strong>Brand Claims</strong></td>
+          <td data-label="Prompts">Branded questions on flagship products, fees, cut-off times, scam/security safety, and support flows.</td>
+          <td data-label="Branded mix"><span class="pill pill-warn">50&ndash;80% Branded</span><br>20&ndash;50% Unbranded</td>
         </tr>
       </tbody>
     </table>
   </div>
 
-  <h3>Tailoring prompts to distinct ICP personas</h3>
-  <p>A cost-conscious first-time buyer and an enterprise security architect never ask AI the same question about the same product. Averaging them hides blind spots. Vary four attributes explicitly across persona prompts and label them with <code>Segment &gt; ...</code> Custom Tags:</p>
-  <ul class="clean">
-    <li><strong>Role &amp; experience level:</strong> First-time consumer vs. daily practitioner vs. economic buyer (CFO, Head of IT, procurement).</li>
-    <li><strong>Scale &amp; budget constraint:</strong> Solo freelancer on a free/starter tier vs. 500-seat regional deployment with enterprise SLA requirements.</li>
-    <li><strong>Integration &amp; ecosystem context:</strong> Existing stack, payment method, loyalty program, or regulatory regime (for example MAS, APRA, GDPR, SOC 2).</li>
-    <li><strong>Risk &amp; decision criteria:</strong> Lowest upfront fee vs. total cost of ownership, local support hours, or migration effort.</li>
-  </ul>
+  <div class="paid-diff"><div class="pd-head"><span class="pd-badge">Paid ABV difference</span><span class="pd-title">Why the 10–30% Branded health target is built for Paid scale</span></div><p>Prompt Library&rsquo;s built-in <strong>10%&ndash;30% Branded</strong> health target is calibrated for <strong>1,000+ prompt Paid libraries</strong> covering an entire business. In a <strong>100&ndash;200 prompt trial</strong>, deliberately skewing your branded/unbranded mix higher or lower to match the exact trial goal is expected and smart.</p></div>
 </section>
 
-<section id="localization">
-  <p class="sec-eyebrow">Market anchoring &amp; localization</p>
-  <h2>Write geography into the prompt text &mdash; never rely on market settings alone</h2>
-  <p class="intro">One of the highest-impact findings from Adobe&rsquo;s regional GEO testing is also the easiest to apply: selecting a country in the Market dropdown is necessary for organization, <strong>but it does not stop unanchored prompts from returning foreign answers</strong>.</p>
+<section id="focus-math">
+  <p class="sec-eyebrow">Sizing &amp; focus math</p>
+  <h2>Focus 100&ndash;200 prompts on 2&ndash;4 priority categories</h2>
+  <p class="intro">Customers naturally want to list every business unit or service area in their trial. Show them the simple denominator math before they import: small categories and 1&ndash;2 prompt topics produce noise instead of trends.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <span class="cnum"><span class="step-red">Spread too thin</span> &middot; Noisy</span>
+      <h3>100 prompts across 7&ndash;8 categories</h3>
+      <ul class="clean">
+        <li>Averages only <strong>12&ndash;14 prompts per category</strong> and <strong>1&ndash;3 prompts per topic</strong>.</li>
+        <li>A single prompt changing on one engine swings a 12-prompt category by <strong>8%</strong> and a 2-prompt topic by <strong>50%</strong>.</li>
+        <li>Teams end the trial debating whether small weekly jumps are real or random variance.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="cnum"><span class="step-red">Focused pilot</span> &middot; Recommended</span>
+      <h3>100&ndash;200 prompts across 2&ndash;4 focus categories</h3>
+      <ul class="clean">
+        <li>Gives each focus category <strong>30&ndash;55 prompts</strong> across 3&ndash;5 meaningful topics (~10&ndash;20 prompts per topic).</li>
+        <li>Covers both a commercial growth priority and a customer-experience / accuracy priority cleanly.</li>
+        <li>Other meaningful categories can still be listed in your roadmap for a <strong>later phase or Paid rollout</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Concrete example: focusing a 100-prompt delivery &amp; logistics trial</h3>
+  <div class="tbl-wrap">
+    <table class="rt">
+      <thead>
+        <tr>
+          <th>Candidate category</th>
+          <th>Trial role</th>
+          <th>Planned prompts</th>
+          <th>Why this allocation works</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Category"><strong>Small Business Shipping</strong></td>
+          <td data-label="Role"><span class="pill pill-dark">Focus now</span></td>
+          <td data-label="Prompts">35 prompts</td>
+          <td data-label="Why">Commercial growth priority &mdash; deep enough to test unbranded SME discovery and competitor comparisons.</td>
+        </tr>
+        <tr>
+          <td data-label="Category"><strong>Express &amp; Same-Day Delivery</strong></td>
+          <td data-label="Role"><span class="pill pill-dark">Focus now</span></td>
+          <td data-label="Prompts">30 prompts</td>
+          <td data-label="Why">High-margin service where speed, cut-off accuracy, and rival couriers compete directly.</td>
+        </tr>
+        <tr>
+          <td data-label="Category"><strong>Missed Deliveries &amp; Collection</strong></td>
+          <td data-label="Role"><span class="pill pill-dark">Focus now</span></td>
+          <td data-label="Prompts">35 prompts</td>
+          <td data-label="Why">Customer-experience &amp; support accuracy priority &mdash; tests owned help citations and sentiment.</td>
+        </tr>
+        <tr>
+          <td data-label="Category"><strong>Mobile App, Retail Counters &amp; Seasonal</strong></td>
+          <td data-label="Role"><span class="pill pill-neu">Later phase / Paid</span></td>
+          <td data-label="Prompts">Hold for expansion</td>
+          <td data-label="Why">Avoids starving the top three priorities with 2&ndash;8 prompt micro-buckets during the trial.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="categories-and-topics">
+  <p class="sec-eyebrow">Categories &amp; topics</p>
+  <h2>Build a clean Category &rsaquo; Topic &rsaquo; Prompt hierarchy</h2>
+  <p class="intro">In the Trial experience, prompts are organized under <strong>Categories</strong> and nested inside <strong>Topics</strong> (<code>Category &rarr; Topic &rarr; Prompt</code>). Every Topic belongs to exactly one Category.</p>
 
   <div class="warn-box">
-    <strong>Verified 50+ point localization gap:</strong> In controlled Adobe testing on regional Brand Presence queries, passing location only via structured configuration parameters left a <strong>more than 50 percentage-point gap</strong> compared with real local user answers. Writing the <strong>country, state, city, currency, or local program name directly inside the prompt text</strong> narrowed that gap to within a few percentage points of real local experience.
+    <strong>Lock Categories before importing:</strong> Changing Categories after tracking begins <strong>resets historical data</strong>. Confirm Category names using one consistent model (business unit, website section, or product/service line) before uploading your trial CSV.
   </div>
 
-  <h3>Four localization rules for APAC and multi-market enterprises</h3>
-  <div class="grid-2">
-    <div class="card">
-      <span class="cnum">Rule 01 &middot; Explicit anchor</span>
-      <h3>Anchor every unbranded local service prompt</h3>
-      <p>If an unbranded prompt asks <em>&ldquo;How do I redirect my mail when moving house?&rdquo;</em> without naming a country, LLMs default heavily to USPS (United States) or Royal Mail (UK). Add natural local anchors: <em>&ldquo;in Australia,&rdquo; &ldquo;in Melbourne,&rdquo; &ldquo;in SGD,&rdquo;</em> or local schemes like <em>PayNow</em>, <em>Superannuation</em>, or <em>MPF</em>.</p>
+  <h3>Why intent-based Topics matter extra in a Trial</h3>
+  <p>In Trial <strong>Brand Presence</strong>, you can filter by <code>Date Range</code>, <code>Category</code>, <code>Topic</code>, <code>Platform</code>, <code>Prompts Origin</code>, <code>Prompt Branding</code> (Branded vs. Non-Branded), and <code>Region</code> &mdash; <strong>there is no separate Intent filter and no Custom Tags filter in Trial</strong>. That makes <strong>Topics your main lens</strong> for slicing results by customer need!</p>
+
+  <ul class="clean">
+    <li><strong>Aim for 6&ndash;12 clear, intent- or scenario-based Topics across your focus categories</strong> (roughly 3&ndash;5 Topics per focus Category).</li>
+    <li><strong>Append or build intent into Topic names:</strong> Either reuse standard intent-led Topic names under each Category (such as <em>Plans, Rates &amp; Fees</em>, <em>Comparisons &amp; Best Options</em>, <em>Getting Started &amp; Eligibility</em>, <em>Troubleshooting &amp; Support</em>) or add the intent in parentheses &mdash; e.g., <code>Business Rates &amp; Discounts (Commercial)</code>, <code>Redelivery &amp; Parcel Lockers (Support)</code>.</li>
+    <li><strong>Never create Shared / Universal Topic assumptions:</strong> Older general articles occasionally mention universal topics, but in ABV each Topic sits inside one parent Category. Reusing the same clean naming pattern under each Category gives you side-by-side comparability.</li>
+  </ul>
+
+  <div class="tree-grid">
+    <div class="tree-col">
+      <div class="tc-cat"><span class="tc-lbl">Focus Category 01</span>Credit Cards (70)</div>
+      <ul>
+        <li><span>Cashback &amp; Miles Comparisons</span><span class="cnt">22</span></li>
+        <li><span>Eligibility &amp; Applying</span><span class="cnt">16</span></li>
+        <li><span>Rates, Annual Fees &amp; Waivers</span><span class="cnt">16</span></li>
+        <li><span>Disputes, Fraud &amp; Card Support</span><span class="cnt">16</span></li>
+      </ul>
     </div>
-    <div class="card">
-      <span class="cnum">Rule 02 &middot; Audience vs. destination</span>
-      <h3>File by who is asking, not what place is named</h3>
-      <p>A prompt reading <em>&ldquo;Best travel insurance with winter sports cover in Hokkaido for families living in Hong Kong&rdquo;</em> belongs in the <strong>Hong Kong market</strong> (where the policy is sold and priced), not the Japan market. Always match Market to the buyer&rsquo;s commercial storefront.</p>
+    <div class="tree-col">
+      <div class="tc-cat"><span class="tc-lbl">Focus Category 02</span>Personal Loans (65)</div>
+      <ul>
+        <li><span>Loan Comparisons &amp; Best Rates</span><span class="cnt">22</span></li>
+        <li><span>Eligibility &amp; Repayments</span><span class="cnt">18</span></li>
+        <li><span>Fees &amp; Early Settlement</span><span class="cnt">13</span></li>
+        <li><span>Application Status &amp; Support</span><span class="cnt">12</span></li>
+      </ul>
     </div>
-    <div class="card">
-      <span class="cnum">Rule 03 &middot; Native phrasing over translation</span>
-      <h3>Adapt vocabulary, scripts &amp; local rivals</h3>
-      <p>Never machine-translate an English prompt sheet into Traditional Chinese, Japanese, Korean, or Thai and import it untouched. Localize script and vocabulary (for example Taiwan vs. Hong Kong Traditional Chinese terms for mortgage, credit card miles, or broadband) and swap in the actual local competitors buyers compare.</p>
-    </div>
-    <div class="card">
-      <span class="cnum">Rule 04 &middot; Seasonal &amp; near-me hygiene</span>
-      <h3>Separate evergreen baselines from peak spikes</h3>
-      <p>Keep 1&ndash;2 representative city/suburb prompts rather than 20 identical <em>&ldquo;near me&rdquo;</em> suburb clones that burn quota. Tag seasonal prompts (<code>Campaign &gt; Tax Time</code>, <code>Campaign &gt; Lunar New Year</code>) so you can pause or refresh them post-peak without muddying evergreen trends.</p>
+    <div class="tree-col">
+      <div class="tc-cat"><span class="tc-lbl">Focus Category 03</span>Digital Banking (65)</div>
+      <ul>
+        <li><span>App Features &amp; Comparisons</span><span class="cnt">18</span></li>
+        <li><span>Transfers, Limits &amp; Cut-offs</span><span class="cnt">18</span></li>
+        <li><span>Login, OTP &amp; Scam Safety</span><span class="cnt">17</span></li>
+        <li><span>Account Setup &amp; Statements</span><span class="cnt">12</span></li>
+      </ul>
     </div>
   </div>
-</section>
 
-<section id="industry-rewrites">
-  <p class="sec-eyebrow">Worked examples</p>
-  <h2>Cross-industry prompt rewrites &amp; taxonomy mappings</h2>
-  <p class="intro">All examples below use fictional brands to illustrate how raw search terms or weak brainstormed lines become repeatable ABV Paid prompts with clean <code>Category</code>, <code>Subcategory</code>, and <code>Custom Tags</code> assignments.</p>
+  <div class="paid-diff"><div class="pd-head"><span class="pd-badge">Paid ABV difference</span><span class="pd-title">How Trial Topics carry over into Paid Subcategories &amp; Custom Tags</span></div><p>In the <strong>Paid edition</strong>, prompts move to a flat table organized by <code>Category &rarr; Subcategory</code>, plus an automatic <strong>Intent</strong> filter and multi-dimensional <strong>Custom Tags</strong> (such as <code>Stage &gt; Consideration</code> or <code>Priority &gt; P1</code>, up to 50 labels per prompt that never reset history when renamed). When an account upgrades from Trial to Paid, existing Categories carry over and <strong>your Trial Topics automatically become Subcategories</strong> under their parent Category &mdash; so clean Topic names today save rework later.</p></div>
 
+  <h3>Structural mistakes that weaken trial results</h3>
   <div class="tbl-wrap">
     <table class="rt">
       <thead>
         <tr>
-          <th>Industry &amp; weak draft</th>
-          <th>Production ABV Paid prompt</th>
-          <th>Category &rsaquo; Subcategory</th>
-          <th>Suggested Custom Tags</th>
-          <th>Why it performs cleanly</th>
+          <th>Common trial mistake</th>
+          <th>Example seen in uploads</th>
+          <th>Fix before baseline</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td data-label="Industry &amp; weak draft"><strong>Retail Banking</strong><br><em>&ldquo;best cashback card&rdquo;</em></td>
-          <td data-label="Production prompt">&ldquo;Which cashback credit card in Singapore gives the highest rebate on groceries and dining with an annual fee waiver?&rdquo;</td>
-          <td data-label="Category &rsaquo; Subcategory"><code>Credit Cards</code> &rsaquo; <code>Cashback &amp; Everyday Spend</code></td>
-          <td data-label="Custom Tags"><code>Stage &gt; Consideration; Tier &gt; Recover; Priority &gt; P1 Hero</code></td>
-          <td data-label="Why it performs">Unbranded Share of Voice test anchored to Singapore, spend categories, and fee constraint.</td>
+          <td data-label="Mistake"><strong>35&ndash;50 tiny 1-prompt Topics</strong></td>
+          <td data-label="Example">Topic: <code>Forgot app password on new phone</code> (1 prompt)</td>
+          <td data-label="Fix">Consolidate into 3&ndash;5 scenario/intent Topics per Category so trends stabilize.</td>
         </tr>
         <tr>
-          <td data-label="Industry &amp; weak draft"><strong>Energy &amp; Utilities</strong><br><em>&ldquo;solar plan rates and how to switch and smart meter rules&rdquo;</em></td>
-          <td data-label="Production prompt">&ldquo;How does the SunGrid Solar Saver plan credit excess rooftop solar exports in New South Wales?&rdquo;</td>
-          <td data-label="Category &rsaquo; Subcategory"><code>Electricity</code> &rsaquo; <code>Solar &amp; Feed-in Tariffs</code></td>
-          <td data-label="Custom Tags"><code>Stage &gt; Consideration; State &gt; NSW; Plan &gt; Solar Saver</code></td>
-          <td data-label="Why it performs">Splits a bundled 3-part question into a single branded claim/citation test (with <em>Solar Saver</em> configured as a Brand Alias).</td>
+          <td data-label="Mistake"><strong>Topic names pasted as prompt rows</strong></td>
+          <td data-label="Example">Row prompt text reads <code>Parcel Tracking Apps</code></td>
+          <td data-label="Fix">Delete section-header rows from the spreadsheet before CSV upload.</td>
         </tr>
         <tr>
-          <td data-label="Industry &amp; weak draft"><strong>Airlines &amp; Aviation</strong><br><em>&ldquo;why is SkyPacific business class the best to London?&rdquo;</em></td>
-          <td data-label="Production prompt">&ldquo;Which airlines offer the best business class seat and lounge experience on flights from Sydney to London for corporate travelers?&rdquo;</td>
-          <td data-label="Category &rsaquo; Subcategory"><code>Long-Haul Cabins</code> &rsaquo; <code>Business Class Comparisons</code></td>
-          <td data-label="Custom Tags"><code>Stage &gt; Consideration; Route &gt; Kangaroo; Segment &gt; Corporate</code></td>
-          <td data-label="Why it performs">Removes leading brand-praise bias so Share of Voice and Avg. Position reflect honest competitive standing.</td>
+          <td data-label="Mistake"><strong>Narrow feature made into a Category</strong></td>
+          <td data-label="Example">Category: <code>Mobile App</code> (3 prompts)</td>
+          <td data-label="Fix">Make it a Topic under a broader Category or defer until 20+ prompts can fund it.</td>
         </tr>
         <tr>
-          <td data-label="Industry &amp; weak draft"><strong>Tourism &amp; Events</strong><br><em>&ldquo;night festival tickets&rdquo;</em></td>
-          <td data-label="Production prompt">&ldquo;Which Harborlight Night Festival installations in August are free versus ticketed, and what is the easiest MRT station to start from?&rdquo;</td>
-          <td data-label="Category &rsaquo; Subcategory"><code>Visitor Planning</code> &rsaquo; <code>Tickets, Access &amp; Transport</code></td>
-          <td data-label="Custom Tags"><code>Stage &gt; Decision; Tier &gt; Defend; Campaign &gt; August Edition</code></td>
-          <td data-label="Why it performs">Tests factual accuracy (free vs. ticketed claims) and owned-page citation authority during peak event search.</td>
-        </tr>
-        <tr>
-          <td data-label="Industry &amp; weak draft"><strong>B2B Enterprise SaaS</strong><br><em>&ldquo;CloudPulse pricing&rdquo;</em></td>
-          <td data-label="Production prompt">&ldquo;How is CloudPulse Enterprise licensed for a 300-user APAC support team, and does it include sandbox environments and SSO?&rdquo;</td>
-          <td data-label="Category &rsaquo; Subcategory"><code>Enterprise Platform</code> &rsaquo; <code>Licensing &amp; Security</code></td>
-          <td data-label="Custom Tags"><code>Stage &gt; Decision; Segment &gt; Enterprise; Owner &gt; Product Marketing</code></td>
-          <td data-label="Why it performs">Surfaces outdated pricing or packaging hallucinations directly into Brand Claims Fact Checking.</td>
+          <td data-label="Mistake"><strong>Branded vs. Unbranded Categories</strong></td>
+          <td data-label="Example">Category: <code>Generic Prompts</code></td>
+          <td data-label="Fix">Use product Categories and filter with <code>Prompt Branding</code> in Brand Presence (add product names to <strong>Brands Management &rsaquo; Aliases</strong> so ABV classifies them automatically).</td>
         </tr>
       </tbody>
     </table>
   </div>
 </section>
 
-<section id="quality-rubric">
-  <p class="sec-eyebrow">Quality checklist &amp; failure modes</p>
-  <h2>Run one sourcing check, then judge the set and each prompt separately</h2>
-  <p class="intro">A single prompt can be well written and still sit inside an unbalanced, unowned library &mdash; or a tidy taxonomy can be filled with noisy keyword fragments. Apply both passes before importing into Paid ABV.</p>
+<section id="language-scope">
+  <p class="sec-eyebrow">Market &amp; language scope</p>
+  <h2>Keep one primary language per Topic so trial scores stay readable</h2>
+  <p class="intro">A Trial account covers <strong>one brand and one primary domain</strong>, and Trial prompt records store <code>Region</code>, <code>Origin</code>, and <code>Status</code> &mdash; they do <strong>not</strong> carry a separate per-prompt <code>Language</code> field.</p>
 
-  <div class="grid-2">
-    <div>
-      <h3>Pass A &mdash; Set-level checklist (7 checks)</h3>
-      <ul class="chk">
-        <li><span class="box">S0</span><div><strong>Evidence-backed sourcing:</strong> Every prompt traces to Semrush AIO, GSC, Synthetic Personas, Citation Attempt, on-site search, or verified frontline FAQs.</div></li>
-        <li><span class="box">A1</span><div><strong>Single Category model:</strong> 5&ndash;10 Categories defined consistently (SBU, site directory, or product line) and locked before import.</div></li>
-        <li><span class="box">A2</span><div><strong>Coherent Subcategories:</strong> 3&ndash;8 Subcategories per Category representing clear scenario or topic clusters.</div></li>
-        <li><span class="box">A3</span><div><strong>Statistical depth:</strong> Priority Subcategories hold <strong>15&ndash;30 prompts</strong> (minimum 10 per flagship product).</div></li>
-        <li><span class="box">A4</span><div><strong>Intentional portfolio mix:</strong> Deliberate balance across <em>Recover / Expand / Defend</em>, funnel stages, and per-category Branded/Unbranded targets.</div></li>
-        <li><span class="box">A5</span><div><strong>Zero semantic bloat:</strong> Near-duplicate wordings removed so every prompt tests a distinct scenario.</div></li>
-        <li><span class="box">A6</span><div><strong>Named action owner:</strong> Every Subcategory maps to a team capable of updating content, product pages, or earned sources.</div></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Pass B &mdash; Prompt-level checklist (10 checks)</h3>
-      <ul class="chk">
-        <li><span class="box">B1</span><div><strong>One task only:</strong> Asks one coherent question rather than stacking unrelated sub-questions.</div></li>
-        <li><span class="box">B2</span><div><strong>Natural human phrasing:</strong> Reads like a real buyer talking to an AI assistant, not an SEO keyword string.</div></li>
-        <li><span class="box">B3</span><div><strong>Customer vocabulary:</strong> Uses buyer words and local terminology, never internal company acronyms.</div></li>
-        <li><span class="box">B4</span><div><strong>Decision-oriented:</strong> Connects to a choice, action, comparison, or high-value factual check.</div></li>
-        <li><span class="box">B5</span><div><strong>Specific (Goal + Limit + Context):</strong> Narrows persona, constraint, and comparison criteria so runs stay steady.</div></li>
-        <li><span class="box">B6</span><div><strong>Self-contained &amp; market-anchored:</strong> Includes country/city/currency context explicitly inside the text.</div></li>
-        <li><span class="box">B7</span><div><strong>Neutral &amp; factually valid:</strong> No leading praise (&ldquo;Why is X best?&rdquo;) and no false product premises.</div></li>
-        <li><span class="box">B8</span><div><strong>Citation-capable:</strong> Can realistically return web citations (retire dead-end prompts that never cite sources).</div></li>
-        <li><span class="box">B9</span><div><strong>Correctly filed:</strong> Assigned to the exact Category, Subcategory, Market, and Custom Tags matching its intent.</div></li>
-        <li><span class="box">B10</span><div><strong>Clear next move:</strong> If the prompt scores poorly tomorrow, the team knows which page or source play to inspect.</div></li>
-      </ul>
-    </div>
-  </div>
+  <ul class="clean">
+    <li><strong>Don&rsquo;t mix English and translated prompts inside the same Topic:</strong> If you place 10 English prompts and 10 translated local-language pairs into the same Topic, ABV scores them together as one 20-prompt Topic &mdash; you can&rsquo;t tell which language moved the score, and translating the same question twice burns scarce trial slots.</li>
+    <li><strong>Recommended trial approach:</strong> Run your main 100&ndash;200 prompt trial in the primary commercial language for that region. If testing a second local language is essential to the trial, isolate those natively phrased prompts into clearly labeled separate Topics (for example <code>Credit Card Comparisons (TH)</code>) after confirming regional language support.</li>
+  </ul>
 
-  <h3>Ten failure modes that quietly corrupt ABV libraries</h3>
-  <div class="tbl-wrap">
-    <table class="rt">
-      <thead>
-        <tr>
-          <th>Failure mode</th>
-          <th>Symptom in Paid ABV</th>
-          <th>Fix</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td data-label="Failure mode"><strong>1. Whiteboard invention</strong></td>
-          <td data-label="Symptom">High Brand Visibility on pet internal phrasing, zero alignment with Semrush Topic Volume or GSC demand.</td>
-          <td data-label="Fix">Replace with observed queries from AI Visibility &amp; Prompt Strategy.</td>
-        </tr>
-        <tr>
-          <td data-label="Failure mode"><strong>2. Terse SEO keywords</strong></td>
-          <td data-label="Symptom">Daily Share of Voice whipsaws across models because intent and persona are unspecified.</td>
-          <td data-label="Fix">Expand using Goal + Persona/Market Constraint + Decision Context.</td>
-        </tr>
-        <tr>
-          <td data-label="Failure mode"><strong>3. Unanchored local prompts</strong></td>
-          <td data-label="Symptom">US or UK competitors dominate Brand Presence answers in APAC/regional markets.</td>
-          <td data-label="Fix">Write country, city, currency, or local regulatory terms into the prompt text.</td>
-        </tr>
-        <tr>
-          <td data-label="Failure mode"><strong>4. Copy-paste rewordings</strong></td>
-          <td data-label="Symptom">Ten prompts test the exact same question with synonym swaps, burning 10 quota slots for 1 insight.</td>
-          <td data-label="Fix">Keep the clearest phrasing; spend the freed 9 slots on missing subcategories or personas.</td>
-        </tr>
-        <tr>
-          <td data-label="Failure mode"><strong>5. Leading / flattering prompts</strong></td>
-          <td data-label="Symptom">Artificially inflates Brand Visibility and Positive Sentiment while hiding real competitive losses.</td>
-          <td data-label="Fix">Rewrite neutral comparisons (&ldquo;Compare X and Y for...&rdquo; or unbranded shortlist queries).</td>
-        </tr>
-        <tr>
-          <td data-label="Failure mode"><strong>6. Bundled multi-questions</strong></td>
-          <td data-label="Symptom">LLMs answer half the prompt and skip the rest, muddying sentiment and citation attribution.</td>
-          <td data-label="Fix">Split into separate single-intent prompts if both halves matter.</td>
-        </tr>
-        <tr>
-          <td data-label="Failure mode"><strong>7. Subcategory labels pasted as rows</strong></td>
-          <td data-label="Symptom">2&ndash;3 word noun phrases imported accidentally from spreadsheet section headers.</td>
-          <td data-label="Fix">Audit CSV rows before import; strip header/topic divider rows.</td>
-        </tr>
-        <tr>
-          <td data-label="Failure mode"><strong>8. Micro-subcategories (1&ndash;3 prompts)</strong></td>
-          <td data-label="Symptom">Subcategory charts jump 33&ndash;100% on a single model fluctuation; fails Topic Intent Alignment checks.</td>
-          <td data-label="Fix">Consolidate into 15&ndash;30 prompt scenario subcategories.</td>
-        </tr>
-        <tr>
-          <td data-label="Failure mode"><strong>9. Dead-end zero-citation prompts</strong></td>
-          <td data-label="Symptom">Models answer purely from pre-training commonsense and never cite any web URL across weeks of runs.</td>
-          <td data-label="Fix">Retire during quarterly hygiene or reframe around current specs, rates, or comparisons that trigger search grounding.</td>
-        </tr>
-        <tr>
-          <td data-label="Failure mode"><strong>10. Misfiled pricing/support prompts</strong></td>
-          <td data-label="Symptom">Drags down two subcategories simultaneously and sends Opportunity alerts to the wrong squad.</td>
-          <td data-label="Fix">Reassign Subcategory and verify <code>Owner &gt; ...</code> Custom Tag.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+  <div class="paid-diff"><div class="pd-head"><span class="pd-badge">Paid ABV difference</span><span class="pd-title">Multi-brand &amp; explicit Market-Language pairs in Paid ABV</span></div><p>While a Trial is scoped to <strong>1 brand and 1 primary domain</strong> and does not label individual prompt rows by language, the <strong>Paid edition</strong> supports multiple active brands/domains and attaches explicit <code>Market + Language</code> pairs (such as <code>SG-en</code>, <code>TW-zh</code>, or <code>US-es</code>) to every prompt record.</p></div>
 </section>
 
 <section id="sources">
   <p class="sec-eyebrow">References</p>
-  <h2>Verified product sources for Part 03</h2>
+  <h2>Verified sources for Part 01</h2>
   <ul class="src-list">
-    <li><span class="sid">[S1]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility-learn/tutorials/foundations/how-do-you-write-prompts-that-give-you-reliable-repeatable-geo-insights" target="_blank" rel="noopener">How Do You Write Prompts That Give You Reliable, Repeatable GEO Insights?</a><span class="sdate">&middot; Experience League Tutorial, Nov 8, 2026</span></li>
-    <li><span class="sid">[S2]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility-learn/tutorials/foundations/why-map-prompts-to-personas-and-how-do-you-tailor-prompts-to-different-audiences" target="_blank" rel="noopener">Why Map Prompts to Personas and How Do You Tailor Prompts to Different Audiences?</a><span class="sdate">&middot; Experience League Tutorial, Nov 8, 2026</span></li>
-    <li><span class="sid">[S3]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility-learn/tutorials/brand-presence/how-to-monitor-regional-differences-in-ai-brand-responses" target="_blank" rel="noopener">How to Monitor Regional Differences in AI Brand Responses (&gt;50-point prompt-location finding)</a><span class="sdate">&middot; Experience League Tutorial, Nov 8, 2026</span></li>
-    <li><span class="sid">[S4]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/essentials/best-practices-topics-prompts" target="_blank" rel="noopener">Best Practices for Categories, Topics, Prompts, and Other Brands</a><span class="sdate">&middot; Experience League, updated Aug 6, 2026</span></li>
-    <li><span class="sid">[S5]</span><a href="https://www.semrush.com/blog/how-we-are-using-semrush-to-drive-llm-visibility/" target="_blank" rel="noopener">How We&rsquo;re Driving AI Visibility at Semrush (Commercial vs. Informational prompt behavior)</a><span class="sdate">&middot; Semrush, updated May 29, 2026</span></li>
+    <li><span class="sid">[S1]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/prompt-management" target="_blank" rel="noopener">Prompt Management (Prompt Library Trial &amp; Transitioning from Trial to Enhanced)</a><span class="sdate">&middot; Adobe Experience League, updated Dec 3, 2026</span></li>
+    <li><span class="sid">[S2]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/brand-visibility/brand-presence-trial" target="_blank" rel="noopener">Brand Presence (Trial Filters, 6 Supported Platforms &amp; Metrics)</a><span class="sdate">&middot; Adobe Experience League, updated Aug 6, 2026</span></li>
+    <li><span class="sid">[S3]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/brands-management" target="_blank" rel="noopener">Brands Management (Categories, Topics vs. Subcategories, Aliases &amp; Custom Tags)</a><span class="sdate">&middot; Adobe Experience League, updated Oct 29, 2026</span></li>
+    <li><span class="sid">[S4]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/essentials/best-practices-topics-prompts" target="_blank" rel="noopener">Best Practices for Categories, Topics, Prompts, and Other Brands</a><span class="sdate">&middot; Adobe Experience League, updated Aug 6, 2026</span></li>
   </ul>
 </section>
 
-<nav class="pager" aria-label="Guide navigation"><a href="prompt-discovery-and-strategy.html"><span class="pg-dir">&larr; Previous &middot; Part 02</span><span class="pg-t">Discovery, AI Visibility &amp; Prompt Strategy</span><span class="pg-d">Semrush AIO views, 4 suggestion engines, triage &amp; Ask ABV</span></a><a href="prompt-operations-and-loop.html"><span class="pg-dir">Next &middot; Part 04 &rarr;</span><span class="pg-t">CSV Import, Health Tiles &amp; GEO Loop</span><span class="pg-d">CSV spec, health diagnostics, governance &amp; closed-loop proof</span></a></nav>
+<nav class="pager" aria-label="Guide navigation"><a href="prompt-sourcing-and-craft.html"><span class="pg-dir">Next &middot; Part 02 &rarr;</span><span class="pg-t">Sourcing, Writing &amp; Quality</span><span class="pg-d">Demand-backed selection, prompt formula, local anchoring &amp; rewrites</span></a></nav>
     </main>
   </div>
 </div>
@@ -769,8 +700,8 @@ ul.chk .box{font-family:var(--mono); font-size:12px; font-weight:700; color:var(
   <div class="foot-inner">
     <div class="foot-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe">Adobe&nbsp;<span>Brand Visibility</span></div>
     <div class="foot-right">
-      <p class="fr-1">Prompt Library Design Guide · Part 03: Prompt Craft, Quality &amp; Localization</p>
-      <p class="fr-2">&copy; 2026 Adobe &middot; Paid (Enhanced) customer design reference &middot; Verified December 2026</p>
+      <p class="fr-1">Trial Prompt Library Guide · Part 01: Trial Scope, Structure &amp; Mix</p>
+      <p class="fr-2">&copy; 2026 Adobe &middot; ABV Trial customer prompt reference (with Paid edition callouts)</p>
     </div>
   </div>
 </footer>

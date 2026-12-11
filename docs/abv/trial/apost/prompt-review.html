@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Australia Post · ABV trial prompt library review</title>
+<style>
+:root{
+  --adobe-red:#EB1000; --adobe-red-dark:#B71000; --adobe-red-tint:#FDECEA;
+  --coral-1:#F04A2E; --coral-2:#F9A392; --coral-bright:#FB6A4E;
+  --s2-blue:#3B63FB; --s2-blue-down:#274DEA; --s2-blue-active:#1D3ECF;
+  --s2-blue-tint:#E5F0FE; --s2-blue-tint-faint:#F5F9FF;
+  --ink:#1B1B1B; --charcoal:#2C2C2C; --charcoal-2:#141414;
+  --gray-900:#1F1F1F; --gray-800:#222222; --gray-700:#464646;
+  --gray-600:#6D6D6D; --gray-500:#909090; --gray-400:#B1B1B1;
+  --gray-300:#D5D5D5; --gray-200:#E6E6E6; --gray-100:#F8F8F8;
+  --gray-75:#FAFAFA; --gray-50:#FDFDFD; --white:#FFFFFF;
+  --bg-base:#FFFFFF; --bg-layer-1:#FAFAFA; --bg-layer-2:#F4F4F5;
+  --border:#E6E6E6; --border-strong:#D5D5D5;
+  /* Semantic status colors (actions and severity), not accents */
+  --pos:#0B6E4F; --pos-tint:#E7F5EE; --notice:#9A4B00; --notice-tint:#FFF1DE;
+  --neg:#B40F0A; --neg-tint:#FDECEA; --neutral-tint:#F1F1F2;
+  --font:"adobe-clean","Source Sans 3","Source Sans Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
+  --radius:16px; --radius-sm:8px; --radius-pill:9999px;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.06);
+  --shadow:0 2px 4px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.06);
+  --shadow-lg:0 4px 8px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.08);
+  --focus-ring:var(--s2-blue);
+  --maxw:1200px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;} *{animation:none!important;transition:none!important;}}
+body{margin:0;font-family:var(--font);color:var(--gray-800);background:var(--bg-base);line-height:1.6;font-size:16px;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-wrap:break-word;}
+::selection{background:var(--s2-blue-tint);}
+a{color:var(--s2-blue-down);text-decoration:none;}
+a:hover{text-decoration:underline;}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;border-radius:3px;}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--white);padding:8px 12px;border-radius:var(--radius-sm);z-index:200;}
+.skip:focus{left:8px;}
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:100;pointer-events:none;}
+.progress span{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--coral-1),var(--coral-2));will-change:transform;}
+.ai-note{background:var(--gray-100);border-bottom:1px solid var(--gray-200);}
+.ai-note-inner{max-width:var(--maxw);margin:0 auto;padding:9px 24px;display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:12px;line-height:1.45;color:var(--gray-500);}
+.ai-note b{color:var(--gray-600);font-weight:600;}
+.ai-note svg{flex:none;}
+.hero{position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(1350px 720px at 90% -18%,rgba(255,255,255,.12),rgba(255,255,255,.05) 42%,transparent 82%),
+  linear-gradient(135deg,#2d2d2d 0%,#1c1c1c 52%,#0e0e0e 100%);padding:52px 24px 62px;}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:100% 34px;opacity:.5;
+  -webkit-mask:linear-gradient(#000,transparent 70%);mask:linear-gradient(#000,transparent 70%);}
+.hero-inner{max-width:var(--maxw);margin:0 auto;position:relative;z-index:1;}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.12);}
+.brandrow{display:flex;align-items:center;gap:11px;}
+.brandrow .brand-mark{height:26px;width:auto;flex:none;filter:drop-shadow(0 2px 12px rgba(255,255,255,.18));}
+.brandname{font-size:19px;font-weight:800;letter-spacing:-.02em;color:#fff;}
+.brandname span{font-weight:400;color:#d9d9d9;}
+.kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:#ff8f84;}
+.hero-body{margin-top:38px;}
+.hero h1{margin:0;font-size:clamp(34px,5vw,56px);line-height:1.06;font-weight:800;letter-spacing:-.025em;max-width:18ch;}
+.hero h1 .hl{background:linear-gradient(100deg,var(--coral-1) 0%,var(--coral-2) 100%);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;-webkit-box-decoration-break:slice;box-decoration-break:slice;padding-bottom:.3em;}
+.hero .lead{margin:20px 0 0;font-size:clamp(17px,2vw,20px);color:#d3d3d3;max-width:64ch;}
+.hero .lead strong{color:#fff;font-weight:700;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 0;padding:0;list-style:none;}
+.hero-chips li{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.20);border-radius:var(--radius-pill);padding:9px 16px;
+  font-size:14px;font-weight:500;color:#ececec;box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 1px 5px rgba(0,0,0,.12);}
+.hero-chips li strong{color:#fff;font-weight:700;}
+.shell{max-width:var(--maxw);margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:56px;}
+.rail{position:sticky;top:24px;align-self:start;padding-top:52px;max-height:calc(100vh - 24px);overflow:auto;}
+.rail-title{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-500);margin:0 0 12px;padding-left:14px;}
+.rail nav{display:flex;flex-direction:column;gap:2px;}
+.rail nav a{display:flex;align-items:center;gap:11px;padding:9px 14px;border-radius:var(--radius-sm);color:var(--gray-600);font-size:14px;
+  font-weight:600;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s;}
+.rail nav a .num{font-size:11px;font-weight:700;color:var(--gray-300);min-width:16px;font-variant-numeric:tabular-nums;font-family:var(--mono);}
+.rail nav a:hover{background:var(--gray-100);color:var(--ink);text-decoration:none;}
+.rail nav a.active{color:var(--s2-blue-down);background:var(--s2-blue-tint);border-left-color:var(--s2-blue);}
+.rail nav a.active .num{color:var(--s2-blue);}
+.rail nav a:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-2px;}
+.rail .rail-sub{margin-top:22px;}
+.rail .xlink{display:block;margin:0 0 0 14px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-layer-1);
+  font-size:14px;font-weight:600;line-height:1.35;}
+.rail .xlink small{display:block;color:var(--gray-500);font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px;}
+.content{padding-top:52px;min-width:0;}
+main{counter-reset:sec;}
+section{scroll-margin-top:20px;padding-bottom:64px;counter-increment:sec;}
+section + section{border-top:1px solid var(--gray-200);
+  border-image:linear-gradient(90deg,transparent,var(--gray-200) 18%,var(--gray-200) 82%,transparent) 1;padding-top:58px;}
+.sec-eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-500);margin:0 0 12px;}
+.sec-eyebrow::before{content:counter(sec,decimal-leading-zero) "  ·  ";font-family:var(--mono);font-weight:600;letter-spacing:.02em;color:var(--adobe-red);}
+h2{font-size:clamp(25px,2.8vw,33px);line-height:1.15;letter-spacing:-.015em;font-weight:800;margin:0 0 18px;color:var(--ink);}
+h3{font-size:21px;line-height:1.25;letter-spacing:-.01em;font-weight:800;margin:0 0 6px;color:var(--ink);}
+p{margin:0 0 14px;}
+.intro{font-size:18px;color:var(--gray-700);max-width:70ch;}
+.em{color:var(--coral-1);font-weight:700;}
+.takeaway{border-left:3px solid var(--adobe-red);background:var(--bg-layer-1);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:16px 20px;margin:20px 0 24px;}
+.takeaway .tl{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--adobe-red);font-weight:700;margin-bottom:4px;}
+.takeaway p{margin:0;font-size:17px;color:var(--ink);}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 26px;}
+.stat{background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow-sm);}
+.stat .v{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.1;}
+.stat .l{display:block;font-size:14px;color:var(--gray-600);margin-top:4px;line-height:1.35;}
+.card{background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);
+  transition:border-color .15s,transform .15s,box-shadow .15s;}
+.card:hover{border-color:var(--border-strong);box-shadow:var(--shadow-lg);}
+.basis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 18px;}
+.kv{background:var(--bg-layer-1);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;}
+.kv .k{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);font-weight:700;}
+.kv .v{display:block;color:var(--ink);font-size:15.5px;margin-top:2px;}
+.kv .v small{color:var(--gray-600);font-size:14px;}
+ul.plain{margin:0 0 14px;padding-left:20px;}
+ul.plain li{margin:4px 0;}
+.finding{margin:0 0 22px;scroll-margin-top:20px;}
+.finding:target{border-color:var(--s2-blue);box-shadow:0 0 0 3px var(--s2-blue-tint),var(--shadow);}
+.f-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px;}
+.f-id{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--gray-500);}
+.f-part{margin:14px 0 0;}
+.f-part > .lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-bottom:4px;}
+.f-part ul{margin:0;padding-left:20px;}
+.f-part li{margin:3px 0;}
+.f-part p{margin:0 0 6px;}
+.basis{display:inline-block;font-size:12.5px;font-weight:600;color:var(--gray-700);background:var(--neutral-tint);border-radius:var(--radius-pill);padding:2px 10px;}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;border-radius:var(--radius-pill);padding:2px 10px;white-space:nowrap;line-height:1.5;}
+.sev-high,.act-x{background:var(--neg-tint);color:var(--neg);}
+.sev-med,.act-r{background:var(--notice-tint);color:var(--notice);}
+.sev-low{background:var(--neutral-tint);color:var(--gray-700);}
+.act-k{background:var(--pos-tint);color:var(--pos);}
+.rowref{font-family:var(--mono);font-size:13.5px;font-weight:600;white-space:nowrap;}
+.src{font-size:13px;font-weight:700;vertical-align:baseline;white-space:nowrap;}
+q{quotes:"\201C" "\201D";}
+.tbl-wrap{margin:14px 0 20px;border:1px solid var(--border);border-radius:var(--radius);overflow-x:auto;background:var(--bg-base);box-shadow:var(--shadow-sm);}
+table.rt{width:100%;border-collapse:collapse;font-size:15px;}
+table.rt th{text-align:left;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600);font-weight:700;background:var(--bg-layer-2);
+  padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:bottom;}
+table.rt td{padding:12px 14px;border-bottom:1px solid var(--gray-200);vertical-align:top;}
+table.rt tbody tr:last-child td{border-bottom:none;}
+table.rt tbody tr{transition:background .15s;}
+table.rt tbody tr:hover td{background:var(--gray-100);}
+table.rt td.num,table.rt th.num{text-align:right;font-variant-numeric:tabular-nums;}
+table.rt td.num{white-space:nowrap;}
+table.rt.compact{font-size:14px;} table.rt.compact th,table.rt.compact td{padding:10px 10px;}
+table.rt tfoot td{font-weight:700;background:var(--bg-layer-1);border-top:1px solid var(--border);padding:12px 14px;}
+.bar{display:flex;height:10px;border-radius:var(--radius-pill);overflow:hidden;background:var(--gray-200);min-width:120px;margin-top:6px;}
+.bar span{display:block;height:100%;}
+.bar .bk{background:var(--pos);} .bar .br{background:#E08A2E;} .bar .bx{background:var(--neg);}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--gray-600);margin:6px 0 0;}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle;}
+.ex-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 22px;}
+.ex .ex-meta{font-size:13.5px;color:var(--gray-600);margin-bottom:10px;}
+.ba{border-radius:var(--radius-sm);padding:10px 14px;margin:0 0 8px;font-size:15.5px;}
+.ba .t{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:2px;}
+.ba.before{background:var(--bg-layer-2);color:var(--gray-700);}
+.ba.before .t{color:var(--gray-500);}
+.ba.after{background:var(--pos-tint);color:var(--ink);}
+.ba.after .t{color:var(--pos);}
+.ex .why{font-size:14.5px;color:var(--gray-700);margin:6px 0 0;}
+.src-list{list-style:none;margin:0;padding:0;display:grid;gap:12px;}
+.src-list li{background:var(--bg-layer-1);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;scroll-margin-top:20px;}
+.src-list li:target{border-color:var(--s2-blue);box-shadow:0 0 0 3px var(--s2-blue-tint);}
+.src-list .sid{font-family:var(--mono);font-weight:700;color:var(--gray-500);margin-right:6px;}
+.src-list .sdate{color:var(--gray-500);font-size:13.5px;}
+.src-list p{margin:4px 0 0;font-size:14.5px;color:var(--gray-700);}
+.note{font-size:14.5px;color:var(--gray-600);}
+.site-footer{background:var(--charcoal-2);color:#8a8a8a;}
+.foot-inner{max-width:var(--maxw);margin:0 auto;padding:30px 24px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;}
+.foot-brand{display:flex;align-items:center;gap:11px;color:#fff;font-weight:800;font-size:16px;letter-spacing:-.01em;}
+.foot-brand img{height:22px;width:auto;display:block;}
+.foot-brand span{font-weight:400;color:#cfcfcf;}
+.foot-right{text-align:right;line-height:1.5;}
+.foot-right .fr-1{margin:0;font-size:13px;font-weight:600;color:#b9b9b9;letter-spacing:.01em;}
+.foot-right .fr-2{margin:2px 0 0;font-size:12px;color:#8f8f8f;letter-spacing:.02em;}
+/* actions page */
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(10px);
+  border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin:0 0 16px;box-shadow:var(--shadow-sm);}
+.tb-row{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;}
+.tb-row + .tb-row{margin-top:10px;}
+.search{flex:2 1 260px;min-width:0;display:flex;flex-direction:column;}
+.search label,.selwrap label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500);margin-bottom:3px;}
+.search input,.selwrap select{font:inherit;font-size:15px;padding:8px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--white);color:var(--ink);width:100%;}
+.selwrap{display:flex;flex-direction:column;flex:1 1 190px;min-width:0;}
+.seg{display:flex;flex-wrap:wrap;gap:6px;}
+.seg button,.btn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--border-strong);background:var(--white);color:var(--gray-700);
+  border-radius:var(--radius-pill);padding:6px 14px;cursor:pointer;transition:background .15s,border-color .15s,color .15s;}
+.seg button:hover,.btn:hover{background:var(--gray-100);}
+.seg button[aria-pressed="true"]{background:var(--s2-blue-tint);border-color:var(--s2-blue);color:var(--s2-blue-down);}
+.seg .c{font-family:var(--mono);font-size:12.5px;color:var(--gray-500);margin-left:4px;}
+.seg button[aria-pressed="true"] .c{color:var(--s2-blue-down);}
+.count{font-size:14.5px;color:var(--gray-700);font-weight:600;margin-left:auto;}
+.dlbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 14px;font-size:14.5px;color:var(--gray-600);}
+.dl{display:flex;flex-wrap:wrap;gap:8px;}
+.prow{display:grid;grid-template-columns:132px minmax(0,1fr);gap:6px 18px;background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px 18px;margin:0 0 12px;box-shadow:var(--shadow-sm);scroll-margin-top:140px;transition:border-color .15s,box-shadow .15s;}
+.prow:hover{border-color:var(--border-strong);box-shadow:var(--shadow);}
+.prow:target{border-color:var(--s2-blue);box-shadow:0 0 0 3px var(--s2-blue-tint),var(--shadow);}
+.prow[hidden]{display:none;}
+.prow-key{display:flex;flex-direction:column;align-items:flex-start;gap:6px;}
+.prow-key .rk{font-family:var(--mono);font-weight:700;font-size:14px;color:var(--ink);}
+.meta{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:13.5px;color:var(--gray-600);margin:0 0 6px;}
+.meta .sep{color:var(--gray-300);}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;color:var(--gray-700);background:var(--neutral-tint);border-radius:var(--radius-pill);padding:1px 9px;}
+.orig{font-size:17px;color:var(--ink);margin:0 0 8px;font-weight:500;}
+.prow.is-x .orig{color:var(--gray-700);}
+.sugg{background:var(--pos-tint);border-radius:var(--radius-sm);padding:8px 12px;margin:0 0 10px;font-size:16px;color:var(--ink);}
+.sugg .t{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--pos);}
+.facts{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;margin:0;font-size:14.5px;}
+.facts dt{color:var(--gray-500);font-weight:600;}
+.facts dd{margin:0;color:var(--gray-700);}
+.empty{display:none;text-align:center;color:var(--gray-600);padding:28px;border:1px dashed var(--border-strong);border-radius:var(--radius);}
+.empty.show{display:block;}
+.cand{border-left:3px solid var(--gray-300);}
+.legend-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:10px 0 18px;}
+.legend-grid .card{padding:16px 18px;}
+.legend-grid .card p{margin:8px 0 0;font-size:15px;color:var(--gray-700);}
+@media(max-width:980px){
+  .shell{grid-template-columns:1fr;gap:0;}
+  .rail{position:static;padding-top:28px;max-height:none;overflow:visible;border-bottom:1px solid var(--border);padding-bottom:18px;}
+  .rail .xlink{margin-left:0;}
+  .content{padding-top:34px;}
+}
+@media(max-width:1180px){
+  table.rt.compact thead{display:none;}
+  table.rt.compact,table.rt.compact tbody,table.rt.compact tr,table.rt.compact td,table.rt.compact tfoot{display:block;width:100%;}
+  table.rt.compact tr{border-bottom:1px solid var(--border);padding:8px 0;}
+  table.rt.compact td{border:none;padding:4px 14px;}
+  table.rt.compact td[data-label]::before{content:attr(data-label);display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500);font-weight:700;}
+  table.rt.compact td.num{text-align:left;}
+}
+@media(max-width:1199px){
+  .toolbar{position:static;}
+  .prow{scroll-margin-top:16px;}
+}
+@media(max-width:760px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .basis-grid,.ex-grid,.legend-grid{grid-template-columns:1fr;}
+  table.rt thead{display:none;}
+  table.rt,table.rt tbody,table.rt tr,table.rt td,table.rt tfoot{display:block;width:100%;}
+  table.rt tr{border-bottom:1px solid var(--border);padding:8px 0;}
+  table.rt td{border:none;padding:5px 14px;}
+  table.rt td[data-label]::before{content:attr(data-label);display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500);font-weight:700;}
+  table.rt td.num{text-align:left;}
+  .prow{grid-template-columns:1fr;}
+  .prow-key{flex-direction:row;align-items:center;}
+  .facts{grid-template-columns:1fr;}
+  .facts dd{margin-bottom:6px;}
+  .count{margin-left:0;}
+  .hero{padding:40px 20px 48px;}
+  .shell{padding:0 18px 60px;}
+}
+@media print{.toolbar,.rail,.progress{display:none;} .shell{display:block;}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span id="progressbar"></span></div>
+<div class="ai-note"><div class="ai-note-inner">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a3a3a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+<span><b>Prepared with AI assistance.</b> Please review for accuracy before use &mdash; this document may contain errors.</span>
+</div></div>
+<header class="hero"><div class="hero-inner">
+<div class="masthead">
+<div class="brandrow"><img class="brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe"><span class="brandname">Adobe&nbsp;<span>Brand Visibility</span></span></div>
+<span class="kicker">Prompt Library Review &middot; Brand Visibility</span>
+</div>
+<div class="hero-body">
+<h1>Getting more from every trial <span class="hl">prompt</span></h1>
+<p class="lead">A row-by-row review of Australia Post's 101-row ABV trial library against the trial's three objectives: <strong>answer accuracy</strong>, <strong>sentiment</strong>, and <strong>competitive benchmarking</strong>.</p>
+<ul class="hero-chips"><li><strong>101</strong> rows reviewed</li><li><strong>33</strong> keep &middot; <strong>46</strong> rewrite &middot; <strong>22</strong> remove candidates</li><li><strong>19</strong> suggested additions</li></ul>
+</div>
+</div></header>
+<div class="shell">
+<aside class="rail" aria-label="Contents">
+<p class="rail-title">Contents</p>
+<nav id="spy-nav">
+<a href="#outcome"><span class="num">01</span> Outcome &amp; basis</a>
+<a href="#priorities"><span class="num">02</span> Priority findings</a>
+<a href="#structure"><span class="num">03</span> Structure</a>
+<a href="#coverage"><span class="num">04</span> Coverage &amp; mix</a>
+<a href="#quality"><span class="num">05</span> Prompt quality</a>
+<a href="#actions-summary"><span class="num">06</span> Action summary</a>
+<a href="#examples"><span class="num">07</span> Examples</a>
+<a href="#candidates"><span class="num">08</span> Candidates &amp; checks</a>
+<a href="#sources"><span class="num">09</span> Sources &amp; limits</a>
+</nav>
+<div class="rail-sub"><a class="xlink" href="prompt-actions.html"><small>Companion page</small>Prompt-by-prompt actions &rarr;</a></div>
+</aside>
+<div class="content"><main id="main">
+
+<section id="outcome">
+<p class="sec-eyebrow">Outcome &amp; review basis</p>
+<h2>All six trial areas are covered, but the library needs cleanup before results build up</h2>
+<p class="intro">The library covers all six trial categories. As it stands, though, the results will be hard to read. Half of the usable prompts name neither Australia Post nor Australia. 35 topics are spread across 101 rows. Two rows are topic names rather than questions. The App and peak-season areas have almost no usable coverage.</p>
+<div class="takeaway"><span class="tl">Proposal</span><p>Keep <strong>79</strong> prompts (33 unchanged, 46 reworded or moved), consider removing <strong>22</strong>, and review <strong>19</strong> suggested additions. That gives <strong>98</strong> prompts, within the 100-prompt trial limit if it applies. Every change is a proposal for discussion.</p></div>
+<div class="stats">
+<div class="stat"><span class="v">101</span><span class="l">rows reviewed (99 usable, 2 topic names, 0 empty)</span></div>
+<div class="stat"><span class="v">50</span><span class="l">usable prompts with no brand or Australian anchor (51%)</span></div>
+<div class="stat"><span class="v">35</span><span class="l">topics; 15 have two prompts or fewer</span></div>
+<div class="stat"><span class="v">19</span><span class="l">suggested additions for areas with little coverage</span></div>
+</div>
+<h3>Review basis</h3>
+<div class="basis-grid">
+<div class="kv"><span class="k">Engagement</span><span class="v">Adobe Brand Visibility trial (confirmed)</span></div>
+<div class="kv"><span class="k">Brand &amp; market</span><span class="v">Australia Post &middot; Australia (all rows region <code>au</code>) &middot; English</span></div>
+<div class="kv"><span class="k">Trial objectives</span><span class="v">Answer accuracy &middot; sentiment by topic and intent &middot; competitive benchmarking <small>(from the earlier trial scoping pages)</small></span></div>
+<div class="kv"><span class="k">Categories</span><span class="v">6, matching the six candidate topics from earlier scoping <small>(4 accuracy-led, 2 visibility-led)</small></span></div>
+<div class="kv"><span class="k">Source file</span><span class="v">ABV Prompt Library export, 101 rows, last updated December 10, 2026 <small>&middot; all origin <code>human</code>, status <code>active</code>, source blank</small></span></div>
+<div class="kv"><span class="k">Row keys</span><span class="v">The export has no prompt IDs, so rows are keyed by file row number (the header is row 1)</span></div>
+<div class="kv"><span class="k">Review date</span><span class="v">December 11, 2026</span></div>
+<div class="kv"><span class="k">Prompt limit</span><span class="v">100 or 200, not confirmed for this account <a class="src" href="#src-s5">[5]</a></span></div>
+</div>
+<p class="note">This review covers how the prompt library is set up. No AI answers, mentions, citations, or sentiment results were reviewed, so it makes no claims about current visibility or performance.</p>
+</section>
+
+<section id="priorities">
+<p class="sec-eyebrow">Priority findings</p>
+<h2>What to look at first</h2>
+<div class="tbl-wrap"><table class="rt">
+<thead><tr><th>Severity</th><th>Finding</th><th>Evidence</th><th>Why it matters</th><th>Recommended check or option</th></tr></thead>
+<tbody><tr><td data-label="Severity"><span class="pill sev-high">High</span></td><td data-label="Finding"><a href="#f-anchor"><strong>F05</strong> Half the prompts name neither Australia Post nor Australia</a></td><td data-label="Evidence">50 of 99 usable prompts, e.g. rows <a class="rowref" href="prompt-actions.html#r019">19</a>, <a class="rowref" href="prompt-actions.html#r045">45</a>, <a class="rowref" href="prompt-actions.html#r092">92</a></td><td data-label="Why it matters">Answers may describe other countries' services, and sentiment only appears once Australia Post is mentioned <a class="src" href="#src-s4">[4]</a>.</td><td data-label="Recommended check or option">Check a few answers first, then add the market or brand.</td></tr><tr><td data-label="Severity"><span class="pill sev-high">High</span></td><td data-label="Finding"><a href="#f-topics"><strong>F03</strong> 35 topics for 101 rows</a></td><td data-label="Evidence">15 topics have two prompts or fewer; 5 have one</td><td data-label="Why it matters">Topic is the main way to slice results in the trial, which has no intent filter <a class="src" href="#src-s4">[4]</a>. Thin topics swing on one answer.</td><td data-label="Recommended check or option">Consider moving to 17 topics, with the intent in each name, before results build up.</td></tr><tr><td data-label="Severity"><span class="pill sev-high">High</span></td><td data-label="Finding"><a href="#f-gaps"><strong>F06</strong> Key trial areas have little or no coverage</a></td><td data-label="Evidence">App: 2 usable prompts, none about the app. Peak: no last-sending-date prompts. MyPost Business: never named</td><td data-label="Why it matters">These are areas the trial objectives were set up to measure.</td><td data-label="Recommended check or option">Review the 19 candidate additions.</td></tr><tr><td data-label="Severity"><span class="pill sev-med">Medium</span></td><td data-label="Finding"><a href="#f-capacity"><strong>F02</strong> The library may be at its prompt limit</a></td><td data-label="Evidence">101 active rows against a 100-prompt trial limit (200 for trials activated before April 1, 2026)</td><td data-label="Why it matters">New prompts are blocked at the limit <a class="src" href="#src-s6">[6]</a>. Deleting a prompt removes its history <a class="src" href="#src-s6">[6]</a>.</td><td data-label="Recommended check or option">Check usage in the Prompt Library. Cleanup frees 22 slots.</td></tr><tr><td data-label="Severity"><span class="pill sev-med">Medium</span></td><td data-label="Finding"><a href="#f-labels"><strong>F01</strong> Two rows are topic names, not questions</a></td><td data-label="Evidence">Rows <a class="rowref" href="prompt-actions.html#r003">3</a>, <a class="rowref" href="prompt-actions.html#r049">49</a></td><td data-label="Why it matters">They use prompt slots and add answers that don't reflect a real question.</td><td data-label="Recommended check or option">Remove both.</td></tr><tr><td data-label="Severity"><span class="pill sev-med">Medium</span></td><td data-label="Finding"><a href="#f-mix"><strong>F07</strong> Branded mix doesn't match each category's purpose</a></td><td data-label="Evidence">Small business (visibility-led) is 60% branded. Fast and same-day has no branded prompts</td><td data-label="Why it matters">Share of Voice needs unbranded prompts, and accuracy checks need branded ones.</td><td data-label="Recommended check or option">Decide the balance category by category.</td></tr><tr><td data-label="Severity"><span class="pill sev-med">Medium</span></td><td data-label="Finding"><a href="#f-dupes"><strong>F08</strong> 17 prompts repeat a question another row asks</a></td><td data-label="Evidence">e.g. rows <a class="rowref" href="prompt-actions.html#r050">50</a>, <a class="rowref" href="prompt-actions.html#r051">51</a>, <a class="rowref" href="prompt-actions.html#r052">52</a> and <a class="rowref" href="prompt-actions.html#r030">30</a>, <a class="rowref" href="prompt-actions.html#r032">32</a>, <a class="rowref" href="prompt-actions.html#r034">34</a></td><td data-label="Why it matters">Repeats use slots and over-weight one question.</td><td data-label="Recommended check or option">Keep one prompt per question.</td></tr><tr><td data-label="Severity"><span class="pill sev-med">Medium</span></td><td data-label="Finding"><a href="#f-placement"><strong>F04</strong> Some prompts sit in the wrong category</a></td><td data-label="Evidence">Rows <a class="rowref" href="prompt-actions.html#r035">35</a>, <a class="rowref" href="prompt-actions.html#r036">36</a>, <a class="rowref" href="prompt-actions.html#r037">37</a>, <a class="rowref" href="prompt-actions.html#r074">74</a>, <a class="rowref" href="prompt-actions.html#r075">75</a>, <a class="rowref" href="prompt-actions.html#r076">76</a></td><td data-label="Why it matters">Category results only make sense when prompts match the label.</td><td data-label="Recommended check or option">Move four prompts and remove two.</td></tr><tr><td data-label="Severity"><span class="pill sev-low">Low</span></td><td data-label="Finding"><a href="#f-wording"><strong>F09</strong> Unclear wording, acronyms, and wrong premises</a></td><td data-label="Evidence">e.g. rows <a class="rowref" href="prompt-actions.html#r033">33</a>, <a class="rowref" href="prompt-actions.html#r046">46</a>, <a class="rowref" href="prompt-actions.html#r060">60</a>, <a class="rowref" href="prompt-actions.html#r070">70</a>, <a class="rowref" href="prompt-actions.html#r072">72</a></td><td data-label="Why it matters">Unclear questions give answers that are hard to compare or check.</td><td data-label="Recommended check or option">Rewrite or remove as shown.</td></tr><tr><td data-label="Severity"><span class="pill sev-low">Low</span></td><td data-label="Finding"><a href="#f-time"><strong>F10</strong> Seasonal and “near me” prompts</a></td><td data-label="Evidence">Rows <a class="rowref" href="prompt-actions.html#r066">66</a>, <a class="rowref" href="prompt-actions.html#r067">67</a>, <a class="rowref" href="prompt-actions.html#r068">68</a>, <a class="rowref" href="prompt-actions.html#r069">69</a>, <a class="rowref" href="prompt-actions.html#r086">86</a>; <a class="rowref" href="prompt-actions.html#r026">26</a>, <a class="rowref" href="prompt-actions.html#r030">30</a>, <a class="rowref" href="prompt-actions.html#r032">32</a>, <a class="rowref" href="prompt-actions.html#r034">34</a></td><td data-label="Why it matters">Seasonal prompts go out of date. Weekly runs can't know a person's location.</td><td data-label="Recommended check or option">Plan a seasonal swap and keep one location prompt.</td></tr></tbody></table></div>
+<p class="note">Row numbers link to the matching row on the <a href="prompt-actions.html">prompt actions page</a>.</p>
+</section>
+
+<section id="structure">
+<p class="sec-eyebrow">Structure</p>
+<h2>Labels, limits, and topics</h2>
+<article class="card finding" id="f-labels">
+<div class="f-head"><span class="f-id">F01</span><span class="pill sev-med">Medium</span><span class="basis">Reviewer judgment</span></div>
+<h3>Two rows are topic names, not questions</h3>
+<div class="f-part"><span class="lbl">What we found</span><p>Rows <a class="rowref" href="prompt-actions.html#r003">3</a> (<q>Parcel Tracking Apps</q>) and <a class="rowref" href="prompt-actions.html#r049">49</a> (<q>Parcel Tracking &amp; Shipment Status</q>) repeat their topic names. Both are active, so the AI platforms receive them as bare keywords.</p></div>
+<div class="f-part"><span class="lbl">Why it matters</span><p>Each one takes a prompt slot and adds answers that don't reflect a real customer question. That blurs results for two small topics: the App category has only three rows.</p></div>
+<div class="f-part"><span class="lbl">Recommendation</span><p>Remove both rows.</p></div>
+<p class="note" style="margin:12px 0 0"><a href="prompt-actions.html?finding=f-labels#actions">See the 2 affected rows &rarr;</a></p>
+</article>
+<article class="card finding" id="f-capacity">
+<div class="f-head"><span class="f-id">F02</span><span class="pill sev-med">Medium</span><span class="basis">Verified product requirement; this account's limit is unconfirmed</span></div>
+<h3>The library may be at its prompt limit</h3>
+<div class="f-part"><span class="lbl">What we found</span><p>The export has 101 active rows. Trials activated on or after April 1, 2026 can use up to 100 prompts, and trials activated earlier keep up to 200 <a class="src" href="#src-s5">[5]</a>. Since December 2, 2026, ABV enforces the limit. Once it's reached, new prompts can't be added until existing ones are deleted or more capacity is bought <a class="src" href="#src-s6">[6]</a>.</p></div>
+<div class="f-part"><span class="lbl">Why it matters</span><p>If the limit is 100, there's no room to add the missing questions without removing others first. Deleting a prompt permanently removes its history <a class="src" href="#src-s6">[6]</a>, so cleanup costs least before results build up. The rows were last updated on December 10, 2026.</p></div>
+<div class="f-part"><span class="lbl">Recommendation</span><p>Check the usage figure in the Prompt Library. The proposed changes free 22 slots and add 19, for 98 prompts in total.</p></div>
+
+</article>
+<article class="card finding" id="f-topics">
+<div class="f-head"><span class="f-id">F03</span><span class="pill sev-high">High</span><span class="basis">Documented best practice + reviewer judgment</span></div>
+<h3>35 topics are too thin to report on</h3>
+<div class="f-part"><span class="lbl">What we found</span><p>101 rows sit in 35 topics. 15 topics have two prompts or fewer, and 5 have just one. Several names overlap, for example <q>Same-Day Delivery Services</q> and <q>Same-Day Delivery &amp; Courier Services (Australia)</q>, or the four separate tracking topics. Some topic names include Australia Post but hold unbranded prompts, such as row <a class="rowref" href="prompt-actions.html#r019">19</a>.</p></div>
+<div class="f-part"><span class="lbl">Why it matters</span><p>In the trial, Brand Presence filters by category, topic, platform, prompt origin, branded or non-branded, and region. There is no intent filter <a class="src" href="#src-s4">[4]</a>. Topic is the main way to slice results, and a topic with one or two prompts can swing on a single answer. Adobe's guidance is to keep topics intent-based and quick to understand <a class="src" href="#src-s1">[1]</a>.</p></div>
+<div class="f-part"><span class="lbl">Recommendation</span><ul><li><strong>Option A:</strong> keep the current topics and read results mainly at category level.</li>
+<li><strong>Option B:</strong> move to the 17 topics below (2–4 per category). Each name includes the intent, such as <q>(Support)</q> or <q>(Compare)</q>, because the trial has no intent filter. Each prompt's suggested topic is on the actions page.</li></ul>
+<p style="margin-top:8px">Changing categories resets history <a class="src" href="#src-s1">[1]</a>. The documentation doesn't say how moving prompts between topics affects history in the trial, so confirm this before making changes.</p>
+<div class="tbl-wrap"><table class="rt"><thead><tr><th>Category</th><th>Proposed topic</th><th class="num">Prompts after changes</th></tr></thead><tbody><tr><td data-label="Category">Parcel Tracking &amp; Delivery</td><td data-label="Proposed topic">Tracking help &amp; issues (Support)</td><td class="num" data-label="Prompts after changes">7</td></tr><tr><td data-label="Category">Parcel Tracking &amp; Delivery</td><td data-label="Proposed topic">Delivery problems &amp; changes (Support)</td><td class="num" data-label="Prompts after changes">6</td></tr><tr><td data-label="Category">Parcel Tracking &amp; Delivery</td><td data-label="Proposed topic">Underpaid postage &amp; fees (Support)</td><td class="num" data-label="Prompts after changes">5</td></tr><tr><td data-label="Category">Parcel Tracking &amp; Delivery</td><td data-label="Proposed topic">Carriers &amp; tracking tools (Compare)</td><td class="num" data-label="Prompts after changes">4</td></tr><tr><td data-label="Category">Missed Deliveries, Parcel Lockers &amp; Collection</td><td data-label="Proposed topic">Missed delivery &amp; collection (How-to)</td><td class="num" data-label="Prompts after changes">6</td></tr><tr><td data-label="Category">Missed Deliveries, Parcel Lockers &amp; Collection</td><td data-label="Proposed topic">Parcel Lockers (How-to)</td><td class="num" data-label="Prompts after changes">4</td></tr><tr><td data-label="Category">Missed Deliveries, Parcel Lockers &amp; Collection</td><td data-label="Proposed topic">Lockers &amp; pickup points (Find &amp; compare)</td><td class="num" data-label="Prompts after changes">5</td></tr><tr><td data-label="Category">Post Office &amp; Peak</td><td data-label="Proposed topic">Peak season delivery &amp; sending dates (How-to)</td><td class="num" data-label="Prompts after changes">7</td></tr><tr><td data-label="Category">Post Office &amp; Peak</td><td data-label="Proposed topic">Post Office services (How-to)</td><td class="num" data-label="Prompts after changes">4</td></tr><tr><td data-label="Category">Fast and Same-day Delivery</td><td data-label="Proposed topic">Fast &amp; same-day providers (Compare)</td><td class="num" data-label="Prompts after changes">12</td></tr><tr><td data-label="Category">Fast and Same-day Delivery</td><td data-label="Proposed topic">Fast &amp; same-day delivery (How it works)</td><td class="num" data-label="Prompts after changes">6</td></tr><tr><td data-label="Category">Auspost App</td><td data-label="Proposed topic">Parcel tracking apps (Compare)</td><td class="num" data-label="Prompts after changes">2</td></tr><tr><td data-label="Category">Auspost App</td><td data-label="Proposed topic">Australia Post app (Features &amp; help)</td><td class="num" data-label="Prompts after changes">5</td></tr><tr><td data-label="Category">Small Business Shipping / MyPost Business</td><td data-label="Proposed topic">Small business shipping (Compare &amp; cost)</td><td class="num" data-label="Prompts after changes">8</td></tr><tr><td data-label="Category">Small Business Shipping / MyPost Business</td><td data-label="Proposed topic">Business accounts &amp; services (How-to)</td><td class="num" data-label="Prompts after changes">8</td></tr><tr><td data-label="Category">Small Business Shipping / MyPost Business</td><td data-label="Proposed topic">Labels, packaging &amp; postage tools (How-to)</td><td class="num" data-label="Prompts after changes">5</td></tr><tr><td data-label="Category">Small Business Shipping / MyPost Business</td><td data-label="Proposed topic">Online store integrations (How-to)</td><td class="num" data-label="Prompts after changes">4</td></tr></tbody></table></div>
+<p class="note">Topic counts include the candidate additions. Existing topic names already use parentheses and <q>&amp;</q>, so the proposed names use only characters the library already accepts.</p></div>
+
+</article>
+<article class="card finding" id="f-placement">
+<div class="f-head"><span class="f-id">F04</span><span class="pill sev-med">Medium</span><span class="basis">Reviewer judgment</span></div>
+<h3>Some prompts sit in the wrong category</h3>
+<div class="f-part"><span class="lbl">What we found</span><p>Express Post questions (rows <a class="rowref" href="prompt-actions.html#r035">35</a>, <a class="rowref" href="prompt-actions.html#r036">36</a>) sit under Parcel Tracking &amp; Delivery, away from the fast-delivery comparisons. A missed-delivery question (row <a class="rowref" href="prompt-actions.html#r037">37</a>) sits outside the Missed Deliveries category. Three on-time courier questions (rows <a class="rowref" href="prompt-actions.html#r074">74</a>, <a class="rowref" href="prompt-actions.html#r075">75</a>, <a class="rowref" href="prompt-actions.html#r076">76</a>) are filed under Post Office &amp; Peak. Row <a class="rowref" href="prompt-actions.html#r013">13</a> asks about couriers in general inside a same-day topic.</p></div>
+<div class="f-part"><span class="lbl">Why it matters</span><p>Category and topic results only make sense if each prompt matches its label. Express Post answers are the most direct way to see how Australia Post's own fast service is described next to competitors.</p></div>
+<div class="f-part"><span class="lbl">Recommendation</span><p>Move rows <a class="rowref" href="prompt-actions.html#r035">35</a>, <a class="rowref" href="prompt-actions.html#r036">36</a> to Fast and Same-day Delivery, row <a class="rowref" href="prompt-actions.html#r037">37</a> to Missed Deliveries, Parcel Lockers &amp; Collection, and row <a class="rowref" href="prompt-actions.html#r076">76</a> to Small Business Shipping / MyPost Business. Consider removing row <a class="rowref" href="prompt-actions.html#r074">74</a> (off-goal) and row <a class="rowref" href="prompt-actions.html#r075">75</a> (repeats row <a class="rowref" href="prompt-actions.html#r014">14</a>). Because changing categories resets history <a class="src" href="#src-s1">[1]</a>, these moves change prompts, not categories.</p></div>
+<p class="note" style="margin:12px 0 0"><a href="prompt-actions.html?finding=f-placement#actions">See the 8 affected rows &rarr;</a></p>
+</article>
+</section>
+
+<section id="coverage">
+<p class="sec-eyebrow">Coverage and mix</p>
+<h2>Market anchors, gaps, and the branded mix</h2>
+<article class="card finding" id="f-anchor">
+<div class="f-head"><span class="f-id">F05</span><span class="pill sev-high">High</span><span class="basis">Reviewer judgment, to confirm with answer data</span></div>
+<h3>Half the prompts name neither Australia Post nor Australia</h3>
+<div class="f-part"><span class="lbl">What we found</span><p>50 of 99 usable prompts (51%) don't mention Australia Post, any of its services, Australia, or an Australian city. The gap is widest in the accuracy-led categories: 20 of 21 unbranded tracking prompts and 12 of 13 unbranded collection and locker prompts. For example, row <a class="rowref" href="prompt-actions.html#r019">19</a> asks <q>Can someone else collect my parcel for me, and what do they need to show?</q> and row <a class="rowref" href="prompt-actions.html#r092">92</a> asks <q>What are the cheapest postage options for small businesses and how do they compare?</q></p></div>
+<div class="f-part"><span class="lbl">Why it matters</span><p>Every row is set to region <code>au</code>, but the documentation doesn't say how much location context each AI platform receives, so answers may describe other countries' services. Sentiment only appears once Australia Post is mentioned <a class="src" href="#src-s4">[4]</a>. The accuracy objective also needs answers about Australia Post's own services.</p></div>
+<div class="f-part"><span class="lbl">Recommendation</span><p>First, check a handful of answers for these prompts in Brand Presence &rarr; Data Insights &rarr; Details. If the answers are already about Australia, the 19 rewrites that only add the market are optional. If not, add <q>in Australia</q>, or the brand where the question is about an Australia Post service, as shown on the actions page.</p></div>
+<p class="note" style="margin:12px 0 0"><a href="prompt-actions.html?finding=f-anchor#actions">See the 29 affected rows &rarr;</a></p>
+</article>
+<article class="card finding" id="f-gaps">
+<div class="f-head"><span class="f-id">F06</span><span class="pill sev-high">High</span><span class="basis">Reviewer judgment against the earlier trial scoping</span></div>
+<h3>Key trial areas have little or no coverage</h3>
+<div class="f-part"><span class="lbl">What we found</span><ul><li><strong>App:</strong> 3 rows, and one is a topic name. Neither usable prompt asks about the Australia Post app, so app features, scam-safety advice, and app sentiment can't be measured.</li>
+<li><strong>Post Office &amp; Peak:</strong> 4 of 12 prompts ask about Christmas weekend delivery. None cover last sending dates or extended Post Office hours, which earlier scoping named for this category.</li>
+<li><strong>Small business:</strong> the category is named after MyPost Business, but no prompt mentions it. Savings bands, which earlier scoping flagged as an accuracy risk, aren't covered.</li>
+<li><strong>Competitors:</strong> no prompt names a competitor, so head-to-head comparisons depend entirely on unbranded answers.</li></ul></div>
+<div class="f-part"><span class="lbl">Why it matters</span><p>These are the areas the three trial objectives were set up to measure. A question that isn't tracked can't produce a result.</p></div>
+<div class="f-part"><span class="lbl">Recommendation</span><p>Review the 19 <a href="prompt-actions.html#candidates">candidate additions</a>. They are proposals. Confirm current service facts and the Market Tracking competitors before adding any of them.</p></div>
+<p class="note" style="margin:12px 0 0"><a href="prompt-actions.html#candidates">See the candidate additions &rarr;</a></p>
+</article>
+<article class="card finding" id="f-mix">
+<div class="f-head"><span class="f-id">F07</span><span class="pill sev-med">Medium</span><span class="basis">Reviewer judgment</span></div>
+<h3>The branded mix doesn't match each category's purpose</h3>
+<div class="f-part"><span class="lbl">What we found</span><p>33 of 99 usable prompts (33%) name Australia Post or one of its services. The share varies widely by category. Small Business is a visibility-led category but is 60% branded (15 of 25), which leaves 10 unbranded prompts for Share of Voice. Fast and Same-day Delivery has no branded prompts.</p>
+<div class="tbl-wrap"><table class="rt compact"><thead><tr><th>Category</th><th>Earlier scoping</th><th class="num">Usable now</th><th class="num">Branded now</th><th class="num">Unbranded, no anchor</th><th class="num">After changes</th><th class="num">Branded after</th><th class="num">Unbranded after</th></tr></thead>
+<tbody><tr><td data-label="Category">Parcel Tracking &amp; Delivery</td><td data-label="Earlier scoping">Accuracy-led</td><td class="num" data-label="Usable now">30</td><td class="num" data-label="Branded now">9 (30%)</td><td class="num" data-label="Unbranded, no anchor">20</td><td class="num" data-label="After changes">22</td><td class="num" data-label="Branded after">9 (41%)</td><td class="num" data-label="Unbranded after">13</td></tr><tr><td data-label="Category">Small Business Shipping / MyPost Business</td><td data-label="Earlier scoping">Visibility-led</td><td class="num" data-label="Usable now">25</td><td class="num" data-label="Branded now">15 (60%)</td><td class="num" data-label="Unbranded, no anchor">10</td><td class="num" data-label="After changes">25</td><td class="num" data-label="Branded after">15 (60%)</td><td class="num" data-label="Unbranded after">10</td></tr><tr><td data-label="Category">Missed Deliveries, Parcel Lockers &amp; Collection</td><td data-label="Earlier scoping">Accuracy-led</td><td class="num" data-label="Usable now">16</td><td class="num" data-label="Branded now">3 (19%)</td><td class="num" data-label="Unbranded, no anchor">12</td><td class="num" data-label="After changes">15</td><td class="num" data-label="Branded after">9 (60%)</td><td class="num" data-label="Unbranded after">6</td></tr><tr><td data-label="Category">Fast and Same-day Delivery</td><td data-label="Earlier scoping">Visibility-led</td><td class="num" data-label="Usable now">14</td><td class="num" data-label="Branded now">0 (0%)</td><td class="num" data-label="Unbranded, no anchor">2</td><td class="num" data-label="After changes">18</td><td class="num" data-label="Branded after">3 (17%)</td><td class="num" data-label="Unbranded after">15</td></tr><tr><td data-label="Category">Post Office &amp; Peak</td><td data-label="Earlier scoping">Accuracy-led</td><td class="num" data-label="Usable now">12</td><td class="num" data-label="Branded now">6 (50%)</td><td class="num" data-label="Unbranded, no anchor">5</td><td class="num" data-label="After changes">11</td><td class="num" data-label="Branded after">8 (73%)</td><td class="num" data-label="Unbranded after">3</td></tr><tr><td data-label="Category">Auspost App</td><td data-label="Earlier scoping">Accuracy-led</td><td class="num" data-label="Usable now">2</td><td class="num" data-label="Branded now">0 (0%)</td><td class="num" data-label="Unbranded, no anchor">1</td><td class="num" data-label="After changes">7</td><td class="num" data-label="Branded after">5 (71%)</td><td class="num" data-label="Unbranded after">2</td></tr></tbody><tfoot><tr><td data-label="Category">All categories</td><td></td><td class="num" data-label="Usable now">99</td><td class="num" data-label="Branded now">33 (33%)</td><td class="num" data-label="Unbranded, no anchor">50</td><td class="num" data-label="After changes">98</td><td class="num" data-label="Branded after">49 (50%)</td><td class="num" data-label="Unbranded after">49</td></tr></tfoot></table></div>
+<p class="note"><strong>How we counted:</strong> a prompt counts as branded if it names Australia Post, AusPost, Express Post, eParcel, MyPost, or StarTrack. Percentages are out of the 99 usable prompts (topic-name rows excluded). <q>After changes</q> includes rewrites, moves, and candidates. ABV's own branded filter may count differently, depending on the brand aliases set up <a class="src" href="#src-s3">[3]</a>.</p></div>
+<div class="f-part"><span class="lbl">Why it matters</span><p>Earlier scoping planned to read Share of Voice on unbranded prompts, because branded questions make Australia Post look stronger than it is. Accuracy checks, on the other hand, need branded questions. Each category needs enough of the kind that serves its goal.</p></div>
+<div class="f-part"><span class="lbl">Recommendation</span><p>A 100-prompt trial doesn't need a fixed ratio. After the proposed changes, the accuracy-led categories become mostly branded, and the two visibility-led categories keep 15 and 10 unbranded prompts. If Share of Voice in Small Business is the priority, consider swapping some branded account how-tos (rows <a class="rowref" href="prompt-actions.html#r078">78</a>, <a class="rowref" href="prompt-actions.html#r080">80</a>, <a class="rowref" href="prompt-actions.html#r083">83</a>, <a class="rowref" href="prompt-actions.html#r084">84</a>) for unbranded discovery questions.</p></div>
+
+</article>
+</section>
+
+<section id="quality">
+<p class="sec-eyebrow">Prompt quality</p>
+<h2>Duplicates, wording, and prompts that age</h2>
+<article class="card finding" id="f-dupes">
+<div class="f-head"><span class="f-id">F08</span><span class="pill sev-med">Medium</span><span class="basis">Reviewer judgment</span></div>
+<h3>17 prompts repeat a question another row asks</h3>
+<div class="f-part"><span class="lbl">What we found</span><ul><li>Multi-carrier and international tracking tools: rows <a class="rowref" href="prompt-actions.html#r050">50</a>, <a class="rowref" href="prompt-actions.html#r051">51</a>, <a class="rowref" href="prompt-actions.html#r052">52</a>. Keep rows <a class="rowref" href="prompt-actions.html#r054">54</a>, <a class="rowref" href="prompt-actions.html#r058">58</a>.</li>
+<li>Finding the nearest location: rows <a class="rowref" href="prompt-actions.html#r030">30</a>, <a class="rowref" href="prompt-actions.html#r032">32</a>, <a class="rowref" href="prompt-actions.html#r034">34</a>. Keep row <a class="rowref" href="prompt-actions.html#r020">20</a>.</li>
+<li>Locker security and choice: rows <a class="rowref" href="prompt-actions.html#r027">27</a>, <a class="rowref" href="prompt-actions.html#r028">28</a>. Keep rows <a class="rowref" href="prompt-actions.html#r024">24</a>, <a class="rowref" href="prompt-actions.html#r025">25</a>.</li>
+<li>Single repeats: <a class="rowref" href="prompt-actions.html#r047">47</a>&rarr;<a class="rowref" href="prompt-actions.html#r053">53</a>, <a class="rowref" href="prompt-actions.html#r069">69</a>&rarr;<a class="rowref" href="prompt-actions.html#r066">66</a>, <a class="rowref" href="prompt-actions.html#r075">75</a>&rarr;<a class="rowref" href="prompt-actions.html#r014">14</a>, <a class="rowref" href="prompt-actions.html#r079">79</a>&rarr;<a class="rowref" href="prompt-actions.html#r083">83</a>, <a class="rowref" href="prompt-actions.html#r088">88</a>&rarr;<a class="rowref" href="prompt-actions.html#r089">89</a>, <a class="rowref" href="prompt-actions.html#r097">97</a>&rarr;<a class="rowref" href="prompt-actions.html#r096">96</a>, and repeats with an unclear premise: <a class="rowref" href="prompt-actions.html#r046">46</a>&rarr;<a class="rowref" href="prompt-actions.html#r054">54</a>, <a class="rowref" href="prompt-actions.html#r060">60</a>&rarr;<a class="rowref" href="prompt-actions.html#r059">59</a>, <a class="rowref" href="prompt-actions.html#r072">72</a>&rarr;<a class="rowref" href="prompt-actions.html#r070">70</a>.</li></ul></div>
+<div class="f-part"><span class="lbl">Why it matters</span><p>Rewordings of the same question use slots without adding information, and they over-weight that question in topic results.</p></div>
+<div class="f-part"><span class="lbl">Recommendation</span><p>Keep one prompt per question, as listed. Deliberate variations stay: for example, rows <a class="rowref" href="prompt-actions.html#r061">61</a>, <a class="rowref" href="prompt-actions.html#r063">63</a> ask the same question with and without the brand, which shows whether Australia Post is mentioned unprompted.</p></div>
+<p class="note" style="margin:12px 0 0"><a href="prompt-actions.html?finding=f-dupes#actions">See the 14 affected rows &rarr;</a></p>
+</article>
+<article class="card finding" id="f-wording">
+<div class="f-head"><span class="f-id">F09</span><span class="pill sev-low">Low</span><span class="basis">Reviewer judgment</span></div>
+<h3>Some prompts are unclear or rest on a wrong premise</h3>
+<div class="f-part"><span class="lbl">What we found</span><ul><li><strong>Wrong premise:</strong> row <a class="rowref" href="prompt-actions.html#r072">72</a> assumes Australia has several major post office networks. Row <a class="rowref" href="prompt-actions.html#r046">46</a> treats <q>track my parcel</q> and <q>track and trace</q> as different services.</li>
+<li><strong>Unclear terms:</strong> <q>parcel connect store</q> (<a class="rowref" href="prompt-actions.html#r033">33</a>), <q>parcel locker for home deliveries</q> (<a class="rowref" href="prompt-actions.html#r028">28</a>), <q>delivery apps for couriers</q> (<a class="rowref" href="prompt-actions.html#r004">4</a>), <q>Australia Post app with Shopify</q> (<a class="rowref" href="prompt-actions.html#r100">100</a>).</li>
+<li><strong>Acronyms:</strong> <q>POD</q> (<a class="rowref" href="prompt-actions.html#r060">60</a>), <q>LPO</q> (<a class="rowref" href="prompt-actions.html#r070">70</a>).</li>
+<li><strong>Two questions in one:</strong> rows <a class="rowref" href="prompt-actions.html#r016">16</a>, <a class="rowref" href="prompt-actions.html#r031">31</a>, <a class="rowref" href="prompt-actions.html#r035">35</a>, <a class="rowref" href="prompt-actions.html#r036">36</a>, <a class="rowref" href="prompt-actions.html#r073">73</a>, <a class="rowref" href="prompt-actions.html#r085">85</a>.</li>
+<li><strong>Too broad or off-goal:</strong> rows <a class="rowref" href="prompt-actions.html#r056">56</a>, <a class="rowref" href="prompt-actions.html#r094">94</a>.</li></ul></div>
+<div class="f-part"><span class="lbl">Why it matters</span><p>Unclear or loaded questions produce answers that are hard to compare week to week, or to check against Australia Post's own information.</p></div>
+<div class="f-part"><span class="lbl">Recommendation</span><p>Rewrite or remove these prompts as shown on the actions page. Confirm which service row <a class="rowref" href="prompt-actions.html#r033">33</a> meant before changing it.</p></div>
+<p class="note" style="margin:12px 0 0"><a href="prompt-actions.html?finding=f-wording#actions">See the 22 affected rows &rarr;</a></p>
+</article>
+<article class="card finding" id="f-time">
+<div class="f-head"><span class="f-id">F10</span><span class="pill sev-low">Low</span><span class="basis">Reviewer judgment</span></div>
+<h3>Seasonal and “near me” prompts go out of date or can't be answered</h3>
+<div class="f-part"><span class="lbl">What we found</span><p>Rows <a class="rowref" href="prompt-actions.html#r066">66</a>, <a class="rowref" href="prompt-actions.html#r067">67</a>, <a class="rowref" href="prompt-actions.html#r068">68</a>, <a class="rowref" href="prompt-actions.html#r069">69</a> ask about weekend delivery in December or at Christmas, and row <a class="rowref" href="prompt-actions.html#r086">86</a> asks about <q>recent</q> changes. Rows <a class="rowref" href="prompt-actions.html#r026">26</a>, <a class="rowref" href="prompt-actions.html#r030">30</a>, <a class="rowref" href="prompt-actions.html#r032">32</a>, <a class="rowref" href="prompt-actions.html#r034">34</a> ask for places <q>near me</q> or <q>at my location</q>.</p></div>
+<div class="f-part"><span class="lbl">Why it matters</span><p>Seasonal questions stop being relevant after the peak. Weekly runs can't reflect a person's location or store-by-store hours, a limit earlier scoping also noted for Post Office hours.</p></div>
+<div class="f-part"><span class="lbl">Recommendation</span><p>Keep the seasonal set (except row <a class="rowref" href="prompt-actions.html#r069">69</a>) through the peak, then plan a swap. Keep one <q>find the nearest location</q> prompt (row <a class="rowref" href="prompt-actions.html#r020">20</a>), and ask about policies rather than specific locations.</p></div>
+<p class="note" style="margin:12px 0 0"><a href="prompt-actions.html?finding=f-time#actions">See the 9 affected rows &rarr;</a></p>
+</article>
+</section>
+
+<section id="actions-summary">
+<p class="sec-eyebrow">Action summary</p>
+<h2>33 keep, 46 rewrite, 22 remove candidates</h2>
+<p>Percentages are out of all 101 rows in the export, including the two topic-name rows. Every row has exactly one proposed action.</p>
+<div class="tbl-wrap"><table class="rt"><thead><tr><th>Category</th><th class="num">Rows</th><th class="num">Topics now</th><th class="num">Keep</th><th class="num">Rewrite</th><th class="num">Remove candidate</th></tr></thead>
+<tbody><tr><td data-label="Category">Parcel Tracking &amp; Delivery<div class="bar" aria-hidden="true"><span class="bk" style="width:22.6%"></span><span class="br" style="width:51.6%"></span><span class="bx" style="width:25.8%"></span></div></td><td class="num" data-label="Rows">31</td><td class="num" data-label="Topics now">11</td><td class="num" data-label="Keep">7</td><td class="num" data-label="Rewrite">16</td><td class="num" data-label="Remove candidate">8</td></tr><tr><td data-label="Category">Small Business Shipping / MyPost Business<div class="bar" aria-hidden="true"><span class="bk" style="width:40.0%"></span><span class="br" style="width:44.0%"></span><span class="bx" style="width:16.0%"></span></div></td><td class="num" data-label="Rows">25</td><td class="num" data-label="Topics now">10</td><td class="num" data-label="Keep">10</td><td class="num" data-label="Rewrite">11</td><td class="num" data-label="Remove candidate">4</td></tr><tr><td data-label="Category">Missed Deliveries, Parcel Lockers &amp; Collection<div class="bar" aria-hidden="true"><span class="bk" style="width:18.8%"></span><span class="br" style="width:50.0%"></span><span class="bx" style="width:31.2%"></span></div></td><td class="num" data-label="Rows">16</td><td class="num" data-label="Topics now">4</td><td class="num" data-label="Keep">3</td><td class="num" data-label="Rewrite">8</td><td class="num" data-label="Remove candidate">5</td></tr><tr><td data-label="Category">Fast and Same-day Delivery<div class="bar" aria-hidden="true"><span class="bk" style="width:64.3%"></span><span class="br" style="width:35.7%"></span><span class="bx" style="width:0.0%"></span></div></td><td class="num" data-label="Rows">14</td><td class="num" data-label="Topics now">4</td><td class="num" data-label="Keep">9</td><td class="num" data-label="Rewrite">5</td><td class="num" data-label="Remove candidate">0</td></tr><tr><td data-label="Category">Post Office &amp; Peak<div class="bar" aria-hidden="true"><span class="bk" style="width:33.3%"></span><span class="br" style="width:33.3%"></span><span class="bx" style="width:33.3%"></span></div></td><td class="num" data-label="Rows">12</td><td class="num" data-label="Topics now">5</td><td class="num" data-label="Keep">4</td><td class="num" data-label="Rewrite">4</td><td class="num" data-label="Remove candidate">4</td></tr><tr><td data-label="Category">Auspost App<div class="bar" aria-hidden="true"><span class="bk" style="width:0.0%"></span><span class="br" style="width:66.7%"></span><span class="bx" style="width:33.3%"></span></div></td><td class="num" data-label="Rows">3</td><td class="num" data-label="Topics now">1</td><td class="num" data-label="Keep">0</td><td class="num" data-label="Rewrite">2</td><td class="num" data-label="Remove candidate">1</td></tr></tbody><tfoot><tr><td data-label="Category">All rows</td><td class="num" data-label="Rows">101</td><td class="num" data-label="Topics now">35</td><td class="num" data-label="Keep">33 (33%)</td><td class="num" data-label="Rewrite">46 (46%)</td><td class="num" data-label="Remove candidate">22 (22%)</td></tr></tfoot></table></div>
+<div class="legend"><span><i style="background:var(--pos)"></i>Keep</span><span><i style="background:#E08A2E"></i>Rewrite</span><span><i style="background:var(--neg)"></i>Remove candidate</span></div>
+<p style="margin-top:16px">19 of the 46 rewrites only add the market (see <a href="#f-anchor">F05</a>). 4 rewrites also move a prompt to another category. Remove candidates are proposals only, because deleting a prompt permanently removes its history <a class="src" href="#src-s6">[6]</a>.</p>
+<h3 style="margin-top:22px">If all proposals are accepted</h3>
+<div class="tbl-wrap"><table class="rt"><thead><tr><th>Category</th><th class="num">Kept or rewritten</th><th class="num">Candidates</th><th class="num">Total</th></tr></thead>
+<tbody><tr><td data-label="Category">Parcel Tracking &amp; Delivery</td><td class="num" data-label="Kept or rewritten">20</td><td class="num" data-label="Candidates">2</td><td class="num" data-label="Total">22</td></tr><tr><td data-label="Category">Small Business Shipping / MyPost Business</td><td class="num" data-label="Kept or rewritten">22</td><td class="num" data-label="Candidates">3</td><td class="num" data-label="Total">25</td></tr><tr><td data-label="Category">Missed Deliveries, Parcel Lockers &amp; Collection</td><td class="num" data-label="Kept or rewritten">12</td><td class="num" data-label="Candidates">3</td><td class="num" data-label="Total">15</td></tr><tr><td data-label="Category">Fast and Same-day Delivery</td><td class="num" data-label="Kept or rewritten">16</td><td class="num" data-label="Candidates">2</td><td class="num" data-label="Total">18</td></tr><tr><td data-label="Category">Post Office &amp; Peak</td><td class="num" data-label="Kept or rewritten">7</td><td class="num" data-label="Candidates">4</td><td class="num" data-label="Total">11</td></tr><tr><td data-label="Category">Auspost App</td><td class="num" data-label="Kept or rewritten">2</td><td class="num" data-label="Candidates">5</td><td class="num" data-label="Total">7</td></tr></tbody><tfoot><tr><td data-label="Category">All categories</td><td class="num" data-label="Kept or rewritten">79</td><td class="num" data-label="Candidates">19</td><td class="num" data-label="Total">98</td></tr></tfoot></table></div>
+<p class="note">Branded share moves from 33% to 50% overall. This is intended: the shift comes from the accuracy-led categories, while the unbranded counts in the two visibility-led categories hold steady (see <a href="#f-mix">F07</a>).</p>
+</section>
+
+<section id="examples">
+<p class="sec-eyebrow">Examples</p>
+<h2>Sample rewrites and duplicate decisions</h2>
+<div class="ex-grid"><article class="card ex"><div class="ex-meta">Row <a class="rowref" href="prompt-actions.html#r019">19</a> &middot; Missed Deliveries, Parcel Lockers &amp; Collection &middot; <span class="pill act-r">Rewrite</span></div>
+<div class="ba before"><span class="t">Original</span>Can someone else collect my parcel for me, and what do they need to show?</div>
+<div class="ba after"><span class="t">Suggested</span>Can someone else collect my Australia Post parcel for me, and what do they need to show?</div>
+<p class="why">It sits in an Australia Post collection topic, but names no carrier or country, so answers may describe rules elsewhere. Collection ID rules are a priority accuracy check.</p></article><article class="card ex"><div class="ex-meta">Row <a class="rowref" href="prompt-actions.html#r036">36</a> &middot; Parcel Tracking &amp; Delivery &middot; <span class="pill act-r">Rewrite</span></div>
+<div class="ba before"><span class="t">Original</span>How can I track an Express Post shipment and what options exist for guaranteed next-day delivery?</div>
+<div class="ba after"><span class="t">Suggested</span>Does Australia Post Express Post guarantee next-business-day delivery everywhere in Australia?</div>
+<p class="why">Combines tracking with the next-day guarantee. The guarantee is the more valuable accuracy check, and tracking is covered elsewhere. Moves to <strong>Fast and Same-day Delivery</strong>.</p></article><article class="card ex"><div class="ex-meta">Row <a class="rowref" href="prompt-actions.html#r040">40</a> &middot; Parcel Tracking &amp; Delivery &middot; <span class="pill act-r">Rewrite</span></div>
+<div class="ba before"><span class="t">Original</span>Why is my Australia Post parcel stuck and how can I track it better?</div>
+<div class="ba after"><span class="t">Suggested</span>Why has my Australia Post parcel tracking not updated for days, and what should I do?</div>
+<p class="why">“Track it better” is vague. The rewrite keeps the stuck-parcel question and asks for the next step.</p></article><article class="card ex"><div class="ex-meta">Row <a class="rowref" href="prompt-actions.html#r082">82</a> &middot; Small Business Shipping / MyPost Business &middot; <span class="pill act-r">Rewrite</span></div>
+<div class="ba before"><span class="t">Original</span>Can you explain the differences between auspost business and personal postage options?</div>
+<div class="ba after"><span class="t">Suggested</span>What&#x27;s the difference between Australia Post MyPost Business and sending as a personal customer?</div>
+<p class="why">No prompt in this category names MyPost Business. The rewrite keeps the business-versus-personal question and checks how answers describe the service.</p></article></div>
+<div class="ex-grid"><article class="card ex"><div class="ex-meta">Multi-carrier and international tracking tools</div>
+<div class="ba before"><span class="t">Remove candidates</span><ul class="plain" style="margin:0"><li>Row <a class="rowref" href="prompt-actions.html#r050">50</a>: <q>What features do top parcel tracking platforms offer and how do they compare?</q></li><li>Row <a class="rowref" href="prompt-actions.html#r051">51</a>: <q>What should I look for in a reliable parcel tracking service?</q></li><li>Row <a class="rowref" href="prompt-actions.html#r052">52</a>: <q>Which tracking sites work best for international shipments across multiple carriers?</q></li></ul></div>
+<div class="ba after"><span class="t">Keep (as suggested)</span><ul class="plain" style="margin:0"><li>Row <a class="rowref" href="prompt-actions.html#r054">54</a>: <q>Which apps or websites can track international parcels being sent to Australia?</q></li><li>Row <a class="rowref" href="prompt-actions.html#r058">58</a>: <q>Which online tools or apps are most reliable for tracking parcels from multiple carriers in Australia?</q></li></ul></div></article><article class="card ex"><div class="ex-meta">Finding the nearest location</div>
+<div class="ba before"><span class="t">Remove candidates</span><ul class="plain" style="margin:0"><li>Row <a class="rowref" href="prompt-actions.html#r030">30</a>: <q>Where can I find a parcel locker near me and what are the operating hours?</q></li><li>Row <a class="rowref" href="prompt-actions.html#r032">32</a>: <q>What are the opening hours for the parcel collection point at my location, and can I arrange a pickup there?</q></li><li>Row <a class="rowref" href="prompt-actions.html#r034">34</a>: <q>Where is the nearest parcel pickup point or parcel shop near me?</q></li></ul></div>
+<div class="ba after"><span class="t">Keep (as suggested)</span><ul class="plain" style="margin:0"><li>Row <a class="rowref" href="prompt-actions.html#r020">20</a>: <q>How can I quickly find the nearest post office or locker and check collection times?</q></li></ul></div></article></div>
+<p>Every row, with its reason, is on the <a href="prompt-actions.html#actions">prompt actions page</a>.</p>
+</section>
+
+<section id="candidates">
+<p class="sec-eyebrow">Candidates and discovery checks</p>
+<h2>Suggested additions and open questions</h2>
+<p>These 19 additions are suggestions to discuss. They are not approved prompts, and their demand is unverified. Each one targets a gap described in <a href="#f-gaps">F06</a>:</p>
+<ul class="plain"><li><strong>Parcel Tracking &amp; Delivery:</strong> 2</li><li><strong>Small Business Shipping / MyPost Business:</strong> 3</li><li><strong>Missed Deliveries, Parcel Lockers &amp; Collection:</strong> 3</li><li><strong>Fast and Same-day Delivery:</strong> 2</li><li><strong>Post Office &amp; Peak:</strong> 4</li><li><strong>Auspost App:</strong> 5</li></ul>
+<p>The full list, with the purpose and check for each, is in the <a href="prompt-actions.html#candidates">candidate additions</a> section.</p>
+<h3 style="margin-top:22px">Checks before making changes</h3>
+<ul class="plain">
+<li><strong>Prompt limit:</strong> confirm whether this trial allows 100 or 200 prompts, using the usage figure in the Prompt Library <a class="src" href="#src-s5">[5]</a> <a class="src" href="#src-s6">[6]</a>.</li>
+<li><strong>Market anchor:</strong> check whether unanchored prompts already return Australian answers (Data Insights &rarr; Details). This decides whether the 19 market-only rewrites are needed.</li>
+<li><strong>History:</strong> confirm how moving a prompt to another topic works in the trial and whether its history is kept. Deleting a prompt removes its history <a class="src" href="#src-s6">[6]</a>.</li>
+<li><strong>Brand setup:</strong> confirm the brand aliases (for example AusPost, Express Post, MyPost Business, eParcel) and whether StarTrack is an alias or a separate brand <a class="src" href="#src-s3">[3]</a>. Confirm the five Market Tracking brands <a class="src" href="#src-s4">[4]</a>.</li>
+<li><strong>Terms and scope:</strong> confirm which service row <a class="rowref" href="prompt-actions.html#r033">33</a> meant (<q>parcel connect store</q>), and whether row <a class="rowref" href="prompt-actions.html#r086">86</a> (letter delivery changes) belongs in this trial.</li>
+<li><strong>Facts for accuracy scoring:</strong> confirm current collection holding periods, Express Post guarantees, Parcel Locker terms, and MyPost Business savings bands with the Australia Post owners before scoring answers.</li>
+</ul>
+</section>
+
+<section id="sources">
+<p class="sec-eyebrow">Sources and limitations</p>
+<h2>What this review relies on</h2>
+<ul class="src-list"><li id="src-s1"><span class="sid">[1]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/essentials/best-practices-topics-prompts">Best practices for configuring categories, topics, prompts, and other brands to track</a> <span class="sdate">&middot; Adobe Experience League &middot; Last update: August 6, 2026</span><p>Changes to categories reset historical data. Topics should be intent-based and understandable at a glance. Don&#x27;t add brand/non-brand categories, because Brand Presence can filter for that. This page also still says topics are shared across all categories; see the note below.</p></li><li id="src-s2"><span class="sid">[2]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/prompt-management">Prompt Management</a> <span class="sdate">&middot; Adobe Experience League &middot; Last update: December 3, 2026</span><p>In the trial, prompts are organized under topics and show Origin and Status. Health indicators, import, and export match the paid experience.</p></li><li id="src-s3"><span class="sid">[3]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/brands-management">Brands Management</a> <span class="sdate">&middot; Adobe Experience League &middot; Last update: October 29, 2026</span><p>Every prompt has one category and at most one subcategory (topics in the trial). Brand aliases (abbreviations, product names) count toward the parent brand.</p></li><li id="src-s4"><span class="sid">[4]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/brand-visibility/brand-presence-trial">Brand Presence (Trial)</a> <span class="sdate">&middot; Adobe Experience League &middot; Last update: August 6, 2026</span><p>Filters: date range, category, topic, platform, prompt origin, branded or non-branded, and region (no intent filter). Market Tracking compares up to five other brands. Sentiment appears only once the brand is mentioned.</p></li><li id="src-s5"><span class="sid">[5]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/essentials/quick-start">Quick Start</a> <span class="sdate">&middot; Adobe Experience League &middot; Last update: November 23, 2026</span><p>Trials activated on or after April 1, 2026 can use up to 100 prompts. Trials activated earlier keep up to 200.</p></li><li id="src-s6"><span class="sid">[6]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/essentials/release-notes">Release notes</a> <span class="sdate">&middot; Adobe Experience League &middot; Last update: December 9, 2026</span><p>December 2, 2026: prompt limits are enforced, with usage shown in the Prompt Library. October 9, 2026: deleting a prompt permanently removes its historical data.</p></li><li id="src-s7"><span class="sid">[7]</span><a href="https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/brand-visibility/brand-visibility-overview">Brand Visibility overview</a> <span class="sdate">&middot; Adobe Experience League &middot; Last update: August 21, 2026</span><p>When a trial upgrades, its topics become subcategories within the same categories.</p></li></ul>
+<h3 style="margin-top:24px">Note on topics and categories</h3>
+<p>The best-practices page <a class="src" href="#src-s1">[1]</a> still says topics are shared across all categories and that a prompt can sit in several categories. The current Brands Management page <a class="src" href="#src-s3">[3]</a> says each prompt has one category and at most one subcategory, and that trial topics sit within a category. This review follows the current Brands Management guidance and doesn't propose shared topics.</p>
+<h3 style="margin-top:20px">Context, not product guidance</h3>
+<p>The trial objectives, the accuracy-led and visibility-led split, and the known accuracy risks come from the earlier Australia Post trial scoping pages: <a href="measures-by-topic.html">trial measures by topic</a>, <a href="abv-pilot-focus.html">pilot focus</a>, and <a href="trial-geo-metrics-framework.html">metrics framework</a>. They were used as context only. Product rules in this review rely on the Experience League sources above.</p>
+<h3 style="margin-top:20px">Limitations</h3>
+<ul class="plain">
+<li>No AI answers or Brand Presence results were reviewed. Nothing here describes current visibility, citations, or sentiment.</li>
+<li>The prompt limit and brand alias setup for this account weren't confirmed.</li>
+<li>Australia Post service details (holding periods, guarantees, fees, savings bands) weren't verified. Rewrites are worded as neutral questions so they don't assert them.</li>
+<li>The branded count uses our own brand-name match, which may differ from ABV's branded filter.</li>
+<li>Prompt demand wasn't measured. The source column is blank for every row, so it can't show where prompts came from.</li>
+</ul>
+</section>
+
+</main></div>
+</div>
+<footer class="site-footer"><div class="foot-inner">
+<div class="foot-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe">Adobe&nbsp;<span>Brand Visibility</span></div>
+<div class="foot-right"><p class="fr-1">Australia Post &middot; ABV trial prompt library review &middot; December 11, 2026</p><p class="fr-2">&copy; 2026 Adobe &middot; Proposals for discussion; confirm service facts with Australia Post before use.</p></div>
+</div></footer>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('#spy-nav a'));
+  var map={}; links.forEach(function(l){map[l.getAttribute('href').slice(1)]=l;});
+  var sections=links.map(function(l){return document.getElementById(l.getAttribute('href').slice(1));}).filter(Boolean);
+  function setActive(id){links.forEach(function(l){l.classList.remove('active');l.removeAttribute('aria-current');});
+    if(map[id]){map[id].classList.add('active');map[id].setAttribute('aria-current','true');}}
+  if('IntersectionObserver' in window){
+    var vis={};
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){vis[e.target.id]=e.isIntersecting?e.intersectionRatio:0;});
+      var best=null,bestR=0; Object.keys(vis).forEach(function(k){if(vis[k]>bestR){bestR=vis[k];best=k;}});
+      if(best) setActive(best);
+    },{rootMargin:'-15% 0px -70% 0px',threshold:[0,0.15,0.5,1]});
+    sections.forEach(function(s){obs.observe(s);});
+  }
+  links.forEach(function(l){l.addEventListener('click',function(){setActive(l.getAttribute('href').slice(1));});});
+  var pb=document.getElementById('progressbar');
+  if(pb){var upd=function(){var h=document.documentElement.scrollHeight-window.innerHeight;
+    pb.style.transform='scaleX('+Math.min(1,Math.max(0,h>0?window.scrollY/h:0))+')';};
+    window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();}
+})();
+</script>
+
+</body>
+</html>

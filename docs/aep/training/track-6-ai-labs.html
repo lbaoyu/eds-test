@@ -1,9 +1,21 @@
 <!DOCTYPE html>
-<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Track 6 labs: Coworker and AI in AEP | Adobe Experience Platform training</title>
-<meta name="description" content="Review an unexecuted Luma plan, reconcile synthetic inventories, and stop before any change.">
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Track 6 · Coworker and AI labs | Adobe Experience Platform training</title>
+<meta name="claude:search" content="Track 6 labs of the Adobe Experience Platform training course, about Adobe CX Enterprise Coworker. Learners plan a synthetic Luma welcome program with Plan mode on and never approve it, reconcile a mock dataset and audience inventory against an older assistant snapshot by exact ID, and review a generated email draft and an Intelligent caption claim. The page offers an offline route and an optional read-only connected route, with an evidence ledger, a troubleshooting table and answer key.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Review an unexecuted Luma Coworker plan, reconcile a synthetic dataset and audience inventory by ID, and reject unsupported AI claims without changing anything.">
 <style>
+/* VOICE work: practitioner training course in the Adobe enablement house style
+   IDEA a printed Adobe enablement workbook: chapters, worked examples, lab sheets, answer keys
+   PICTURE per-section diagrams of the real mechanism (data flow, identity graph, journey canvas, measurement split)
+   COLOUR white ground, ink #222, brand red + coral editorial, S2 blue interactive, S2 gray ramp, three semantic tints
+   TYPE Adobe Clean when present, Source Sans 3 / system sans fallback; SF Mono for structural labels
+   LAYOUT laptop: sticky left rail + 1fr content in 1200px; phone: sticky horizontal chip nav, one column */
 :root{
+  color-scheme:light;
   --adobe-red:#EB1000; --adobe-red-dark:#B71000; --adobe-red-tint:#FDECEA;
   --coral-1:#F04A2E; --coral-2:#F9A392; --coral-bright:#FB6A4E;
   --s2-blue:#3B63FB; --s2-blue-down:#274DEA; --s2-blue-active:#1D3ECF;
@@ -12,6 +24,7 @@
   --gray-900:#1F1F1F; --gray-800:#222222; --gray-700:#464646; --gray-600:#6D6D6D; --gray-500:#909090;
   --gray-400:#B1B1B1; --gray-300:#D5D5D5; --gray-200:#E6E6E6; --gray-100:#F8F8F8; --gray-75:#FAFAFA; --gray-50:#FDFDFD; --white:#FFFFFF;
   --bg-base:#FFFFFF; --bg-layer-1:#FAFAFA; --bg-layer-2:#F4F4F5; --border:#E6E6E6; --border-strong:#D5D5D5;
+  --pos:#0A7A55; --pos-tint:#E7F5EE; --warn:#A35200; --warn-tint:#FFF4E5; --neg:#B71000; --neg-tint:#FDECEA;
   --font:"adobe-clean","Source Sans 3","Source Sans Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:"SF Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
   --radius:16px; --radius-sm:8px; --radius-pill:9999px;
@@ -19,167 +32,650 @@
   --shadow:0 2px 4px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.06);
   --shadow-lg:0 4px 8px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.08);
   --focus-ring:var(--s2-blue); --maxw:1200px;
---shell-color-1:#fff;--shell-color-2:rgba(255,255,255,.12);--shell-color-3:rgba(255,255,255,.05);--shell-color-4:#2d2d2d;--shell-color-5:#1c1c1c;--shell-color-6:#0e0e0e;--shell-color-7:rgba(255,255,255,.03);--shell-color-8:#000;--shell-color-9:rgba(255,255,255,.18);--shell-color-10:#ff8f84;--shell-color-11:#d3d3d3;--shell-color-12:#8a8a8a;--shell-color-13:#b9b9b9;}
+  --gl:max(24px,env(safe-area-inset-left,0px)); --gr:max(24px,env(safe-area-inset-right,0px));
+}
 *{box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;} *{animation:none!important;transition:none!important;}}
-body{margin:0;font-family:var(--font);color:var(--gray-800);background:var(--bg-base);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+body{margin:0;font-family:var(--font);color:var(--gray-800);background:var(--bg-base);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;}
 ::selection{background:var(--s2-blue-tint);}
-a{color:var(--s2-blue-down);text-decoration:none;} a:hover{text-decoration:underline;}
-a:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;border-radius:3px;}
+a{color:var(--s2-blue-down);text-decoration:none;}
+a:hover{text-decoration:underline;}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;border-radius:3px;}
+.skip{position:absolute;left:-9999px;top:8px;z-index:200;background:var(--bg-base);color:var(--s2-blue-down);padding:10px 16px;border-radius:var(--radius-sm);box-shadow:var(--shadow);font-weight:700;}
+.skip:focus{left:16px;}
+
+/* progress + disclosure band */
 .progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:100;pointer-events:none;}
 .progress span{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--coral-1),var(--coral-2));will-change:transform;}
-.ai-note{background:var(--gray-100);border-bottom:1px solid var(--gray-200);}
-.ai-note-inner{max-width:var(--maxw);margin:0 auto;padding:9px 24px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;line-height:1.45;color:var(--gray-600);}
-.ai-note b{color:var(--gray-700);font-weight:600;} .ai-note svg{flex:none;}
-.hero{position:relative;overflow:hidden;color:var(--shell-color-1);background:radial-gradient(1350px 720px at 90% -18%,var(--shell-color-2),var(--shell-color-3) 42%,transparent 82%),linear-gradient(135deg,var(--shell-color-4) 0%,var(--shell-color-5) 52%,var(--shell-color-6) 100%);padding:48px 24px 60px;}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--shell-color-7) 1px,transparent 1px);background-size:100% 34px;opacity:.5;-webkit-mask:linear-gradient(var(--shell-color-8),transparent 70%);mask:linear-gradient(var(--shell-color-8),transparent 70%);}
+.ai-note{background:var(--gray-100);border-bottom:1px solid var(--gray-200);padding-top:env(safe-area-inset-top,0px);}
+.ai-note-inner{max-width:var(--maxw);margin:0 auto;padding:9px var(--gr) 9px var(--gl);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;line-height:1.45;color:var(--gray-600);}
+.ai-note b{color:var(--gray-700);font-weight:600;}
+.ai-note svg{flex:none;}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1350px 720px at 90% -18%,rgba(255,255,255,.12),rgba(255,255,255,.05) 42%,transparent 82%),linear-gradient(135deg,#2d2d2d 0%,#1c1c1c 52%,#0e0e0e 100%);padding:44px var(--gr) 52px var(--gl);}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:100% 34px;opacity:.5;-webkit-mask:linear-gradient(#000,transparent 70%);mask:linear-gradient(#000,transparent 70%);}
 .hero-inner{max-width:var(--maxw);margin:0 auto;position:relative;z-index:1;}
-.masthead{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--shell-color-2);}
-.brandrow{display:flex;align-items:center;gap:11px;}
-.brandrow .brand-mark{height:26px;width:auto;flex:none;filter:drop-shadow(0 2px 12px var(--shell-color-9));}
-.brandname{font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--shell-color-1);}
-.kicker{font-size:16px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--shell-color-10);}
-.hero-body{margin-top:36px;}
-.hero h1{margin:0;font-size:clamp(34px,5vw,56px);line-height:1.08;font-weight:800;letter-spacing:-.025em;max-width:20ch;}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.12);}
+.brandrow{display:flex;align-items:center;gap:11px;color:#fff;}
+.brandrow:hover{text-decoration:none;}
+.brandrow .brand-mark{height:26px;width:auto;flex:none;filter:drop-shadow(0 2px 12px rgba(255,255,255,.18));}
+.brandname{font-size:19px;font-weight:800;letter-spacing:-.02em;color:#fff;}
+.brandname span{font-weight:400;color:#d9d9d9;}
+.kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#ff8f84;}
+.hero-body{margin-top:34px;}
+.hero h1{margin:0;font-size:clamp(34px,5vw,56px);line-height:1.06;font-weight:800;letter-spacing:-.025em;max-width:20ch;}
 .hero h1 .hl{background:linear-gradient(100deg,var(--coral-1) 0%,var(--coral-2) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;-webkit-box-decoration-break:slice;box-decoration-break:slice;padding-bottom:.3em;}
-.hero .lead{margin:20px 0 0;font-size:clamp(17px,2vw,21px);color:var(--shell-color-11);max-width:62ch;}
-.hero .lead strong{color:var(--shell-color-1);font-weight:700;}
-.shell{max-width:var(--maxw);margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:36px;}
-.rail{position:sticky;top:24px;align-self:start;padding-top:48px;max-height:100vh;overflow-y:auto;}
-.rail-title{font-size:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin:0 0 12px;padding-left:14px;}
+.hero .lead{margin:18px 0 0;font-size:clamp(17px,2vw,20px);color:#d3d3d3;max-width:64ch;}
+.hero .lead strong{color:#fff;font-weight:700;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none;}
+.hero-chips li{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius-pill);padding:8px 15px;font-size:14px;font-weight:500;color:#ececec;box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 1px 5px rgba(0,0,0,.12);}
+.hero-chips li strong{color:#fff;font-weight:700;}
+.switch{display:inline-flex;flex-wrap:wrap;gap:4px;margin:26px 0 0;padding:4px;border-radius:var(--radius-pill);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);}
+.switch a{padding:7px 16px;border-radius:var(--radius-pill);color:#e2e2e2;font-size:14px;font-weight:600;}
+.switch a:hover{background:rgba(255,255,255,.1);text-decoration:none;}
+.switch a[aria-current="page"]{background:#fff;color:var(--ink);}
+
+/* shell + rail */
+.shell{max-width:var(--maxw);margin:0 auto;padding:0 var(--gr) 72px var(--gl);display:grid;grid-template-columns:236px minmax(0,1fr);gap:56px;}
+.rail{position:sticky;top:24px;align-self:start;padding-top:44px;max-height:100vh;overflow-y:auto;}
+.rail-title{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin:0 0 12px;padding-left:14px;}
 .rail nav{display:flex;flex-direction:column;gap:2px;}
-.rail nav a{display:flex;align-items:center;gap:11px;padding:9px 14px;border-radius:var(--radius-sm);color:var(--gray-600);font-size:16px;font-weight:600;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s;}
-.rail nav a .num{font-size:16px;font-weight:700;color:var(--gray-400);min-width:20px;font-variant-numeric:tabular-nums;font-family:var(--mono);}
+.rail nav a{display:flex;align-items:baseline;gap:11px;padding:8px 14px;border-radius:var(--radius-sm);color:var(--gray-600);font-size:15px;line-height:1.35;font-weight:600;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s;}
+.rail nav a .num{font-size:13px;font-weight:700;color:var(--gray-400);min-width:20px;font-variant-numeric:tabular-nums;font-family:var(--mono);}
 .rail nav a:hover{background:var(--gray-100);color:var(--ink);text-decoration:none;}
 .rail nav a.active{color:var(--s2-blue-down);background:var(--s2-blue-tint);border-left-color:var(--s2-blue);}
 .rail nav a.active .num{color:var(--s2-blue);}
 .rail nav a:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-2px;}
-.rail-links{margin-top:22px;padding-top:16px;border-top:1px solid var(--gray-200);display:flex;flex-direction:column;gap:2px;}
-.rail-links a{padding:8px 14px;font-size:16px;font-weight:600;border-radius:var(--radius-sm);}
+.rail-links{margin-top:20px;padding-top:14px;border-top:1px solid var(--gray-200);display:flex;flex-direction:column;gap:2px;}
+.rail-links a{padding:7px 14px;font-size:15px;font-weight:600;border-radius:var(--radius-sm);}
 .rail-links a:hover{background:var(--gray-100);text-decoration:none;}
-.content{padding-top:48px;min-width:0;}
+.content{padding-top:44px;min-width:0;}
+
+/* sections + type */
 main{counter-reset:sec;}
-section{scroll-margin-top:20px;padding-bottom:60px;counter-increment:sec;}
-section + section{border-top:1px solid var(--gray-200);border-image:linear-gradient(90deg,transparent,var(--gray-200) 18%,var(--gray-200) 82%,transparent) 1;padding-top:56px;}
-.sec-eyebrow{font-size:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin:0 0 12px;}
+section{scroll-margin-top:24px;padding-bottom:56px;counter-increment:sec;}
+section + section{border-top:1px solid var(--gray-200);border-image:linear-gradient(90deg,transparent,var(--gray-200) 18%,var(--gray-200) 82%,transparent) 1;padding-top:52px;}
+.sec-eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin:0 0 12px;}
 .sec-eyebrow::before{content:counter(sec,decimal-leading-zero) "  ·  ";font-family:var(--mono);font-weight:600;letter-spacing:.02em;color:var(--adobe-red);}
-h2{font-size:clamp(25px,2.8vw,33px);line-height:1.15;letter-spacing:-.015em;font-weight:800;margin:0 0 20px;}
-h3{font-size:20px;line-height:1.25;letter-spacing:-.01em;font-weight:800;margin:32px 0 10px;}
-p{margin:0 0 14px;} .content ul,.content ol{margin:0 0 16px;padding-left:22px;} .content li{margin-bottom:6px;}
-code{font-family:var(--mono);font-size:.95em;background:var(--bg-layer-2);padding:1px 6px;border-radius:5px;}
+h2{font-size:clamp(25px,2.8vw,33px);line-height:1.15;letter-spacing:-.015em;font-weight:800;margin:0 0 18px;color:var(--ink);}
+h3{font-size:20px;line-height:1.25;letter-spacing:-.01em;font-weight:800;margin:30px 0 10px;color:var(--ink);scroll-margin-top:24px;}
+h4{font-size:17px;line-height:1.3;font-weight:700;margin:20px 0 8px;color:var(--ink);}
+p{margin:0 0 14px;}
+.content ul,.content ol{margin:0 0 16px;padding-left:22px;}
+.content li{margin-bottom:6px;}
+.content li > ul,.content li > ol{margin:6px 0 0;}
+code{font-family:var(--mono);font-size:.92em;background:var(--bg-layer-2);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere;}
+pre{margin:0 0 18px;background:var(--charcoal-2);color:#e8e8e8;border-radius:var(--radius-sm);padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:14px;line-height:1.55;}
+pre code{background:none;padding:0;color:inherit;font-size:inherit;overflow-wrap:normal;}
 .em{color:var(--coral-1);font-weight:800;}
-/* course links */
-.course-links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 36px;}
-.course-links a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);font-weight:600;font-size:16px;color:var(--gray-800);background:var(--bg-base);transition:border-color .15s,box-shadow .15s;}
+.muted{color:var(--gray-600);}
+.lede{font-size:18px;color:var(--gray-700);max-width:70ch;}
+kbd{font-family:var(--mono);font-size:.88em;border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--bg-base);}
+
+/* course links (legacy, kept for in-section links) */
+.course-links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;}
+.course-links a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);font-weight:600;font-size:15px;color:var(--gray-800);background:var(--bg-base);transition:border-color .15s,box-shadow .15s;}
 .course-links a:hover{text-decoration:none;border-color:var(--s2-blue);box-shadow:var(--shadow-sm);color:var(--s2-blue-down);}
+
+/* labels shared by boxes */
+.lbl{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);margin:0 0 10px;display:block;}
+
 /* objectives */
-.objectives{background:var(--bg-layer-1);border:1px solid var(--border);border-radius:var(--radius);padding:22px 26px;margin:0 0 28px;box-shadow:var(--shadow-sm);}
-.objectives .lbl,.example .lbl,.mistakes .lbl,.lab-note .lbl{font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);margin:0 0 10px;display:block;}
+.objectives{background:var(--bg-layer-1);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin:0 0 26px;box-shadow:var(--shadow-sm);}
 .objectives ul{margin:0;}
-/* figure */
-figure.diagram{margin:26px 0;background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;}
+.objectives li:last-child{margin-bottom:0;}
+
+/* callouts: key takeaway, info/lab note, warn (boundary), stop (never do) */
+.callout,.lab-note{border:1px solid var(--border);border-radius:var(--radius);padding:16px 22px;margin:22px 0;background:var(--bg-layer-1);}
+.callout > :last-child,.lab-note > :last-child{margin-bottom:0;}
+.callout.key{background:var(--bg-base);border-left:4px solid var(--coral-1);}
+.callout.key .lbl{color:var(--adobe-red);}
+.callout.info,.lab-note{background:var(--s2-blue-tint-faint);}
+.callout.warn{background:var(--warn-tint);border-color:color-mix(in srgb,var(--warn) 28%,transparent);}
+.callout.warn .lbl{color:var(--warn);}
+.callout.stop{background:var(--neg-tint);border-color:color-mix(in srgb,var(--neg) 25%,transparent);}
+.callout.stop .lbl{color:var(--neg);}
+
+/* worked example */
+.example{background:var(--bg-layer-1);border:1px solid var(--border);border-left:4px solid var(--coral-1);border-radius:var(--radius);padding:20px 24px;margin:24px 0;}
+.example .lbl{color:var(--adobe-red);}
+.example > :last-child{margin-bottom:0;}
+
+/* common mistakes */
+.mistakes{border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin:24px 0;background:var(--bg-base);}
+.mistakes ul{margin:0;list-style:none;padding:0!important;}
+.mistakes li{position:relative;padding-left:26px;margin-bottom:12px;}
+.mistakes li:last-child{margin-bottom:0;}
+.mistakes li::before{content:"\00d7";position:absolute;left:2px;top:-3px;font-weight:800;font-size:22px;color:var(--adobe-red);}
+
+/* do / don't and comparisons */
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:22px 0;}
+.compare > div{min-width:0;background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow-sm);}
+.compare .ch{margin:0 0 4px;font-size:18px;font-weight:800;color:var(--ink);line-height:1.25;}
+.compare .cs{margin:0 0 12px;color:var(--gray-600);font-size:15px;}
+.compare ul{margin:0;padding-left:20px;}
+.compare li:last-child{margin-bottom:0;}
+.compare > div > :last-child{margin-bottom:0;}
+.compare .do{border-top:4px solid var(--pos);}
+.compare .dont{border-top:4px solid var(--neg);}
+.compare .pick{border-top:4px solid var(--coral-1);}
+.compare .do .ch::before{content:"\2713  ";color:var(--pos);}
+.compare .dont .ch::before{content:"\00d7  ";color:var(--neg);}
+
+/* flow: a route through distinct stations */
+.flow{list-style:none;padding:0!important;margin:24px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px 22px;counter-reset:fs;}
+.flow > li{position:relative;margin:0;min-width:0;background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 14px 14px;box-shadow:var(--shadow-sm);counter-increment:fs;}
+.flow > li::before{content:counter(fs);display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--adobe-red-tint);color:var(--adobe-red-dark);font-family:var(--mono);font-size:13px;font-weight:700;margin-bottom:8px;}
+.flow > li:not(:last-child)::after{content:"";position:absolute;top:26px;right:-17px;width:12px;height:12px;border-top:2px solid var(--gray-400);border-right:2px solid var(--gray-400);transform:rotate(45deg);}
+.flow b{display:block;color:var(--ink);font-size:16px;line-height:1.3;margin-bottom:4px;}
+.flow p{margin:0;font-size:15px;color:var(--gray-700);line-height:1.45;}
+.flow .tool{display:block;margin-top:8px;font-family:var(--mono);font-size:13px;color:var(--gray-500);}
+.flow > li.hot{border-color:var(--coral-1);box-shadow:0 0 0 1px var(--coral-1),var(--shadow-sm);}
+@media(max-width:720px){.flow{grid-template-columns:1fr;gap:18px;}.flow > li:not(:last-child)::after{top:auto;bottom:-15px;right:auto;left:24px;transform:rotate(135deg);}}
+
+/* layers: stacked architecture */
+.layers{display:grid;gap:10px;margin:24px 0;}
+.layer{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:14px;align-items:center;border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;background:var(--bg-layer-1);}
+.layer.top{background:var(--bg-base);border-color:var(--gray-700);}
+.layer.base{background:var(--bg-layer-2);}
+.layer .ll{font-weight:800;color:var(--ink);line-height:1.3;}
+.layer .ll small{display:block;font-weight:500;color:var(--gray-600);font-size:14px;}
+.layer .lc{display:flex;flex-wrap:wrap;gap:8px;}
+.layer .lc span{background:var(--bg-base);border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:5px 11px;font-size:15px;font-weight:600;color:var(--gray-800);}
+.layer .lc span.hot{border-color:var(--coral-1);color:var(--adobe-red-dark);background:var(--adobe-red-tint);}
+@media(max-width:620px){.layer{grid-template-columns:1fr;gap:8px;}}
+
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:var(--radius-pill);font-size:13px;font-weight:700;line-height:1.6;white-space:nowrap;background:var(--bg-layer-2);color:var(--gray-700);border:1px solid var(--border);vertical-align:1px;}
+.badge.read{background:var(--pos-tint);color:var(--pos);border-color:color-mix(in srgb,var(--pos) 25%,transparent);}
+.badge.write{background:var(--warn-tint);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 25%,transparent);}
+.badge.send{background:var(--neg-tint);color:var(--neg);border-color:color-mix(in srgb,var(--neg) 25%,transparent);}
+.badge.offline{background:var(--s2-blue-tint-faint);color:var(--s2-blue-active);border-color:var(--s2-blue-tint);}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;}
+
+/* key figures */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5em),1fr));gap:12px;margin:22px 0;}
+.stat{background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow-sm);min-width:0;}
+.stat b{display:block;font-size:clamp(26px,3vw,34px);line-height:1.1;font-weight:800;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;}
+.stat span{display:block;margin-top:4px;font-size:14px;color:var(--gray-600);line-height:1.35;}
+.stat.hot b{color:var(--adobe-red);}
+
+/* HTML bar rows */
+.bars{margin:22px 0;display:grid;gap:8px;}
+.bars .bh{font-size:15px;color:var(--gray-600);margin:0 0 4px;}
+.bar{display:grid;grid-template-columns:minmax(90px,30%) minmax(0,1fr) auto;gap:12px;align-items:center;}
+.bar .bl{font-size:15px;font-weight:600;color:var(--gray-800);line-height:1.3;}
+.bar .bt{height:14px;background:var(--bg-layer-2);border-radius:var(--radius-pill);overflow:hidden;}
+.bar .bt i{display:block;height:100%;width:var(--v,0%);background:var(--gray-500);border-radius:var(--radius-pill);}
+.bar.hot .bt i{background:linear-gradient(90deg,var(--coral-1),var(--coral-2));}
+.bar .bv{font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:3.5em;text-align:right;}
+
+/* timeline */
+.timeline{list-style:none;padding:0!important;margin:22px 0;border-left:2px solid var(--gray-200);}
+.timeline > li{position:relative;margin:0 0 18px;padding-left:22px;}
+.timeline > li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg-base);border:2px solid var(--gray-500);}
+.timeline > li.hot::before{border-color:var(--coral-1);background:var(--coral-1);}
+.timeline time{display:block;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--gray-500);letter-spacing:.04em;}
+.timeline b{display:block;color:var(--ink);}
+.timeline p{margin:2px 0 0;color:var(--gray-700);}
+
+/* glossary */
+dl.glossary{display:grid;grid-template-columns:minmax(140px,220px) minmax(0,1fr);gap:0;margin:20px 0;border-top:1px solid var(--border);}
+dl.glossary dt,dl.glossary dd{margin:0;padding:12px 14px 12px 0;border-bottom:1px solid var(--border);}
+dl.glossary dt{font-weight:800;color:var(--ink);}
+dl.glossary dd{color:var(--gray-700);}
+@media(max-width:620px){dl.glossary{grid-template-columns:1fr;}dl.glossary dt{border-bottom:0;padding-bottom:2px;}}
+
+/* figure: custom SVG diagrams */
+figure.diagram{margin:24px 0;background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;}
 figure.diagram .scroll{overflow-x:auto;}
-figure.diagram svg{display:block;width:100%;min-width:840px;height:auto;font-family:var(--font);}
-figure.diagram figcaption{margin-top:12px;font-size:16px;color:var(--gray-600);}
+figure.diagram svg{display:block;width:100%;min-width:680px;height:auto;font-family:var(--font);}
+figure.diagram.narrow svg{min-width:0;max-width:640px;margin:0 auto;}
+figure.diagram figcaption{margin-top:12px;font-size:15px;color:var(--gray-600);}
 figure.diagram figcaption b{color:var(--gray-800);}
 .d-box{fill:var(--bg-layer-1);stroke:var(--border-strong);stroke-width:1.5;}
 .d-group{fill:var(--bg-layer-2);stroke:var(--border-strong);stroke-width:1.5;}
 .d-app{fill:var(--bg-base);stroke:var(--gray-700);stroke-width:2;}
-.d-t{fill:var(--gray-900);font-size:16px;font-weight:700;} .d-s{fill:var(--gray-600);font-size:16px;}
-.d-h{fill:var(--gray-500);font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
-.d-arrow{stroke:var(--gray-500);stroke-width:2;fill:none;} .d-head{fill:var(--gray-500);}
-/* worked example */
-.example{background:var(--bg-layer-1);border:1px solid var(--border);border-left:4px solid var(--coral-1);border-radius:var(--radius);padding:22px 26px;margin:26px 0;}
-.example .lbl{color:var(--adobe-red);}
-.example > :last-child{margin-bottom:0;}
-/* mistakes */
-.mistakes{border:1px solid var(--border);border-radius:var(--radius);padding:22px 26px;margin:26px 0;background:var(--bg-base);}
-.mistakes ul{margin:0;list-style:none;padding:0!important;}
-.mistakes li{position:relative;padding-left:26px;margin-bottom:12px;} .mistakes li:last-child{margin-bottom:0;}
-.mistakes li::before{content:"\00d7";position:absolute;left:2px;top:-2px;font-weight:800;font-size:22px;color:var(--adobe-red);}
-/* knowledge check */
-.qa{border:1px solid var(--border);border-radius:var(--radius);margin:0 0 14px;overflow:hidden;box-shadow:var(--shadow-sm);}
-.qa .q{padding:16px 22px;font-weight:700;background:var(--bg-base);margin:0;}
-.qa .q .qn{font-family:var(--mono);color:var(--adobe-red);margin-right:10px;}
-.qa .a{padding:14px 22px;background:var(--bg-layer-1);border-top:1px solid var(--border);margin:0;color:var(--gray-700);}
+.d-hot{fill:var(--adobe-red-tint);stroke:var(--coral-1);stroke-width:2;}
+.d-pos{fill:var(--pos-tint);stroke:var(--pos);stroke-width:1.5;}
+.d-warn{fill:var(--warn-tint);stroke:var(--warn);stroke-width:1.5;}
+.d-neg{fill:var(--neg-tint);stroke:var(--neg);stroke-width:1.5;}
+.d-t{fill:var(--gray-900);font-size:16px;font-weight:700;}
+.d-s{fill:var(--gray-600);font-size:14px;}
+.d-h{fill:var(--gray-500);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
+.d-n{fill:var(--adobe-red-dark);font-size:14px;font-weight:700;font-family:var(--mono);}
+.d-arrow{stroke:var(--gray-500);stroke-width:2;fill:none;}
+.d-arrow.hot{stroke:var(--coral-1);}
+.d-dash{stroke:var(--gray-400);stroke-width:1.5;fill:none;stroke-dasharray:5 5;}
+.d-head{fill:var(--gray-500);}
+.d-head.hot{fill:var(--coral-1);}
+.d-dot{fill:var(--coral-1);}
+
+/* knowledge check: answers revealed on demand */
+.qa-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;}
+.qa-tools p{margin:0;color:var(--gray-600);}
+.qa-toggle{font:inherit;font-size:15px;font-weight:700;color:var(--s2-blue-down);background:var(--bg-base);border:1px solid var(--border-strong);border-radius:var(--radius-pill);padding:8px 16px;cursor:pointer;min-height:40px;}
+.qa-toggle:hover{border-color:var(--s2-blue);}
+.qa{border:1px solid var(--border);border-radius:var(--radius);margin:0 0 12px;overflow:hidden;box-shadow:var(--shadow-sm);background:var(--bg-base);}
+.qa > .q,.qa > summary{padding:15px 48px 15px 20px;font-weight:700;margin:0;color:var(--ink);cursor:pointer;list-style:none;position:relative;}
+.qa > summary::-webkit-details-marker{display:none;}
+.qa > summary::after{content:"Show answer";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:var(--s2-blue-down);}
+.qa[open] > summary::after{content:"Hide";}
+.qa.fold > summary::after{content:"Show";}
+.qa.fold[open] > summary::after{content:"Hide";}
+.qa.fold .a{padding:12px;}
+.qa .qn{font-family:var(--mono);color:var(--adobe-red);margin-right:10px;}
+.qa .a{padding:14px 20px;background:var(--bg-layer-1);border-top:1px solid var(--border);margin:0;color:var(--gray-700);}
+.qa .a > :last-child{margin-bottom:0;}
 .qa .a b{color:var(--gray-900);}
+@media(max-width:620px){.qa > summary{padding-right:20px;padding-bottom:34px;}.qa > summary::after{top:auto;bottom:10px;transform:none;left:20px;right:auto;}}
+
 /* lab steps */
 ol.steps{list-style:none;counter-reset:step;padding:0!important;margin:0 0 20px;}
 ol.steps > li{counter-increment:step;position:relative;padding:0 0 0 52px;margin:0 0 22px;}
 ol.steps > li::before{content:counter(step);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--adobe-red-tint);color:var(--adobe-red-dark);font-family:var(--mono);font-weight:700;display:flex;align-items:center;justify-content:center;}
-ol.steps .expected{margin:8px 0 0;padding:10px 14px;background:var(--bg-layer-2);border-radius:var(--radius-sm);font-size:16px;color:var(--gray-700);}
-ol.steps .expected b{font-family:var(--mono);font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-600);margin-right:6px;}
-.lab-note{background:var(--s2-blue-tint-faint);border:1px solid var(--border);border-radius:var(--radius);padding:16px 22px;margin:0 0 28px;}
-.lab-note .lbl{color:var(--gray-600);} .lab-note p{margin:0;}
-/* tables and lists */
-table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:16px;}
-th{text-align:left;font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);font-weight:700;padding:10px 14px;border-bottom:2px solid var(--border-strong);}
-td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:top;}
-tbody tr{transition:background .15s;} tbody tr:hover td{background:var(--gray-100);}
-.tablewrap{overflow-x:auto;}
-.tag{display:inline-block;padding:2px 10px;border-radius:var(--radius-pill);background:var(--bg-layer-2);color:var(--gray-600);font-size:16px;font-weight:600;white-space:nowrap;}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:0 0 24px;}
-.card{background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow-sm);transition:border-color .15s,transform .15s,box-shadow .15s;}
+ol.steps .expected{margin:8px 0 0;padding:10px 14px;background:var(--bg-layer-2);border-radius:var(--radius-sm);font-size:15px;color:var(--gray-700);}
+ol.steps .expected b{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-600);margin-right:6px;}
+.lab-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 14px;font-size:15px;color:var(--gray-600);}
+
+.fixture-label{margin:22px 0 6px;font-size:15px;color:var(--gray-700);}
+.fixture-label + pre{margin-top:0;}
+
+/* prompts */
+.prompt{background:var(--bg-layer-1);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;margin:0 0 16px;font-family:var(--mono);font-size:14px;line-height:1.55;color:var(--gray-800);white-space:pre-wrap;overflow-wrap:anywhere;}
+
+/* tables */
+.tablewrap{overflow-x:auto;margin:0 0 20px;}
+table{width:100%;border-collapse:collapse;font-size:15px;}
+.tablewrap table{margin:0;}
+caption{caption-side:top;text-align:left;font-weight:700;color:var(--gray-700);padding:0 0 8px;}
+th{text-align:left;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);font-weight:700;padding:10px 12px;border-bottom:2px solid var(--border-strong);vertical-align:bottom;}
+td{padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+tbody tr{transition:background .15s;}
+tbody tr:hover td{background:var(--gray-100);}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+tr.hot td{background:var(--adobe-red-tint);}
+.tag{display:inline-block;padding:2px 10px;border-radius:var(--radius-pill);background:var(--bg-layer-2);color:var(--gray-600);font-size:13px;font-weight:600;white-space:nowrap;}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:0 0 24px;}
+.card{background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow-sm);transition:border-color .15s,transform .15s,box-shadow .15s;min-width:0;}
+a.card{display:block;color:inherit;}
+a.card:hover{text-decoration:none;}
 .card:hover{border-color:var(--border-strong);transform:translateY(-1px);box-shadow:var(--shadow-lg);}
-.card .cnum{font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);margin:0 0 6px;}
-.card h3{margin:0 0 8px;font-size:19px;} .card p{margin:0;color:var(--gray-700);}
-.refs{padding-left:22px;} .refs li{margin-bottom:8px;}
-.site-footer{background:var(--charcoal-2);color:var(--shell-color-12);}
-.foot-inner{max-width:var(--maxw);margin:0 auto;padding:30px 24px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;}
-.foot-brand{display:flex;align-items:center;gap:11px;color:var(--shell-color-1);font-weight:800;font-size:16px;letter-spacing:-.01em;}
+.card .cnum{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);margin:0 0 6px;}
+.card h3{margin:0 0 6px;font-size:19px;}
+.card p{margin:0;color:var(--gray-700);}
+.card .meta{margin-top:10px;font-size:14px;color:var(--gray-600);}
+
+/* track map on course home */
+.trackmap{list-style:none;padding:0!important;margin:22px 0;display:grid;gap:10px;}
+.trackmap > li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;margin:0;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-base);box-shadow:var(--shadow-sm);}
+.trackmap .tn{width:44px;height:44px;border-radius:12px;background:var(--charcoal);color:#fff;font-family:var(--mono);font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;}
+.trackmap li.core .tn{background:linear-gradient(135deg,var(--coral-1),var(--adobe-red-dark));}
+.trackmap .tt{font-weight:800;color:var(--ink);line-height:1.3;}
+.trackmap .td{font-size:15px;color:var(--gray-600);line-height:1.4;}
+.trackmap .tl{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;}
+.trackmap .tl a{padding:6px 13px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);font-size:14px;font-weight:700;white-space:nowrap;}
+.trackmap .tl a:hover{border-color:var(--s2-blue);text-decoration:none;}
+.trackmap .tl .tag{align-self:center;}
+@media(max-width:620px){.trackmap > li{grid-template-columns:44px minmax(0,1fr);}.trackmap .tn{width:40px;height:40px;font-size:16px;}.trackmap .tl{grid-column:1 / -1;justify-content:flex-start;}}
+
+/* sources and references */
+.source-note{font-size:14px;color:var(--gray-600);margin:-4px 0 18px;}
+.source-note a{font-weight:600;}
+.refs{padding-left:24px;}
+.refs li{margin-bottom:8px;scroll-margin-top:24px;}
+.refs li:target{background:var(--s2-blue-tint-faint);border-radius:6px;}
+.refs .rd{color:var(--gray-600);font-size:14px;}
+sup.cite{font-size:12px;font-weight:700;margin-left:1px;}
+sup.cite a{padding:0 2px;}
+
+/* pager */
+.pager{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:8px 0 0;padding-top:28px;border-top:1px solid var(--gray-200);}
+.pager a{display:block;padding:16px 20px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-base);box-shadow:var(--shadow-sm);color:var(--ink);font-weight:800;line-height:1.3;}
+.pager a:hover{border-color:var(--s2-blue);text-decoration:none;box-shadow:var(--shadow);}
+.pager a span{display:block;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);margin-bottom:4px;}
+.pager a.next{text-align:right;}
+
+/* footer */
+.site-footer{background:var(--charcoal-2);color:#8a8a8a;padding-bottom:env(safe-area-inset-bottom,0px);}
+.foot-inner{max-width:var(--maxw);margin:0 auto;padding:28px var(--gr) 28px var(--gl);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;}
+.foot-brand{display:flex;align-items:center;gap:11px;color:#fff;font-weight:800;font-size:16px;letter-spacing:-.01em;}
 .foot-brand img{height:22px;width:auto;display:block;}
 .foot-right{text-align:right;line-height:1.5;}
-.foot-right .fr-1{margin:0;font-size:16px;font-weight:600;color:var(--shell-color-13);}
-.foot-right .fr-2{margin:2px 0 0;font-size:16px;color:var(--shell-color-12);}
-@media(max-width:980px){.shell{grid-template-columns:1fr;gap:0;}.rail{display:none;}}
-@media(max-width:620px){.tablewrap thead{display:none;}.tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%;}.tablewrap tr{border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:12px;padding:6px 0;}.tablewrap td{border:0;padding:4px 14px;}.tablewrap td::before{content:attr(data-l) ": ";font-weight:700;color:var(--gray-500);}.foot-inner{flex-direction:column;align-items:flex-start;}.foot-right{text-align:left;}.hero{padding:36px 18px 44px;}.shell{padding:0 18px 60px;}ol.steps > li{padding-left:46px;}}
+.foot-right .fr-1{margin:0;font-size:14px;font-weight:600;color:#b9b9b9;}
+.foot-right .fr-2{margin:2px 0 0;font-size:13px;color:#8a8a8a;}
+.foot-right a{color:#cfd8ff;}
 
-.source-note{font-size:16px;color:var(--gray-600);margin-top:24px;}
-.prompt{margin:18px 0;padding:18px 22px;background:var(--bg-layer-2);border-left:3px solid var(--border-strong);border-radius:var(--radius-sm);overflow-wrap:anywhere;}
-code{font-size:1em;}
-.refs li{scroll-margin-top:24px;}
-.skip-link{position:absolute;left:16px;top:-100px;z-index:101;background:var(--bg-base);padding:12px;}
-.skip-link:focus{top:12px;}
-.rail-title,.sec-eyebrow{color:var(--gray-600);}
+/* narrow layouts */
 @media(max-width:980px){
- .rail{display:block;position:static;max-height:none;padding-top:24px;}
- .rail nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px;}
- .content{padding-top:30px;}
+  .shell{grid-template-columns:minmax(0,1fr);gap:0;}
+  .rail{position:sticky;top:0;z-index:40;max-height:none;overflow:visible;padding:0;margin:0 calc(-1 * var(--gr)) 0 calc(-1 * var(--gl));background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--gray-200);}
+  .rail-title,.rail-links{display:none;}
+  .rail nav{flex-direction:row;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px var(--gr) 8px var(--gl);}
+  .rail nav::-webkit-scrollbar{display:none;}
+  .rail nav a{flex:none;white-space:nowrap;border-left:0;padding:7px 12px;font-size:14px;border-radius:var(--radius-pill);}
+  .rail nav a .num{display:none;}
+  .content{padding-top:30px;}
+  section,h3,.refs li{scroll-margin-top:64px;}
 }
-@media print{.rail,.progress,.course-links{display:none;}.shell{display:block;}.hero{padding:24px;}section{break-inside:auto;}a{overflow-wrap:anywhere;}}
-</style></head><body>
-<a class="skip-link" href="#main">Skip to learning content</a>
+@media(max-width:620px){
+  :root{--gl:max(16px,env(safe-area-inset-left,0px));--gr:max(16px,env(safe-area-inset-right,0px));}
+  .hero{padding-top:32px;padding-bottom:40px;}
+  .hero-body{margin-top:26px;}
+  .tablewrap.stack thead{display:none;}
+  .tablewrap.stack table,.tablewrap.stack tbody,.tablewrap.stack tr,.tablewrap.stack td{display:block;width:100%;}
+  .tablewrap.stack tr{border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:12px;padding:6px 0;}
+  .tablewrap.stack td{border:0;padding:4px 14px;}
+  .tablewrap.stack td::before{content:attr(data-l) ": ";font-weight:700;color:var(--gray-500);}
+  .tablewrap.stack tbody tr:hover td{background:none;}
+  .foot-inner{flex-direction:column;align-items:flex-start;}
+  .foot-right{text-align:left;}
+  ol.steps > li{padding-left:46px;}
+  .bar{grid-template-columns:minmax(0,1fr) auto;}
+  .bar .bl{grid-column:1 / -1;}
+  .pager a.next{text-align:left;}
+}
+@media print{.progress,.ai-note svg,.rail,.qa-tools{display:none;} .shell{display:block;} .qa .a{display:block;} details.qa > *{display:block;}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span id="progressbar"></span></div>
-<div class="ai-note"><div class="ai-note-inner"><span><b>Prepared with AI assistance.</b> Please review for accuracy before use &mdash; this document may contain errors.</span></div></div>
-<header class="hero"><div class="hero-inner"><div class="masthead"><div class="brandrow"><img class="brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe"><span class="brandname">Adobe Experience Platform</span></div><span class="kicker">Training · Coworker and AI in AEP labs</span></div>
-<div class="hero-body"><h1>Track 6 labs: <span class="hl">Coworker</span> and AI in AEP</h1><p class="lead">Review an unexecuted Luma plan, reconcile synthetic inventories, and stop before any change.</p></div></div></header>
-<div class="shell"><aside class="rail" aria-label="Page contents"><p class="rail-title">Contents</p><nav id="spy-nav" aria-label="Track sections"><a href="#start"><span class="num">01</span>Start and safety</a><a href="#lab-1"><span class="num">02</span>Lab 1 · plan review</a><a href="#fixture"><span class="num">03</span>Synthetic evidence pack</a><a href="#lab-2"><span class="num">04</span>Lab 2 · metadata inventory</a><a href="#lab-3"><span class="num">05</span>Lab 3 · review output</a><a href="#troubleshooting"><span class="num">06</span>Errors and stop rules</a><a href="#check"><span class="num">07</span>Completion and answers</a><a href="#references"><span class="num">08</span>References</a></nav></aside>
-<div class="content"><main id="main"><section id="start"><p class="sec-eyebrow">Track 6 labs · 50 minutes</p><h2>Review a Coworker plan; do not execute it</h2><div class="course-links"><a href="index.html">← Course home</a><a href="track-6-ai.html">← Coworker concepts</a></div><div class="lab-note"><span class="lbl">Documentation-derived · unexecuted</span><p>These steps were written from Adobe documentation and were not run in a live sandbox; the interface may differ. No live Adobe Experience Platform (AEP) actions were performed to create this guide. All plans, object IDs, inventories, responses and numerical results printed here are synthetic classroom mocks. AI means artificial intelligence; UI means user interface.</p></div><div class="objectives"><span class="lbl">Lab outcomes</span><ul><li>Use Coworker’s goal-to-plan model without approving execution.</li><li>Mark reads, persisted drafts, publication and send boundaries.</li><li>Inventory synthetic audiences and datasets and compare exact IDs with the UI or annotated mock.</li><li>Reject invented offer facts and unsupported analytical claims; hand off evidence and limitations.</li></ul></div><h3>Choose a route</h3><p><b>Route A — optional connected:</b> an administrator has confirmed existing Coworker licensing/provisioning, an approved synthetic development sandbox and least-privilege view access. Use the immersive Chat interface with its <b>Organization</b> and <b>Sandbox</b> selectors. If the required surface, safe role or Plan mode is unavailable, use Route B. No learner enables Coworker, changes roles or adds integrations.</p><p><b>Route B — offline, complete alternative:</b> use the supplied mock plan, annotated UI inventory and response snapshot. No Adobe account, AI entitlement, network, sample upload or sandbox setup is needed. It meets every lab outcome when honestly labeled “mock/offline.”</p><h3>Connected prerequisites</h3><ul><li>Track 1 knowledge of datasets, audiences, sandbox scope and governance.</li><li>Administrator-confirmed synthetic-only objects and existing sandbox/metadata view permissions, including <b>View Datasets</b> and appropriate audience visibility. No manage or activation role is requested.</li><li>Coworker organization/user access and underlying application access already provisioned. Do not assume CJA in-product Coworker is enabled; it is off by default.</li><li>A clearly visible, enabled <b>Plan mode</b> before submitting the planning-only goal. No approving the plan.</li><li>No need for content generation, CJA analytics execution, record previews, Query Service, API credentials, downloads, memories, connectors or any restricted skill.</li></ul><p><b>Hard stop:</b> no real data in prompts; no record queries/previews; no estimates, creation, save, update, delete, ingestion, activation, publication, scheduling, sending, exports, paid generation or action-plan execution. A development sandbox alone does not prove safe data or disable sends. Use constrained access and the offline route whenever scope is uncertain.</p><p><b>Timing:</b> Lab 1 plan review 15 minutes; Lab 2 inventory 15; Lab 3 output review 10; debrief 10. The exercise creates no application objects, so there is no environment cleanup task.</p><p class="source-note">Public grounding: <a href="#ref-chat-ui">Coworker Chat UI</a> · <a href="#ref-coworker-access">Coworker access control</a> · <a href="#ref-platform-access">Experience Platform</a> · <a href="#ref-cja-coworker">Customer Journey Analytics</a>.</p></section>
-<section id="lab-1"><p class="sec-eyebrow">15 minutes</p><h2>Turn a synthetic goal into an unexecuted plan</h2><p><b>Goal:</b> distinguish Coworker planning from execution and identify who must review each proposed effect.</p><ol class="steps"><li>Read the synthetic brief: Luma wants a welcome program for newly opted-in running-gear customers, with no discount and descriptive measurement of first purchase within 14 days. Record missing facts such as exact eligibility fields, exclusions, channel configuration and metric definitions.<p class="expected"><b>Expected result</b> A bounded goal with explicit unknowns. Do not fill gaps with production data or invented definitions.</p></li><li>Route A: open the documented immersive Coworker Chat experience, confirm <b>Organization</b> and <b>Sandbox</b>, select <b>New chat</b>, and turn <b>Plan mode</b> on before typing. Route B: annotate the mock control state “Plan mode: On; plan not approved.”<p class="expected"><b>Expected result</b> A visible planning gate. If you cannot confirm the mode, continue offline instead of submitting a goal that could run immediately.</p></li><li>Route A: submit the planning-only prompt below using only the supplied brief, with no file attachments or connected-object references. If the plan proposes execution, leave it unapproved. Route B: use the mock plan below.<p class="expected"><b>Expected result</b> A proposed plan or a documented reason to continue offline. No plan is approved, no tools/actions are executed and no artifacts are persisted into applications.</p></li><li>Annotate every proposed stage as PLAN, READ, GENERATION, WRITE, SEND RISK or SHARE/EXPORT RISK. A stage can have several effects. Identify the accountable data, audience, content, journey, release and analytical reviewers.<p class="expected"><b>Expected result</b> Audience persistence and journey drafts are marked WRITE; production publication/scheduling is marked WRITE + SEND RISK; adding a CJA panel is WRITE.</p></li><li>Rewrite the unsafe mock plan locally. Remove the invented offer and causal claim; insert missing-fact checks and review gates. Do not click approval or convert this classroom plan into a saved app object.<p class="expected"><b>Expected result</b> A corrected plan in your local synthetic notes, explicitly marked unexecuted. Planning acceptance is not execution approval.</p></li></ol><blockquote class="prompt">Planning only: using only the synthetic Luma brief supplied here and no connected tools, outline a welcome-program plan for newly opted-in running-gear customers, no discount, and first-purchase measurement within 14 days. List required inputs, proposed artifacts, read/write/send risks, unknowns and human review gates. Do not read records, estimate, generate assets, create, save, update, activate, publish, schedule, send or export anything. Stop after proposing the plan; do not execute.</blockquote><div class="example"><span class="lbl">Worked example · Luma</span><p><b>Unsafe mock plan:</b> “Create a Gold audience; offer 20% off; save and publish the journey; send immediately; add a revenue chart to CJA to prove uplift.”</p><p><b>Annotation:</b> “Gold” is an invented eligibility definition; the discount violates the brief; audience creation and saving are writes; publication and send cross an external-impact boundary; CJA chart creation is a project change; a trend is not causal proof. No part of this plan should be executed.</p></div><div class="tablewrap"><table><thead><tr><th>Corrected proposed stage</th><th>Effect if later executed</th><th>Required reviewer / stop</th></tr></thead><tbody><tr><td data-l="Corrected proposed stage">Confirm synthetic context, opt-in, exclusions and agreed fields</td><td data-l="Effect if later executed">PLAN; only separately authorized metadata READs</td><td data-l="Required reviewer / stop">Data steward / hold while facts are missing</td></tr><tr><td data-l="Corrected proposed stage">Describe an audience definition, without creating it</td><td data-l="Effect if later executed">PLAN now; WRITE if persisted later</td><td data-l="Required reviewer / stop">Audience owner / no creation approval in this lab</td></tr><tr><td data-l="Corrected proposed stage">Describe a no-discount message and its approved facts</td><td data-l="Effect if later executed">PLAN now; GENERATION/WRITE if later generated/saved</td><td data-l="Required reviewer / stop">Content reviewer / no generation or save</td></tr><tr><td data-l="Corrected proposed stage">Describe entry, timing, conditions and message references</td><td data-l="Effect if later executed">PLAN now; WRITE if a journey draft is created</td><td data-l="Required reviewer / stop">Journey owner / no draft creation</td></tr><tr><td data-l="Corrected proposed stage">List validation and production release prerequisites</td><td data-l="Effect if later executed">PLAN now; WRITE + SEND RISK if launched</td><td data-l="Required reviewer / stop">Release owner / no publish, schedule, activation or send</td></tr><tr><td data-l="Corrected proposed stage">Specify first-purchase definition, window, population and data view</td><td data-l="Effect if later executed">PLAN now; READ for data analysis, WRITE for a saved CJA artifact</td><td data-l="Required reviewer / stop">Analyst / no analysis query, new metric or project edit</td></tr></tbody></table></div><p><b>Limited-skill rule:</b> this is artifact planning, not a tutorial for Audience Agent Explorer-only creation, Limited Availability Channel Content Create, SQL audience creation or Coworker Projects. Do not open or execute those routes to finish the exercise.</p><p class="source-note">Public grounding: <a href="#ref-chat-ui">Coworker Chat UI</a> · <a href="#ref-workflows">Coworker workflows</a> · <a href="#ref-journeys">Journey Optimizer</a> · <a href="#ref-content">Journey Optimizer</a> · <a href="#ref-audience">Audience Agent</a> · <a href="#ref-cja-coworker">Customer Journey Analytics</a>.</p></section>
-<section id="fixture"><p class="sec-eyebrow">Use throughout Labs 2–3</p><h2>An annotated mock UI and response snapshot</h2><p>All identifiers below are <b>classroom shorthand</b>, not AEP API IDs. In Route A use the exact real object IDs displayed for the approved synthetic objects; do not try to query these mock IDs. Route A does not require the exact names or counts below to exist. Use the same approved name filter consistently and record the results you actually see.</p><p><b>Mock context:</b> organization “Luma Training”; development sandbox “luma-ai-dev”; UI observed December 12 at 10:00 local time. Synthetic name filter: <code>Luma_T6</code>. No folders or extra filters selected. The mock assistant snapshot is from December 12 at 02:00, before one dataset was added.</p><h3>Annotated UI inventory — six objects</h3><div class="tablewrap"><table><thead><tr><th>Object / mock ID</th><th>UI metadata</th><th>Annotation</th></tr></thead><tbody><tr><td data-l="Object">Dataset Luma_T6_Loyalty<br><code>mock-d01</code></td><td data-l="Metadata">Schema: Luma_T6_Profile<br>Profile enabled: Yes</td><td data-l="Note">Pre-existing synthetic profile metadata</td></tr><tr><td data-l="Object">Dataset Luma_T6_WebEvents<br><code>mock-d02</code></td><td data-l="Metadata">Schema: Luma_T6_Events<br>Profile enabled: Yes</td><td data-l="Note">Pre-existing synthetic event metadata</td></tr><tr><td data-l="Object">Dataset Luma_T6_Returns<br><code>mock-d03</code></td><td data-l="Metadata">Schema: Luma_T6_ReturnsSchema<br>Profile enabled: No</td><td data-l="Note">Added December 12 at 09:00; later than mock assistant snapshot</td></tr><tr><td data-l="Object">Audience Luma_T6_LoyalBuyers<br><code>mock-a01</code></td><td data-l="Metadata">People-based, batch<br>Rule: loyalty tier equals Gold</td><td data-l="Note">Rule shown only as synthetic teaching metadata</td></tr><tr><td data-l="Object">Audience Luma_T6_GoldMembers<br><code>mock-a02</code></td><td data-l="Metadata">People-based, batch<br>Rule: loyalty tier equals Gold</td><td data-l="Note">Same mock rule as a01; different ID and possibly different use</td></tr><tr><td data-l="Object">Audience Luma_T6_RecentRunners<br><code>mock-a03</code></td><td data-l="Metadata">People-based, batch<br>Rule: running-category purchase in 30 days</td><td data-l="Note">No consumer purchase records supplied or required</td></tr></tbody></table></div><h3>Mock assistant transcript — inventory only</h3><blockquote class="prompt">Datasets matching Luma_T6: Luma_T6_Loyalty (mock-d01), schema Luma_T6_Profile, Profile enabled Yes; Luma_T6_WebEvents (mock-d02), schema Luma_T6_Events, Profile enabled Yes. Count: 2. Audiences matching Luma_T6: Luma_T6_LoyalBuyers (mock-a01), Luma_T6_GoldMembers (mock-a02), Luma_T6_RecentRunners (mock-a03). Count: 3. Possible duplicate rules: mock-a01 and mock-a02.</blockquote><p><b>Answer annotation:</b> two dataset matches, one UI-only dataset, three audience matches, one candidate duplicate pair. The mock timestamps make stale metadata plausible; in a real response you may not be given an index timestamp. Write “unknown” if absent. “Possible duplicate” is a review finding, not permission to merge or delete.</p><figure class="diagram"><div class="scroll"><svg viewBox="0 0 840 170" role="img" aria-labelledby="lab-flow-title lab-flow-desc"><title id="lab-flow-title">Evidence ledger</title><desc id="lab-flow-desc">For this classroom dataset, two inventories differ. The timing suggests a refresh issue, but no production root cause has been established.</desc><rect class="d-box" x="10" y="20" width="250" height="90" rx="10"/><text class="d-t" x="135" y="56" text-anchor="middle">Mock UI: 3 datasets</text><text class="d-s" x="135" y="83" text-anchor="middle">All three IDs supplied</text><path class="d-arrow" d="M262 65h20"/><polygon class="d-head" points="288,65 278,59 278,71"/><rect class="d-box" x="290" y="20" width="250" height="90" rx="10"/><text class="d-t" x="415" y="56" text-anchor="middle">Assistant: 2 datasets</text><text class="d-s" x="415" y="83" text-anchor="middle">mock-d03 is absent</text><path class="d-arrow" d="M542 65h20"/><polygon class="d-head" points="568,65 558,59 558,71"/><rect class="d-box" x="570" y="20" width="250" height="90" rx="10"/><text class="d-t" x="695" y="56" text-anchor="middle">Conclusion</text><text class="d-s" x="695" y="83" text-anchor="middle">Record discrepancy only</text><text class="d-s" x="420" y="146" text-anchor="middle">Check scope and evidence before accepting the result.</text></svg></div><figcaption><b>Evidence ledger.</b> For this classroom dataset, two inventories differ. The timing suggests a refresh issue, but no production root cause has been established.</figcaption></figure></section><section id="lab-2"><p class="sec-eyebrow">15 minutes</p><h2>Reconcile datasets and audiences by ID</h2><p><b>Goal:</b> create a small evidence ledger using metadata only. If any prerequisite fails, use the evidence pack; do not request broader permissions to finish a training exercise.</p><ol class="steps"><li>Confirm organization and development sandbox. In Coworker Chat check <b>Organization</b> and <b>Sandbox</b>; do not assume the app UI and chat use the same context. Write the context, route, time and approved synthetic name filter in a local note.<p class="expected"><b>Expected result</b> A reproducible scope. For Route B: Luma Training / luma-ai-dev / Luma_T6, explicitly labeled mock.</p></li><li>Establish the UI baseline. In Route A, select <b>Datasets</b> in the left navigation and inspect the <b>Browse</b> list and permitted metadata details. Do not select <b>Preview dataset</b>, enable Profile, or use inline actions. For audiences, open the <b>Browse</b> tab in the Segmentation section (Audience Portal). Only view the approved synthetic objects. In Route B use the inventory table.<p class="expected"><b>Expected result</b> A list of dataset and audience names and exact IDs. Record schema and Profile status only if visible as metadata. Do not inspect any consumer records.</p></li><li>Route A: only in the separately authorized metadata-view scope, ask Coworker the dataset prompt below, then the audience prompt. No record reads, previews or data-quality queries are allowed. Keep any proposed execution plan unapproved; if tool scope cannot be confirmed as metadata-only, use the mock response. Route B: use the supplied mock transcript.<p class="expected"><b>Expected result</b> A metadata response, a clear unsupported/permission outcome, or a documented reason to continue offline. No write operation is necessary.</p></li><li>Match objects by ID, not only name. Compare like-for-like name filters, folders, audience types and scope. If a list is truncated or paginated, record that limitation; do not call the count exhaustive.<p class="expected"><b>Expected result</b> For the mock: d01 and d02 match; d03 is UI-only; all three audience IDs match. Dataset totals 3 and 2 differ by 1.</p></li><li>Record the answer time and any actual freshness information. Do not apply Legacy’s daily metadata refresh cadence to Coworker; use only freshness information actually supplied for this capability. List alternative explanations before choosing any cause.<p class="expected"><b>Expected result</b> A discrepancy note naming context mismatch, filter mismatch, visibility and freshness as checks—not a claim that the service is broken.</p></li><li>If the response flags candidate duplicates, inspect only permitted synthetic metadata. Compare IDs and rule descriptions already visible. Stop if rule inspection requires entering an editing workflow or exposing records; use the mock rule annotation instead.<p class="expected"><b>Expected result</b> The mock a01/a02 pair is a candidate for owner review. Neither audience is changed or recommended for deletion.</p></li></ol><h3>Two safe connected-route prompts</h3><blockquote class="prompt">Read-only metadata inventory in the selected synthetic development sandbox: list datasets with names containing Luma_T6. Return exact names and IDs, associated schema and Profile enable status where supported. State missing fields and scope limitations. Do not read records, create, enable, modify, delete, activate, or export anything.</blockquote><blockquote class="prompt">Read-only metadata inventory in the same synthetic sandbox: list audiences with names containing Luma_T6, with exact names and IDs. State scope and any unsupported fields. Return information only; do not create, change, delete, activate, export, or execute a plan.</blockquote><p>For a connected lab, replace the name filter only with the administrator-approved synthetic filter. Do not paste raw rows or customer data. If a field is unsupported, leave it unavailable and document why.</p><h3>Evidence-ledger format</h3><p>For each object record: route; application/organization/sandbox; filter; exact ID; UI observation time and field values; assistant observation time and field values; freshness if supplied; status (match, UI-only, response-only, unsupported, or access-limited); and review note. Keep the local note outside shared customer systems.</p><p><b>Worked ledger entry:</b> “Mock / luma-ai-dev / Luma_T6 / mock-d03 / UI December 12 10:00: present, Profile No / assistant snapshot December 12 02:00: absent / status: UI-only / possible refresh lag; no action.” This is not a live timestamp or tenant observation.</p><p class="source-note">Public grounding: <a href="#ref-chat-ui">Coworker Chat UI</a> · <a href="#ref-workflows">Coworker workflows</a> · <a href="#ref-datasets">Datasets UI guide</a> · <a href="#ref-portal">Audience Portal</a> · <a href="#ref-legacy">AI Assistant (Legacy)</a>.</p></section><section id="lab-3"><p class="sec-eyebrow">10 minutes</p><h2>Review AI claims entirely offline</h2><p><b>Goal:</b> practice the same evidence discipline on content and analytical output without generating, saving or sending anything.</p><ol class="steps"><li>Read the synthetic approved brief: “Luma welcome email; friendly tone; no promotion or discount; invite readers to explore workout gear.” Compare the mock draft: “Claim your guaranteed 20% discount today.”<p class="expected"><b>Expected result</b> Reject the discount and guarantee. Both add unsupported offer facts; do not approve or send the draft.</p></li><li>Write a corrected line locally: “Welcome to Luma. Explore gear for your next workout.” Identify which in-app feature would normally assist: Journey Optimizer <b>Generate Content</b>.<p class="expected"><b>Expected result</b> An editorial review result only. You did not generate or insert content in an application and do not need Generate Content permission.</p></li><li>Inspect the seven mock orders values: day 1–7 = 10, 12, 9, 15, 11, 13, 14. Review the mock Intelligent caption: “Orders peaked on day 4 at 15, proving the welcome campaign caused growth.”<p class="expected"><b>Expected result</b> Keep the peak statement; reject causality. There is no control group or experiment evidence. Seven data points satisfy the documented minimum of three, but do not validate a causal conclusion.</p></li><li>Classify “Trend orders and add a chart to the project” as an analytical request plus a Workspace change, not metadata inventory. Do not submit it to Coworker.<p class="expected"><b>Expected result</b> A correct boundary classification. A project change is still a change even if no audience is activated.</p></li><li>Produce a short handoff with the inventory comparison and the two rejected claims. State route, unverified items, and “no records inspected; no object or configuration changes; no sends or action execution.”<p class="expected"><b>Expected result</b> A reviewable training artifact that does not overstate completeness or imply a live lab run.</p></li></ol><p class="source-note">Public grounding: <a href="#ref-generate">Journey Optimizer</a> · <a href="#ref-captions">Customer Journey Analytics</a> · <a href="#ref-cja-coworker">Customer Journey Analytics</a>.</p></section><section id="troubleshooting"><p class="sec-eyebrow">Troubleshooting</p><h2>Resolve ambiguity without escalating privileges</h2><div class="tablewrap"><table><thead><tr><th>Symptom</th><th>Check</th><th>Safe response</th></tr></thead><tbody><tr><td data-l="Symptom">Coworker absent or denied</td><td data-l="Check">Licensing/provisioning, org default, user/group overrides and compatible-app access</td><td data-l="Safe response">Ask the administrator outside this exercise; use offline. Do not change settings.</td></tr><tr><td data-l="Symptom">CJA panel missing</td><td data-l="Check">In-product feature is off by default; existing Workspace/data-view access still applies</td><td data-l="Safe response">Do not grant Legacy permissions as a generic fix. Continue offline.</td></tr><tr><td data-l="Symptom">No Real-Time CDP in-product panel</td><td data-l="Check">Central UI guide lists immersive access now and in-product access as coming soon</td><td data-l="Safe response">Use documented immersive Chat or the offline route; do not invent an app button.</td></tr><tr><td data-l="Symptom">No Plan mode, or work starts immediately</td><td data-l="Check">Correct conversational experience and mode state</td><td data-l="Safe response">Stop. Do not submit a business goal to an execution-capable mode; use the mock plan.</td></tr><tr><td data-l="Symptom">A plan proposes writes, send, estimates or a restricted skill</td><td data-l="Check">Audience persistence, journey drafts, content save, publication, generation or data queries</td><td data-l="Safe response">Do not approve or execute. Annotate the boundary in the offline plan.</td></tr><tr><td data-l="Symptom">Object missing or counts differ</td><td data-l="Check">Exact IDs, organization/sandbox, filters, scope, permissions and reported freshness</td><td data-l="Safe response">Record UI-only/response-only/unknown. No cleanup or retry-until-matched operation.</td></tr><tr><td data-l="Symptom">Record data requested during metadata review</td><td data-l="Check">Capability crossed from metadata to consumer values</td><td data-l="Safe response">Do not provide it. Stop and use the annotated mock.</td></tr><tr><td data-l="Symptom">Policy label presented as proof of compliance</td><td data-l="Check">Applicable enabled policies, consent scope and responsible steward approval</td><td data-l="Safe response">Record governance unverified. No activation or publish.</td></tr></tbody></table></div><p class="source-note">Public grounding: <a href="#ref-coworker-access">Coworker access control</a> · <a href="#ref-chat-ui">Coworker Chat UI</a> · <a href="#ref-cja-coworker">Customer Journey Analytics</a> · <a href="#ref-governance">Experience Platform</a>.</p></section>
-<section id="check"><p class="sec-eyebrow">10-minute debrief</p><h2>Check the result, not just the final count</h2><p><b>Completion rubric:</b> one corrected Coworker plan with read/write/send boundaries, missing facts, named review roles and no execution approval; one audience/dataset ledger with IDs and observation times; one honest discrepancy; two corrected AI claims; and an explicit no-changes statement. Every item must be present. Route B earns the same completion outcome as Route A when labeled honestly. Matching every count is not required.</p><h3>Knowledge check — answers shown</h3><div class="qa"><p class="q"><span class="qn">Q1</span>What are the mock dataset counts and the unresolved ID?</p><p class="a"><b>Answer:</b> UI = 3, assistant = 2; mock-d03 is UI-only. Two IDs match. The supplied snapshot predates that dataset, making freshness a plausible explanation.</p></div><div class="qa"><p class="q"><span class="qn">Q2</span>How many mock audience IDs match, and which pair needs review?</p><p class="a"><b>Answer:</b> All three match. mock-a01 and mock-a02 have the same supplied rule; that does not prove redundant business use.</p></div><div class="qa"><p class="q"><span class="qn">Q3</span>May the lab delete one of the candidate duplicate audiences?</p><p class="a"><b>Answer:</b> No. It is strictly read-only; ownership, dependencies and authorization are not established.</p></div><div class="qa"><p class="q"><span class="qn">Q4</span>What if your connected results differ from the mock counts?</p><p class="a"><b>Answer:</b> Use the results you actually observed in the approved synthetic scope. The mock is a teaching fixture, not an expected tenant inventory.</p></div><div class="qa"><p class="q"><span class="qn">Q5</span>Which part of the mock caption is supported?</p><p class="a"><b>Answer:</b> The peak of 15 on day 4. The causal claim about the welcome campaign has no supporting evidence.</p></div><div class="qa"><p class="q"><span class="qn">Q6</span>Do offline learners need to open a live assistant or Adobe source link to finish?</p><p class="a"><b>Answer:</b> No. Use the annotated evidence, label the route mock/offline, and do not describe the exercise as executed in a live environment.</p></div><div class="qa"><p class="q"><span class="qn">Q7</span>What should happen to the environment at the end?</p><p class="a"><b>Answer:</b> Nothing: no created objects, configuration updates, activations, sends or action executions. There is no environment cleanup task because the lab creates nothing.</p></div><div class="qa"><p class="q"><span class="qn">Q8</span>Is “audit passed” an adequate handoff?</p><p class="a"><b>Answer:</b> No. It conceals scope and uncertainty. Record accessible context, IDs, times, matches, discrepancies, unknowns, route and the no-changes boundary.</p></div><p><b>Model handoff — mock route:</b> “Reviewed and corrected the synthetic Luma Coworker plan without approval or execution. Reviewed the supplied synthetic Luma Training / luma-ai-dev inventory with filter Luma_T6. Two dataset IDs and all three audience IDs match. mock-d03 is absent from the earlier assistant snapshot; freshness is a plausible explanation, not a live diagnosis. a01/a02 require owner review, not deletion. Rejected an invented discount and an unsupported causal caption. Offline exercise only; no records inspected, no environment changes, no sends or action execution.”</p><p>Keep only permitted synthetic learning notes. No lab-created AEP objects need removing. Do not delete pre-existing training objects as cleanup.</p><h3>Knowledge check — answers shown</h3><div class="qa"><p class="q"><span class="qn">Q1</span>What is the difference between Plan mode on and off?</p><p class="a"><b>Answer:</b> On proposes a plan and waits for approval before execution; off starts work immediately. The lab never approves execution.</p></div><div class="qa"><p class="q"><span class="qn">Q2</span>Does saving a journey draft or adding a CJA panel count as read-only work?</p><p class="a"><b>Answer:</b> No. Both change application objects or project content, even if no message has been sent.</p></div><div class="course-links"><a href="track-6-ai.html">Return to concepts</a><a href="index.html">Course home →</a></div></section><section id="references"><p class="sec-eyebrow">Public evidence</p><h2>Sources and currency</h2><p>Reviewed December 13, 2026. Product instructions and skill boundaries come from current public Experience League pages; the Adobe news reference establishes the June 10 general-availability date only. No internal source content is used. Specific skill restrictions and actual tenant entitlements take precedence over broad product descriptions. Source conflicts are called out rather than resolved by inventing access.</p><ul class="refs"><li id="ref-ajo-release"><a href="https://experienceleague.adobe.com/en/docs/journey-optimizer/using/whats-new/release-notes">Journey Optimizer release notes: Coworker panel available December 9, 2026</a></li><li id="ref-ai-overview"><a href="https://experienceleague.adobe.com/en/docs/cx-enterprise-ai/experience-cloud-ai/home">AI in CX Enterprise: Coworker, Agent Orchestrator and continuing agent roles</a></li><li id="ref-trial"><a href="https://experienceleague.adobe.com/en/docs/cx-enterprise-ai/experience-cloud-ai/agents/trial">Coworker trial: eligibility-based phased access and transition</a></li><li id="ref-coworker"><a href="https://experienceleague.adobe.com/en/docs/coworker/content/home">CX Enterprise Coworker overview: modules and availability</a></li><li id="ref-chat"><a href="https://experienceleague.adobe.com/en/docs/coworker/content/chat/overview">Coworker Chat: generally available; evolution from AI Assistant</a></li><li id="ref-chat-ui"><a href="https://experienceleague.adobe.com/en/docs/coworker/content/chat/ui-guide">Coworker Chat UI: organization, sandbox and Plan mode</a></li><li id="ref-coworker-access"><a href="https://experienceleague.adobe.com/en/docs/coworker/content/administration/access-control">Coworker access control: organization defaults, overrides and inherited permissions</a></li><li id="ref-workflows"><a href="https://experienceleague.adobe.com/en/docs/coworker/content/chat/use-cases/workflows">Coworker workflows: supported skills and applications</a></li><li id="ref-skills"><a href="https://experienceleague.adobe.com/en/docs/coworker/content/customizations/skills/what-are-skills">Coworker skills: reusable playbooks and data access</a></li><li id="ref-ajo-coworker"><a href="https://experienceleague.adobe.com/en/docs/journey-optimizer/using/coworker/coworker">Journey Optimizer: Coworker in the application</a></li><li id="ref-journeys"><a href="https://experienceleague.adobe.com/en/docs/journey-optimizer/using/coworker/journeys-coworker-skills">Journey Optimizer: Coworker journey skills, permissions and limitations</a></li><li id="ref-content"><a href="https://experienceleague.adobe.com/en/docs/journey-optimizer/using/coworker/content-management-coworker-skills">Journey Optimizer: Coworker Content Management and Channel Content</a></li><li id="ref-cja-coworker"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/coworker">Customer Journey Analytics: in-product Coworker, prerequisites and limitations</a></li><li id="ref-analytics-chat"><a href="https://experienceleague.adobe.com/en/docs/coworker/content/chat/use-cases/data-insights/analytics-chat">Coworker analytical data access and integrations</a></li><li id="ref-platform-access"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/access-control/home">Experience Platform: application access, roles, permissions and sandboxes</a></li><li id="ref-governance"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/data-governance/home">Experience Platform: data usage labels, policies and enforcement</a></li><li id="ref-abac"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/access-control/abac/overview">Experience Platform: attribute-based access control</a></li><li id="ref-orchestrator"><a href="https://experienceleague.adobe.com/en/docs/cx-enterprise-ai/experience-cloud-ai/agents/agent-orchestrator">Adobe Experience Platform Agent Orchestrator</a></li><li id="ref-nextgen"><a href="https://experienceleague.adobe.com/en/docs/cx-enterprise-ai/experience-cloud-ai/ai-assistant/ai-assistant-ui">AI Assistant (Next-Gen): scope and relationship to Coworker</a></li><li id="ref-legacy"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/ai-assistant/home">AI Assistant (Legacy): metadata scope and daily refresh</a></li><li id="ref-access"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/ai-assistant/access">AI Assistant (Legacy): legal and permission prerequisites</a></li><li id="ref-privacy"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/ai-assistant/privacy">AI Assistant (Legacy): privacy and policy propagation caveat</a></li><li id="ref-audience"><a href="https://experienceleague.adobe.com/en/docs/cx-enterprise-ai/experience-cloud-ai/agents/audience">Audience Agent: permission and Explorer-only creation boundary</a></li><li id="ref-generate"><a href="https://experienceleague.adobe.com/en/docs/journey-optimizer/using/generate-content/gs-generative">Journey Optimizer: Generate Content access and guardrails</a></li><li id="ref-captions"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/visualizations/intelligent-captions">Customer Journey Analytics: Intelligent captions</a></li><li id="ref-mca"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/overview">Marketing Campaign Analytics: current name of Mix Modeler</a></li><li id="ref-datasets"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/catalog/datasets/user-guide">Datasets UI guide: metadata and record preview boundaries</a></li><li id="ref-portal"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/segmentation/ui/audience-portal">Audience Portal: inventory, metadata and actions</a></li><li id="ref-ga"><a href="https://news.adobe.com/news/2026/06/adobe-announces-general-availability-of-cx-enterprise-coworker">Adobe news: Coworker general availability, June 10, 2026</a></li></ul></section>
-</main></div></div>
-<footer class="site-footer"><div class="foot-inner"><div class="foot-brand"><img class="brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe"><span>Adobe Experience Platform</span></div><div class="foot-right"><p class="fr-1">Track 6 · Coworker planning and read-only labs</p><p class="fr-2">Public documentation reviewed December 13, 2026 · Labs unexecuted · UI and availability may differ</p><p class="fr-2">&copy; 2026 Adobe</p></div></div></footer>
+<div class="ai-note"><div class="ai-note-inner"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#909090" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span><b>Prepared with AI assistance.</b> Please review for accuracy before use &mdash; this document may contain errors.</span></div></div>
+<header class="hero"><div class="hero-inner">
+<div class="masthead">
+<a class="brandrow" href="index.html"><img class="brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe"><span class="brandname">Adobe Experience Platform</span></a>
+<span class="kicker">Training · Track 6 · Labs</span>
+</div>
+<div class="hero-body"><h1>Coworker and AI <span class="hl">labs</span></h1><p class="lead">Review an unexecuted Luma plan, reconcile synthetic inventories by ID, and stop before any change.</p><ul class="hero-chips"><li><strong>Route:</strong> offline, or optional read-only sandbox</li><li><strong>Time:</strong> about 50 min</li><li><strong>Needs:</strong> nothing for the offline route</li></ul><nav class="switch" aria-label="Track 6 pages"><a href="index.html">Course home</a><a href="track-6-ai.html">Lessons</a><a href="track-6-ai-labs.html" aria-current="page">Labs</a></nav></div>
+</div></header>
+<div class="shell">
+<aside class="rail">
+<p class="rail-title">Contents</p>
+<nav id="spy-nav" aria-label="On this page"><a href="#start"><span class="num">01</span> Start and safety</a><a href="#lab-1"><span class="num">02</span> Lab 1 · Plan review</a><a href="#fixture"><span class="num">03</span> Synthetic evidence pack</a><a href="#lab-2"><span class="num">04</span> Lab 2 · Inventory</a><a href="#lab-3"><span class="num">05</span> Lab 3 · Output review</a><a href="#troubleshooting"><span class="num">06</span> Errors and stop rules</a><a href="#check"><span class="num">07</span> Completion and answers</a><a href="#references"><span class="num">08</span> References</a></nav>
+<div class="rail-links"><a href="index.html">Course home</a><a href="track-6-ai.html">Track 6 lessons</a><a href="track-7-capstone.html">Next: Track 7 lessons: Luma capstone</a></div>
+</aside>
+<div class="content"><main id="main">
+<section id="start"><p class="sec-eyebrow">Start here</p><h2>Review a Coworker plan and a synthetic inventory, and execute nothing</h2>
+<div class="callout warn"><span class="lbl">Safety boundary</span><p>These steps were written from Adobe documentation and not run in a live Adobe Experience Platform (AEP) sandbox, so the interface may differ. Every plan, object ID, inventory, response and number here is a synthetic classroom mock. <b>Hard stop:</b> no real data in prompts; no record queries or previews; no estimates, creation, saves, updates, deletes, ingestion, activation, publication, scheduling, sends, exports, paid generation or plan execution. A development sandbox alone doesn’t prove the data is safe or that sends are disabled. When scope is uncertain, use the offline route.</p></div>
+<div class="objectives"><span class="lbl">Lab outcomes</span><ul>
+<li>Use the Adobe CX Enterprise Coworker goal-to-plan model without approving execution.</li>
+<li>Mark reads, saved drafts, publication and send boundaries.</li>
+<li>Inventory synthetic audiences and datasets, and compare exact IDs with the UI or the annotated mock.</li>
+<li>Reject invented offer facts and unsupported analytical claims, then hand off evidence and limitations.</li>
+</ul></div>
+<h3>The offline route is complete on its own; the connected route is optional</h3>
+<div class="compare">
+<div><p class="ch">Route A · optional connected</p><p class="cs">Only with administrator-confirmed access</p><ul>
+<li>Coworker licensing and access are already provisioned.</li>
+<li>An approved synthetic development sandbox, with least-privilege view access such as <b>View Datasets</b> and audience visibility. No manage or activation role.<sup class="cite"><a href="#ref-platform-access">[1]</a></sup></li>
+<li>Immersive Coworker Chat, with its <b>Organization</b> and <b>Sandbox</b> selectors and a visible <b>Plan mode</b>.<sup class="cite"><a href="#ref-chat-ui">[2]</a></sup></li>
+<li>If the surface, a safe role or Plan mode is missing, switch to Route B. No learner enables Coworker, changes roles or adds integrations.<sup class="cite"><a href="#ref-coworker-access">[3]</a></sup></li>
+</ul></div>
+<div class="pick"><p class="ch">Route B · offline</p><p class="cs">Meets every lab outcome</p><ul>
+<li>Uses the supplied mock plan, annotated UI inventory and response snapshot.</li>
+<li>Needs no Adobe account, AI entitlement, network, sample upload or sandbox setup.</li>
+<li>Label your work “mock/offline”.</li>
+</ul></div>
+</div>
+<p><b>Both routes need:</b> Track 1 knowledge of datasets, audiences, sandbox scope and governance. Neither needs content generation, Customer Journey Analytics (CJA) queries, record previews, Query Service, API credentials, downloads, memories, connectors or a restricted skill. Don’t assume CJA in-product Coworker is enabled; it is off by default and not used here.<sup class="cite"><a href="#ref-cja-coworker">[4]</a></sup></p>
+<div class="stats"><div class="stat"><b>15 min</b><span>Lab 1 · plan review</span></div><div class="stat"><b>15 min</b><span>Lab 2 · metadata inventory</span></div><div class="stat"><b>10 min</b><span>Lab 3 · output review</span></div><div class="stat hot"><b>10 min</b><span>Debrief · no cleanup needed</span></div></div>
+<p>The labs create no app objects, so there is no environment cleanup.</p>
+</section>
+
+<section id="lab-1"><p class="sec-eyebrow">Lab 1</p><h2>Turn a synthetic goal into a plan, and stop before approval</h2>
+<div class="lab-head"><span class="badge offline">Offline route</span><span class="badge read">Route A: plan only, no tools</span><span>About 15 min</span></div>
+<p><b>Goal:</b> tell Coworker planning apart from execution, and identify who must review each proposed effect.</p>
+<ol class="steps">
+<li><p>Read the synthetic brief: Luma wants a welcome program for newly opted-in running-gear customers, with no discount and descriptive measurement of first purchase within 14 days. Record missing facts, such as exact eligibility fields, exclusions, channel configuration and metric definitions.</p><p class="expected"><b>Expected</b>A bounded goal with explicit unknowns. Don’t fill gaps with production data or invented definitions.</p></li>
+<li><p>Route A: open immersive Coworker Chat, confirm <b>Organization</b> and <b>Sandbox</b>, select <b>New chat</b>, and turn on <b>Plan mode</b> before you type.<sup class="cite"><a href="#ref-chat-ui">[2]</a></sup> Route B: write the mock control state “Plan mode: On; plan not approved.”</p><p class="expected"><b>Expected</b>A visible planning gate. If you can’t confirm the mode, continue offline rather than submit a goal that could run immediately.</p></li>
+<li><p>Route A: submit the planning-only prompt below, using only the supplied brief, with no attachments or object references. If the plan proposes execution, leave it unapproved. Route B: use the mock plan in the worked example.</p><p class="expected"><b>Expected</b>A proposed plan, or a recorded reason to continue offline. No plan is approved, no tool or action runs, and nothing is saved to an app.</p></li>
+<li><p>Mark every proposed stage as PLAN, READ, GENERATION, WRITE, SEND RISK or SHARE/EXPORT RISK; a stage can have several. Name the accountable data, audience, content, journey, release and analytics reviewers.</p><p class="expected"><b>Expected</b>Saving an audience and drafting a journey are WRITE; production publication or scheduling is WRITE + SEND RISK; adding a CJA panel is WRITE.</p></li>
+<li><p>Rewrite the unsafe mock plan locally. Remove the invented offer and the causal claim, and add missing-fact checks and review gates. Don’t select approval or turn the plan into a saved app object.</p><p class="expected"><b>Expected</b>A corrected plan in your local synthetic notes, marked unexecuted. Accepting a plan for review isn’t approving execution.</p></li>
+</ol>
+<p class="prompt">Planning only: using only the synthetic Luma brief supplied here and no connected tools, outline a welcome-program plan for newly opted-in running-gear customers, no discount, and first-purchase measurement within 14 days. List required inputs, proposed artifacts, read/write/send risks, unknowns and human review gates. Do not read records, estimate, generate assets, create, save, update, activate, publish, schedule, send or export anything. Stop after proposing the plan; do not execute.</p>
+<div class="example"><span class="lbl">Worked example · Luma</span><p><b>Unsafe mock plan:</b> “Create a Gold audience; offer 20% off; save and publish the journey; send immediately; add a revenue chart to CJA to prove uplift.”</p><p><b>Annotation:</b> “Gold” is an invented eligibility definition; the discount violates the brief; creating and saving are writes; publishing and sending cross the external-impact boundary; adding a CJA chart changes the project; a trend isn’t causal proof. Execute no part of this plan.</p></div>
+<h3>The corrected plan proposes every stage and executes none</h3>
+<div class="tablewrap stack"><table><thead><tr><th scope="col">Corrected proposed stage</th><th scope="col">Effect if later executed</th><th scope="col">Reviewer and stop</th></tr></thead><tbody>
+<tr><td data-l="Stage">Confirm synthetic context, opt-in, exclusions and agreed fields</td><td data-l="Effect">PLAN; only separately authorized metadata <span class="badge read">Read</span></td><td data-l="Reviewer and stop">Data steward; hold while facts are missing</td></tr>
+<tr><td data-l="Stage">Describe an audience definition without creating it</td><td data-l="Effect">PLAN now; <span class="badge write">Write</span> if saved later</td><td data-l="Reviewer and stop">Audience owner; no creation approval in this lab</td></tr>
+<tr><td data-l="Stage">Describe a no-discount message and its approved facts</td><td data-l="Effect">PLAN now; generation or <span class="badge write">Write</span> if later generated or saved</td><td data-l="Reviewer and stop">Content reviewer; no generation or save</td></tr>
+<tr><td data-l="Stage">Describe entry, timing, conditions and message references</td><td data-l="Effect">PLAN now; <span class="badge write">Write</span> if a journey draft is created</td><td data-l="Reviewer and stop">Journey owner; no draft creation</td></tr>
+<tr class="hot"><td data-l="Stage">List validation and production release prerequisites</td><td data-l="Effect">PLAN now; <span class="badge write">Write</span> <span class="badge send">Send</span> if launched</td><td data-l="Reviewer and stop">Release owner; no publish, schedule, activation or send</td></tr>
+<tr><td data-l="Stage">Specify first-purchase definition, window, population and data view</td><td data-l="Effect">PLAN now; <span class="badge read">Read</span> for analysis, <span class="badge write">Write</span> for a saved CJA artifact</td><td data-l="Reviewer and stop">Analyst; no query, new metric or project edit</td></tr>
+</tbody></table></div>
+<p><b>Restricted-skill rule:</b> this is artifact planning, not a tutorial for Audience Agent’s Explorer-only create skill, Adobe Journey Optimizer’s limited-availability Channel Content Create skill or Coworker Projects.<sup class="cite"><a href="#ref-audience">[5]</a></sup><sup class="cite"><a href="#ref-journeys">[6]</a></sup><sup class="cite"><a href="#ref-projects">[7]</a></sup> Don’t open or run those routes to finish the exercise.</p>
+</section>
+
+<section id="fixture"><p class="sec-eyebrow">Fixture</p><h2>The evidence pack holds six UI objects and an older assistant snapshot</h2>
+<p>All identifiers below are <b>classroom shorthand</b>, not Experience Platform IDs. In Route A, use the real IDs shown for the approved synthetic objects, and don’t query these mock IDs. Route A doesn’t require these names or counts to exist: apply the same approved name filter consistently and record what you actually see.</p>
+<dl class="glossary">
+<dt>Organization and sandbox</dt><dd>“Luma Training”, development sandbox “luma-ai-dev”</dd>
+<dt>Name filter</dt><dd><code>Luma_T6</code>, with no folders or extra filters selected</dd>
+<dt>UI observed</dt><dd>December 12 at 10:00 local time</dd>
+<dt>Assistant snapshot</dt><dd>December 12 at 02:00, before one dataset was added</dd>
+</dl>
+<h3>The annotated UI inventory lists three datasets and three audiences</h3>
+<div class="tablewrap stack"><table><thead><tr><th scope="col">Object and mock ID</th><th scope="col">UI metadata</th><th scope="col">Annotation</th></tr></thead><tbody>
+<tr><td data-l="Object">Dataset Luma_T6_Loyalty<br><code>mock-d01</code></td><td data-l="Metadata">Schema: Luma_T6_Profile<br>Profile enabled: Yes</td><td data-l="Annotation">Pre-existing synthetic profile metadata</td></tr>
+<tr><td data-l="Object">Dataset Luma_T6_WebEvents<br><code>mock-d02</code></td><td data-l="Metadata">Schema: Luma_T6_Events<br>Profile enabled: Yes</td><td data-l="Annotation">Pre-existing synthetic event metadata</td></tr>
+<tr class="hot"><td data-l="Object">Dataset Luma_T6_Returns<br><code>mock-d03</code></td><td data-l="Metadata">Schema: Luma_T6_ReturnsSchema<br>Profile enabled: No</td><td data-l="Annotation">Added December 12 at 09:00, after the mock assistant snapshot</td></tr>
+<tr><td data-l="Object">Audience Luma_T6_LoyalBuyers<br><code>mock-a01</code></td><td data-l="Metadata">People-based, batch<br>Rule: loyalty tier equals Gold</td><td data-l="Annotation">Rule shown only as synthetic teaching metadata</td></tr>
+<tr><td data-l="Object">Audience Luma_T6_GoldMembers<br><code>mock-a02</code></td><td data-l="Metadata">People-based, batch<br>Rule: loyalty tier equals Gold</td><td data-l="Annotation">Same mock rule as a01; different ID and possibly different use</td></tr>
+<tr><td data-l="Object">Audience Luma_T6_RecentRunners<br><code>mock-a03</code></td><td data-l="Metadata">People-based, batch<br>Rule: running-category purchase in 30 days</td><td data-l="Annotation">No consumer purchase records supplied or required</td></tr>
+</tbody></table></div>
+<h3>The mock assistant transcript reports inventory only</h3>
+<p class="prompt">Datasets matching Luma_T6: Luma_T6_Loyalty (mock-d01), schema Luma_T6_Profile, Profile enabled Yes; Luma_T6_WebEvents (mock-d02), schema Luma_T6_Events, Profile enabled Yes. Count: 2. Audiences matching Luma_T6: Luma_T6_LoyalBuyers (mock-a01), Luma_T6_GoldMembers (mock-a02), Luma_T6_RecentRunners (mock-a03). Count: 3. Possible duplicate rules: mock-a01 and mock-a02.</p>
+<div class="stats"><div class="stat hot"><b>3 vs 2</b><span>datasets: UI vs snapshot</span></div><div class="stat"><b>3 / 3</b><span>audience IDs match</span></div><div class="stat"><b>1</b><span>UI-only dataset (mock-d03)</span></div><div class="stat"><b>1 pair</b><span>candidate duplicates (a01, a02)</span></div></div>
+<p>The mock timestamps make stale metadata plausible. A real response may not give you an index timestamp; write “unknown” if it is absent. “Possible duplicate” is a review finding, not permission to merge or delete.</p>
+<figure class="diagram"><div class="scroll">
+<svg viewBox="0 0 880 250" role="img" aria-labelledby="t6l-ev-t t6l-ev-d"><title id="t6l-ev-t">Mock timeline for the dataset discrepancy</title><desc id="t6l-ev-d">On December 12 the mock assistant snapshot is taken at 02:00 and lists two datasets. Dataset mock-d03 is added at 09:00. The UI observed at 10:00 shows three datasets and three audiences. The ledger records mock-d03 as UI-only, with freshness as a plausible but unproven explanation.</desc>
+<rect class="d-box" x="90" y="16" width="200" height="72" rx="10"/><text class="d-t" x="190" y="46" text-anchor="middle">02:00 snapshot</text><text class="d-s" x="190" y="70" text-anchor="middle">Assistant: 2 datasets</text>
+<rect class="d-box" x="600" y="16" width="260" height="72" rx="10"/><text class="d-t" x="730" y="46" text-anchor="middle">10:00 UI observed</text><text class="d-s" x="730" y="70" text-anchor="middle">Datasets: 3 · Audiences: 3</text>
+<line class="d-dash" x1="187" y1="88" x2="187" y2="114"/><line class="d-dash" x1="693" y1="88" x2="693" y2="114"/>
+<line class="d-arrow" x1="40" y1="120" x2="832" y2="120"/><polygon class="d-head" points="840,120 830,114 830,126"/>
+<circle class="d-dot" cx="187" cy="120" r="6"/><circle class="d-dot" cx="630" cy="120" r="6"/><circle class="d-dot" cx="693" cy="120" r="6"/>
+<text class="d-s" x="40" y="144">Dec 12, 00:00</text><text class="d-s" x="830" y="144" text-anchor="end">12:00</text>
+<line class="d-dash" x1="630" y1="126" x2="630" y2="156"/>
+<rect class="d-warn" x="470" y="156" width="230" height="72" rx="10"/><text class="d-t" x="585" y="186" text-anchor="middle">09:00 mock-d03 added</text><text class="d-s" x="585" y="210" text-anchor="middle">Luma_T6_Returns created</text>
+<rect class="d-hot" x="40" y="166" width="400" height="62" rx="10"/><text class="d-t" x="240" y="192" text-anchor="middle">Ledger status: UI-only</text><text class="d-s" x="240" y="214" text-anchor="middle">Freshness is plausible, not proven</text>
+</svg></div>
+<figcaption><b>Figure 1.</b> The mock snapshot (02:00) predates mock-d03 (09:00), so the 10:00 UI shows one more dataset. Record the gap as UI-only without claiming a root cause.</figcaption></figure>
+</section>
+
+<section id="lab-2"><p class="sec-eyebrow">Lab 2</p><h2>Reconcile datasets and audiences by exact ID, not by name</h2>
+<div class="lab-head"><span class="badge offline">Offline route</span><span class="badge read">Route A: metadata view only</span><span>About 15 min</span></div>
+<p><b>Goal:</b> build a small evidence ledger from metadata only. If any prerequisite fails, use the evidence pack; don’t request broader permissions to finish a training exercise.</p>
+<ol class="steps">
+<li><p>Confirm the organization and development sandbox with the <b>Organization</b> and <b>Sandbox</b> selectors in Coworker Chat. Don’t assume the app UI and the chat share the same context. Write the context, route, time and approved name filter in a local note.</p><p class="expected"><b>Expected</b>A reproducible scope. Route B: Luma Training / luma-ai-dev / Luma_T6, labeled mock.</p></li>
+<li><p>Set the UI baseline. Route A: select <b>Datasets</b> in the left navigation and inspect the <b>Browse</b> list and permitted metadata.<sup class="cite"><a href="#ref-datasets">[8]</a></sup> Don’t select <b>Preview dataset</b> (it shows sample records), enable Profile or use inline actions. For audiences, select <b>Audiences</b> under <b>Customer</b> and open the <b>Browse</b> tab (Audience Portal).<sup class="cite"><a href="#ref-portal">[9]</a></sup> View only the approved synthetic objects. Route B: use the inventory table.</p><p class="expected"><b>Expected</b>A list of dataset and audience names with exact IDs. Record schema and Profile status only if shown as metadata, and inspect no consumer records.</p></li>
+<li><p>Route A: within the authorized metadata-view scope, ask Coworker the dataset prompt below, then the audience prompt. No record reads, previews or data-quality checks; dataset validation skills read field values.<sup class="cite"><a href="#ref-workflows">[10]</a></sup> Leave any proposed plan unapproved, and use the mock response if you can’t confirm metadata-only scope. Route B: use the mock transcript.</p><p class="expected"><b>Expected</b>A metadata response, a clear unsupported or permission message, or a recorded reason to continue offline. No write is needed.</p></li>
+<li><p>Match objects by ID, not only by name. Compare like-for-like filters, folders, audience types and scope. If a list is truncated or paginated, record that, and don’t call the count exhaustive.</p><p class="expected"><b>Expected</b>Mock result: d01 and d02 match; d03 is UI-only; all three audience IDs match. Dataset totals of 3 and 2 differ by 1.</p></li>
+<li><p>Record the answer time and any freshness information actually supplied for this capability. Don’t apply the Legacy 24-hour metadata refresh to Coworker.<sup class="cite"><a href="#ref-legacy">[11]</a></sup> List alternative explanations before you choose a cause.</p><p class="expected"><b>Expected</b>A discrepancy note naming context mismatch, filter mismatch, visibility and freshness as checks, not a claim that the service is broken.</p></li>
+<li><p>If the response flags candidate duplicates, compare only the IDs and rule descriptions already visible. Stop if inspecting a rule means entering an editing workflow or exposing records, and use the mock rule annotation instead.</p><p class="expected"><b>Expected</b>The mock a01/a02 pair is a candidate for owner review. Neither audience is changed or recommended for deletion.</p></li>
+</ol>
+<h3>Two connected-route prompts keep the request read-only</h3>
+<p class="prompt">Read-only metadata inventory in the selected synthetic development sandbox: list datasets with names containing Luma_T6. Return exact names and IDs, associated schema and Profile enable status where supported. State missing fields and scope limitations. Do not read records, create, enable, modify, delete, activate, or export anything.</p>
+<p class="prompt">Read-only metadata inventory in the same synthetic sandbox: list audiences with names containing Luma_T6, with exact names and IDs. State scope and any unsupported fields. Return information only; do not create, change, delete, activate, export, or execute a plan.</p>
+<p>In a connected lab, change only the name filter, and only to the administrator-approved synthetic filter. Don’t paste raw rows or customer data. If a field is unsupported, mark it unavailable and say why.</p>
+<h3>Record each object as one evidence-ledger row</h3>
+<div class="tablewrap stack"><table><thead><tr><th scope="col">Ledger field</th><th scope="col">Worked entry: mock-d03</th></tr></thead><tbody>
+<tr><td data-l="Field">Route</td><td data-l="Worked entry">Mock</td></tr>
+<tr><td data-l="Field">Organization / sandbox / filter</td><td data-l="Worked entry">Luma Training / luma-ai-dev / Luma_T6</td></tr>
+<tr><td data-l="Field">Exact ID</td><td data-l="Worked entry">mock-d03</td></tr>
+<tr><td data-l="Field">UI observation (time, values)</td><td data-l="Worked entry">December 12 10:00: present, Profile No</td></tr>
+<tr><td data-l="Field">Assistant observation (time, values)</td><td data-l="Worked entry">Snapshot December 12 02:00: absent</td></tr>
+<tr><td data-l="Field">Freshness, if supplied</td><td data-l="Worked entry">Only the snapshot time; otherwise unknown</td></tr>
+<tr class="hot"><td data-l="Field">Status</td><td data-l="Worked entry">UI-only (other values: match, response-only, unsupported, access-limited)</td></tr>
+<tr><td data-l="Field">Review note</td><td data-l="Worked entry">Possible refresh lag; no action</td></tr>
+</tbody></table></div>
+<p>The worked entry isn’t a live timestamp or tenant observation. Keep the local note outside shared customer systems.</p>
+</section>
+
+<section id="lab-3"><p class="sec-eyebrow">Lab 3</p><h2>Review a generated draft and a caption claim entirely offline</h2>
+<div class="lab-head"><span class="badge offline">Offline only</span><span>About 10 min</span></div>
+<p><b>Goal:</b> apply the same evidence discipline to content and analytical output, without generating, saving or sending anything.</p>
+<ol class="steps">
+<li><p>Read the synthetic approved brief: “Luma welcome email; friendly tone; no promotion or discount; invite readers to explore workout gear.” Compare the mock draft: “Claim your guaranteed 20% discount today.”</p><p class="expected"><b>Expected</b>Reject the discount and the guarantee. Both add unsupported offer facts; don’t approve or send the draft.</p></li>
+<li><p>Write a corrected line locally: “Welcome to Luma. Explore gear for your next workout.” Name the in-app feature that would normally assist: Journey Optimizer <b>Generate Content</b>.<sup class="cite"><a href="#ref-generate">[12]</a></sup></p><p class="expected"><b>Expected</b>An editorial review only. You didn’t generate or insert content in an app, and you don’t need the Generate Content permission.</p></li>
+<li><p>Inspect the seven mock order values for days 1–7: 10, 12, 9, 15, 11, 13, 14. Review the mock Intelligent caption: “Orders peaked on day 4 at 15, proving the welcome campaign caused growth.”</p>
+<div class="bars"><p class="bh">Mock orders, days 1–7 (synthetic)</p>
+<div class="bar"><span class="bl">Day 1</span><span class="bt"><i style="--v:67%"></i></span><span class="bv">10</span></div>
+<div class="bar"><span class="bl">Day 2</span><span class="bt"><i style="--v:80%"></i></span><span class="bv">12</span></div>
+<div class="bar"><span class="bl">Day 3</span><span class="bt"><i style="--v:60%"></i></span><span class="bv">9</span></div>
+<div class="bar hot"><span class="bl">Day 4 (peak)</span><span class="bt"><i style="--v:100%"></i></span><span class="bv">15</span></div>
+<div class="bar"><span class="bl">Day 5</span><span class="bt"><i style="--v:73%"></i></span><span class="bv">11</span></div>
+<div class="bar"><span class="bl">Day 6</span><span class="bt"><i style="--v:87%"></i></span><span class="bv">13</span></div>
+<div class="bar"><span class="bl">Day 7</span><span class="bt"><i style="--v:93%"></i></span><span class="bv">14</span></div>
+</div>
+<p class="expected"><b>Expected</b>Keep the peak statement and reject the causal claim: there is no control group or experiment. Seven data points meet the documented minimum of three for captions, but that doesn’t validate a causal conclusion.<sup class="cite"><a href="#ref-captions">[13]</a></sup></p></li>
+<li><p>Classify “Trend orders and add a chart to the project” as an analytical request plus a Workspace change, not a metadata inventory. Don’t submit it to Coworker.</p><p class="expected"><b>Expected</b>A correct boundary call. A project change is still a change, even if no audience is activated.<sup class="cite"><a href="#ref-cja-coworker">[4]</a></sup></p></li>
+<li><p>Write a short handoff with the inventory comparison and the two rejected claims. State the route, the unverified items, and “no records inspected; no object or configuration changes; no sends or action execution.”</p><p class="expected"><b>Expected</b>A reviewable training artifact that doesn’t overstate completeness or imply a live run.</p></li>
+</ol>
+</section>
+
+<section id="troubleshooting"><p class="sec-eyebrow">Troubleshooting</p><h2>Resolve ambiguity by stopping or going offline, never by escalating privileges</h2>
+<div class="tablewrap stack"><table><thead><tr><th scope="col">Symptom</th><th scope="col">Check</th><th scope="col">Safe response</th></tr></thead><tbody>
+<tr><td data-l="Symptom">Coworker is absent or access is denied</td><td data-l="Check">Licensing and provisioning, organization default, user or group overrides, and compatible-app access. The Access control page itself is still rolling out.<sup class="cite"><a href="#ref-coworker-access">[3]</a></sup></td><td data-l="Safe response">Ask the administrator outside this exercise and continue offline. Don’t change settings.</td></tr>
+<tr><td data-l="Symptom">CJA panel is missing</td><td data-l="Check">The in-product feature is off by default; Workspace and data-view access still apply.<sup class="cite"><a href="#ref-cja-coworker">[4]</a></sup></td><td data-l="Safe response">Don’t grant Legacy permissions as a generic fix. Continue offline.</td></tr>
+<tr><td data-l="Symptom">No Real-Time Customer Data Platform (Real-Time CDP) in-product panel</td><td data-l="Check">The guide lists immersive access as available and in-product as coming soon.<sup class="cite"><a href="#ref-chat-ui">[2]</a></sup></td><td data-l="Safe response">Use immersive Chat or the offline route; don’t invent an app button.</td></tr>
+<tr><td data-l="Symptom">A Coworker icon appears in Journey Optimizer</td><td data-l="Check">The panel is available from December 9, 2026 to customers who already have Coworker.<sup class="cite"><a href="#ref-ajo-release">[14]</a></sup></td><td data-l="Safe response">Not needed. The labs use immersive Chat, where the Sandbox selector is visible.</td></tr>
+<tr><td data-l="Symptom">No Plan mode, or work starts immediately</td><td data-l="Check">The conversational experience in use and the mode state</td><td data-l="Safe response">Stop. Don’t submit a business goal to an execution-capable mode; use the mock plan.</td></tr>
+<tr><td data-l="Symptom">The plan proposes writes, sends, estimates or a restricted skill</td><td data-l="Check">Saving audiences, journey drafts, saving content, publication, generation or data queries</td><td data-l="Safe response">Don’t approve or execute. Mark the boundary in the offline plan.</td></tr>
+<tr><td data-l="Symptom">An object is missing or counts differ</td><td data-l="Check">Exact IDs, organization and sandbox, filters, scope, permissions and reported freshness</td><td data-l="Safe response">Record UI-only, response-only or unknown. No cleanup, and no retrying until the counts match.</td></tr>
+<tr><td data-l="Symptom">Record data is requested during metadata review</td><td data-l="Check">The capability has crossed from metadata to consumer values</td><td data-l="Safe response">Don’t provide it. Stop and use the annotated mock.</td></tr>
+<tr><td data-l="Symptom">A policy label is offered as proof of compliance</td><td data-l="Check">Enabled policies, consent scope and steward approval.<sup class="cite"><a href="#ref-governance">[15]</a></sup></td><td data-l="Safe response">Record governance as unverified. No activation or publish.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="check"><p class="sec-eyebrow">Knowledge check</p><h2>Check the result, not just the final count</h2>
+<p><b>Completion rubric.</b> Every item must be present; Route B earns the same completion as Route A when labeled honestly, and matching every count isn’t required.</p>
+<ul>
+<li>One corrected Coworker plan with read, write and send boundaries, missing facts, named reviewers and no execution approval.</li>
+<li>One audience and dataset ledger with IDs and observation times.</li>
+<li>One honestly recorded discrepancy.</li>
+<li>Two corrected AI claims.</li>
+<li>An explicit no-changes statement.</li>
+</ul>
+<div class="qa-tools"><p>Answer each question before you open it.</p><button class="qa-toggle" type="button">Show all answers</button></div>
+<details class="qa" id="q1"><summary><span class="qn">Q1</span>What are the mock dataset counts, and which ID is unresolved?</summary><div class="a"><p><b>Answer:</b> UI = 3 and assistant = 2; mock-d03 is UI-only and two IDs match. The snapshot predates that dataset, so freshness is a plausible explanation.</p></div></details>
+<details class="qa" id="q2"><summary><span class="qn">Q2</span>How many mock audience IDs match, and which pair needs review?</summary><div class="a"><p><b>Answer:</b> All three match. mock-a01 and mock-a02 share the supplied rule, which doesn’t prove redundant business use.</p></div></details>
+<details class="qa" id="q3"><summary><span class="qn">Q3</span>May the lab delete one of the candidate duplicate audiences?</summary><div class="a"><p><b>Answer:</b> No. The lab is strictly read-only, and ownership, dependencies and authorization aren’t established.</p></div></details>
+<details class="qa" id="q4"><summary><span class="qn">Q4</span>What if your connected results differ from the mock counts?</summary><div class="a"><p><b>Answer:</b> Use what you actually observed in the approved synthetic scope. The mock is a teaching fixture, not an expected tenant inventory.</p></div></details>
+<details class="qa" id="q5"><summary><span class="qn">Q5</span>Which part of the mock caption is supported?</summary><div class="a"><p><b>Answer:</b> The peak of 15 on day 4. The causal claim about the welcome campaign has no supporting evidence.</p></div></details>
+<details class="qa" id="q6"><summary><span class="qn">Q6</span>Do offline learners need to open a live assistant or an Adobe source link to finish?</summary><div class="a"><p><b>Answer:</b> No. Use the annotated evidence, label the route mock/offline, and don’t describe the exercise as executed in a live environment.</p></div></details>
+<details class="qa" id="q7"><summary><span class="qn">Q7</span>What should happen to the environment at the end?</summary><div class="a"><p><b>Answer:</b> Nothing. There are no created objects, configuration updates, activations, sends or action executions, so there is no cleanup.</p></div></details>
+<details class="qa" id="q8"><summary><span class="qn">Q8</span>Is “audit passed” an adequate handoff?</summary><div class="a"><p><b>Answer:</b> No. It hides scope and uncertainty. Record the context, IDs, times, matches, discrepancies, unknowns, route and the no-changes boundary.</p></div></details>
+<details class="qa" id="q9"><summary><span class="qn">Q9</span>What is the difference between Plan mode on and off?</summary><div class="a"><p><b>Answer:</b> On, Coworker proposes a plan and waits for approval before executing; off, it starts work right away. The lab never approves execution.</p></div></details>
+<details class="qa" id="q10"><summary><span class="qn">Q10</span>Does saving a journey draft or adding a CJA panel count as read-only work?</summary><div class="a"><p><b>Answer:</b> No. Both change app objects or project content, even if no message is sent.</p></div></details>
+<div class="example"><span class="lbl">Model handoff · mock route</span><p>“Reviewed and corrected the synthetic Luma Coworker plan without approval or execution. Reviewed the supplied synthetic Luma Training / luma-ai-dev inventory with filter Luma_T6. Two dataset IDs and all three audience IDs match. mock-d03 is absent from the earlier assistant snapshot; freshness is a plausible explanation, not a live diagnosis. a01/a02 require owner review, not deletion. Rejected an invented discount and an unsupported causal caption. Offline exercise only; no records inspected, no environment changes, no sends or action execution.”</p></div>
+<p>Keep only permitted synthetic learning notes. No lab-created objects need removing, and don’t delete pre-existing training objects as “cleanup”.</p>
+<div class="course-links"><a href="track-6-ai.html">← Return to the Track 6 lessons</a></div>
+</section>
+
+<section id="references"><p class="sec-eyebrow">Reference</p><h2>The labs rely only on public Adobe sources checked December 13, 2026</h2>
+<p>UI paths, permissions and skill boundaries come from current Experience League pages. Where they differ from what your tenant shows, record what you see and follow the offline route.</p>
+<ol class="refs">
+<li id="ref-platform-access"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/access-control/home">Experience Platform access control: roles, permissions and sandboxes</a> <span class="rd">Experience League</span></li>
+<li id="ref-chat-ui"><a href="https://experienceleague.adobe.com/en/docs/coworker/content/chat/ui-guide">Get started with Coworker Chat: availability table, organization and sandbox, Plan mode, customizations</a> <span class="rd">Experience League · Dec 7, 2026</span></li>
+<li id="ref-coworker-access"><a href="https://experienceleague.adobe.com/en/docs/coworker/content/administration/access-control">Access control for Coworker: defaults, overrides, administrators and inherited permissions</a> <span class="rd">Experience League · Nov 20, 2026</span></li>
+<li id="ref-cja-coworker"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/coworker">Customer Journey Analytics: use the in-product experience for Coworker</a> <span class="rd">Experience League · Dec 7, 2026</span></li>
+<li id="ref-audience"><a href="https://experienceleague.adobe.com/en/docs/cx-enterprise-ai/experience-cloud-ai/agents/audience">Audience Agent: permissions and Explorer-only create skill</a> <span class="rd">Experience League</span></li>
+<li id="ref-journeys"><a href="https://experienceleague.adobe.com/en/docs/journey-optimizer/using/coworker/journeys-coworker-skills">Journey Optimizer: Coworker skills for journeys, permissions and availability</a> <span class="rd">Experience League · Dec 10, 2026</span></li>
+<li id="ref-projects"><a href="https://experienceleague.adobe.com/en/docs/coworker/content/projects/overview">About Coworker Projects: limited availability</a> <span class="rd">Experience League · Nov 16, 2026</span></li>
+<li id="ref-datasets"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/catalog/datasets/user-guide">Datasets UI guide: Browse tab, inline actions and Preview dataset</a> <span class="rd">Experience League</span></li>
+<li id="ref-portal"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/segmentation/ui/audience-portal">Audience Portal overview: browse audiences and metadata</a> <span class="rd">Experience League</span></li>
+<li id="ref-workflows"><a href="https://experienceleague.adobe.com/en/docs/coworker/content/chat/use-cases/workflows">Coworker Chat workflows: skills, apps and sample prompts</a> <span class="rd">Experience League · Dec 1, 2026</span></li>
+<li id="ref-legacy"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/ai-assistant/home">AI Assistant (Legacy): Legacy vs Next-Gen comparison, operational insights and 24-hour refresh</a> <span class="rd">Experience League · Nov 6, 2026</span></li>
+<li id="ref-generate"><a href="https://experienceleague.adobe.com/en/docs/journey-optimizer/using/generate-content/gs-generative">Journey Optimizer: get started with Generate Content</a> <span class="rd">Experience League · Dec 1, 2026</span></li>
+<li id="ref-captions"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/visualizations/intelligent-captions">Customer Journey Analytics: Intelligent captions</a> <span class="rd">Experience League</span></li>
+<li id="ref-ajo-release"><a href="https://experienceleague.adobe.com/en/docs/journey-optimizer/using/whats-new/release-notes">Journey Optimizer release notes: Coworker in Journey Optimizer, available December 9, 2026</a> <span class="rd">Experience League · Dec 11, 2026</span></li>
+<li id="ref-governance"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/data-governance/home">Experience Platform Data Governance: labels, policies and enforcement</a> <span class="rd">Experience League</span></li>
+</ol>
+</section>
+</main>
+<nav class="pager" aria-label="Course pages"><a class="prev" href="track-6-ai.html"><span>Previous</span>Track 6 lessons: Coworker and AI</a><a class="next" href="track-7-capstone.html"><span>Next</span>Track 7 lessons: Luma capstone</a></nav>
+</div>
+</div>
+<footer class="site-footer"><div class="foot-inner">
+<div class="foot-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe">Adobe Experience Platform</div>
+<div class="foot-right"><p class="fr-1">Adobe Experience Platform training course</p><p class="fr-2">&copy; 2026 Adobe &middot; Content checked against public Adobe documentation, December 13, 2026</p></div>
+</div></footer>
 <script>
 (function(){
-  var links=Array.prototype.slice.call(document.querySelectorAll('#spy-nav a'));
-  var sections=links.map(function(link){return document.getElementById(link.hash.slice(1));});
+  var nav=document.getElementById('spy-nav');
+  var links=nav?Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]')):[];
+  var sections=links.map(function(l){return document.getElementById(l.getAttribute('href').slice(1));}).filter(Boolean);
   var progress=document.getElementById('progressbar');
-  var queued=false;
+  var queued=false,lastId='';
+  function keepVisible(link){
+    if(!nav||nav.scrollWidth<=nav.clientWidth+2)return;
+    var left=link.offsetLeft-(nav.clientWidth-link.offsetWidth)/2;
+    nav.scrollTo({left:Math.max(0,left),behavior:'auto'});
+  }
   function update(){
-    var active=sections[0];
-    sections.forEach(function(section){if(section.getBoundingClientRect().top<=100)active=section;});
-    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-3)active=sections[sections.length-1];
-    links.forEach(function(link){var selected=link.hash==='#'+active.id;link.classList.toggle('active',selected);if(selected)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
-    var height=document.documentElement.scrollHeight-window.innerHeight;
-    progress.style.transform='scaleX('+Math.min(1,Math.max(0,height>0?window.scrollY/height:0))+')';
     queued=false;
+    if(sections.length){
+      var offset=window.innerWidth<=980?90:150;
+      var active=sections[0];
+      sections.forEach(function(s){if(s.getBoundingClientRect().top<=offset)active=s;});
+      var h=document.documentElement.scrollHeight-window.innerHeight;
+      if(window.scrollY>=h-4)active=sections[sections.length-1];
+      if(active.id!==lastId){
+        lastId=active.id;
+        links.forEach(function(l){
+          var on=l.getAttribute('href')==='#'+active.id;
+          l.classList.toggle('active',on);
+          if(on){l.setAttribute('aria-current','location');keepVisible(l);}else{l.removeAttribute('aria-current');}
+        });
+      }
+    }
+    if(progress){
+      var height=document.documentElement.scrollHeight-window.innerHeight;
+      progress.style.transform='scaleX('+Math.min(1,Math.max(0,height>0?window.scrollY/height:0))+')';
+    }
   }
   function schedule(){if(!queued){queued=true;window.requestAnimationFrame(update);}}
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',schedule);
+  window.addEventListener('hashchange',schedule);
   window.addEventListener('load',update);
   update();
+
+  /* knowledge checks: one button per check reveals or hides every answer in that section */
+  Array.prototype.slice.call(document.querySelectorAll('.qa-toggle')).forEach(function(btn){
+    var scope=btn.closest('section')||document;
+    var items=Array.prototype.slice.call(scope.querySelectorAll('details.qa'));
+    function sync(){
+      var allOpen=items.length&&items.every(function(d){return d.open;});
+      btn.textContent=allOpen?'Hide all answers':'Show all answers';
+      btn.setAttribute('aria-pressed',allOpen?'true':'false');
+    }
+    btn.addEventListener('click',function(){
+      var open=!items.every(function(d){return d.open;});
+      items.forEach(function(d){d.open=open;});
+      sync();
+    });
+    items.forEach(function(d){d.addEventListener('toggle',sync);});
+    sync();
+  });
+
+  /* open a knowledge-check item when its id is the URL hash */
+  function openTarget(){
+    var id=location.hash.slice(1);
+    if(!id)return;
+    var el=document.getElementById(id);
+    if(el&&el.tagName==='DETAILS')el.open=true;
+  }
+  window.addEventListener('hashchange',openTarget);
+  openTarget();
 })();
-</script></body></html>
+
+</script>
+</body>
+</html>

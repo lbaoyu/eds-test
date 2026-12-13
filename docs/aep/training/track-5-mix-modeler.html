@@ -2,11 +2,20 @@
 <html lang="en-US">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Track 5: Adobe Marketing Campaign Analytics | Adobe Experience Platform training</title>
-<meta name="description" content="Adobe Marketing Campaign Analytics in CX Enterprise: disciplined measurement, harmonized data, model diagnostics, and outcomes-oriented budget planning.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Track 5 · Marketing Campaign Analytics lessons | Adobe Experience Platform training</title>
+<meta name="claude:search" content="Track 5 lessons of the Adobe Experience Platform course, covering Adobe Marketing Campaign Analytics, formerly Mix Modeler. Readers learn when to use marketing mix modeling or multi-touch attribution, how harmonized fields and dataset rules build one data view, how to configure, train and score a model, how to read insights tabs and diagnostics, and how to build and compare budget plans, using a synthetic Luma fixture. The page has comparison panels, process flows, contribution and allocation bars, and knowledge checks with hidden answers.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Practitioner lessons on Adobe Marketing Campaign Analytics (formerly Mix Modeler): MMM and MTA, harmonized data, model settings, insights and diagnostics, and budget-based plans.">
 <style>
+/* VOICE work: practitioner training course in the Adobe enablement house style
+   IDEA a printed Adobe enablement workbook: chapters, worked examples, lab sheets, answer keys
+   PICTURE per-section diagrams of the real mechanism (data flow, identity graph, journey canvas, measurement split)
+   COLOUR white ground, ink #222, brand red + coral editorial, S2 blue interactive, S2 gray ramp, three semantic tints
+   TYPE Adobe Clean when present, Source Sans 3 / system sans fallback; SF Mono for structural labels
+   LAYOUT laptop: sticky left rail + 1fr content in 1200px; phone: sticky horizontal chip nav, one column */
 :root{
+  color-scheme:light;
   --adobe-red:#EB1000; --adobe-red-dark:#B71000; --adobe-red-tint:#FDECEA;
   --coral-1:#F04A2E; --coral-2:#F9A392; --coral-bright:#FB6A4E;
   --s2-blue:#3B63FB; --s2-blue-down:#274DEA; --s2-blue-active:#1D3ECF;
@@ -15,6 +24,7 @@
   --gray-900:#1F1F1F; --gray-800:#222222; --gray-700:#464646; --gray-600:#6D6D6D; --gray-500:#909090;
   --gray-400:#B1B1B1; --gray-300:#D5D5D5; --gray-200:#E6E6E6; --gray-100:#F8F8F8; --gray-75:#FAFAFA; --gray-50:#FDFDFD; --white:#FFFFFF;
   --bg-base:#FFFFFF; --bg-layer-1:#FAFAFA; --bg-layer-2:#F4F4F5; --border:#E6E6E6; --border-strong:#D5D5D5;
+  --pos:#0A7A55; --pos-tint:#E7F5EE; --warn:#A35200; --warn-tint:#FFF4E5; --neg:#B71000; --neg-tint:#FDECEA;
   --font:"adobe-clean","Source Sans 3","Source Sans Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:"SF Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
   --radius:16px; --radius-sm:8px; --radius-pill:9999px;
@@ -22,303 +32,716 @@
   --shadow:0 2px 4px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.06);
   --shadow-lg:0 4px 8px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.08);
   --focus-ring:var(--s2-blue); --maxw:1200px;
+  --gl:max(24px,env(safe-area-inset-left,0px)); --gr:max(24px,env(safe-area-inset-right,0px));
 }
 *{box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;} *{animation:none!important;transition:none!important;}}
-body{margin:0;font-family:var(--font);color:var(--gray-800);background:var(--bg-base);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+body{margin:0;font-family:var(--font);color:var(--gray-800);background:var(--bg-base);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;}
 ::selection{background:var(--s2-blue-tint);}
-a{color:var(--s2-blue-down);text-decoration:none;} a:hover{text-decoration:underline;}
-a:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;border-radius:3px;}
+a{color:var(--s2-blue-down);text-decoration:none;}
+a:hover{text-decoration:underline;}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;border-radius:3px;}
+.skip{position:absolute;left:-9999px;top:8px;z-index:200;background:var(--bg-base);color:var(--s2-blue-down);padding:10px 16px;border-radius:var(--radius-sm);box-shadow:var(--shadow);font-weight:700;}
+.skip:focus{left:16px;}
+
+/* progress + disclosure band */
 .progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:100;pointer-events:none;}
 .progress span{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--coral-1),var(--coral-2));will-change:transform;}
-.ai-note{background:var(--gray-100);border-bottom:1px solid var(--gray-200);}
-.ai-note-inner{max-width:var(--maxw);margin:0 auto;padding:9px 24px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;line-height:1.45;color:var(--gray-600);}
-.ai-note b{color:var(--gray-700);font-weight:600;} .ai-note svg{flex:none;}
-.hero{position:relative;overflow:hidden;color:var(--white);background:radial-gradient(1350px 720px at 90% -18%,rgba(255,255,255,.12),rgba(255,255,255,.05) 42%,transparent 82%),linear-gradient(135deg,var(--hero-start) 0%,var(--hero-mid) 52%,var(--hero-end) 100%);padding:48px 24px 60px;}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:100% 34px;opacity:.5;-webkit-mask:linear-gradient(var(--ink),transparent 70%);mask:linear-gradient(var(--ink),transparent 70%);}
+.ai-note{background:var(--gray-100);border-bottom:1px solid var(--gray-200);padding-top:env(safe-area-inset-top,0px);}
+.ai-note-inner{max-width:var(--maxw);margin:0 auto;padding:9px var(--gr) 9px var(--gl);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;line-height:1.45;color:var(--gray-600);}
+.ai-note b{color:var(--gray-700);font-weight:600;}
+.ai-note svg{flex:none;}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1350px 720px at 90% -18%,rgba(255,255,255,.12),rgba(255,255,255,.05) 42%,transparent 82%),linear-gradient(135deg,#2d2d2d 0%,#1c1c1c 52%,#0e0e0e 100%);padding:44px var(--gr) 52px var(--gl);}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:100% 34px;opacity:.5;-webkit-mask:linear-gradient(#000,transparent 70%);mask:linear-gradient(#000,transparent 70%);}
 .hero-inner{max-width:var(--maxw);margin:0 auto;position:relative;z-index:1;}
-.masthead{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.12);}
-.brandrow{display:flex;align-items:center;gap:11px;}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.12);}
+.brandrow{display:flex;align-items:center;gap:11px;color:#fff;}
+.brandrow:hover{text-decoration:none;}
 .brandrow .brand-mark{height:26px;width:auto;flex:none;filter:drop-shadow(0 2px 12px rgba(255,255,255,.18));}
-.brandname{font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--white);}
-.kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--hero-coral);}
-.hero-body{margin-top:36px;}
-.hero h1{margin:0;font-size:clamp(34px,5vw,56px);line-height:1.08;font-weight:800;letter-spacing:-.025em;max-width:20ch;}
+.brandname{font-size:19px;font-weight:800;letter-spacing:-.02em;color:#fff;}
+.brandname span{font-weight:400;color:#d9d9d9;}
+.kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#ff8f84;}
+.hero-body{margin-top:34px;}
+.hero h1{margin:0;font-size:clamp(34px,5vw,56px);line-height:1.06;font-weight:800;letter-spacing:-.025em;max-width:20ch;}
 .hero h1 .hl{background:linear-gradient(100deg,var(--coral-1) 0%,var(--coral-2) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;-webkit-box-decoration-break:slice;box-decoration-break:slice;padding-bottom:.3em;}
-.hero .lead{margin:20px 0 0;font-size:clamp(17px,2vw,21px);color:var(--hero-lead);max-width:62ch;}
-.hero .lead strong{color:var(--white);font-weight:700;}
-.shell{max-width:var(--maxw);margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;}
-.rail{position:sticky;top:24px;align-self:start;padding-top:48px;max-height:100vh;overflow-y:auto;}
-.rail-title{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin:0 0 12px;padding-left:14px;}
+.hero .lead{margin:18px 0 0;font-size:clamp(17px,2vw,20px);color:#d3d3d3;max-width:64ch;}
+.hero .lead strong{color:#fff;font-weight:700;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none;}
+.hero-chips li{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius-pill);padding:8px 15px;font-size:14px;font-weight:500;color:#ececec;box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 1px 5px rgba(0,0,0,.12);}
+.hero-chips li strong{color:#fff;font-weight:700;}
+.switch{display:inline-flex;flex-wrap:wrap;gap:4px;margin:26px 0 0;padding:4px;border-radius:var(--radius-pill);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);}
+.switch a{padding:7px 16px;border-radius:var(--radius-pill);color:#e2e2e2;font-size:14px;font-weight:600;}
+.switch a:hover{background:rgba(255,255,255,.1);text-decoration:none;}
+.switch a[aria-current="page"]{background:#fff;color:var(--ink);}
+
+/* shell + rail */
+.shell{max-width:var(--maxw);margin:0 auto;padding:0 var(--gr) 72px var(--gl);display:grid;grid-template-columns:236px minmax(0,1fr);gap:56px;}
+.rail{position:sticky;top:24px;align-self:start;padding-top:44px;max-height:100vh;overflow-y:auto;}
+.rail-title{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin:0 0 12px;padding-left:14px;}
 .rail nav{display:flex;flex-direction:column;gap:2px;}
-.rail nav a{display:flex;align-items:center;gap:11px;padding:9px 14px;border-radius:var(--radius-sm);color:var(--gray-600);font-size:15px;font-weight:600;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s;}
-.rail nav a .num{font-size:14px;font-weight:700;color:var(--gray-400);min-width:20px;font-variant-numeric:tabular-nums;font-family:var(--mono);}
+.rail nav a{display:flex;align-items:baseline;gap:11px;padding:8px 14px;border-radius:var(--radius-sm);color:var(--gray-600);font-size:15px;line-height:1.35;font-weight:600;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s;}
+.rail nav a .num{font-size:13px;font-weight:700;color:var(--gray-400);min-width:20px;font-variant-numeric:tabular-nums;font-family:var(--mono);}
 .rail nav a:hover{background:var(--gray-100);color:var(--ink);text-decoration:none;}
 .rail nav a.active{color:var(--s2-blue-down);background:var(--s2-blue-tint);border-left-color:var(--s2-blue);}
 .rail nav a.active .num{color:var(--s2-blue);}
 .rail nav a:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-2px;}
-.rail-links{margin-top:22px;padding-top:16px;border-top:1px solid var(--gray-200);display:flex;flex-direction:column;gap:2px;}
-.rail-links a{padding:8px 14px;font-size:15px;font-weight:600;border-radius:var(--radius-sm);}
+.rail-links{margin-top:20px;padding-top:14px;border-top:1px solid var(--gray-200);display:flex;flex-direction:column;gap:2px;}
+.rail-links a{padding:7px 14px;font-size:15px;font-weight:600;border-radius:var(--radius-sm);}
 .rail-links a:hover{background:var(--gray-100);text-decoration:none;}
-.content{padding-top:48px;min-width:0;}
+.content{padding-top:44px;min-width:0;}
+
+/* sections + type */
 main{counter-reset:sec;}
-section{scroll-margin-top:20px;padding-bottom:60px;counter-increment:sec;}
-section + section{border-top:1px solid var(--gray-200);border-image:linear-gradient(90deg,transparent,var(--gray-200) 18%,var(--gray-200) 82%,transparent) 1;padding-top:56px;}
-.sec-eyebrow{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin:0 0 12px;}
+section{scroll-margin-top:24px;padding-bottom:56px;counter-increment:sec;}
+section + section{border-top:1px solid var(--gray-200);border-image:linear-gradient(90deg,transparent,var(--gray-200) 18%,var(--gray-200) 82%,transparent) 1;padding-top:52px;}
+.sec-eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin:0 0 12px;}
 .sec-eyebrow::before{content:counter(sec,decimal-leading-zero) "  ·  ";font-family:var(--mono);font-weight:600;letter-spacing:.02em;color:var(--adobe-red);}
-h2{font-size:clamp(25px,2.8vw,33px);line-height:1.15;letter-spacing:-.015em;font-weight:800;margin:0 0 20px;}
-h3{font-size:20px;line-height:1.25;letter-spacing:-.01em;font-weight:800;margin:32px 0 10px;}
-p{margin:0 0 14px;} .content ul,.content ol{margin:0 0 16px;padding-left:22px;} .content li{margin-bottom:6px;}
-code{font-family:var(--mono);font-size:.95em;background:var(--bg-layer-2);padding:1px 6px;border-radius:5px;}
+h2{font-size:clamp(25px,2.8vw,33px);line-height:1.15;letter-spacing:-.015em;font-weight:800;margin:0 0 18px;color:var(--ink);}
+h3{font-size:20px;line-height:1.25;letter-spacing:-.01em;font-weight:800;margin:30px 0 10px;color:var(--ink);scroll-margin-top:24px;}
+h4{font-size:17px;line-height:1.3;font-weight:700;margin:20px 0 8px;color:var(--ink);}
+p{margin:0 0 14px;}
+.content ul,.content ol{margin:0 0 16px;padding-left:22px;}
+.content li{margin-bottom:6px;}
+.content li > ul,.content li > ol{margin:6px 0 0;}
+code{font-family:var(--mono);font-size:.92em;background:var(--bg-layer-2);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere;}
+pre{margin:0 0 18px;background:var(--charcoal-2);color:#e8e8e8;border-radius:var(--radius-sm);padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:14px;line-height:1.55;}
+pre code{background:none;padding:0;color:inherit;font-size:inherit;overflow-wrap:normal;}
 .em{color:var(--coral-1);font-weight:800;}
-/* course links */
-.course-links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 36px;}
-.course-links a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);font-weight:600;font-size:15px;color:var(--gray-800);background:var(--bg-base);transition:border-color .15s,box-shadow .15s;}
+.muted{color:var(--gray-600);}
+.lede{font-size:18px;color:var(--gray-700);max-width:70ch;}
+kbd{font-family:var(--mono);font-size:.88em;border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--bg-base);}
+
+/* course links (legacy, kept for in-section links) */
+.course-links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;}
+.course-links a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);font-weight:600;font-size:15px;color:var(--gray-800);background:var(--bg-base);transition:border-color .15s,box-shadow .15s;}
 .course-links a:hover{text-decoration:none;border-color:var(--s2-blue);box-shadow:var(--shadow-sm);color:var(--s2-blue-down);}
+
+/* labels shared by boxes */
+.lbl{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);margin:0 0 10px;display:block;}
+
 /* objectives */
-.objectives{background:var(--bg-layer-1);border:1px solid var(--border);border-radius:var(--radius);padding:22px 26px;margin:0 0 28px;box-shadow:var(--shadow-sm);}
-.objectives .lbl,.example .lbl,.mistakes .lbl,.lab-note .lbl{font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);margin:0 0 10px;display:block;}
+.objectives{background:var(--bg-layer-1);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin:0 0 26px;box-shadow:var(--shadow-sm);}
 .objectives ul{margin:0;}
-/* figure */
-figure.diagram{margin:26px 0;background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;}
+.objectives li:last-child{margin-bottom:0;}
+
+/* callouts: key takeaway, info/lab note, warn (boundary), stop (never do) */
+.callout,.lab-note{border:1px solid var(--border);border-radius:var(--radius);padding:16px 22px;margin:22px 0;background:var(--bg-layer-1);}
+.callout > :last-child,.lab-note > :last-child{margin-bottom:0;}
+.callout.key{background:var(--bg-base);border-left:4px solid var(--coral-1);}
+.callout.key .lbl{color:var(--adobe-red);}
+.callout.info,.lab-note{background:var(--s2-blue-tint-faint);}
+.callout.warn{background:var(--warn-tint);border-color:color-mix(in srgb,var(--warn) 28%,transparent);}
+.callout.warn .lbl{color:var(--warn);}
+.callout.stop{background:var(--neg-tint);border-color:color-mix(in srgb,var(--neg) 25%,transparent);}
+.callout.stop .lbl{color:var(--neg);}
+
+/* worked example */
+.example{background:var(--bg-layer-1);border:1px solid var(--border);border-left:4px solid var(--coral-1);border-radius:var(--radius);padding:20px 24px;margin:24px 0;}
+.example .lbl{color:var(--adobe-red);}
+.example > :last-child{margin-bottom:0;}
+
+/* common mistakes */
+.mistakes{border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin:24px 0;background:var(--bg-base);}
+.mistakes ul{margin:0;list-style:none;padding:0!important;}
+.mistakes li{position:relative;padding-left:26px;margin-bottom:12px;}
+.mistakes li:last-child{margin-bottom:0;}
+.mistakes li::before{content:"\00d7";position:absolute;left:2px;top:-3px;font-weight:800;font-size:22px;color:var(--adobe-red);}
+
+/* do / don't and comparisons */
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:22px 0;}
+.compare > div{min-width:0;background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow-sm);}
+.compare .ch{margin:0 0 4px;font-size:18px;font-weight:800;color:var(--ink);line-height:1.25;}
+.compare .cs{margin:0 0 12px;color:var(--gray-600);font-size:15px;}
+.compare ul{margin:0;padding-left:20px;}
+.compare li:last-child{margin-bottom:0;}
+.compare > div > :last-child{margin-bottom:0;}
+.compare .do{border-top:4px solid var(--pos);}
+.compare .dont{border-top:4px solid var(--neg);}
+.compare .pick{border-top:4px solid var(--coral-1);}
+.compare .do .ch::before{content:"\2713  ";color:var(--pos);}
+.compare .dont .ch::before{content:"\00d7  ";color:var(--neg);}
+
+/* flow: a route through distinct stations */
+.flow{list-style:none;padding:0!important;margin:24px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px 22px;counter-reset:fs;}
+.flow > li{position:relative;margin:0;min-width:0;background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 14px 14px;box-shadow:var(--shadow-sm);counter-increment:fs;}
+.flow > li::before{content:counter(fs);display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--adobe-red-tint);color:var(--adobe-red-dark);font-family:var(--mono);font-size:13px;font-weight:700;margin-bottom:8px;}
+.flow > li:not(:last-child)::after{content:"";position:absolute;top:26px;right:-17px;width:12px;height:12px;border-top:2px solid var(--gray-400);border-right:2px solid var(--gray-400);transform:rotate(45deg);}
+.flow b{display:block;color:var(--ink);font-size:16px;line-height:1.3;margin-bottom:4px;}
+.flow p{margin:0;font-size:15px;color:var(--gray-700);line-height:1.45;}
+.flow .tool{display:block;margin-top:8px;font-family:var(--mono);font-size:13px;color:var(--gray-500);}
+.flow > li.hot{border-color:var(--coral-1);box-shadow:0 0 0 1px var(--coral-1),var(--shadow-sm);}
+@media(max-width:720px){.flow{grid-template-columns:1fr;gap:18px;}.flow > li:not(:last-child)::after{top:auto;bottom:-15px;right:auto;left:24px;transform:rotate(135deg);}}
+
+/* layers: stacked architecture */
+.layers{display:grid;gap:10px;margin:24px 0;}
+.layer{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:14px;align-items:center;border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;background:var(--bg-layer-1);}
+.layer.top{background:var(--bg-base);border-color:var(--gray-700);}
+.layer.base{background:var(--bg-layer-2);}
+.layer .ll{font-weight:800;color:var(--ink);line-height:1.3;}
+.layer .ll small{display:block;font-weight:500;color:var(--gray-600);font-size:14px;}
+.layer .lc{display:flex;flex-wrap:wrap;gap:8px;}
+.layer .lc span{background:var(--bg-base);border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:5px 11px;font-size:15px;font-weight:600;color:var(--gray-800);}
+.layer .lc span.hot{border-color:var(--coral-1);color:var(--adobe-red-dark);background:var(--adobe-red-tint);}
+@media(max-width:620px){.layer{grid-template-columns:1fr;gap:8px;}}
+
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:var(--radius-pill);font-size:13px;font-weight:700;line-height:1.6;white-space:nowrap;background:var(--bg-layer-2);color:var(--gray-700);border:1px solid var(--border);vertical-align:1px;}
+.badge.read{background:var(--pos-tint);color:var(--pos);border-color:color-mix(in srgb,var(--pos) 25%,transparent);}
+.badge.write{background:var(--warn-tint);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 25%,transparent);}
+.badge.send{background:var(--neg-tint);color:var(--neg);border-color:color-mix(in srgb,var(--neg) 25%,transparent);}
+.badge.offline{background:var(--s2-blue-tint-faint);color:var(--s2-blue-active);border-color:var(--s2-blue-tint);}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;}
+
+/* key figures */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5em),1fr));gap:12px;margin:22px 0;}
+.stat{background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow-sm);min-width:0;}
+.stat b{display:block;font-size:clamp(26px,3vw,34px);line-height:1.1;font-weight:800;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;}
+.stat span{display:block;margin-top:4px;font-size:14px;color:var(--gray-600);line-height:1.35;}
+.stat.hot b{color:var(--adobe-red);}
+
+/* HTML bar rows */
+.bars{margin:22px 0;display:grid;gap:8px;}
+.bars .bh{font-size:15px;color:var(--gray-600);margin:0 0 4px;}
+.bar{display:grid;grid-template-columns:minmax(90px,30%) minmax(0,1fr) auto;gap:12px;align-items:center;}
+.bar .bl{font-size:15px;font-weight:600;color:var(--gray-800);line-height:1.3;}
+.bar .bt{height:14px;background:var(--bg-layer-2);border-radius:var(--radius-pill);overflow:hidden;}
+.bar .bt i{display:block;height:100%;width:var(--v,0%);background:var(--gray-500);border-radius:var(--radius-pill);}
+.bar.hot .bt i{background:linear-gradient(90deg,var(--coral-1),var(--coral-2));}
+.bar .bv{font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:3.5em;text-align:right;}
+
+/* timeline */
+.timeline{list-style:none;padding:0!important;margin:22px 0;border-left:2px solid var(--gray-200);}
+.timeline > li{position:relative;margin:0 0 18px;padding-left:22px;}
+.timeline > li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg-base);border:2px solid var(--gray-500);}
+.timeline > li.hot::before{border-color:var(--coral-1);background:var(--coral-1);}
+.timeline time{display:block;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--gray-500);letter-spacing:.04em;}
+.timeline b{display:block;color:var(--ink);}
+.timeline p{margin:2px 0 0;color:var(--gray-700);}
+
+/* glossary */
+dl.glossary{display:grid;grid-template-columns:minmax(140px,220px) minmax(0,1fr);gap:0;margin:20px 0;border-top:1px solid var(--border);}
+dl.glossary dt,dl.glossary dd{margin:0;padding:12px 14px 12px 0;border-bottom:1px solid var(--border);}
+dl.glossary dt{font-weight:800;color:var(--ink);}
+dl.glossary dd{color:var(--gray-700);}
+@media(max-width:620px){dl.glossary{grid-template-columns:1fr;}dl.glossary dt{border-bottom:0;padding-bottom:2px;}}
+
+/* figure: custom SVG diagrams */
+figure.diagram{margin:24px 0;background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;}
 figure.diagram .scroll{overflow-x:auto;}
-figure.diagram svg{display:block;width:100%;min-width:760px;height:auto;font-family:var(--font);}
-figure.diagram figcaption{margin-top:12px;font-size:16px;color:var(--gray-600);}
+figure.diagram svg{display:block;width:100%;min-width:680px;height:auto;font-family:var(--font);}
+figure.diagram.narrow svg{min-width:0;max-width:640px;margin:0 auto;}
+figure.diagram figcaption{margin-top:12px;font-size:15px;color:var(--gray-600);}
 figure.diagram figcaption b{color:var(--gray-800);}
 .d-box{fill:var(--bg-layer-1);stroke:var(--border-strong);stroke-width:1.5;}
 .d-group{fill:var(--bg-layer-2);stroke:var(--border-strong);stroke-width:1.5;}
 .d-app{fill:var(--bg-base);stroke:var(--gray-700);stroke-width:2;}
-.d-t{fill:var(--gray-900);font-size:16px;font-weight:700;} .d-s{fill:var(--gray-600);font-size:15px;}
-.d-h{fill:var(--gray-500);font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
-.d-arrow{stroke:var(--gray-500);stroke-width:2;fill:none;} .d-head{fill:var(--gray-500);}
-/* worked example */
-.example{background:var(--bg-layer-1);border:1px solid var(--border);border-left:4px solid var(--coral-1);border-radius:var(--radius);padding:22px 26px;margin:26px 0;}
-.example .lbl{color:var(--adobe-red);}
-.example > :last-child{margin-bottom:0;}
-/* mistakes */
-.mistakes{border:1px solid var(--border);border-radius:var(--radius);padding:22px 26px;margin:26px 0;background:var(--bg-base);}
-.mistakes ul{margin:0;list-style:none;padding:0!important;}
-.mistakes li{position:relative;padding-left:26px;margin-bottom:12px;} .mistakes li:last-child{margin-bottom:0;}
-.mistakes li::before{content:"\00d7";position:absolute;left:2px;top:-2px;font-weight:800;font-size:22px;color:var(--adobe-red);}
-/* knowledge check */
-.qa{border:1px solid var(--border);border-radius:var(--radius);margin:0 0 14px;overflow:hidden;box-shadow:var(--shadow-sm);}
-.qa .q{padding:16px 22px;font-weight:700;background:var(--bg-base);margin:0;}
-.qa .q .qn{font-family:var(--mono);color:var(--adobe-red);margin-right:10px;}
-.qa .a{padding:14px 22px;background:var(--bg-layer-1);border-top:1px solid var(--border);margin:0;color:var(--gray-700);}
+.d-hot{fill:var(--adobe-red-tint);stroke:var(--coral-1);stroke-width:2;}
+.d-pos{fill:var(--pos-tint);stroke:var(--pos);stroke-width:1.5;}
+.d-warn{fill:var(--warn-tint);stroke:var(--warn);stroke-width:1.5;}
+.d-neg{fill:var(--neg-tint);stroke:var(--neg);stroke-width:1.5;}
+.d-t{fill:var(--gray-900);font-size:16px;font-weight:700;}
+.d-s{fill:var(--gray-600);font-size:14px;}
+.d-h{fill:var(--gray-500);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
+.d-n{fill:var(--adobe-red-dark);font-size:14px;font-weight:700;font-family:var(--mono);}
+.d-arrow{stroke:var(--gray-500);stroke-width:2;fill:none;}
+.d-arrow.hot{stroke:var(--coral-1);}
+.d-dash{stroke:var(--gray-400);stroke-width:1.5;fill:none;stroke-dasharray:5 5;}
+.d-head{fill:var(--gray-500);}
+.d-head.hot{fill:var(--coral-1);}
+.d-dot{fill:var(--coral-1);}
+
+/* knowledge check: answers revealed on demand */
+.qa-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;}
+.qa-tools p{margin:0;color:var(--gray-600);}
+.qa-toggle{font:inherit;font-size:15px;font-weight:700;color:var(--s2-blue-down);background:var(--bg-base);border:1px solid var(--border-strong);border-radius:var(--radius-pill);padding:8px 16px;cursor:pointer;min-height:40px;}
+.qa-toggle:hover{border-color:var(--s2-blue);}
+.qa{border:1px solid var(--border);border-radius:var(--radius);margin:0 0 12px;overflow:hidden;box-shadow:var(--shadow-sm);background:var(--bg-base);}
+.qa > .q,.qa > summary{padding:15px 48px 15px 20px;font-weight:700;margin:0;color:var(--ink);cursor:pointer;list-style:none;position:relative;}
+.qa > summary::-webkit-details-marker{display:none;}
+.qa > summary::after{content:"Show answer";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:var(--s2-blue-down);}
+.qa[open] > summary::after{content:"Hide";}
+.qa.fold > summary::after{content:"Show";}
+.qa.fold[open] > summary::after{content:"Hide";}
+.qa.fold .a{padding:12px;}
+.qa .qn{font-family:var(--mono);color:var(--adobe-red);margin-right:10px;}
+.qa .a{padding:14px 20px;background:var(--bg-layer-1);border-top:1px solid var(--border);margin:0;color:var(--gray-700);}
+.qa .a > :last-child{margin-bottom:0;}
 .qa .a b{color:var(--gray-900);}
+@media(max-width:620px){.qa > summary{padding-right:20px;padding-bottom:34px;}.qa > summary::after{top:auto;bottom:10px;transform:none;left:20px;right:auto;}}
+
 /* lab steps */
 ol.steps{list-style:none;counter-reset:step;padding:0!important;margin:0 0 20px;}
 ol.steps > li{counter-increment:step;position:relative;padding:0 0 0 52px;margin:0 0 22px;}
 ol.steps > li::before{content:counter(step);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--adobe-red-tint);color:var(--adobe-red-dark);font-family:var(--mono);font-weight:700;display:flex;align-items:center;justify-content:center;}
-ol.steps .expected{margin:8px 0 0;padding:10px 14px;background:var(--bg-layer-2);border-radius:var(--radius-sm);font-size:16px;color:var(--gray-700);}
-ol.steps .expected b{font-family:var(--mono);font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-600);margin-right:6px;}
-.lab-note{background:var(--s2-blue-tint-faint);border:1px solid var(--border);border-radius:var(--radius);padding:16px 22px;margin:0 0 28px;}
-.lab-note .lbl{color:var(--gray-600);} .lab-note p{margin:0;}
-/* tables and lists */
-table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:16px;}
-th{text-align:left;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);font-weight:700;padding:10px 14px;border-bottom:2px solid var(--border-strong);}
-td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:top;}
-tbody tr{transition:background .15s;} tbody tr:hover td{background:var(--gray-100);}
-.tablewrap{overflow-x:auto;}
-.tag{display:inline-block;padding:2px 10px;border-radius:var(--radius-pill);background:var(--bg-layer-2);color:var(--gray-600);font-size:14px;font-weight:600;white-space:nowrap;}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:0 0 24px;}
-.card{background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow-sm);transition:border-color .15s,transform .15s,box-shadow .15s;}
+ol.steps .expected{margin:8px 0 0;padding:10px 14px;background:var(--bg-layer-2);border-radius:var(--radius-sm);font-size:15px;color:var(--gray-700);}
+ol.steps .expected b{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-600);margin-right:6px;}
+.lab-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 14px;font-size:15px;color:var(--gray-600);}
+
+.fixture-label{margin:22px 0 6px;font-size:15px;color:var(--gray-700);}
+.fixture-label + pre{margin-top:0;}
+
+/* prompts */
+.prompt{background:var(--bg-layer-1);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;margin:0 0 16px;font-family:var(--mono);font-size:14px;line-height:1.55;color:var(--gray-800);white-space:pre-wrap;overflow-wrap:anywhere;}
+
+/* tables */
+.tablewrap{overflow-x:auto;margin:0 0 20px;}
+table{width:100%;border-collapse:collapse;font-size:15px;}
+.tablewrap table{margin:0;}
+caption{caption-side:top;text-align:left;font-weight:700;color:var(--gray-700);padding:0 0 8px;}
+th{text-align:left;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);font-weight:700;padding:10px 12px;border-bottom:2px solid var(--border-strong);vertical-align:bottom;}
+td{padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+tbody tr{transition:background .15s;}
+tbody tr:hover td{background:var(--gray-100);}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+tr.hot td{background:var(--adobe-red-tint);}
+.tag{display:inline-block;padding:2px 10px;border-radius:var(--radius-pill);background:var(--bg-layer-2);color:var(--gray-600);font-size:13px;font-weight:600;white-space:nowrap;}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:0 0 24px;}
+.card{background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow-sm);transition:border-color .15s,transform .15s,box-shadow .15s;min-width:0;}
+a.card{display:block;color:inherit;}
+a.card:hover{text-decoration:none;}
 .card:hover{border-color:var(--border-strong);transform:translateY(-1px);box-shadow:var(--shadow-lg);}
-.card .cnum{font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);margin:0 0 6px;}
-.card h3{margin:0 0 8px;font-size:19px;} .card p{margin:0;color:var(--gray-700);}
-.refs{padding-left:22px;} .refs li{margin-bottom:8px;}
-.site-footer{background:var(--charcoal-2);color:var(--footer-muted);}
-.foot-inner{max-width:var(--maxw);margin:0 auto;padding:30px 24px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;}
-.foot-brand{display:flex;align-items:center;gap:11px;color:var(--white);font-weight:800;font-size:16px;letter-spacing:-.01em;}
+.card .cnum{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);margin:0 0 6px;}
+.card h3{margin:0 0 6px;font-size:19px;}
+.card p{margin:0;color:var(--gray-700);}
+.card .meta{margin-top:10px;font-size:14px;color:var(--gray-600);}
+
+/* track map on course home */
+.trackmap{list-style:none;padding:0!important;margin:22px 0;display:grid;gap:10px;}
+.trackmap > li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;margin:0;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-base);box-shadow:var(--shadow-sm);}
+.trackmap .tn{width:44px;height:44px;border-radius:12px;background:var(--charcoal);color:#fff;font-family:var(--mono);font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;}
+.trackmap li.core .tn{background:linear-gradient(135deg,var(--coral-1),var(--adobe-red-dark));}
+.trackmap .tt{font-weight:800;color:var(--ink);line-height:1.3;}
+.trackmap .td{font-size:15px;color:var(--gray-600);line-height:1.4;}
+.trackmap .tl{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;}
+.trackmap .tl a{padding:6px 13px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);font-size:14px;font-weight:700;white-space:nowrap;}
+.trackmap .tl a:hover{border-color:var(--s2-blue);text-decoration:none;}
+.trackmap .tl .tag{align-self:center;}
+@media(max-width:620px){.trackmap > li{grid-template-columns:44px minmax(0,1fr);}.trackmap .tn{width:40px;height:40px;font-size:16px;}.trackmap .tl{grid-column:1 / -1;justify-content:flex-start;}}
+
+/* sources and references */
+.source-note{font-size:14px;color:var(--gray-600);margin:-4px 0 18px;}
+.source-note a{font-weight:600;}
+.refs{padding-left:24px;}
+.refs li{margin-bottom:8px;scroll-margin-top:24px;}
+.refs li:target{background:var(--s2-blue-tint-faint);border-radius:6px;}
+.refs .rd{color:var(--gray-600);font-size:14px;}
+sup.cite{font-size:12px;font-weight:700;margin-left:1px;}
+sup.cite a{padding:0 2px;}
+
+/* pager */
+.pager{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:8px 0 0;padding-top:28px;border-top:1px solid var(--gray-200);}
+.pager a{display:block;padding:16px 20px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-base);box-shadow:var(--shadow-sm);color:var(--ink);font-weight:800;line-height:1.3;}
+.pager a:hover{border-color:var(--s2-blue);text-decoration:none;box-shadow:var(--shadow);}
+.pager a span{display:block;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);margin-bottom:4px;}
+.pager a.next{text-align:right;}
+
+/* footer */
+.site-footer{background:var(--charcoal-2);color:#8a8a8a;padding-bottom:env(safe-area-inset-bottom,0px);}
+.foot-inner{max-width:var(--maxw);margin:0 auto;padding:28px var(--gr) 28px var(--gl);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;}
+.foot-brand{display:flex;align-items:center;gap:11px;color:#fff;font-weight:800;font-size:16px;letter-spacing:-.01em;}
 .foot-brand img{height:22px;width:auto;display:block;}
 .foot-right{text-align:right;line-height:1.5;}
-.foot-right .fr-1{margin:0;font-size:14px;font-weight:600;color:var(--footer-light);}
-.foot-right .fr-2{margin:2px 0 0;font-size:14px;color:var(--footer-muted);}
-@media(max-width:980px){.shell{grid-template-columns:1fr;gap:0;}.rail{display:none;}}
-@media(max-width:620px){.tablewrap thead{display:none;}.tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%;}.tablewrap tr{border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:12px;padding:6px 0;}.tablewrap td{border:0;padding:4px 14px;}.tablewrap td::before{content:attr(data-l) ": ";font-weight:700;color:var(--gray-500);}.foot-inner{flex-direction:column;align-items:flex-start;}.foot-right{text-align:left;}.hero{padding:36px 18px 44px;}.shell{padding:0 18px 60px;}ol.steps > li{padding-left:46px;}}
+.foot-right .fr-1{margin:0;font-size:14px;font-weight:600;color:#b9b9b9;}
+.foot-right .fr-2{margin:2px 0 0;font-size:13px;color:#8a8a8a;}
+.foot-right a{color:#cfd8ff;}
 
-:root{--hero-start:#2d2d2d;--hero-mid:#1c1c1c;--hero-end:#0e0e0e;--hero-coral:#ff8f84;--hero-lead:#d3d3d3;--footer-muted:#8a8a8a;--footer-light:#b9b9b9;}
-.skip{position:absolute;left:16px;top:-80px;z-index:110;background:var(--white);padding:12px;border-radius:var(--radius-sm);}.skip:focus{top:8px;}
-.rail nav a,.rail-links a,.course-links a,.rail-title,.sec-eyebrow,.lbl,.qa .qn,.expected b,.refs,.foot-right .fr-1,.foot-right .fr-2,th,.d-h{font-size:16px!important;}
-.rail-title,.sec-eyebrow,.lbl{color:var(--gray-600);}.rail nav a{color:var(--gray-700);}.rail{max-height:calc(100vh - 24px);padding-bottom:24px;}
-.objectives,.example,.mistakes,.qa,.card{box-shadow:var(--shadow);}.sec-eyebrow{font-family:var(--mono);}
-caption{text-align:left;font-weight:700;padding:12px 0;}pre{background:var(--bg-layer-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px;overflow-x:auto;font-size:16px;line-height:1.6;}pre code{padding:0;background:none;}
-.d-s{font-size:16px;}.d-t{font-size:18px;}.diagram .scroll{max-width:100%;}a{overflow-wrap:anywhere;}.brandrow{min-width:0;}.brandname{overflow-wrap:anywhere;}
-@media(max-width:980px){.rail{display:block;position:static;max-height:none;padding-top:24px;}.rail nav{flex-direction:row;flex-wrap:wrap;}.rail nav a{padding:8px 10px;}.rail-links{flex-direction:row;flex-wrap:wrap;margin-top:12px;}.content{padding-top:32px;}}
-@media(max-width:620px){.cards{grid-template-columns:1fr;}.objectives,.example,.mistakes{padding:18px;}.brandname{font-size:17px;}.kicker{font-size:16px;}.ai-note-inner{padding:10px 18px;}}
-@media print{.rail,.progress,.skip{display:none;}.shell{display:block;}.hero{padding:24px;}.content{padding-top:24px;}section{break-before:auto;}.qa,.example,figure{break-inside:avoid;}pre{white-space:pre-wrap;}.tablewrap{overflow:visible;}}
+/* narrow layouts */
+@media(max-width:980px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0;}
+  .rail{position:sticky;top:0;z-index:40;max-height:none;overflow:visible;padding:0;margin:0 calc(-1 * var(--gr)) 0 calc(-1 * var(--gl));background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--gray-200);}
+  .rail-title,.rail-links{display:none;}
+  .rail nav{flex-direction:row;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px var(--gr) 8px var(--gl);}
+  .rail nav::-webkit-scrollbar{display:none;}
+  .rail nav a{flex:none;white-space:nowrap;border-left:0;padding:7px 12px;font-size:14px;border-radius:var(--radius-pill);}
+  .rail nav a .num{display:none;}
+  .content{padding-top:30px;}
+  section,h3,.refs li{scroll-margin-top:64px;}
+}
+@media(max-width:620px){
+  :root{--gl:max(16px,env(safe-area-inset-left,0px));--gr:max(16px,env(safe-area-inset-right,0px));}
+  .hero{padding-top:32px;padding-bottom:40px;}
+  .hero-body{margin-top:26px;}
+  .tablewrap.stack thead{display:none;}
+  .tablewrap.stack table,.tablewrap.stack tbody,.tablewrap.stack tr,.tablewrap.stack td{display:block;width:100%;}
+  .tablewrap.stack tr{border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:12px;padding:6px 0;}
+  .tablewrap.stack td{border:0;padding:4px 14px;}
+  .tablewrap.stack td::before{content:attr(data-l) ": ";font-weight:700;color:var(--gray-500);}
+  .tablewrap.stack tbody tr:hover td{background:none;}
+  .foot-inner{flex-direction:column;align-items:flex-start;}
+  .foot-right{text-align:left;}
+  ol.steps > li{padding-left:46px;}
+  .bar{grid-template-columns:minmax(0,1fr) auto;}
+  .bar .bl{grid-column:1 / -1;}
+  .pager a.next{text-align:left;}
+}
+@media print{.progress,.ai-note svg,.rail,.qa-tools{display:none;} .shell{display:block;} .qa .a{display:block;} details.qa > *{display:block;}}
+
 </style>
 </head>
 <body>
-<a class="skip" href="#start">Skip to lessons</a>
+<a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span id="progressbar"></span></div>
-<div class="ai-note"><div class="ai-note-inner"><span><b>Prepared with AI assistance.</b> Please review for accuracy before use &mdash; this document may contain errors.</span></div></div>
+<div class="ai-note"><div class="ai-note-inner"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#909090" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span><b>Prepared with AI assistance.</b> Please review for accuracy before use &mdash; this document may contain errors.</span></div></div>
 <header class="hero"><div class="hero-inner">
-<div class="masthead"><div class="brandrow"><img class="brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe"><span class="brandname">Adobe Experience Platform</span></div><span class="kicker">Training &middot; Marketing Campaign Analytics</span></div>
-<div class="hero-body"><h1>Make marketing <span class="hl">investment</span> decisions</h1><p class="lead">Track 5 &middot; Adobe Marketing Campaign Analytics: connect channel spend to business outcomes.</p></div>
+<div class="masthead">
+<a class="brandrow" href="index.html"><img class="brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe"><span class="brandname">Adobe Experience Platform</span></a>
+<span class="kicker">Training · Track 5 · Lessons</span>
+</div>
+<div class="hero-body"><h1>Marketing Campaign <span class="hl">Analytics</span></h1><p class="lead">Connect channel spend to business outcomes with Adobe Marketing Campaign Analytics, so finance can compare defensible budget scenarios.</p><ul class="hero-chips"><li><strong>For:</strong> marketing measurement and finance</li><li><strong>Time:</strong> 3–4 h</li><li><strong>Needs:</strong> Track 1</li></ul><nav class="switch" aria-label="Track 5 pages"><a href="index.html">Course home</a><a href="track-5-mix-modeler.html" aria-current="page">Lessons</a><a href="track-5-mix-modeler-labs.html">Labs</a></nav></div>
 </div></header>
 <div class="shell">
-<aside class="rail"><p class="rail-title">Track 5 lessons</p><nav id="spy-nav" aria-label="Track 5 contents">
-<a href="#start">Start here</a><a href="#measurement">5.1 Measurement methods</a><a href="#harmonization">5.2 Harmonized data</a><a href="#models">5.3 Build and train</a><a href="#insights">5.4 Interpret results</a><a href="#planning">5.5 Budget planning</a><a href="#references">Public references</a>
-</nav><div class="rail-links"><a href="index.html">Course home</a><a href="track-5-mix-modeler-labs.html">Track 5 labs</a></div></aside>
-<div class="content"><main>
-<section id="start"><p class="sec-eyebrow">Start here</p><h2>From measurement to a finance decision</h2>
-<div class="course-links"><a href="index.html">&larr; Course home</a><a href="track-5-mix-modeler-labs.html">Open the lab guide &rarr;</a></div>
-<p><strong>Adobe Marketing Campaign Analytics (formerly Adobe Mix Modeler)</strong> is an application built on Adobe Experience Platform (AEP). It combines aggregate and event-level measurement to help teams assess marketing impact and plan investment. The legacy filenames of these course pages are retained for compatibility. <a href="#r1">[1]</a></p>
-<h3>The measurement role in CX Enterprise</h3>
-<p>In Adobe CX Enterprise's outcomes-oriented customer experience context, Adobe Marketing Campaign Analytics supplies the measurement and planning lens: assess how marketing investment relates to business outcomes and compare defensible allocation scenarios. Luma's goal is not simply to launch more campaigns, but to decide which investments merit approval and how their realized outcomes will be evaluated. Adobe CX Enterprise Coworker coordinates goal-driven work across applications with human oversight; orchestration does not replace reconciled inputs, trained models, diagnostic review, or careful causal interpretation. <a href="#r12">[12]</a> <a href="#r13">[13]</a></p>
-<div class="lab-note"><span class="lbl">Coworker availability &middot; Checked December 13, 2026</span><p>Adobe announced general availability of CX Enterprise Coworker on June 10, 2026. That does not mean every application surface is generally available. The current public Coworker Chat availability table lists Marketing Campaign Analytics's <strong>immersive experience</strong> (a full-page workspace) as <strong>Available now</strong> and its <strong>in-product experience</strong> as <strong>Coming soon</strong>. The documentation-updates page records this distinction in its November 10 entry. Do not describe the in-product integration as GA or assume an embedded entry point exists. Confirm your organization's access and permissions; no Coworker actions are required in this track. <a href="#r13">[13]</a>&ndash;<a href="#r15">[15]</a></p></div>
-<p><strong>Product announcement is not tenant access:</strong> the December 7 Coworker Chat guide describes application/surface availability, while the December 1 AI in CX Enterprise overview describes Coworker access as a separate eligibility-based rollout through trials. Read these as distinct product and organization-access statements, not a guarantee that every licensed tenant can use Coworker. Ask your Adobe administrator to confirm eligibility, access, and the available surface. “Coming soon” is the public table's status, not a committed delivery date. <a href="#r12">[12]</a> <a href="#r14">[14]</a></p>
-<p><strong>Audience:</strong> marketing measurement analysts, marketing operations, and finance. <strong>Prerequisite:</strong> Track 1, particularly schemas, datasets, ingestion, identity, and governance. <strong>Time:</strong> about 3&ndash;4 hours including the lab; the estimate is a course pacing guide, not a product requirement.</p>
-<div class="objectives"><span class="lbl">By the end of this track</span><ul><li>Choose a measurement method that matches the question and available data.</li><li>Design harmonized fields, dataset rules, touchpoints, and a conversion without duplication.</li><li>Specify a model and distinguish training from scoring.</li><li>Evaluate contribution, return metrics, and diagnostics without overstating causality.</li><li>Present a constrained budget recommendation with explicit assumptions and a validation plan.</li></ul></div>
-<p><strong>Running example:</strong> Luma, the course's fictional sportswear retailer, wants finance to compare Paid Search, Paid Social, and offline advertising spend against orders and net sales. All examples are invented teaching data, not Adobe benchmarks or customer results. Audiences, Journey Optimizer journeys, and Customer Journey Analytics (CJA) reports explain operational context; they are not substitutes for channel spend, conversion data, or a validated measurement model.</p>
-<div class="lab-note"><span class="lbl">Execution and scope</span><p>This is a documentation-based course. No live AEP or application actions were executed. The companion lab offers an offline route; its optional sandbox steps are unexecuted and the interface may differ. Public Adobe direction is dated and separated from current capability; no confidential or speculative roadmap, limited-testing, or beta functionality is taught.</p></div>
+<aside class="rail">
+<p class="rail-title">Contents</p>
+<nav id="spy-nav" aria-label="On this page"><a href="#start"><span class="num">01</span> Start here</a><a href="#measurement"><span class="num">02</span> Measurement methods</a><a href="#harmonization"><span class="num">03</span> Harmonized data</a><a href="#models"><span class="num">04</span> Build and train</a><a href="#insights"><span class="num">05</span> Insights and diagnostics</a><a href="#planning"><span class="num">06</span> Budget plans</a><a href="#references"><span class="num">07</span> References</a></nav>
+<div class="rail-links"><a href="index.html">Course home</a><a href="track-5-mix-modeler-labs.html">Track 5 labs</a><a href="track-5-mix-modeler-labs.html">Next: Track 5 labs: Marketing Campaign Analytics</a></div>
+</aside>
+<div class="content"><main id="main">
+<section id="start"><p class="sec-eyebrow">Start here</p><h2>Marketing Campaign Analytics turns spend and outcomes into a defensible budget decision</h2>
+<p><strong>Adobe Marketing Campaign Analytics (formerly Mix Modeler)</strong> is an application built on Adobe Experience Platform (AEP). It combines aggregate and event-level measurement to estimate what marketing added to business outcomes, then plans investment from that model. Experience League calls it "the evolution and rebranding of Adobe Mix Modeler", and some pages still use the old name.<sup class="cite"><a href="#ref-overview">[1]</a></sup></p>
+<div class="callout warn"><span class="lbl">Scope and safety</span><p>This track is documentation-based: no live Experience Platform or app actions were run, and your interface may differ. All Luma figures are invented teaching data, not benchmarks. The labs' sandbox steps are unexecuted, and Track 5 needs no Adobe CX Enterprise Coworker action.</p></div>
+<div class="objectives"><span class="lbl">By the end of this track</span><ul><li>Choose a measurement method that matches the question and the data.</li><li>Design harmonized fields, dataset rules, touchpoints and a conversion without duplication.</li><li>Specify a model and tell training apart from scoring.</li><li>Evaluate contribution, returns and diagnostics without overstating causality.</li><li>Present a constrained budget recommendation with explicit assumptions and a validation plan.</li></ul></div>
+<div class="example"><span class="lbl">Running example · Luma</span><p>Luma, the course's fictional sportswear retailer, wants finance to compare Paid Search, Paid Social and outdoor spend against orders and net sales, and decide which investments merit approval. Audiences, journeys and Customer Journey Analytics (CJA) reports give context; they don't replace spend, conversion data or a validated model.</p></div>
+<h3>Marketing Campaign Analytics is a separate app from Customer Journey Analytics</h3>
+<div class="compare">
+<div><p class="ch">Customer Journey Analytics</p><p class="cs">Track 4 · observed journeys</p><ul><li>Reports what people did, across channels, in the event data you connect.</li><li>Answers: what happened, for whom and in what order?</li></ul></div>
+<div class="pick"><p class="ch">Marketing Campaign Analytics</p><p class="cs">Track 5 · modeled investment impact</p><ul><li>Models the incremental contribution of digital and offline channels, then forecasts budget plans.</li><li>Answers: what did marketing add, and what should we fund next?</li></ul></div>
+</div>
+<p>An optional bridge, <strong>Enable scores for Customer Journey Analytics</strong>, publishes a model's scores to a system-owned CJA connection and data view. It's in Limited Testing, and only deleting the model turns it off.<sup class="cite"><a href="#ref-build">[9]</a></sup> Never add CJA-attributed revenue to model contribution: they're two estimates of overlapping revenue.</p>
+<h3>Coworker's in-product panel isn't available in this app yet</h3>
+<div class="callout info"><span class="lbl">Coworker availability · checked December 13, 2026</span><p>Coworker has been generally available since June 10, 2026, and works within your existing app permissions, with changes going through review and approval.<sup class="cite"><a href="#ref-coworker-ga">[17]</a></sup> For Marketing Campaign Analytics, the Coworker Chat guide (December 7, 2026) lists the immersive, full-page experience as <strong>Available now</strong> and the in-product experience as <strong>Coming soon</strong>.<sup class="cite"><a href="#ref-coworker-chat">[18]</a></sup> The app's release notes and the Coworker documentation log show nothing newer.<sup class="cite"><a href="#ref-releases">[15]</a></sup> <sup class="cite"><a href="#ref-coworker-updates">[19]</a></sup></p><p>GA isn't tenant access: Coworker access rolls out through eligibility-based trials.<sup class="cite"><a href="#ref-ai">[16]</a></sup> Coworker's measurement use-case page still marks its requirements "to be confirmed".<sup class="cite"><a href="#ref-coworker-measure">[20]</a></sup> Orchestration never replaces reconciled inputs or a reviewed model.</p></div>
 </section>
-<section id="measurement"><p class="sec-eyebrow">Module 5.1 &middot; 25 minutes</p><h2>Choose the right measurement lens</h2>
-<div class="objectives"><span class="lbl">Learning objectives</span><ul><li>Contrast marketing mix modeling and multi-touch attribution.</li><li>Explain transfer learning without treating reconciliation as independent proof.</li><li>Separate observed association, modeled incrementality, and experimental evidence.</li></ul></div>
-<h3>Two methods, different coverage</h3>
-<p><strong>Marketing mix modeling (MMM)</strong> relates changes in business outcomes to marketing investment and other factors using aggregate data. It can include channels without person-level exposure records, such as outdoor advertising. That makes it useful for a finance question spanning digital and offline media, rather than only the trackable part of a journey.</p>
-<p><strong>Multi-touch attribution (MTA)</strong> assigns conversion credit to event-level marketing touchpoints along trackable paths. It needs appropriate event data and identity design; it cannot reconstruct unobserved offline exposures from an aggregate billboard invoice. It is optional in Marketing Campaign Analytics. The public documentation describes bidirectional transfer learning between MMM and MTA to align measurement results. This is not a simple average of two independent reports, and MTA is not guaranteed merely because AEP contains events. <a href="#r2">[2]</a></p>
-<figure class="diagram"><div class="scroll"><svg viewBox="0 0 880 300" role="img" aria-labelledby="measurement-title measurement-desc"><title id="measurement-title">Aggregate and event measurement converge on decisions</title><desc id="measurement-desc">Spend and outcomes feed marketing mix modeling. Trackable events feed optional multi-touch attribution. Transfer learning aligns estimates, which are reviewed before budget planning.</desc><rect class="d-box" x="10" y="25" width="265" height="90" rx="12"/><text class="d-t" x="28" y="60">Channel spend + outcomes</text><text class="d-s" x="28" y="90">Digital and offline summaries</text><rect class="d-box" x="10" y="165" width="265" height="90" rx="12"/><text class="d-t" x="28" y="200">Trackable marketing events</text><text class="d-s" x="28" y="230">Identity and path coverage</text><path class="d-arrow" d="M275 70 H310 M275 210 H310"/><polygon class="d-head" points="310,70 300,64 300,76"/><polygon class="d-head" points="310,210 300,204 300,216"/><rect class="d-app" x="315" y="25" width="230" height="90" rx="12"/><text class="d-t" x="335" y="65">MMM estimates</text><rect class="d-app" x="315" y="165" width="230" height="90" rx="12"/><text class="d-t" x="335" y="205">Optional MTA scores</text><path class="d-arrow" d="M430 115 V165"/><polygon class="d-head" points="430,165 424,155 436,155"/><polygon class="d-head" points="430,115 424,125 436,125"/><text class="d-s" x="455" y="145">Transfer learning</text><path class="d-arrow" d="M545 70 H575 V140 H605 M545 210 H575 V140"/><polygon class="d-head" points="605,140 595,134 595,146"/><rect class="d-box" x="610" y="80" width="260" height="130" rx="12"/><text class="d-t" x="630" y="115">Review before allocation</text><text class="d-s" x="630" y="145">Data quality + diagnostics</text><text class="d-s" x="630" y="175">Assumptions + constraints</text></svg></div><figcaption><b>Figure 1.</b> Coverage differs by method. Consistent scores still require a credible data and model review.</figcaption></figure>
-<h3>Use causal language carefully</h3>
-<p>An observational CJA report can show that buyers touched Paid Search; it does not demonstrate that those buyers would not have purchased without search. A model estimates contribution relative to an assumed baseline while accounting for configured factors and relationships. A well-designed randomized or geographic lift test provides a different kind of evidence about a specified intervention. Neither a high fit statistic nor aligned MMM/MTA scores alone proves that all confounding has been removed.</p>
-<p>The application documents influenced and incremental algorithmic attribution scores. Treat these as model outputs under their assumptions, not audited experimental facts. Experiments can inform prior knowledge and challenge a model; document differences in population, period, channel definition, and outcome before comparing them. <a href="#r2">[2]</a> <a href="#r8">[8]</a></p>
-<div class="example"><span class="lbl">Worked example &middot; Luma</span><p>Luma's CJA report shows many orders after search clicks. Finance also sees a promotion and increased outdoor spend in the same period. Use MMM to evaluate the cross-channel investment question, optional MTA for trackable campaign detail, and a controlled test for a specific causal hypothesis. Do not report every search-associated order as search-generated revenue.</p></div>
-<div class="mistakes"><span class="lbl">Common mistakes and fixes</span><ul><li><strong>Comparing incompatible reports:</strong> align outcome, date range, geography, attribution definitions, and channel taxonomy first.</li><li><strong>Expecting identity to solve coverage:</strong> an identity graph links observed identifiers; it does not create missing exposures or permission to use data.</li><li><strong>Calling modeled lift proven lift:</strong> state the estimator, assumptions, and supporting experimental evidence separately.</li></ul></div>
-<h3>Knowledge check &middot; answers are inline</h3>
-<div class="qa"><p class="q">1. Which method can include an offline channel represented only by weekly spend?</p><p class="a"><b>Answer:</b> MMM. MTA cannot stitch aggregate spend alone into individual conversion paths.</p></div>
-<div class="qa"><p class="q">2. Does enabling MTA make all customers' paths observable?</p><p class="a"><b>Answer:</b> No. Coverage depends on the events and usable identities that were actually collected.</p></div>
-<div class="qa"><p class="q">3. Why does Marketing Campaign Analytics use transfer learning?</p><p class="a"><b>Answer:</b> To unify MMM and MTA results across measurement and planning, not to average unrelated dashboards.</p></div>
-<div class="qa"><p class="q">4. A journey report shows a higher conversion rate for recipients. Is that causal evidence?</p><p class="a"><b>Answer:</b> Not by itself. Selection and other differences between recipients and nonrecipients can explain the association.</p></div>
-<div class="qa"><p class="q">5. What should accompany a claim of model-estimated incrementality?</p><p class="a"><b>Answer:</b> The model version, population, period, baseline interpretation, diagnostics, assumptions, and any relevant experimental corroboration.</p></div>
+
+<section id="measurement"><p class="sec-eyebrow">Module 5.1 · 25 min</p><h2>Match the method to the question: MMM covers the whole mix, MTA covers trackable paths</h2>
+<div class="objectives"><span class="lbl">You will be able to</span><ul><li>Contrast marketing mix modeling and multi-touch attribution.</li><li>Explain transfer learning without treating it as independent proof.</li><li>Separate observed association, modeled incrementality and experimental evidence.</li></ul></div>
+<p>Marketing Campaign Analytics combines top-down (aggregate) and bottom-up (event-level) data with internal and external factors.<sup class="cite"><a href="#ref-about">[2]</a></sup></p>
+<div class="compare">
+<div><p class="ch">Marketing mix modeling (MMM)</p><p class="cs">Top-down · aggregate data</p><ul><li><b>Asks:</b> what did each channel, offline included, add to the outcome?</li><li><b>Uses:</b> spend and volume by period, outcomes and factors.</li><li><b>Covers:</b> channels with no person-level exposure, such as outdoor or TV.</li><li><b>Can't:</b> credit an individual touchpoint in a journey.</li></ul></div>
+<div><p class="ch">Multi-touch attribution (MTA)</p><p class="cs">Bottom-up · event data · optional</p><ul><li><b>Asks:</b> which trackable touchpoints and campaigns earned conversion credit?</li><li><b>Uses:</b> event-level touchpoints with usable identities.</li><li><b>Scores:</b> algorithmic (influenced, incremental) and rule-based (first touch, last touch, linear, U-shaped, time-decay).</li><li><b>Can't:</b> stitch a summary-only exposure, such as a billboard invoice, into a path.</li></ul></div>
+</div>
+<h3>Transfer learning unifies the two methods; it doesn't average them</h3>
+<p>Adobe documents bidirectional transfer learning that unifies MMM and MTA results, so measurement and planning stay consistent.<sup class="cite"><a href="#ref-about">[2]</a></sup> It isn't an average of two independent reports. MTA coverage also depends on the events and usable identities you actually collected, not on what Experience Platform could hold.</p>
+<figure class="diagram"><div class="scroll">
+<svg viewBox="0 0 880 270" role="img" aria-labelledby="t5-f1-t t5-f1-d"><title id="t5-f1-t">Aggregate and event measurement converge before a budget decision</title><desc id="t5-f1-d">Channel spend and outcome summaries feed marketing mix modeling. Trackable marketing events feed optional multi-touch attribution. Bidirectional transfer learning links the two estimates, and both are reviewed for data quality, diagnostics, assumptions and constraints before allocation.</desc>
+<rect class="d-box" x="20" y="30" width="250" height="80" rx="12"/><text class="d-t" x="145" y="64" text-anchor="middle">Channel spend + outcomes</text><text class="d-s" x="145" y="88" text-anchor="middle">Digital and offline summaries</text>
+<rect class="d-box" x="20" y="170" width="250" height="80" rx="12"/><text class="d-t" x="145" y="204" text-anchor="middle">Trackable marketing events</text><text class="d-s" x="145" y="228" text-anchor="middle">Identity and path coverage</text>
+<line class="d-arrow" x1="270" y1="70" x2="310" y2="70"/><polygon class="d-head" points="320,70 310,64 310,76"/>
+<line class="d-arrow" x1="270" y1="210" x2="310" y2="210"/><polygon class="d-head" points="320,210 310,204 310,216"/>
+<rect class="d-app" x="320" y="30" width="220" height="80" rx="12"/><text class="d-t" x="430" y="64" text-anchor="middle">MMM estimates</text><text class="d-s" x="430" y="88" text-anchor="middle">Aggregate contribution</text>
+<rect class="d-app" x="320" y="170" width="220" height="80" rx="12"/><text class="d-t" x="430" y="204" text-anchor="middle">Optional MTA scores</text><text class="d-s" x="430" y="228" text-anchor="middle">Event-level credit</text>
+<line class="d-arrow hot" x1="430" y1="122" x2="430" y2="158"/><polygon class="d-head hot" points="430,112 424,122 436,122"/><polygon class="d-head hot" points="430,168 424,158 436,158"/>
+<text class="d-s" x="444" y="145">Transfer learning</text>
+<path class="d-arrow" d="M540 70 H590 V140 H610"/><path class="d-arrow" d="M540 210 H590 V140"/><polygon class="d-head" points="620,140 610,134 610,146"/>
+<rect class="d-hot" x="620" y="80" width="240" height="120" rx="12"/><text class="d-t" x="740" y="116" text-anchor="middle">Review before allocation</text><text class="d-s" x="740" y="144" text-anchor="middle">Data quality + diagnostics</text><text class="d-s" x="740" y="168" text-anchor="middle">Assumptions + constraints</text>
+</svg></div><figcaption><b>Figure 1.</b> Each method covers different data. Transfer learning aligns them, but consistent scores still need a data and model review.</figcaption></figure>
+<h3>Model outputs are estimates under assumptions, not experiments</h3>
+<p>A CJA report can show that buyers touched Paid Search, not that they wouldn't have bought without it. A model estimates contribution against an assumed baseline; a randomized or geographic lift test is different evidence about one intervention. The incremental MTA score removes the baseline from the influenced score, but both are model outputs, not experimental facts.<sup class="cite"><a href="#ref-about">[2]</a></sup> Neither a high fit statistic nor aligned MMM and MTA scores proves that confounding is gone.</p>
+<div class="example"><span class="lbl">Worked example · Luma</span><p>Luma's CJA report shows many orders after search clicks, during a promotion and a rise in outdoor spend. Use MMM for the cross-channel question, optional MTA for trackable campaign detail and a controlled test for a specific causal hypothesis. Experiments can inform prior knowledge once population, period, channel and outcome differences are documented. Don't report every search-associated order as search-generated revenue.</p></div>
+<div class="mistakes"><span class="lbl">Common mistakes</span><ul><li><strong>Comparing incompatible reports.</strong> Align outcome, date range, geography, attribution definitions and channel taxonomy first.</li><li><strong>Expecting identity to fix coverage.</strong> An identity graph links observed identifiers. It doesn't create missing exposures or permission to use data.</li><li><strong>Calling modeled lift proven lift.</strong> State the estimator, its assumptions and any experimental evidence separately.</li></ul></div>
+<h3>Check your understanding</h3>
+<div class="qa-tools"><p>Answer each question before you open it.</p><button class="qa-toggle" type="button">Show all answers</button></div>
+<details class="qa" id="mq1"><summary><span class="qn">Q1</span>Which method can include an offline channel represented only by weekly spend?</summary><div class="a"><p><b>Answer:</b> MMM. MTA can't stitch aggregate spend into individual conversion paths.</p></div></details>
+<details class="qa" id="mq2"><summary><span class="qn">Q2</span>Does enabling MTA make every customer's path observable?</summary><div class="a"><p><b>Answer:</b> No. Coverage depends on the events and usable identities that were actually collected.</p></div></details>
+<details class="qa" id="mq3"><summary><span class="qn">Q3</span>Why does Marketing Campaign Analytics use transfer learning?</summary><div class="a"><p><b>Answer:</b> To unify MMM and MTA results so measurement and planning stay consistent, not to average unrelated dashboards.</p></div></details>
+<details class="qa" id="mq4"><summary><span class="qn">Q4</span>A journey report shows a higher conversion rate for recipients. Is that causal evidence?</summary><div class="a"><p><b>Answer:</b> Not by itself. Selection and other differences between recipients and nonrecipients can explain the association.</p></div></details>
+<details class="qa" id="mq5"><summary><span class="qn">Q5</span>What should accompany a claim of model-estimated incrementality?</summary><div class="a"><p><b>Answer:</b> The model version, population, period, baseline interpretation, diagnostics, assumptions and any relevant experimental corroboration.</p></div></details>
 </section>
-<section id="harmonization"><p class="sec-eyebrow">Module 5.2 &middot; 35 minutes</p><h2>Build a consistent measurement dataset</h2>
-<div class="objectives"><span class="lbl">Learning objectives</span><ul><li>Map summary and event sources into shared fields.</li><li>Define nonoverlapping touchpoints and one reconciled outcome.</li><li>Identify granularity, restatement, and duplication risks before modeling.</li></ul></div>
-<p>Harmonization creates a consistent view from aggregate and event data. <strong>Harmonized fields</strong> define common meanings; <strong>dataset rules</strong> map source fields and conditions into those meanings; <strong>marketing touchpoints</strong> select the marketing activity and its volume/spend metrics; <strong>conversions</strong> specify the business outcome and optional revenue field. These objects precede the model. <a href="#r3">[3]</a>&ndash;<a href="#r7">[7]</a></p>
-<figure class="diagram"><div class="scroll"><svg viewBox="0 0 880 180" role="img" aria-labelledby="data-title"><title id="data-title">Source data maps into a shared view before model definitions</title><rect class="d-box" x="10" y="30" width="260" height="100" rx="12"/><text class="d-t" x="30" y="70">Summary + event sources</text><text class="d-s" x="30" y="100">Types, grain, source ownership</text><path class="d-arrow" d="M270 80 H300"/><polygon class="d-head" points="308,80 298,74 298,86"/><rect class="d-box" x="310" y="30" width="260" height="100" rx="12"/><text class="d-t" x="330" y="70">Fields + dataset rules</text><text class="d-s" x="330" y="100">Map, sync, reconcile</text><path class="d-arrow" d="M570 80 H600"/><polygon class="d-head" points="608,80 598,74 598,86"/><rect class="d-box" x="610" y="30" width="260" height="100" rx="12"/><text class="d-t" x="630" y="70">Touchpoints + conversion</text><text class="d-s" x="630" y="100">Select activity and outcome</text></svg></div><figcaption><b>Figure 2.</b> Shared meanings do not remove duplicate source observations; reconciliation is a separate check.</figcaption></figure>
-<h3>Design the contract before the mapping</h3>
-<p>Luma chooses Monday-start weeks, a single teaching currency of USD, canonical channel names, and a finance-approved definition of orders and net sales. Normalize currency and time conventions upstream rather than assuming a Currency field performs exchange-rate conversion. Retain a distinction between missing data, genuine zero spend, and channels that are not spend-based.</p>
-<div class="tablewrap"><table><caption>Luma's illustrative field contract</caption><thead><tr><th scope="col">Meaning</th><th scope="col">Harmonized field</th><th scope="col">Mapping decision</th></tr></thead><tbody>
-<tr><td data-l="Meaning">Period</td><td data-l="Field">Date; Date Type</td><td data-l="Decision">Consistent weekly boundary; explicitly review Start of the week.</td></tr>
-<tr><td data-l="Meaning">Marketing activity</td><td data-l="Field">Channel; Campaign</td><td data-l="Decision">Map source labels to Paid Search, Paid Social, or Outdoor.</td></tr>
-<tr><td data-l="Meaning">Investment</td><td data-l="Field">Spend</td><td data-l="Decision">Sum eligible currency values, not Count of spend rows.</td></tr>
-<tr><td data-l="Meaning">Outcome</td><td data-l="Field">Orders; Net Sales; Conversion Type</td><td data-l="Decision">Use a separate outcome dataset; Sum orders and net sales once.</td></tr>
-<tr><td data-l="Meaning">Business context</td><td data-l="Field">Client-defined Region, if needed</td><td data-l="Decision">Dimension / String, not a numeric marketing metric.</td></tr>
-</tbody></table></div>
-<p>The public harmonization overview says combined data uses the coarsest time granularity among its inputs: mixing monthly, weekly, and daily data produces a monthly view. Do not assume daily events restore weekly detail lost in a monthly spend source. Reconcile at the resulting grain. <a href="#r3">[3]</a></p>
-<h3>Make source ownership explicit</h3>
-<p>Map spend and outcome totals from their authoritative sources. If the order system and web events both contain the same purchase, do not count both as additional orders. Keep total orders at outcome grain; joining that total onto three channel rows and summing it triples the outcome. Avoid overlap between a broad Paid Social touchpoint and a second touchpoint that selects a subset of the same rows.</p>
-<p>For metrics, dataset rules expose <strong>Count</strong> and <strong>Sum</strong>; dimensions can use <strong>Map Into</strong> or <strong>Case</strong>. Summary rules also expose restatement by <strong>Aggregation</strong> or <strong>Replacement</strong>. Choose according to whether incoming rows are additive changes or revised observations; verify source keys and reconcile a correction before relying on production behavior. Save-as-draft is not the same as activating a rule. <a href="#r5">[5]</a></p>
-<div class="example"><span class="lbl">Worked example &middot; Luma</span><p>Two Paid Search rows for one week contain USD 600 and USD 400. The mapped weekly Spend is USD 1,000. A separate orders source contains 120 orders and USD 12,000 net sales for that week. Those are total business outcomes, not 120 orders per channel. A later corrected Search total of USD 950 requires the chosen restatement policy; blindly adding the full correction would produce USD 1,950.</p></div>
-<div class="mistakes"><span class="lbl">Common mistakes and troubleshooting</span><ul><li><strong>Empty mappings:</strong> verify schema type, field data type, source dataset, rule status, date range, and synchronization.</li><li><strong>Impossible totals:</strong> inspect duplicates and overlapping sources before adding more model variables.</li><li><strong>False precision:</strong> reconcile at harmonized grain and distinguish zero from missing; do not divide monthly totals into invented daily exposures.</li></ul></div>
-<h3>Knowledge check</h3>
-<div class="qa"><p class="q">1. Which object translates publisher field names into shared meanings?</p><p class="a"><b>Answer:</b> A dataset rule maps source fields to harmonized fields; the harmonized field defines the common concept.</p></div>
-<div class="qa"><p class="q">2. Should USD 600 and USD 400 spend rows use Count or Sum?</p><p class="a"><b>Answer:</b> Sum, producing USD 1,000. Count would produce two rows, not investment.</p></div>
-<div class="qa"><p class="q">3. What happens to combined time grain when one input is monthly?</p><p class="a"><b>Answer:</b> The harmonized view becomes monthly according to the documented coarsest-granularity behavior.</p></div>
-<div class="qa"><p class="q">4. Three channel rows each repeat 120 total orders. Can finance sum them?</p><p class="a"><b>Answer:</b> No. Preserve the outcome grain; 360 would be a join-induced duplication, not an observed outcome.</p></div>
-<div class="qa"><p class="q">5. Can a client edit the default global harmonized fields?</p><p class="a"><b>Answer:</b> No. The documented edit workflow applies to client-created fields; use a suitable existing field or add a client field.</p></div>
-<p><strong>Practice:</strong> complete the mapping and reconciliation exercises in <a href="track-5-mix-modeler-labs.html#offline-data">Lab 5A</a> before attempting a model.</p>
-</section>
-<section id="models"><p class="sec-eyebrow">Module 5.3 &middot; 35 minutes</p><h2>Configure, train, and score deliberately</h2>
-<div class="objectives"><span class="lbl">Learning objectives</span><ul><li>Specify the conversion, touchpoints, population, and windows.</li><li>Use factors and prior knowledge without manufacturing evidence.</li><li>Distinguish fitting a model from applying it to data.</li></ul></div>
-<p>A documented single-conversion model requires one conversion, one or more touchpoints, a lookback window, and a training window. The build workflow also requires at least one touchpoint with spend and prohibits overlapping touchpoint data. Optional settings include factors, prior knowledge, spend share, and MTA. <a href="#r8">[8]</a> <a href="#r9">[9]</a></p>
-<h3>Write a model specification</h3>
-<p>For Luma, use the name <code>Luma Orders Teaching Review</code>, orders as the conversion metric, and net sales as the revenue field. Include Paid Search, Paid Social, and Outdoor as distinct touchpoints. Keep geography and business scope consistent across spend and outcomes. If a population filter is used, verify its effect on both rather than inadvertently retaining national spend against regional sales.</p>
-<p>The <strong>lookback window</strong> determines how far before a conversion touchpoints can receive credit. The <strong>training window</strong> determines historical data used to learn relationships. Neither is the same as the report's display date range. Channel adstock represents carryover and decay; lag represents delayed response. Choose assumptions from the business and test sensitivity, not from a desire to favor a channel. <a href="#r9">[9]</a></p>
-<h3>Factors explain more than media alone</h3>
-<p>Consider promotions, stock availability, and economic conditions as potential business factors, subject to data quality and availability. A promotion can increase orders while media spend also increases; omitting it can leave media absorbing unrelated change. Avoid including an outcome-derived or future-known variable as if it were an independent predictor. Ensure factors are harmonized and aligned in time before selecting them in a model.</p>
-<p><strong>Prior knowledge</strong> can encode contribution evidence from other sources, including experiments. Record provenance, applicability, and uncertainty. <strong>Spend share</strong> uses relative investment as a proxy when marketing data is sparse; it does not create observations or validate a tiny training dataset. Do not treat a spend-share-informed channel ranking as independent evidence that spend caused conversions. <a href="#r8">[8]</a> <a href="#r9">[9]</a></p>
-<h3>Training and scoring are different operations</h3>
-<p><strong>Training</strong> learns model relationships. <strong>Scoring</strong> applies the model to produce estimates. Initial model creation starts training and scoring; after new data is added, the overview calls for a manual rescore. Retraining is a separate decision when learned relationships or configuration need updating. Check run status and the relevant data range before interpreting results. <a href="#r8">[8]</a></p>
-<figure class="diagram"><div class="scroll"><svg viewBox="0 0 880 180" role="img" aria-labelledby="model-title"><title id="model-title">Model configuration precedes training and scoring</title><rect class="d-box" x="10" y="30" width="260" height="100" rx="12"/><text class="d-t" x="30" y="70">Configure the question</text><text class="d-s" x="30" y="100">Outcome, channels, windows</text><path class="d-arrow" d="M270 80 H300"/><polygon class="d-head" points="308,80 298,74 298,86"/><rect class="d-box" x="310" y="30" width="260" height="100" rx="12"/><text class="d-t" x="330" y="70">Train relationships</text><text class="d-s" x="330" y="100">Learn from historical data</text><path class="d-arrow" d="M570 80 H600"/><polygon class="d-head" points="608,80 598,74 598,86"/><rect class="d-box" x="610" y="30" width="260" height="100" rx="12"/><text class="d-t" x="630" y="70">Score and review</text><text class="d-s" x="630" y="100">Apply model; inspect quality</text></svg></div><figcaption><b>Figure 3.</b> Initial creation starts training/scoring. New data requires rescoring; changes to learned relationships may require retraining.</figcaption></figure>
-<div class="example"><span class="lbl">Worked example &middot; Luma</span><p>Luma's orders rise during a promotion that overlaps Paid Social. The analyst first reconciles the outcome and promotion dates, then compares documented model variants with and without an appropriate promotion factor. A changed Social contribution is a sensitivity finding, not proof that one version is correct. Compare diagnostics and business plausibility, and retain the model settings with the recommendation.</p></div>
-<div class="mistakes"><span class="lbl">Common mistakes and troubleshooting</span><ul><li><strong>Training on the lab's tiny sample:</strong> stop. It supports arithmetic and mapping only; obtain an approved production-quality history and modeling review.</li><li><strong>Overlapping channels:</strong> make touchpoint selection mutually exclusive at source-row level.</li><li><strong>Confusing a completed run with validity:</strong> successful execution is necessary, not sufficient; inspect diagnostics next.</li></ul></div>
-<h3>Knowledge check</h3>
-<div class="qa"><p class="q">1. Can a model in this course have three simultaneous conversion goals?</p><p class="a"><b>Answer:</b> No. This course uses the documented single-conversion workflow; define a separate business question and model where appropriate.</p></div>
-<div class="qa"><p class="q">2. How does a training window differ from a lookback window?</p><p class="a"><b>Answer:</b> Training selects learning history; lookback determines which earlier touchpoints can receive conversion credit.</p></div>
-<div class="qa"><p class="q">3. Why include a promotion factor?</p><p class="a"><b>Answer:</b> To account for a relevant nonmedia influence on the outcome, provided the factor is credible, aligned, and not leaking future information.</p></div>
-<div class="qa"><p class="q">4. Does Allow spend share make four weekly observations adequate?</p><p class="a"><b>Answer:</b> No. A sparse-data proxy cannot replace history, variation, validation, and domain review.</p></div>
-<div class="qa"><p class="q">5. What should happen when new data is added to an existing model?</p><p class="a"><b>Answer:</b> Review data quality and manually rescore as documented; assess retraining separately rather than assuming old scores include new data.</p></div>
-</section>
-<section id="insights"><p class="sec-eyebrow">Module 5.4 &middot; 40 minutes</p><h2>Read estimates and diagnostics together</h2>
-<div class="objectives"><span class="lbl">Learning objectives</span><ul><li>Distinguish baseline and modeled marketing contribution.</li><li>Calculate ROI, ROAS, and CPA with the correct numerator.</li><li>Use diagnostics and marginal response to qualify a recommendation.</li></ul></div>
-<p>Model insights include contribution by date/base/media, contribution by channel, marketing performance summary, marginal response curves, and touchpoint breakdown. Attribution is available only for MTA-enabled models. The baseline represents the model's estimate of outcomes without marketing; spend and non-spend channels represent estimated marketing contribution. It is a modeled counterfactual, not an observed no-marketing control group. <a href="#r10">[10]</a></p>
-<h3>Use the application's return definitions</h3>
-<p>For a revenue-based model, the documented <strong>return on investment (ROI)</strong> is (revenue &minus; spend) / spend; <strong>return on ad spend (ROAS)</strong> is revenue / spend. <strong>Cost per acquisition (CPA)</strong> is spend / conversions. Use the channel's model-attributed revenue or conversions and the same period's channel spend when evaluating channel performance, not total company revenue. For a zero denominator, report the metric as undefined, not zero or an invented infinite return. <a href="#r10">[10]</a></p>
-<div class="example"><span class="lbl">Worked example &middot; synthetic insights</span><p>Suppose a teaching output allocates USD 24,000 of revenue to Search on USD 10,000 spend and USD 32,000 to Social on USD 20,000 spend. Search ROAS is 2.4 and ROI is 140%; Social ROAS is 1.6 and ROI is 60%. Social has more attributed revenue, but Search has the higher historical average return. These invented outputs are not derived from the lab's four-week sample.</p><p>The application's revenue-based ROI is not finance's profit return: it does not subtract product costs, fulfillment, returns, or other operating costs in that formula. Under a separate teaching assumption of 40% contribution margin, Search's attributed gross contribution would be USD 9,600 before media, below its USD 10,000 spend. Explain that distinction rather than calling 140% a profit margin.</p></div>
-<h3>Diagnose predictive quality before budget confidence</h3>
-<p>Compare actual and predicted conversions, residual patterns, training fit, and out-of-sample errors in <strong>Diagnostics</strong>. R-squared describes fit; mean absolute percentage error (MAPE), symmetric MAPE (sMAPE), and root mean squared error (RMSE) describe error differently. Percentage errors can be problematic around zero outcomes; RMSE emphasizes large errors. Do not compare errors across different outcome scales as though they were directly interchangeable. <a href="#r10">[10]</a></p>
-<p>A high training fit with weak out-of-sample performance can signal poor generalization. Repeated underprediction around a promotion, systematic residuals, incomplete periods, or unexplained channel shifts should trigger investigation. Agree an acceptance standard suitable to the business question; this course does not invent a universal pass threshold. Correct data issues, compare relevant model variants, and corroborate allocation estimates where possible. Good prediction still does not by itself establish causal identification.</p>
-<figure class="diagram"><div class="scroll"><svg viewBox="0 0 880 180" role="img" aria-labelledby="quality-title"><title id="quality-title">Diagnostic evidence qualifies contribution interpretation</title><rect class="d-box" x="10" y="30" width="260" height="100" rx="12"/><text class="d-t" x="30" y="70">Reconcile observations</text><text class="d-s" x="30" y="100">Dates, totals, completeness</text><path class="d-arrow" d="M270 80 H300"/><polygon class="d-head" points="308,80 298,74 298,86"/><rect class="d-box" x="310" y="30" width="260" height="100" rx="12"/><text class="d-t" x="330" y="70">Review diagnostics</text><text class="d-s" x="330" y="100">Residuals + unseen errors</text><path class="d-arrow" d="M570 80 H600"/><polygon class="d-head" points="608,80 598,74 598,86"/><rect class="d-box" x="610" y="30" width="260" height="100" rx="12"/><text class="d-t" x="630" y="70">Qualify the estimates</text><text class="d-s" x="630" y="100">Return, marginal response</text></svg></div><figcaption><b>Figure 4.</b> Failure at an earlier review step limits confidence in the later decision; fit is not causal proof.</figcaption></figure>
-<h3>Average return is not next-dollar return</h3>
-<p>Marginal response curves describe how additional channel investment changes predicted returns and identify the current spend point and marginal break-even point. A channel can have strong average ROI while being near saturation. Examine the curve around the proposed spend, the date range, uncertainty in the model, and how far the plan moves beyond supported historical conditions. <a href="#r10">[10]</a></p>
-<div class="mistakes"><span class="lbl">Common mistakes and troubleshooting</span><ul><li><strong>Only checking R-squared:</strong> inspect out-of-sample errors, actual/predicted plots, residual structure, and outcome consistency.</li><li><strong>Adding attribution systems together:</strong> do not sum CJA attributed revenue and model contribution as separate business revenue.</li><li><strong>Funding the top average ROI indefinitely:</strong> consider marginal response and constraints before reallocating.</li></ul></div>
-<h3>Knowledge check</h3>
-<div class="qa"><p class="q">1. What are ROI and ROAS for USD 24,000 attributed revenue and USD 10,000 spend?</p><p class="a"><b>Answer:</b> ROI = 140%; ROAS = 2.4. They use different numerators and are not interchangeable.</p></div>
-<div class="qa"><p class="q">2. Is the baseline an observed group that received no marketing?</p><p class="a"><b>Answer:</b> No. It is a model estimate of the no-marketing outcome under the model's assumptions.</p></div>
-<div class="qa"><p class="q">3. Training fit is strong but unseen-period error is large. What next?</p><p class="a"><b>Answer:</b> Investigate generalization, incomplete or changed data, residuals, factors, and settings before approving a budget move.</p></div>
-<div class="qa"><p class="q">4. Is a channel's revenue-based ROI equal to its profit margin?</p><p class="a"><b>Answer:</b> No. The documented formula excludes business operating costs and margin assumptions.</p></div>
-<div class="qa"><p class="q">5. Which is more relevant to the next USD 5,000: average ROAS or response near current spend?</p><p class="a"><b>Answer:</b> Marginal response near the proposed spend, qualified by uncertainty and constraints; historical average ROAS alone is insufficient.</p></div>
-<p><strong>Practice:</strong> calculate the teaching output metrics and inspect the synthetic diagnostic case in <a href="track-5-mix-modeler-labs.html#offline-insights">Lab 5B</a>.</p>
-</section>
-<section id="planning"><p class="sec-eyebrow">Module 5.5 &middot; 25 minutes</p><h2>Turn an estimate into a constrained plan</h2>
-<div class="objectives"><span class="lbl">Learning objectives</span><ul><li>Define a budget-based scenario using a reviewed model.</li><li>Make channel bounds, costs, and conversion-value assumptions explicit.</li><li>Separate a forecast from an approved investment and measured result.</li></ul></div>
-<p>The documented budget workflow begins in <strong>Plans &rarr; Create plan</strong>. Select the model, enter the planning period and budget, and use <strong>I have a budget to spend</strong>. The flow supports an AI-recommended plan or <strong>Edit channel budgets first</strong>, with channel Min/Max bounds and advanced assumptions for revenue per conversion and costs. This course teaches the budget-based route only. <a href="#r11">[11]</a></p>
-<h3>Hold the comparison constant</h3>
-<p>Compare a baseline allocation and a proposed allocation using the same model, total budget, horizon, conversion definition, and financial assumptions. Record committed inventory, channel minimums, contractual maximums, pacing feasibility, and forecast cost changes. A mathematical optimum is not an instruction to ignore commitments or an entitlement to incremental revenue.</p>
-<div class="tablewrap"><table><caption>Synthetic Luma allocation exercise &middot; USD</caption><thead><tr><th scope="col">Channel</th><th scope="col">Baseline</th><th scope="col">Proposal</th><th scope="col">Teaching constraint</th></tr></thead><tbody><tr><td data-l="Channel">Paid Search</td><td data-l="Baseline">10,000</td><td data-l="Proposal">15,000</td><td data-l="Constraint">Maximum 15,000</td></tr><tr><td data-l="Channel">Paid Social</td><td data-l="Baseline">20,000</td><td data-l="Proposal">15,000</td><td data-l="Constraint">Minimum 12,000</td></tr><tr><td data-l="Channel">Outdoor</td><td data-l="Baseline">10,000</td><td data-l="Proposal">10,000</td><td data-l="Constraint">Committed 10,000</td></tr><tr><td data-l="Channel">Total</td><td data-l="Baseline">40,000</td><td data-l="Proposal">40,000</td><td data-l="Constraint">Fixed total</td></tr></tbody></table></div>
-<div class="example"><span class="lbl">Worked example &middot; Luma</span><p>Search has stronger historical average return, so the team proposes moving USD 5,000 from Social to Search. The proposal satisfies the teaching bounds. It is only a candidate: inspect Search's marginal response at USD 15,000 and the predicted loss from reducing Social. The teaching table contains no response curve or model forecast, so no incremental revenue estimate or winning plan can be inferred from it.</p></div>
-<h3>Write the decision memo</h3>
-<p>Include the business question; model version and run date; data completeness and diagnostic review; baseline and proposed budgets; expected outcomes if a validated forecast is available; channel bounds; assumed media costs, revenue per conversion, and business margin; sensitivity to those assumptions; and evidence gaps. If the model lacks historical revenue, the public workflow requires average revenue per conversion for each budget period. Do not fabricate a revenue history to avoid that requirement. <a href="#r11">[11]</a></p>
-<p>Finance approves the decision, marketing implements it, and analysts monitor realized spend and outcomes. Preserve the distinction between forecast and actual. Plan a controlled test or staged rollout where feasible and revisit the model when data, channel conditions, or business economics change. The application plan is not an automated campaign activation step.</p>
-<figure class="diagram"><div class="scroll"><svg viewBox="0 0 880 180" role="img" aria-labelledby="plan-title"><title id="plan-title">A budget scenario requires approval before implementation and monitoring</title><rect class="d-box" x="10" y="30" width="260" height="100" rx="12"/><text class="d-t" x="30" y="70">Model-based scenario</text><text class="d-s" x="30" y="100">Budget, bounds, assumptions</text><path class="d-arrow" d="M270 80 H300"/><polygon class="d-head" points="308,80 298,74 298,86"/><rect class="d-box" x="310" y="30" width="260" height="100" rx="12"/><text class="d-t" x="330" y="70">Finance decision</text><text class="d-s" x="330" y="100">Economics, risk, approval</text><path class="d-arrow" d="M570 80 H600"/><polygon class="d-head" points="608,80 598,74 598,86"/><rect class="d-box" x="610" y="30" width="260" height="100" rx="12"/><text class="d-t" x="630" y="70">Implement and measure</text><text class="d-s" x="630" y="100">Actuals, tests, model review</text></svg></div><figcaption><b>Figure 5.</b> Forecast, approved investment, and realized outcome are different records.</figcaption></figure>
-<div class="mistakes"><span class="lbl">Common mistakes and fixes</span><ul><li><strong>Changing model and budget simultaneously:</strong> compare allocation effects under a common model before assessing model sensitivity separately.</li><li><strong>Extrapolating confidently:</strong> label moves outside supported spend ranges as higher-uncertainty scenarios.</li><li><strong>Presenting estimates as guaranteed profit:</strong> separate modeled revenue return, finance's economics, approval, and realized results.</li></ul></div>
-<h3>Knowledge check</h3>
-<div class="qa"><p class="q">1. Is the example proposal feasible under the stated bounds?</p><p class="a"><b>Answer:</b> Yes: Search is at its maximum, Social exceeds its minimum, Outdoor stays committed, and the total is USD 40,000.</p></div>
-<div class="qa"><p class="q">2. Does feasibility establish that the proposal improves revenue?</p><p class="a"><b>Answer:</b> No. It requires a reviewed model forecast and marginal response analysis; the allocation table alone cannot establish improvement.</p></div>
-<div class="qa"><p class="q">3. What must be held constant when comparing two allocation scenarios?</p><p class="a"><b>Answer:</b> Model, horizon, total budget, conversion definition, and financial assumptions, unless a change is intentionally analyzed and disclosed.</p></div>
-<div class="qa"><p class="q">4. What is needed if a plan's model has no historical revenue data?</p><p class="a"><b>Answer:</b> Define average revenue per conversion for each budget period as required by the documented workflow.</p></div>
-<div class="qa"><p class="q">5. Does creating a plan activate media campaigns?</p><p class="a"><b>Answer:</b> No. It produces a planning scenario; approval, implementation, and outcome monitoring remain separate work.</p></div>
-<p><strong>Track exit criterion:</strong> complete the companion lab's finance memo with a reconciled dataset, correct return calculations, a diagnostic caveat, feasible bounds, and an explicit statement of what the evidence cannot establish.</p>
-</section>
-<section id="references"><p class="sec-eyebrow">Public sources</p><h2>Read alongside current documentation</h2>
-<p>Public documentation checked December 13, 2026. Lessons and synthetic examples are original teaching material. Public product documentation is authoritative for feature names; modeling interpretation cautions are analytical guidance, not guarantees of model identification. UI labels can vary: the current pages use both “Harmonized data” and “Harmonized datasets” for the area containing fields and rules.</p>
-<ol class="refs">
-<li id="r1"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/overview">Marketing Campaign Analytics guide and current product name</a></li>
-<li id="r2"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/get-started/about">Overview: MMM, MTA, and transfer learning</a></li>
-<li id="r3"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/harmonize-data/overview">Harmonization overview and data-quality guidance</a></li>
-<li id="r4"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/harmonize-data/fields">Harmonized fields</a></li>
-<li id="r5"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/harmonize-data/dataset-rules">Dataset rules and restatement</a></li>
-<li id="r6"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/harmonize-data/marketing-touchpoints">Marketing touchpoints</a></li>
-<li id="r7"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/harmonize-data/conversions">Conversions</a></li>
-<li id="r8"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/models/overview">Models overview and lifecycle</a></li>
-<li id="r9"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/models/build">Build models: configuration and advanced settings</a></li>
-<li id="r10"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/models/insights">Model insights: ROI, ROAS, diagnostics, and marginal response</a></li>
-<li id="r11"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/plans/build">Build budget plans and define assumptions</a></li>
-<li id="r12"><a href="https://experienceleague.adobe.com/en/docs/cx-enterprise-ai/experience-cloud-ai/overview/overview-ai-cxe">About AI in CX Enterprise: Coworker, oversight, and specialized agents</a></li>
-<li id="r13"><a href="https://news.adobe.com/news/2026/06/adobe-announces-general-availability-of-cx-enterprise-coworker">Adobe's June 10, 2026 Coworker general-availability announcement</a></li>
-<li id="r14"><a href="https://experienceleague.adobe.com/en/docs/coworker/content/chat/ui-guide">Get started with Coworker Chat: application/surface availability table</a></li>
-<li id="r15"><a href="https://experienceleague.adobe.com/en/docs/coworker/content/more-resources/documentation-updates">Coworker documentation updates: November 10 availability clarification</a></li>
+
+<section id="harmonization"><p class="sec-eyebrow">Module 5.2 · 35 min</p><h2>Harmonize once, so every model reads the same spend and outcomes</h2>
+<div class="objectives"><span class="lbl">You will be able to</span><ul><li>Map summary and event sources into shared fields.</li><li>Define nonoverlapping touchpoints and one reconciled outcome.</li><li>Spot granularity, restatement and duplication risks before modeling.</li></ul></div>
+<p>The harmonization service assimilates aggregate and event data into one consistent data view, the source for every model.<sup class="cite"><a href="#ref-harmonize">[3]</a></sup> You build it in this order.</p>
+<ol class="flow" aria-label="Harmonization workflow, from ingested datasets to touchpoints and conversions">
+<li><b>Ingest</b><p>Summary, event and factor datasets land in Experience Platform.</p></li>
+<li><b>Define fields</b><p>Use the global fields; add client Dimension, Metric or Derived fields.</p><span class="tool">Fields</span></li>
+<li class="hot"><b>Map with rules</b><p>Per dataset: granularity, start of week, mapping type, restatement.</p><span class="tool">Dataset rules</span></li>
+<li><b>Sync</b><p>Refresh harmonized data for summary, event or both.</p><span class="tool">Sync data</span></li>
+<li><b>Select</b><p>Touchpoints pick activity, volume and spend; a conversion picks the outcome.</p></li>
 </ol>
-<p>All lesson text, diagrams, and answer checks work offline. Opening public references or other course pages requires those pages to be available; keep the two Track 5 files together for local lesson/lab navigation.</p>
+<p class="source-note">Sources: <a href="#ref-fields">Harmonized fields</a>, <a href="#ref-rules">Dataset rules</a>, <a href="#ref-touchpoints">Marketing touchpoints</a>, <a href="#ref-conversions">Conversions</a>. The left rail reads <strong>Harmonized data</strong> or <strong>Harmonized datasets</strong>; current pages use both.</p>
+<h3>Aggregate and event data meet at the coarsest grain</h3>
+<p><strong>Aggregate data</strong> comes from walled gardens or offline media. <strong>Event data</strong> comes from first-party sources, such as the Analytics source connector or Web SDK, and is aggregated to the harmonized grain. The view takes the coarsest granularity among its inputs (the docs say "highest"), so one monthly dataset makes it monthly.<sup class="cite"><a href="#ref-harmonize">[3]</a></sup> Reconcile at that grain. Adobe also recommends one dataset per channel and conversion type, because duplicates distort model output.</p>
+<h3>Write the data contract before the mapping</h3>
+<p>Luma uses Monday-start weeks, USD only, canonical channel names and finance-approved orders and net sales. Normalize currency upstream: a Currency field doesn't convert exchange rates. Keep missing, zero and non-spend distinct.</p>
+<div class="tablewrap stack"><table><caption>Luma's illustrative field contract (global fields in bold)</caption><thead><tr><th scope="col">Meaning</th><th scope="col">Harmonized field</th><th scope="col">Mapping decision</th></tr></thead><tbody>
+<tr><td data-l="Meaning">Period</td><td data-l="Harmonized field"><b>Date</b>, <b>Date Type</b></td><td data-l="Mapping decision">Consistent weekly boundary; set Start of the week in each rule.</td></tr>
+<tr><td data-l="Meaning">Marketing activity</td><td data-l="Harmonized field"><b>Channel</b>, <b>Campaign</b></td><td data-l="Mapping decision">Map source labels to Paid Search, Paid Social or Outdoor.</td></tr>
+<tr><td data-l="Meaning">Investment</td><td data-l="Harmonized field"><b>Spend</b> (Currency)</td><td data-l="Mapping decision">Sum eligible values, never Count of spend rows.</td></tr>
+<tr><td data-l="Meaning">Outcome</td><td data-l="Harmonized field"><b>Orders</b>, <b>Net Sales</b>, <b>Conversion Type</b></td><td data-l="Mapping decision">Separate outcome dataset; Sum orders and net sales once.</td></tr>
+<tr><td data-l="Meaning">Business context</td><td data-l="Harmonized field">Client-defined Region, if needed</td><td data-l="Mapping decision">Dimension, String: not a marketing metric.</td></tr>
+</tbody></table></div>
+<h3>Each source owns its numbers, and rules stop them being counted twice</h3>
+<p>Map each total from its authoritative source, and count a purchase once even if orders and web events both hold it. Keep orders at outcome grain, and don't let a broad Paid Social touchpoint overlap a narrower one.</p>
+<div class="tablewrap stack"><table><caption>Dataset rule settings that decide what gets counted</caption><thead><tr><th scope="col">Setting</th><th scope="col">Documented options</th><th scope="col">How to choose</th></tr></thead><tbody>
+<tr><td data-l="Setting">Granularity, Start of the week</td><td data-l="Options">Daily, Weekly, Monthly, Yearly; Monday to Sunday</td><td data-l="How to choose">The source's true grain and your week convention.</td></tr>
+<tr><td data-l="Setting">Metric mapping</td><td data-l="Options">Count or Sum</td><td data-l="How to choose">Sum for amounts; Count only to count rows.</td></tr>
+<tr><td data-l="Setting">Dimension mapping</td><td data-l="Options">Map Into or Case</td><td data-l="How to choose">Copy a field or value, or set values by conditions.</td></tr>
+<tr><td data-l="Setting">Data restatement (Summary and Factors datasets)</td><td data-l="Options">Aggregation or Replacement</td><td data-l="How to choose">Match the source's correction contract; test one correction first. Publishers restate most data within 7 days, some within 30.</td></tr>
+<tr><td data-l="Setting">Rule status</td><td data-l="Options">Save as draft or Save</td><td data-l="How to choose">Draft for review; Save activates.</td></tr>
+<tr><td data-l="Setting">Data merge preferences (beta)</td><td data-l="Options">Summary data, Event data, or their sum</td><td data-l="How to choose">Which source wins when both update one channel's metric.</td></tr>
+</tbody></table></div>
+<p class="source-note">Source: <a href="#ref-rules">Dataset rules</a></p>
+<div class="example"><span class="lbl">Worked example · Luma</span><p>Two Paid Search rows for one week hold USD 600 and USD 400, so mapped weekly Spend is USD 1,000. A separate orders source holds 120 orders and USD 12,000 net sales for that week: total business outcomes, not 120 per channel. If Search is later corrected to USD 950, apply the chosen restatement policy. Blindly adding the full correction would give USD 1,950.</p></div>
+<div class="mistakes"><span class="lbl">Common mistakes</span><ul><li><strong>Empty mappings.</strong> Check schema type, field data type, source dataset, rule status, date range and sync.</li><li><strong>Impossible totals.</strong> Inspect duplicates and overlapping sources before adding model variables.</li><li><strong>False precision.</strong> Keep zero distinct from missing, and don't divide monthly totals into invented daily exposures.</li></ul></div>
+<h3>Check your understanding</h3>
+<div class="qa-tools"><p>Answer each question before you open it.</p><button class="qa-toggle" type="button">Show all answers</button></div>
+<details class="qa" id="hq1"><summary><span class="qn">Q1</span>Which object translates publisher field names into shared meanings?</summary><div class="a"><p><b>Answer:</b> A dataset rule maps source fields to harmonized fields. The harmonized field defines the common concept.</p></div></details>
+<details class="qa" id="hq2"><summary><span class="qn">Q2</span>Should USD 600 and USD 400 spend rows use Count or Sum?</summary><div class="a"><p><b>Answer:</b> Sum, giving USD 1,000. Count would give two rows, not investment.</p></div></details>
+<details class="qa" id="hq3"><summary><span class="qn">Q3</span>What happens to the combined time grain when one input is monthly?</summary><div class="a"><p><b>Answer:</b> The harmonized view becomes monthly, following the documented coarsest-granularity behavior.</p></div></details>
+<details class="qa" id="hq4"><summary><span class="qn">Q4</span>Three channel rows each repeat 120 total orders. Can finance sum them?</summary><div class="a"><p><b>Answer:</b> No. Keep the outcome grain: 360 is join-induced duplication, not an observed outcome.</p></div></details>
+<details class="qa" id="hq5"><summary><span class="qn">Q5</span>Can a client edit the default global harmonized fields?</summary><div class="a"><p><b>Answer:</b> No. You can edit or delete only client-owned fields. Use a suitable global field or add a client field.</p></div></details>
+<p><strong>Practice:</strong> complete the mapping and reconciliation in <a href="track-5-mix-modeler-labs.html#offline-data">Lab 5A</a> before you attempt a model.</p>
 </section>
-</main></div></div>
-<footer class="site-footer"><div class="foot-inner"><div class="foot-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe">Adobe Experience Platform</div><div class="foot-right"><p class="fr-1">Track 5 &middot; Documentation-based training</p><p class="fr-2">&copy; 2026 Adobe &middot; Synthetic examples; no live execution</p></div></div></footer>
-<script>(function(){
-  var links=Array.from(document.querySelectorAll('#spy-nav a'));
-  var sections=links.map(function(link){return document.getElementById(link.hash.slice(1));});
-  var bar=document.getElementById('progressbar');
-  function update(){
-    var active=0;
-    sections.forEach(function(section,index){if(section.getBoundingClientRect().top<=100)active=index;});
-    if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2)active=sections.length-1;
-    links.forEach(function(link,index){link.classList.toggle('active',index===active);if(index===active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
-    var height=document.documentElement.scrollHeight-window.innerHeight;
-    bar.style.transform='scaleX('+Math.min(1,Math.max(0,height>0?window.scrollY/height:0))+')';
+
+<section id="models"><p class="sec-eyebrow">Module 5.3 · 35 min</p><h2>Configure the model deliberately: one conversion, distinct touchpoints, explicit windows</h2>
+<div class="objectives"><span class="lbl">You will be able to</span><ul><li>Specify the conversion, touchpoints, population and windows.</li><li>Use factors and prior knowledge without manufacturing evidence.</li><li>Tell fitting a model apart from applying it to data.</li></ul></div>
+<p>You build a model in <strong>Models → Open model canvas</strong>: Setup, Configure, Advanced and Set options.<sup class="cite"><a href="#ref-build">[9]</a></sup> Four settings are required; the rest are optional.<sup class="cite"><a href="#ref-models">[8]</a></sup></p>
+<div class="tablewrap stack"><table><caption>Model build settings and their documented rules</caption><thead><tr><th scope="col">Setting</th><th scope="col">Required?</th><th scope="col">Documented rule</th></tr></thead><tbody>
+<tr class="hot"><td data-l="Setting">Conversion goal</td><td data-l="Required?">Yes</td><td data-l="Documented rule">One conversion from harmonized data. Full funnel modeling adds one upper-funnel KPI.</td></tr>
+<tr class="hot"><td data-l="Setting">Marketing touchpoints</td><td data-l="Required?">Yes</td><td data-l="Documented rule">At least one with spend; no overlapping data.</td></tr>
+<tr class="hot"><td data-l="Setting">Lookback window</td><td data-l="Required?">Yes</td><td data-l="Documented rule">1 to 52 weeks before the conversion.</td></tr>
+<tr class="hot"><td data-l="Setting">Training window</td><td data-l="Required?">Yes</td><td data-l="Documented rule">App-selected, or a number of years entered manually.</td></tr>
+<tr><td data-l="Setting">Factors</td><td data-l="Required?">No</td><td data-l="Documented rule">Up to 30; impact Auto, Positive or Negative.</td></tr>
+<tr><td data-l="Setting">Spend share</td><td data-l="Required?">No</td><td data-l="Documented rule">Historical spend ratios inform sparse channels.</td></tr>
+<tr><td data-l="Setting">MTA enabled</td><td data-l="Required?">No</td><td data-l="Documented rule">Adds the Attribution tab after training and scoring.</td></tr>
+<tr><td data-l="Setting">Prior knowledge</td><td data-l="Required?">No</td><td data-l="Documented rule">Contribution proportion and level of confidence per channel.</td></tr>
+<tr><td data-l="Setting">Channel adstock</td><td data-l="Required?">No</td><td data-l="Documented rule">Lag plus max lookback per channel ≤ one-eighth of the training window.</td></tr>
+<tr><td data-l="Setting">Other options</td><td data-l="Required?">No</td><td data-l="Documented rule">Eligible data population filter; scoring and training schedule; granular insights reporting fields.</td></tr>
+</tbody></table></div>
+<p class="source-note">Full funnel modeling is generally available in the October 2026 <a href="#ref-releases">release notes</a>, but the <a href="#ref-models">models overview</a> still shows a Limited Testing note. Confirm it in your environment.</p>
+<h3>Write the specification before you open the canvas</h3>
+<p>Name Luma's model <code>Luma Orders Teaching Review</code>: orders as the conversion metric, net sales as the revenue field, and Paid Search, Paid Social and Outdoor as distinct touchpoints. Keep geography and scope consistent across spend and outcomes; a population filter must not leave national spend against regional sales.</p>
+<h3>Lookback, training window and adstock answer different timing questions</h3>
+<p>The <strong>lookback window</strong> sets how far back a touchpoint can earn credit; the <strong>training window</strong> sets the history the model learns from. Neither is the report's date range. <strong>Adstock</strong> models carryover and decay, and <strong>lag</strong> delayed response: on a two-year window, lag plus max lookback can't exceed 13 weeks.<sup class="cite"><a href="#ref-build">[9]</a></sup> Set them from the business, test sensitivity, and never tune them to favor a channel.</p>
+<h3>Factors, prior knowledge and spend share add context, not evidence</h3>
+<p>Promotions, stock and economic conditions can be factors, added through the harmonized factors workflow: map a factor dataset with dataset rules, sync, then select it in the model.<sup class="cite"><a href="#ref-harmonize">[3]</a></sup> Omitting a real promotion leaves media absorbing unrelated change; an outcome-derived or future-known variable leaks information. Record the provenance of any <strong>prior knowledge</strong>. <strong>Spend share</strong> is a sparse-data proxy that creates no observations, and Adobe recommends a factor instead for one-off spikes such as a Super Bowl ad.<sup class="cite"><a href="#ref-build">[9]</a></sup></p>
+<h3>Training learns, scoring applies, and each has its own trigger</h3>
+<ol class="flow" aria-label="Model lifecycle from configuration to retraining">
+<li><b>Configure</b><p>Work through the canvas; red outlines flag missing settings.</p></li>
+<li class="hot"><b>Finish</b><p>Starts the first training and scoring runs at once.</p><span class="tool">Awaiting training</span></li>
+<li><b>Review</b><p>Insights open only after a successful run.</p><span class="tool">Last run status: Success</span></li>
+<li><b>Rescore</b><p>New or corrected data: score new data or a date range.</p><span class="tool">Score</span></li>
+<li><b>Retrain</b><p>Dynamics changed: last 2 years, or a range of at least 1 year.</p><span class="tool">Train</span></li>
+</ol>
+<p>Added data needs a manual rescore; retraining is a separate decision.<sup class="cite"><a href="#ref-models">[8]</a></sup> Rescoring doesn't update plans built on the model, so create a new plan to use rescored results.<sup class="cite"><a href="#ref-train">[10]</a></sup></p>
+<div class="example"><span class="lbl">Worked example · Luma</span><p>Luma's orders rise during a promotion that overlaps Paid Social. The analyst reconciles outcome and promotion dates, then compares variants with and without a promotion factor. A changed Social contribution is a sensitivity finding, not proof that one version is right. Compare diagnostics and plausibility, and keep the settings with the recommendation.</p></div>
+<div class="mistakes"><span class="lbl">Common mistakes</span><ul><li><strong>Training on the lab's tiny sample.</strong> Stop. It supports arithmetic and mapping only; get an approved production history and a modeling review.</li><li><strong>Overlapping channels.</strong> Make touchpoint selection mutually exclusive at source-row level.</li><li><strong>Treating a completed run as valid.</strong> Success is necessary, not sufficient. Inspect diagnostics next.</li></ul></div>
+<h3>Check your understanding</h3>
+<div class="qa-tools"><p>Answer each question before you open it.</p><button class="qa-toggle" type="button">Show all answers</button></div>
+<details class="qa" id="bq1"><summary><span class="qn">Q1</span>Can a model in this course have three simultaneous conversion goals?</summary><div class="a"><p><b>Answer:</b> No. A model takes one conversion (full funnel modeling adds one upper-funnel KPI). Define a separate business question and model where appropriate.</p></div></details>
+<details class="qa" id="bq2"><summary><span class="qn">Q2</span>How does a training window differ from a lookback window?</summary><div class="a"><p><b>Answer:</b> The training window selects the learning history. The lookback window (1–52 weeks) sets which earlier touchpoints can receive conversion credit.</p></div></details>
+<details class="qa" id="bq3"><summary><span class="qn">Q3</span>Why include a promotion factor?</summary><div class="a"><p><b>Answer:</b> To account for a relevant nonmedia influence on the outcome, provided the factor is credible, aligned in time and not leaking future information.</p></div></details>
+<details class="qa" id="bq4"><summary><span class="qn">Q4</span>Does Allow spend share make four weekly observations adequate?</summary><div class="a"><p><b>Answer:</b> No. A sparse-data proxy can't replace history, variation, validation and domain review.</p></div></details>
+<details class="qa" id="bq5"><summary><span class="qn">Q5</span>What should happen when new data is added to an existing model?</summary><div class="a"><p><b>Answer:</b> Review data quality, then manually rescore as documented. Assess retraining separately; don't assume old scores include new data. Existing plans don't pick up rescored results, so create a new plan.</p></div></details>
+</section>
+
+<section id="insights"><p class="sec-eyebrow">Module 5.4 · 40 min</p><h2>Read contribution, return and diagnostics together before you trust a channel ranking</h2>
+<div class="objectives"><span class="lbl">You will be able to</span><ul><li>Distinguish baseline from modeled marketing contribution.</li><li>Calculate ROI, ROAS and CPA with the correct numerator.</li><li>Use diagnostics and marginal response to qualify a recommendation.</li></ul></div>
+<p>Open insights from <strong>Models</strong>: pick a model whose <strong>Last run status</strong> is Success, then <strong>Model Insights</strong>. Each tab has its own date period.<sup class="cite"><a href="#ref-insights">[11]</a></sup></p>
+<div class="tablewrap stack"><table><caption>Model insights tabs</caption><thead><tr><th scope="col">Tab</th><th scope="col">What it shows</th><th scope="col">Availability</th></tr></thead><tbody>
+<tr><td data-l="Tab">Model insights</td><td data-l="What it shows">Contribution by date and base media, contribution by channel, performance summary, marginal response, touchpoint breakdown</td><td data-l="Availability">All successful models</td></tr>
+<tr><td data-l="Tab">Channel analysis</td><td data-l="What it shows">Channel synergies (0–10 next-dollar heatmap) and adstock curves</td><td data-l="Availability">Retrain older models to see synergies</td></tr>
+<tr><td data-l="Tab">Factors</td><td data-l="What it shows">Effect of internal and external factors on the baseline</td><td data-l="Availability">Beta</td></tr>
+<tr class="hot"><td data-l="Tab">Attribution</td><td data-l="What it shows">Algorithmic and rule-based scores by channel, touchpoint, campaign, position and path</td><td data-l="Availability">MTA-enabled models only</td></tr>
+<tr><td data-l="Tab">Diagnostics</td><td data-l="What it shows">Model assessment, training fit metrics, touchpoint effectiveness</td><td data-l="Availability">All successful models</td></tr>
+<tr><td data-l="Tab">Historical overview</td><td data-l="What it shows">Conversion and spend by quarter, spend by channel, touchpoint spend and volume</td><td data-l="Availability">All successful models</td></tr>
+</tbody></table></div>
+<p class="source-note">Source: <a href="#ref-insights">Model insights</a>. Model drift detection and funnel flow are Limited Testing.</p>
+<h3>The baseline is a modeled counterfactual, not a control group</h3>
+<p>In <strong>Contribution by date and base media</strong>, the base is the model's estimate of what would have happened with no marketing. Spend plus non-spend contribution is marketing's incremental impact.<sup class="cite"><a href="#ref-insights">[11]</a></sup> Nobody observed a no-marketing group.</p>
+<div class="bars" role="img" aria-label="Synthetic modeled revenue of USD 110,000: baseline 40,000, Paid Social 32,000, Paid Search 24,000, Outdoor 10,000, non-spend media 4,000"><p class="bh">Synthetic modeled revenue by component · USD 110,000 total, of which USD 70,000 is marketing (Lab 5B fixture)</p>
+<div class="bar hot"><span class="bl">Baseline</span><span class="bt"><i style="--v:36.4%"></i></span><span class="bv">40,000</span></div>
+<div class="bar"><span class="bl">Paid Social</span><span class="bt"><i style="--v:29.1%"></i></span><span class="bv">32,000</span></div>
+<div class="bar"><span class="bl">Paid Search</span><span class="bt"><i style="--v:21.8%"></i></span><span class="bv">24,000</span></div>
+<div class="bar"><span class="bl">Outdoor</span><span class="bt"><i style="--v:9.1%"></i></span><span class="bv">10,000</span></div>
+<div class="bar"><span class="bl">Non-spend media</span><span class="bt"><i style="--v:3.6%"></i></span><span class="bv">4,000</span></div>
+</div>
+<h3>Use the application's return definitions, with channel-level numerators</h3>
+<p>For revenue-based models, <strong>ROI</strong> = (revenue − spend) / spend and <strong>ROAS</strong> = revenue / spend; <strong>CPA</strong> = spend / conversions.<sup class="cite"><a href="#ref-insights">[11]</a></sup> Use the channel's model-attributed revenue or conversions and its same-period spend. With a zero denominator, the metric is undefined, not zero.</p>
+<div class="example"><span class="lbl">Worked example · synthetic insights</span><p>A teaching output gives Search USD 24,000 of revenue on USD 10,000 spend, and Social USD 32,000 on USD 20,000. Social has more attributed revenue; Search has the higher average return.</p>
+<div class="stats"><div class="stat hot"><b>2.4</b><span>Search ROAS · ROI 140%</span></div><div class="stat"><b>1.6</b><span>Social ROAS · ROI 60%</span></div><div class="stat"><b>USD −400</b><span>Search at a 40% margin, after its USD 10,000 spend</span></div></div>
+<p>Revenue-based ROI isn't profit: it ignores product, fulfillment, returns and operating costs. At a separate 40% contribution-margin assumption, Search's USD 9,600 gross contribution is below its spend.</p></div>
+<h3>Diagnose predictive quality before you have budget confidence</h3>
+<p>Work through <strong>Diagnostics</strong> in this order; an early failure limits every later step.</p>
+<ol class="flow" aria-label="Diagnostics review checklist">
+<li><b>Reconcile</b><p>Dates, totals and completeness match the source.</p></li>
+<li><b>Actual vs predicted</b><p>Predictions track actuals with no systematic gap.</p></li>
+<li><b>Residuals</b><p>Random scatter: no trend or widening spread.</p></li>
+<li class="hot"><b>Out-of-sample</b><p>Holdout error stays close to training error.</p></li>
+<li><b>Qualify</b><p>Only then read contribution and marginal response.</p></li>
+</ol>
+<div class="tablewrap stack"><table><caption>Diagnostics metrics and how to read them</caption><thead><tr><th scope="col">Metric</th><th scope="col">Where it appears</th><th scope="col">How to read it</th></tr></thead><tbody>
+<tr><td data-l="Metric">R2</td><td data-l="Where it appears">Model assessment; training fit</td><td data-l="How to read it">Variance explained, 0 to 1. Fit, not causation.</td></tr>
+<tr><td data-l="Metric">MAPE</td><td data-l="Where it appears">Model assessment</td><td data-l="How to read it">Error as a percentage of actuals; unstable near zero outcomes.</td></tr>
+<tr><td data-l="Metric">sMAPE</td><td data-l="Where it appears">Training and out-of-sample</td><td data-l="How to read it">Symmetric percentage error; lower is better.</td></tr>
+<tr><td data-l="Metric">RMSE</td><td data-l="Where it appears">Model assessment; training and out-of-sample</td><td data-l="How to read it">Penalizes large errors and outliers. Don't compare across outcome scales.</td></tr>
+<tr class="hot"><td data-l="Metric">Out-of-sample</td><td data-l="Where it appears">Model training fit metrics</td><td data-l="How to read it">Error on unseen data; the holdout is currently the last quarter of training data.</td></tr>
+<tr><td data-l="Metric">Touchpoint effectiveness</td><td data-l="Where it appears">Diagnostics</td><td data-l="How to read it">Paths touched, efficiency measure (1–5) and total volume, from the algorithmic attribution model.</td></tr>
+</tbody></table></div>
+<p>Strong training fit with weak out-of-sample error signals poor generalization, as do repeated misses around promotions. Agree an acceptance standard for the business question: this course invents no universal threshold, and good prediction still isn't causal proof.</p>
+<div class="stats" role="img" aria-label="Synthetic diagnostic case: training R2 0.94, training sMAPE 8 percent, out-of-sample sMAPE 28 percent"><div class="stat"><b>0.94</b><span>Training R2 (synthetic)</span></div><div class="stat"><b>8%</b><span>Training sMAPE</span></div><div class="stat hot"><b>28%</b><span>Out-of-sample sMAPE: investigate before any budget move</span></div></div>
+<h3>Average return isn't next-dollar return</h3>
+<p>Marginal response curves mark the current spend point and the marginal break-even point, where incremental return falls below incremental spend.<sup class="cite"><a href="#ref-insights">[11]</a></sup> A channel can have a strong average ROI and still be near saturation. Examine the curve around the proposed spend, model uncertainty and how far the plan moves beyond historical conditions.</p>
+<div class="mistakes"><span class="lbl">Common mistakes</span><ul><li><strong>Checking only R2.</strong> Inspect out-of-sample error, actual-versus-predicted plots and residual structure.</li><li><strong>Adding attribution systems together.</strong> Don't sum CJA attributed revenue and model contribution as separate revenue.</li><li><strong>Funding the top average ROI indefinitely.</strong> Check marginal response and constraints first.</li></ul></div>
+<h3>Check your understanding</h3>
+<div class="qa-tools"><p>Answer each question before you open it.</p><button class="qa-toggle" type="button">Show all answers</button></div>
+<details class="qa" id="iq1"><summary><span class="qn">Q1</span>What are ROI and ROAS for USD 24,000 attributed revenue and USD 10,000 spend?</summary><div class="a"><p><b>Answer:</b> ROI = 140%; ROAS = 2.4. They use different numerators and aren't interchangeable.</p></div></details>
+<details class="qa" id="iq2"><summary><span class="qn">Q2</span>Is the baseline an observed group that received no marketing?</summary><div class="a"><p><b>Answer:</b> No. It's a model estimate of the no-marketing outcome under the model's assumptions.</p></div></details>
+<details class="qa" id="iq3"><summary><span class="qn">Q3</span>Training fit is strong but unseen-period error is large. What next?</summary><div class="a"><p><b>Answer:</b> Investigate generalization, incomplete or changed data, residuals, factors and settings before approving a budget move.</p></div></details>
+<details class="qa" id="iq4"><summary><span class="qn">Q4</span>Is a channel's revenue-based ROI equal to its profit margin?</summary><div class="a"><p><b>Answer:</b> No. The documented formula excludes operating costs and margin assumptions.</p></div></details>
+<details class="qa" id="iq5"><summary><span class="qn">Q5</span>Which is more relevant to the next USD 5,000: average ROAS or response near current spend?</summary><div class="a"><p><b>Answer:</b> Marginal response near the proposed spend, qualified by uncertainty and constraints. Historical average ROAS alone isn't enough.</p></div></details>
+<p><strong>Practice:</strong> calculate the teaching metrics and inspect the synthetic diagnostic case in <a href="track-5-mix-modeler-labs.html#offline-insights">Lab 5B</a>.</p>
+</section>
+
+<section id="planning"><p class="sec-eyebrow">Module 5.5 · 25 min</p><h2>Turn a reviewed model into a constrained plan, and compare scenarios on equal terms</h2>
+<div class="objectives"><span class="lbl">You will be able to</span><ul><li>Define a budget-based scenario from a reviewed model.</li><li>Make channel bounds, costs and conversion-value assumptions explicit.</li><li>Separate a forecast from an approved investment and a measured result.</li></ul></div>
+<p>A plan needs a model, a date range and a budget. It can add several flight dates, each with a budget, and Min and Max constraints by channel and flight.<sup class="cite"><a href="#ref-plans">[12]</a></sup> Start in <strong>Plans → Create plan</strong>.</p>
+<ol class="flow" aria-label="Budget-based plan workflow in the plan wizard">
+<li><b>Setup</b><p>Plan name, description and model.</p></li>
+<li class="hot"><b>Goal</b><p><strong>I have a budget to spend</strong>: conversion, model, date ranges, budgets.</p></li>
+<li><b>Choose a path</b><p><strong>Create plan now</strong> (AI-recommended) or <strong>Edit channel budgets first</strong>.</p></li>
+<li><b>Spend selection</b><p>Automatic or Historical reference; Min and Max per channel.</p></li>
+<li><b>Advanced</b><p>Average revenue per conversion and channel costs.</p></li>
+</ol>
+<p>This course teaches the budget route; <strong>I have a target to achieve</strong> is in beta. If the model has no historical revenue, you must enter an average revenue per conversion for each budget date range; otherwise the app derives it from recent seasonal history.<sup class="cite"><a href="#ref-plan-build">[13]</a></sup> Never fabricate a revenue history instead.</p>
+<h3>Hold everything constant except the allocation</h3>
+<p>Compare allocations with the same model, total budget, horizon, conversion definition and financial assumptions. Record commitments, minimums, contractual maximums and pacing. An optimum doesn't override commitments or guarantee incremental revenue.</p>
+<div class="bars" role="img" aria-label="Synthetic Luma allocation. Paid Search moves from USD 10,000 to 15,000, Paid Social from 20,000 to 15,000, and Outdoor stays at 10,000, within a fixed USD 40,000 total"><p class="bh">Synthetic Luma allocation, baseline versus proposal · bar length is the share of the fixed USD 40,000</p>
+<div class="bar"><span class="bl">Paid Search · baseline</span><span class="bt"><i style="--v:25%"></i></span><span class="bv">10,000</span></div>
+<div class="bar hot"><span class="bl">Paid Search · proposal</span><span class="bt"><i style="--v:37.5%"></i></span><span class="bv">15,000</span></div>
+<div class="bar"><span class="bl">Paid Social · baseline</span><span class="bt"><i style="--v:50%"></i></span><span class="bv">20,000</span></div>
+<div class="bar hot"><span class="bl">Paid Social · proposal</span><span class="bt"><i style="--v:37.5%"></i></span><span class="bv">15,000</span></div>
+<div class="bar"><span class="bl">Outdoor · both</span><span class="bt"><i style="--v:25%"></i></span><span class="bv">10,000</span></div>
+</div>
+<p><strong>Teaching bounds (USD):</strong> Paid Search maximum 15,000 · Paid Social minimum 12,000 · Outdoor committed at 10,000 · total fixed at 40,000.</p>
+<p><strong>Compare plans</strong> sets two plans side by side. Its forecasted ROI includes incremental revenue from the base and non-spend channels, while paid marketing ROI covers paid channels only.<sup class="cite"><a href="#ref-compare">[14]</a></sup> Judge a media reallocation on paid marketing ROI.</p>
+<div class="example"><span class="lbl">Worked example · Luma</span><p>Search has the stronger average return, so the team proposes moving USD 5,000 from Social to Search. It fits the bounds, but it's only a candidate: inspect Search's marginal response at USD 15,000 and the predicted loss from cutting Social. The allocation holds no response curve or forecast, so it can't show incremental revenue or a winning plan.</p></div>
+<h3>Write the decision memo, then let finance decide</h3>
+<p>Cover the question, model version and run date, data completeness and diagnostics, both budgets and their bounds, any validated forecast, assumed costs, revenue per conversion and margin with sensitivity, and evidence gaps.</p>
+<ol class="flow" aria-label="From a modeled scenario to a measured result">
+<li><b>Scenario</b><p>Model-based plan with budget, bounds and assumptions.</p><span class="tool">Analyst</span></li>
+<li class="hot"><b>Decision</b><p>Economics, risk and approval.</p><span class="tool">Finance</span></li>
+<li><b>Implement</b><p>Media changes, made outside the plan.</p><span class="tool">Marketing</span></li>
+<li><b>Measure</b><p>Actuals, tests and model review.</p><span class="tool">Analyst</span></li>
+</ol>
+<p>A plan doesn't activate campaigns, and forecast, approved investment and realized outcome stay separate records. Stage a test or rollout where you can, and revisit the model when data, channels or economics change.</p>
+<div class="mistakes"><span class="lbl">Common mistakes</span><ul><li><strong>Changing model and budget at once.</strong> Compare allocations under one model, then test model sensitivity separately.</li><li><strong>Extrapolating confidently.</strong> Label moves outside supported spend ranges as higher-uncertainty scenarios.</li><li><strong>Presenting estimates as guaranteed profit.</strong> Keep modeled return, finance's economics, approval and results apart.</li></ul></div>
+<h3>Check your understanding</h3>
+<div class="qa-tools"><p>Answer each question before you open it.</p><button class="qa-toggle" type="button">Show all answers</button></div>
+<details class="qa" id="pq1"><summary><span class="qn">Q1</span>Is the example proposal feasible under the stated bounds?</summary><div class="a"><p><b>Answer:</b> Yes. Search is at its maximum, Social is above its minimum, Outdoor stays at its committed amount, and the total is USD 40,000.</p></div></details>
+<details class="qa" id="pq2"><summary><span class="qn">Q2</span>Does feasibility establish that the proposal improves revenue?</summary><div class="a"><p><b>Answer:</b> No. That needs a reviewed model forecast and marginal response analysis. The allocation alone can't establish improvement.</p></div></details>
+<details class="qa" id="pq3"><summary><span class="qn">Q3</span>What must be held constant when comparing two allocation scenarios?</summary><div class="a"><p><b>Answer:</b> Model, horizon, total budget, conversion definition and financial assumptions, unless a change is intentionally analyzed and disclosed.</p></div></details>
+<details class="qa" id="pq4"><summary><span class="qn">Q4</span>What is needed if a plan's model has no historical revenue data?</summary><div class="a"><p><b>Answer:</b> An average revenue per conversion for each budget date range, as the documented workflow requires.</p></div></details>
+<details class="qa" id="pq5"><summary><span class="qn">Q5</span>Does creating a plan activate media campaigns?</summary><div class="a"><p><b>Answer:</b> No. It produces a planning scenario. Approval, implementation and outcome monitoring remain separate work.</p></div></details>
+<div class="callout key"><span class="lbl">Track exit criterion</span><p>Complete the lab's finance memo with a reconciled dataset, correct return calculations, a diagnostic caveat, feasible bounds and an explicit statement of what the evidence can't establish.</p></div>
+</section>
+
+<section id="references"><p class="sec-eyebrow">Reference</p><h2>Read alongside the current Experience League documentation</h2>
+<p>Checked December 13, 2026. Product documentation is authoritative for feature names and UI labels; this track's modeling cautions are analytical guidance.</p>
+<ol class="refs">
+<li id="ref-overview"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/overview">Marketing Campaign Analytics guide and current product name</a> <span class="rd">Experience League</span></li>
+<li id="ref-about"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/get-started/about">Overview: MMM, MTA and transfer learning</a> <span class="rd">Experience League</span></li>
+<li id="ref-harmonize"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/harmonize-data/overview">Harmonize datasets overview: granularity, factors, best practices</a> <span class="rd">Experience League</span></li>
+<li id="ref-fields"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/harmonize-data/fields">Harmonized fields</a> <span class="rd">Experience League</span></li>
+<li id="ref-rules"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/harmonize-data/dataset-rules">Dataset rules, restatement, sync and data merge preferences</a> <span class="rd">Experience League</span></li>
+<li id="ref-touchpoints"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/harmonize-data/marketing-touchpoints">Marketing touchpoints</a> <span class="rd">Experience League</span></li>
+<li id="ref-conversions"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/harmonize-data/conversions">Conversions</a> <span class="rd">Experience League</span></li>
+<li id="ref-models"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/models/overview">Models overview: requirements and lifecycle</a> <span class="rd">Experience League</span></li>
+<li id="ref-build"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/models/build">Build models: configuration, advanced settings, options</a> <span class="rd">Experience League</span></li>
+<li id="ref-train"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/models/train-score">Train and score models</a> <span class="rd">Experience League</span></li>
+<li id="ref-insights"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/models/insights">Model insights: tabs, return definitions, diagnostics</a> <span class="rd">Experience League</span></li>
+<li id="ref-plans"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/plans/overview">Plans overview</a> <span class="rd">Experience League</span></li>
+<li id="ref-plan-build"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/plans/build">Build plans: budget route and advanced configurations</a> <span class="rd">Experience League</span></li>
+<li id="ref-compare"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/plans/compare">Compare plans</a> <span class="rd">Experience League</span></li>
+<li id="ref-releases"><a href="https://experienceleague.adobe.com/en/docs/marketing-campaign-analytics/using/releases/latest">Marketing Campaign Analytics release notes</a> <span class="rd">Experience League</span></li>
+<li id="ref-ai"><a href="https://experienceleague.adobe.com/en/docs/cx-enterprise-ai/experience-cloud-ai/overview/overview-ai-cxe">About AI in CX Enterprise: access requirements</a> <span class="rd">Experience League</span></li>
+<li id="ref-coworker-ga"><a href="https://news.adobe.com/news/2026/06/adobe-announces-general-availability-of-cx-enterprise-coworker">Coworker general availability announcement, June 10, 2026</a> <span class="rd">Adobe newsroom</span></li>
+<li id="ref-coworker-chat"><a href="https://experienceleague.adobe.com/en/docs/coworker/content/chat/ui-guide">Get started with Coworker Chat: availability table</a> <span class="rd">Experience League</span></li>
+<li id="ref-coworker-updates"><a href="https://experienceleague.adobe.com/en/docs/coworker/content/more-resources/documentation-updates">Coworker documentation updates</a> <span class="rd">Experience League</span></li>
+<li id="ref-coworker-measure"><a href="https://experienceleague.adobe.com/en/docs/coworker/content/chat/use-cases/data-insights/marketing-measurement-and-attribution/marketing-measurement-and-attribution">Marketing measurement and attribution with Coworker Chat</a> <span class="rd">Experience League</span></li>
+</ol>
+</section>
+</main>
+<nav class="pager" aria-label="Course pages"><a class="prev" href="track-4-cja-labs.html"><span>Previous</span>Track 4 labs: Customer Journey Analytics</a><a class="next" href="track-5-mix-modeler-labs.html"><span>Next</span>Track 5 labs: Marketing Campaign Analytics</a></nav>
+</div>
+</div>
+<footer class="site-footer"><div class="foot-inner">
+<div class="foot-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe">Adobe Experience Platform</div>
+<div class="foot-right"><p class="fr-1">Adobe Experience Platform training course</p><p class="fr-2">&copy; 2026 Adobe &middot; Content checked against public Adobe documentation, December 13, 2026</p></div>
+</div></footer>
+<script>
+(function(){
+  var nav=document.getElementById('spy-nav');
+  var links=nav?Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]')):[];
+  var sections=links.map(function(l){return document.getElementById(l.getAttribute('href').slice(1));}).filter(Boolean);
+  var progress=document.getElementById('progressbar');
+  var queued=false,lastId='';
+  function keepVisible(link){
+    if(!nav||nav.scrollWidth<=nav.clientWidth+2)return;
+    var left=link.offsetLeft-(nav.clientWidth-link.offsetWidth)/2;
+    nav.scrollTo({left:Math.max(0,left),behavior:'auto'});
   }
-  var queued=false;
-  window.addEventListener('scroll',function(){if(!queued){queued=true;requestAnimationFrame(function(){queued=false;update();});}},{passive:true});
-  window.addEventListener('resize',update);window.addEventListener('load',update);update();
-})();</script>
-</body></html>
+  function update(){
+    queued=false;
+    if(sections.length){
+      var offset=window.innerWidth<=980?90:150;
+      var active=sections[0];
+      sections.forEach(function(s){if(s.getBoundingClientRect().top<=offset)active=s;});
+      var h=document.documentElement.scrollHeight-window.innerHeight;
+      if(window.scrollY>=h-4)active=sections[sections.length-1];
+      if(active.id!==lastId){
+        lastId=active.id;
+        links.forEach(function(l){
+          var on=l.getAttribute('href')==='#'+active.id;
+          l.classList.toggle('active',on);
+          if(on){l.setAttribute('aria-current','location');keepVisible(l);}else{l.removeAttribute('aria-current');}
+        });
+      }
+    }
+    if(progress){
+      var height=document.documentElement.scrollHeight-window.innerHeight;
+      progress.style.transform='scaleX('+Math.min(1,Math.max(0,height>0?window.scrollY/height:0))+')';
+    }
+  }
+  function schedule(){if(!queued){queued=true;window.requestAnimationFrame(update);}}
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule);
+  window.addEventListener('hashchange',schedule);
+  window.addEventListener('load',update);
+  update();
+
+  /* knowledge checks: one button per check reveals or hides every answer in that section */
+  Array.prototype.slice.call(document.querySelectorAll('.qa-toggle')).forEach(function(btn){
+    var scope=btn.closest('section')||document;
+    var items=Array.prototype.slice.call(scope.querySelectorAll('details.qa'));
+    function sync(){
+      var allOpen=items.length&&items.every(function(d){return d.open;});
+      btn.textContent=allOpen?'Hide all answers':'Show all answers';
+      btn.setAttribute('aria-pressed',allOpen?'true':'false');
+    }
+    btn.addEventListener('click',function(){
+      var open=!items.every(function(d){return d.open;});
+      items.forEach(function(d){d.open=open;});
+      sync();
+    });
+    items.forEach(function(d){d.addEventListener('toggle',sync);});
+    sync();
+  });
+
+  /* open a knowledge-check item when its id is the URL hash */
+  function openTarget(){
+    var id=location.hash.slice(1);
+    if(!id)return;
+    var el=document.getElementById(id);
+    if(el&&el.tagName==='DETAILS')el.open=true;
+  }
+  window.addEventListener('hashchange',openTarget);
+  openTarget();
+})();
+
+</script>
+</body>
+</html>

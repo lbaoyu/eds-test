@@ -2,11 +2,20 @@
 <html lang="en-US">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Luma capstone labs | Adobe Experience Platform training</title>
-<meta name="description" content="Three role routes, one synthetic fixture, no live sends.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Track 7 · Luma capstone labs | Adobe Experience Platform training</title>
+<meta name="claude:search" content="Track 7 labs for the Luma capstone of the Adobe Experience Platform course. Learners pick a data (D1), marketing (M1) or analytics (A1) route, rehearse a Coworker plan (P1) offline, and check their work against worked answers and a negative-case key. The page has numbered steps with expected results, a fixture timeline, a journey diagram and a revenue reconciliation. Also called capstone exercises or the Luma welcome lab.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Luma capstone labs: three offline role routes (data, marketing, analytics) plus a Coworker plan rehearsal, built on one synthetic fixture with worked answers and no live sends.">
 <style>
+/* VOICE work: practitioner training course in the Adobe enablement house style
+   IDEA a printed Adobe enablement workbook: chapters, worked examples, lab sheets, answer keys
+   PICTURE per-section diagrams of the real mechanism (data flow, identity graph, journey canvas, measurement split)
+   COLOUR white ground, ink #222, brand red + coral editorial, S2 blue interactive, S2 gray ramp, three semantic tints
+   TYPE Adobe Clean when present, Source Sans 3 / system sans fallback; SF Mono for structural labels
+   LAYOUT laptop: sticky left rail + 1fr content in 1200px; phone: sticky horizontal chip nav, one column */
 :root{
+  color-scheme:light;
   --adobe-red:#EB1000; --adobe-red-dark:#B71000; --adobe-red-tint:#FDECEA;
   --coral-1:#F04A2E; --coral-2:#F9A392; --coral-bright:#FB6A4E;
   --s2-blue:#3B63FB; --s2-blue-down:#274DEA; --s2-blue-active:#1D3ECF;
@@ -15,6 +24,7 @@
   --gray-900:#1F1F1F; --gray-800:#222222; --gray-700:#464646; --gray-600:#6D6D6D; --gray-500:#909090;
   --gray-400:#B1B1B1; --gray-300:#D5D5D5; --gray-200:#E6E6E6; --gray-100:#F8F8F8; --gray-75:#FAFAFA; --gray-50:#FDFDFD; --white:#FFFFFF;
   --bg-base:#FFFFFF; --bg-layer-1:#FAFAFA; --bg-layer-2:#F4F4F5; --border:#E6E6E6; --border-strong:#D5D5D5;
+  --pos:#0A7A55; --pos-tint:#E7F5EE; --warn:#A35200; --warn-tint:#FFF4E5; --neg:#B71000; --neg-tint:#FDECEA;
   --font:"adobe-clean","Source Sans 3","Source Sans Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:"SF Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
   --radius:16px; --radius-sm:8px; --radius-pill:9999px;
@@ -22,178 +32,397 @@
   --shadow:0 2px 4px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.06);
   --shadow-lg:0 4px 8px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.08);
   --focus-ring:var(--s2-blue); --maxw:1200px;
+  --gl:max(24px,env(safe-area-inset-left,0px)); --gr:max(24px,env(safe-area-inset-right,0px));
 }
 *{box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;} *{animation:none!important;transition:none!important;}}
-body{margin:0;font-family:var(--font);color:var(--gray-800);background:var(--bg-base);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+body{margin:0;font-family:var(--font);color:var(--gray-800);background:var(--bg-base);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;}
 ::selection{background:var(--s2-blue-tint);}
-a{color:var(--s2-blue-down);text-decoration:none;} a:hover{text-decoration:underline;}
-a:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;border-radius:3px;}
+a{color:var(--s2-blue-down);text-decoration:none;}
+a:hover{text-decoration:underline;}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;border-radius:3px;}
+.skip{position:absolute;left:-9999px;top:8px;z-index:200;background:var(--bg-base);color:var(--s2-blue-down);padding:10px 16px;border-radius:var(--radius-sm);box-shadow:var(--shadow);font-weight:700;}
+.skip:focus{left:16px;}
+
+/* progress + disclosure band */
 .progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:100;pointer-events:none;}
 .progress span{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--coral-1),var(--coral-2));will-change:transform;}
-.ai-note{background:var(--gray-100);border-bottom:1px solid var(--gray-200);}
-.ai-note-inner{max-width:var(--maxw);margin:0 auto;padding:9px 24px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;line-height:1.45;color:var(--gray-600);}
-.ai-note b{color:var(--gray-700);font-weight:600;} .ai-note svg{flex:none;}
-.hero{position:relative;overflow:hidden;color:var(--white);background:radial-gradient(1350px 720px at 90% -18%,var(--light-lift),var(--light-soft) 42%,transparent 82%),linear-gradient(135deg,var(--hero-start) 0%,var(--hero-mid) 52%,var(--hero-end) 100%);padding:48px 24px 60px;}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--light-scan) 1px,transparent 1px);background-size:100% 34px;opacity:.5;-webkit-mask:linear-gradient(var(--mask-ink),transparent 70%);mask:linear-gradient(var(--mask-ink),transparent 70%);}
+.ai-note{background:var(--gray-100);border-bottom:1px solid var(--gray-200);padding-top:env(safe-area-inset-top,0px);}
+.ai-note-inner{max-width:var(--maxw);margin:0 auto;padding:9px var(--gr) 9px var(--gl);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;line-height:1.45;color:var(--gray-600);}
+.ai-note b{color:var(--gray-700);font-weight:600;}
+.ai-note svg{flex:none;}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1350px 720px at 90% -18%,rgba(255,255,255,.12),rgba(255,255,255,.05) 42%,transparent 82%),linear-gradient(135deg,#2d2d2d 0%,#1c1c1c 52%,#0e0e0e 100%);padding:44px var(--gr) 52px var(--gl);}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:100% 34px;opacity:.5;-webkit-mask:linear-gradient(#000,transparent 70%);mask:linear-gradient(#000,transparent 70%);}
 .hero-inner{max-width:var(--maxw);margin:0 auto;position:relative;z-index:1;}
-.masthead{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--light-lift);}
-.brandrow{display:flex;align-items:center;gap:11px;}
-.brandrow .brand-mark{height:26px;width:auto;flex:none;filter:drop-shadow(0 2px 12px var(--light-glow));}
-.brandname{font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--white);}
-.kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--hero-kicker);}
-.hero-body{margin-top:36px;}
-.hero h1{margin:0;font-size:clamp(34px,5vw,56px);line-height:1.08;font-weight:800;letter-spacing:-.025em;max-width:20ch;}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.12);}
+.brandrow{display:flex;align-items:center;gap:11px;color:#fff;}
+.brandrow:hover{text-decoration:none;}
+.brandrow .brand-mark{height:26px;width:auto;flex:none;filter:drop-shadow(0 2px 12px rgba(255,255,255,.18));}
+.brandname{font-size:19px;font-weight:800;letter-spacing:-.02em;color:#fff;}
+.brandname span{font-weight:400;color:#d9d9d9;}
+.kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#ff8f84;}
+.hero-body{margin-top:34px;}
+.hero h1{margin:0;font-size:clamp(34px,5vw,56px);line-height:1.06;font-weight:800;letter-spacing:-.025em;max-width:20ch;}
 .hero h1 .hl{background:linear-gradient(100deg,var(--coral-1) 0%,var(--coral-2) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;-webkit-box-decoration-break:slice;box-decoration-break:slice;padding-bottom:.3em;}
-.hero .lead{margin:20px 0 0;font-size:clamp(17px,2vw,21px);color:var(--hero-lead);max-width:62ch;}
-.hero .lead strong{color:var(--white);font-weight:700;}
-.shell{max-width:var(--maxw);margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;}
-.rail{position:sticky;top:24px;align-self:start;padding-top:48px;max-height:100vh;overflow-y:auto;}
-.rail-title{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin:0 0 12px;padding-left:14px;}
+.hero .lead{margin:18px 0 0;font-size:clamp(17px,2vw,20px);color:#d3d3d3;max-width:64ch;}
+.hero .lead strong{color:#fff;font-weight:700;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none;}
+.hero-chips li{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius-pill);padding:8px 15px;font-size:14px;font-weight:500;color:#ececec;box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 1px 5px rgba(0,0,0,.12);}
+.hero-chips li strong{color:#fff;font-weight:700;}
+.switch{display:inline-flex;flex-wrap:wrap;gap:4px;margin:26px 0 0;padding:4px;border-radius:var(--radius-pill);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);}
+.switch a{padding:7px 16px;border-radius:var(--radius-pill);color:#e2e2e2;font-size:14px;font-weight:600;}
+.switch a:hover{background:rgba(255,255,255,.1);text-decoration:none;}
+.switch a[aria-current="page"]{background:#fff;color:var(--ink);}
+
+/* shell + rail */
+.shell{max-width:var(--maxw);margin:0 auto;padding:0 var(--gr) 72px var(--gl);display:grid;grid-template-columns:236px minmax(0,1fr);gap:56px;}
+.rail{position:sticky;top:24px;align-self:start;padding-top:44px;max-height:100vh;overflow-y:auto;}
+.rail-title{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin:0 0 12px;padding-left:14px;}
 .rail nav{display:flex;flex-direction:column;gap:2px;}
-.rail nav a{display:flex;align-items:center;gap:11px;padding:9px 14px;border-radius:var(--radius-sm);color:var(--gray-600);font-size:15px;font-weight:600;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s;}
-.rail nav a .num{font-size:14px;font-weight:700;color:var(--gray-400);min-width:20px;font-variant-numeric:tabular-nums;font-family:var(--mono);}
+.rail nav a{display:flex;align-items:baseline;gap:11px;padding:8px 14px;border-radius:var(--radius-sm);color:var(--gray-600);font-size:15px;line-height:1.35;font-weight:600;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s;}
+.rail nav a .num{font-size:13px;font-weight:700;color:var(--gray-400);min-width:20px;font-variant-numeric:tabular-nums;font-family:var(--mono);}
 .rail nav a:hover{background:var(--gray-100);color:var(--ink);text-decoration:none;}
 .rail nav a.active{color:var(--s2-blue-down);background:var(--s2-blue-tint);border-left-color:var(--s2-blue);}
 .rail nav a.active .num{color:var(--s2-blue);}
 .rail nav a:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-2px;}
-.rail-links{margin-top:22px;padding-top:16px;border-top:1px solid var(--gray-200);display:flex;flex-direction:column;gap:2px;}
-.rail-links a{padding:8px 14px;font-size:15px;font-weight:600;border-radius:var(--radius-sm);}
+.rail-links{margin-top:20px;padding-top:14px;border-top:1px solid var(--gray-200);display:flex;flex-direction:column;gap:2px;}
+.rail-links a{padding:7px 14px;font-size:15px;font-weight:600;border-radius:var(--radius-sm);}
 .rail-links a:hover{background:var(--gray-100);text-decoration:none;}
-.content{padding-top:48px;min-width:0;}
+.content{padding-top:44px;min-width:0;}
+
+/* sections + type */
 main{counter-reset:sec;}
-section{scroll-margin-top:20px;padding-bottom:60px;counter-increment:sec;}
-section + section{border-top:1px solid var(--gray-200);border-image:linear-gradient(90deg,transparent,var(--gray-200) 18%,var(--gray-200) 82%,transparent) 1;padding-top:56px;}
-.sec-eyebrow{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin:0 0 12px;}
+section{scroll-margin-top:24px;padding-bottom:56px;counter-increment:sec;}
+section + section{border-top:1px solid var(--gray-200);border-image:linear-gradient(90deg,transparent,var(--gray-200) 18%,var(--gray-200) 82%,transparent) 1;padding-top:52px;}
+.sec-eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin:0 0 12px;}
 .sec-eyebrow::before{content:counter(sec,decimal-leading-zero) "  ·  ";font-family:var(--mono);font-weight:600;letter-spacing:.02em;color:var(--adobe-red);}
-h2{font-size:clamp(25px,2.8vw,33px);line-height:1.15;letter-spacing:-.015em;font-weight:800;margin:0 0 20px;}
-h3{font-size:20px;line-height:1.25;letter-spacing:-.01em;font-weight:800;margin:32px 0 10px;}
-p{margin:0 0 14px;} .content ul,.content ol{margin:0 0 16px;padding-left:22px;} .content li{margin-bottom:6px;}
-code{font-family:var(--mono);font-size:.95em;background:var(--bg-layer-2);padding:1px 6px;border-radius:5px;}
+h2{font-size:clamp(25px,2.8vw,33px);line-height:1.15;letter-spacing:-.015em;font-weight:800;margin:0 0 18px;color:var(--ink);}
+h3{font-size:20px;line-height:1.25;letter-spacing:-.01em;font-weight:800;margin:30px 0 10px;color:var(--ink);scroll-margin-top:24px;}
+h4{font-size:17px;line-height:1.3;font-weight:700;margin:20px 0 8px;color:var(--ink);}
+p{margin:0 0 14px;}
+.content ul,.content ol{margin:0 0 16px;padding-left:22px;}
+.content li{margin-bottom:6px;}
+.content li > ul,.content li > ol{margin:6px 0 0;}
+code{font-family:var(--mono);font-size:.92em;background:var(--bg-layer-2);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere;}
+pre{margin:0 0 18px;background:var(--charcoal-2);color:#e8e8e8;border-radius:var(--radius-sm);padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:14px;line-height:1.55;}
+pre code{background:none;padding:0;color:inherit;font-size:inherit;overflow-wrap:normal;}
 .em{color:var(--coral-1);font-weight:800;}
-/* course links */
-.course-links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 36px;}
-.course-links a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);font-weight:600;font-size:15px;color:var(--gray-800);background:var(--bg-base);transition:border-color .15s,box-shadow .15s;}
+.muted{color:var(--gray-600);}
+.lede{font-size:18px;color:var(--gray-700);max-width:70ch;}
+kbd{font-family:var(--mono);font-size:.88em;border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--bg-base);}
+
+/* course links (legacy, kept for in-section links) */
+.course-links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;}
+.course-links a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);font-weight:600;font-size:15px;color:var(--gray-800);background:var(--bg-base);transition:border-color .15s,box-shadow .15s;}
 .course-links a:hover{text-decoration:none;border-color:var(--s2-blue);box-shadow:var(--shadow-sm);color:var(--s2-blue-down);}
+
+/* labels shared by boxes */
+.lbl{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);margin:0 0 10px;display:block;}
+
 /* objectives */
-.objectives{background:var(--bg-layer-1);border:1px solid var(--border);border-radius:var(--radius);padding:22px 26px;margin:0 0 28px;box-shadow:var(--shadow-sm);}
-.objectives .lbl,.example .lbl,.mistakes .lbl,.lab-note .lbl{font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);margin:0 0 10px;display:block;}
+.objectives{background:var(--bg-layer-1);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin:0 0 26px;box-shadow:var(--shadow-sm);}
 .objectives ul{margin:0;}
-/* figure */
-figure.diagram{margin:26px 0;background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;}
+.objectives li:last-child{margin-bottom:0;}
+
+/* callouts: key takeaway, info/lab note, warn (boundary), stop (never do) */
+.callout,.lab-note{border:1px solid var(--border);border-radius:var(--radius);padding:16px 22px;margin:22px 0;background:var(--bg-layer-1);}
+.callout > :last-child,.lab-note > :last-child{margin-bottom:0;}
+.callout.key{background:var(--bg-base);border-left:4px solid var(--coral-1);}
+.callout.key .lbl{color:var(--adobe-red);}
+.callout.info,.lab-note{background:var(--s2-blue-tint-faint);}
+.callout.warn{background:var(--warn-tint);border-color:color-mix(in srgb,var(--warn) 28%,transparent);}
+.callout.warn .lbl{color:var(--warn);}
+.callout.stop{background:var(--neg-tint);border-color:color-mix(in srgb,var(--neg) 25%,transparent);}
+.callout.stop .lbl{color:var(--neg);}
+
+/* worked example */
+.example{background:var(--bg-layer-1);border:1px solid var(--border);border-left:4px solid var(--coral-1);border-radius:var(--radius);padding:20px 24px;margin:24px 0;}
+.example .lbl{color:var(--adobe-red);}
+.example > :last-child{margin-bottom:0;}
+
+/* common mistakes */
+.mistakes{border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin:24px 0;background:var(--bg-base);}
+.mistakes ul{margin:0;list-style:none;padding:0!important;}
+.mistakes li{position:relative;padding-left:26px;margin-bottom:12px;}
+.mistakes li:last-child{margin-bottom:0;}
+.mistakes li::before{content:"\00d7";position:absolute;left:2px;top:-3px;font-weight:800;font-size:22px;color:var(--adobe-red);}
+
+/* do / don't and comparisons */
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:22px 0;}
+.compare > div{min-width:0;background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow-sm);}
+.compare .ch{margin:0 0 4px;font-size:18px;font-weight:800;color:var(--ink);line-height:1.25;}
+.compare .cs{margin:0 0 12px;color:var(--gray-600);font-size:15px;}
+.compare ul{margin:0;padding-left:20px;}
+.compare li:last-child{margin-bottom:0;}
+.compare > div > :last-child{margin-bottom:0;}
+.compare .do{border-top:4px solid var(--pos);}
+.compare .dont{border-top:4px solid var(--neg);}
+.compare .pick{border-top:4px solid var(--coral-1);}
+.compare .do .ch::before{content:"\2713  ";color:var(--pos);}
+.compare .dont .ch::before{content:"\00d7  ";color:var(--neg);}
+
+/* flow: a route through distinct stations */
+.flow{list-style:none;padding:0!important;margin:24px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px 22px;counter-reset:fs;}
+.flow > li{position:relative;margin:0;min-width:0;background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 14px 14px;box-shadow:var(--shadow-sm);counter-increment:fs;}
+.flow > li::before{content:counter(fs);display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--adobe-red-tint);color:var(--adobe-red-dark);font-family:var(--mono);font-size:13px;font-weight:700;margin-bottom:8px;}
+.flow > li:not(:last-child)::after{content:"";position:absolute;top:26px;right:-17px;width:12px;height:12px;border-top:2px solid var(--gray-400);border-right:2px solid var(--gray-400);transform:rotate(45deg);}
+.flow b{display:block;color:var(--ink);font-size:16px;line-height:1.3;margin-bottom:4px;}
+.flow p{margin:0;font-size:15px;color:var(--gray-700);line-height:1.45;}
+.flow .tool{display:block;margin-top:8px;font-family:var(--mono);font-size:13px;color:var(--gray-500);}
+.flow > li.hot{border-color:var(--coral-1);box-shadow:0 0 0 1px var(--coral-1),var(--shadow-sm);}
+@media(max-width:720px){.flow{grid-template-columns:1fr;gap:18px;}.flow > li:not(:last-child)::after{top:auto;bottom:-15px;right:auto;left:24px;transform:rotate(135deg);}}
+
+/* layers: stacked architecture */
+.layers{display:grid;gap:10px;margin:24px 0;}
+.layer{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:14px;align-items:center;border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;background:var(--bg-layer-1);}
+.layer.top{background:var(--bg-base);border-color:var(--gray-700);}
+.layer.base{background:var(--bg-layer-2);}
+.layer .ll{font-weight:800;color:var(--ink);line-height:1.3;}
+.layer .ll small{display:block;font-weight:500;color:var(--gray-600);font-size:14px;}
+.layer .lc{display:flex;flex-wrap:wrap;gap:8px;}
+.layer .lc span{background:var(--bg-base);border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:5px 11px;font-size:15px;font-weight:600;color:var(--gray-800);}
+.layer .lc span.hot{border-color:var(--coral-1);color:var(--adobe-red-dark);background:var(--adobe-red-tint);}
+@media(max-width:620px){.layer{grid-template-columns:1fr;gap:8px;}}
+
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:var(--radius-pill);font-size:13px;font-weight:700;line-height:1.6;white-space:nowrap;background:var(--bg-layer-2);color:var(--gray-700);border:1px solid var(--border);vertical-align:1px;}
+.badge.read{background:var(--pos-tint);color:var(--pos);border-color:color-mix(in srgb,var(--pos) 25%,transparent);}
+.badge.write{background:var(--warn-tint);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 25%,transparent);}
+.badge.send{background:var(--neg-tint);color:var(--neg);border-color:color-mix(in srgb,var(--neg) 25%,transparent);}
+.badge.offline{background:var(--s2-blue-tint-faint);color:var(--s2-blue-active);border-color:var(--s2-blue-tint);}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;}
+
+/* key figures */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5em),1fr));gap:12px;margin:22px 0;}
+.stat{background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow-sm);min-width:0;}
+.stat b{display:block;font-size:clamp(26px,3vw,34px);line-height:1.1;font-weight:800;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;}
+.stat span{display:block;margin-top:4px;font-size:14px;color:var(--gray-600);line-height:1.35;}
+.stat.hot b{color:var(--adobe-red);}
+
+/* HTML bar rows */
+.bars{margin:22px 0;display:grid;gap:8px;}
+.bars .bh{font-size:15px;color:var(--gray-600);margin:0 0 4px;}
+.bar{display:grid;grid-template-columns:minmax(90px,30%) minmax(0,1fr) auto;gap:12px;align-items:center;}
+.bar .bl{font-size:15px;font-weight:600;color:var(--gray-800);line-height:1.3;}
+.bar .bt{height:14px;background:var(--bg-layer-2);border-radius:var(--radius-pill);overflow:hidden;}
+.bar .bt i{display:block;height:100%;width:var(--v,0%);background:var(--gray-500);border-radius:var(--radius-pill);}
+.bar.hot .bt i{background:linear-gradient(90deg,var(--coral-1),var(--coral-2));}
+.bar .bv{font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:3.5em;text-align:right;}
+
+/* timeline */
+.timeline{list-style:none;padding:0!important;margin:22px 0;border-left:2px solid var(--gray-200);}
+.timeline > li{position:relative;margin:0 0 18px;padding-left:22px;}
+.timeline > li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg-base);border:2px solid var(--gray-500);}
+.timeline > li.hot::before{border-color:var(--coral-1);background:var(--coral-1);}
+.timeline time{display:block;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--gray-500);letter-spacing:.04em;}
+.timeline b{display:block;color:var(--ink);}
+.timeline p{margin:2px 0 0;color:var(--gray-700);}
+
+/* glossary */
+dl.glossary{display:grid;grid-template-columns:minmax(140px,220px) minmax(0,1fr);gap:0;margin:20px 0;border-top:1px solid var(--border);}
+dl.glossary dt,dl.glossary dd{margin:0;padding:12px 14px 12px 0;border-bottom:1px solid var(--border);}
+dl.glossary dt{font-weight:800;color:var(--ink);}
+dl.glossary dd{color:var(--gray-700);}
+@media(max-width:620px){dl.glossary{grid-template-columns:1fr;}dl.glossary dt{border-bottom:0;padding-bottom:2px;}}
+
+/* figure: custom SVG diagrams */
+figure.diagram{margin:24px 0;background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;}
 figure.diagram .scroll{overflow-x:auto;}
-figure.diagram svg{display:block;width:100%;min-width:760px;height:auto;font-family:var(--font);}
-figure.diagram figcaption{margin-top:12px;font-size:16px;color:var(--gray-600);}
+figure.diagram svg{display:block;width:100%;min-width:680px;height:auto;font-family:var(--font);}
+figure.diagram.narrow svg{min-width:0;max-width:640px;margin:0 auto;}
+figure.diagram figcaption{margin-top:12px;font-size:15px;color:var(--gray-600);}
 figure.diagram figcaption b{color:var(--gray-800);}
 .d-box{fill:var(--bg-layer-1);stroke:var(--border-strong);stroke-width:1.5;}
 .d-group{fill:var(--bg-layer-2);stroke:var(--border-strong);stroke-width:1.5;}
 .d-app{fill:var(--bg-base);stroke:var(--gray-700);stroke-width:2;}
-.d-t{fill:var(--gray-900);font-size:16px;font-weight:700;} .d-s{fill:var(--gray-600);font-size:15px;}
-.d-h{fill:var(--gray-500);font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
-.d-arrow{stroke:var(--gray-500);stroke-width:2;fill:none;} .d-head{fill:var(--gray-500);}
-/* worked example */
-.example{background:var(--bg-layer-1);border:1px solid var(--border);border-left:4px solid var(--coral-1);border-radius:var(--radius);padding:22px 26px;margin:26px 0;}
-.example .lbl{color:var(--adobe-red);}
-.example > :last-child{margin-bottom:0;}
-/* mistakes */
-.mistakes{border:1px solid var(--border);border-radius:var(--radius);padding:22px 26px;margin:26px 0;background:var(--bg-base);}
-.mistakes ul{margin:0;list-style:none;padding:0!important;}
-.mistakes li{position:relative;padding-left:26px;margin-bottom:12px;} .mistakes li:last-child{margin-bottom:0;}
-.mistakes li::before{content:"\00d7";position:absolute;left:2px;top:-2px;font-weight:800;font-size:22px;color:var(--adobe-red);}
-/* knowledge check */
-.qa{border:1px solid var(--border);border-radius:var(--radius);margin:0 0 14px;overflow:hidden;box-shadow:var(--shadow-sm);}
-.qa .q{padding:16px 22px;font-weight:700;background:var(--bg-base);margin:0;}
-.qa .q .qn{font-family:var(--mono);color:var(--adobe-red);margin-right:10px;}
-.qa .a{padding:14px 22px;background:var(--bg-layer-1);border-top:1px solid var(--border);margin:0;color:var(--gray-700);}
+.d-hot{fill:var(--adobe-red-tint);stroke:var(--coral-1);stroke-width:2;}
+.d-pos{fill:var(--pos-tint);stroke:var(--pos);stroke-width:1.5;}
+.d-warn{fill:var(--warn-tint);stroke:var(--warn);stroke-width:1.5;}
+.d-neg{fill:var(--neg-tint);stroke:var(--neg);stroke-width:1.5;}
+.d-t{fill:var(--gray-900);font-size:16px;font-weight:700;}
+.d-s{fill:var(--gray-600);font-size:14px;}
+.d-h{fill:var(--gray-500);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
+.d-n{fill:var(--adobe-red-dark);font-size:14px;font-weight:700;font-family:var(--mono);}
+.d-arrow{stroke:var(--gray-500);stroke-width:2;fill:none;}
+.d-arrow.hot{stroke:var(--coral-1);}
+.d-dash{stroke:var(--gray-400);stroke-width:1.5;fill:none;stroke-dasharray:5 5;}
+.d-head{fill:var(--gray-500);}
+.d-head.hot{fill:var(--coral-1);}
+.d-dot{fill:var(--coral-1);}
+
+/* knowledge check: answers revealed on demand */
+.qa-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;}
+.qa-tools p{margin:0;color:var(--gray-600);}
+.qa-toggle{font:inherit;font-size:15px;font-weight:700;color:var(--s2-blue-down);background:var(--bg-base);border:1px solid var(--border-strong);border-radius:var(--radius-pill);padding:8px 16px;cursor:pointer;min-height:40px;}
+.qa-toggle:hover{border-color:var(--s2-blue);}
+.qa{border:1px solid var(--border);border-radius:var(--radius);margin:0 0 12px;overflow:hidden;box-shadow:var(--shadow-sm);background:var(--bg-base);}
+.qa > .q,.qa > summary{padding:15px 48px 15px 20px;font-weight:700;margin:0;color:var(--ink);cursor:pointer;list-style:none;position:relative;}
+.qa > summary::-webkit-details-marker{display:none;}
+.qa > summary::after{content:"Show answer";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:var(--s2-blue-down);}
+.qa[open] > summary::after{content:"Hide";}
+.qa.fold > summary::after{content:"Show";}
+.qa.fold[open] > summary::after{content:"Hide";}
+.qa.fold .a{padding:12px;}
+.qa .qn{font-family:var(--mono);color:var(--adobe-red);margin-right:10px;}
+.qa .a{padding:14px 20px;background:var(--bg-layer-1);border-top:1px solid var(--border);margin:0;color:var(--gray-700);}
+.qa .a > :last-child{margin-bottom:0;}
 .qa .a b{color:var(--gray-900);}
+@media(max-width:620px){.qa > summary{padding-right:20px;padding-bottom:34px;}.qa > summary::after{top:auto;bottom:10px;transform:none;left:20px;right:auto;}}
+
 /* lab steps */
 ol.steps{list-style:none;counter-reset:step;padding:0!important;margin:0 0 20px;}
 ol.steps > li{counter-increment:step;position:relative;padding:0 0 0 52px;margin:0 0 22px;}
 ol.steps > li::before{content:counter(step);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--adobe-red-tint);color:var(--adobe-red-dark);font-family:var(--mono);font-weight:700;display:flex;align-items:center;justify-content:center;}
-ol.steps .expected{margin:8px 0 0;padding:10px 14px;background:var(--bg-layer-2);border-radius:var(--radius-sm);font-size:16px;color:var(--gray-700);}
-ol.steps .expected b{font-family:var(--mono);font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-600);margin-right:6px;}
-.lab-note{background:var(--s2-blue-tint-faint);border:1px solid var(--border);border-radius:var(--radius);padding:16px 22px;margin:0 0 28px;}
-.lab-note .lbl{color:var(--gray-600);} .lab-note p{margin:0;}
-/* tables and lists */
-table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:16px;}
-th{text-align:left;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);font-weight:700;padding:10px 14px;border-bottom:2px solid var(--border-strong);}
-td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:top;}
-tbody tr{transition:background .15s;} tbody tr:hover td{background:var(--gray-100);}
-.tablewrap{overflow-x:auto;}
-.tag{display:inline-block;padding:2px 10px;border-radius:var(--radius-pill);background:var(--bg-layer-2);color:var(--gray-600);font-size:14px;font-weight:600;white-space:nowrap;}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:0 0 24px;}
-.card{background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow-sm);transition:border-color .15s,transform .15s,box-shadow .15s;}
+ol.steps .expected{margin:8px 0 0;padding:10px 14px;background:var(--bg-layer-2);border-radius:var(--radius-sm);font-size:15px;color:var(--gray-700);}
+ol.steps .expected b{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-600);margin-right:6px;}
+.lab-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 14px;font-size:15px;color:var(--gray-600);}
+
+.fixture-label{margin:22px 0 6px;font-size:15px;color:var(--gray-700);}
+.fixture-label + pre{margin-top:0;}
+
+/* prompts */
+.prompt{background:var(--bg-layer-1);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;margin:0 0 16px;font-family:var(--mono);font-size:14px;line-height:1.55;color:var(--gray-800);white-space:pre-wrap;overflow-wrap:anywhere;}
+
+/* tables */
+.tablewrap{overflow-x:auto;margin:0 0 20px;}
+table{width:100%;border-collapse:collapse;font-size:15px;}
+.tablewrap table{margin:0;}
+caption{caption-side:top;text-align:left;font-weight:700;color:var(--gray-700);padding:0 0 8px;}
+th{text-align:left;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);font-weight:700;padding:10px 12px;border-bottom:2px solid var(--border-strong);vertical-align:bottom;}
+td{padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+tbody tr{transition:background .15s;}
+tbody tr:hover td{background:var(--gray-100);}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+tr.hot td{background:var(--adobe-red-tint);}
+.tag{display:inline-block;padding:2px 10px;border-radius:var(--radius-pill);background:var(--bg-layer-2);color:var(--gray-600);font-size:13px;font-weight:600;white-space:nowrap;}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:0 0 24px;}
+.card{background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow-sm);transition:border-color .15s,transform .15s,box-shadow .15s;min-width:0;}
+a.card{display:block;color:inherit;}
+a.card:hover{text-decoration:none;}
 .card:hover{border-color:var(--border-strong);transform:translateY(-1px);box-shadow:var(--shadow-lg);}
-.card .cnum{font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);margin:0 0 6px;}
-.card h3{margin:0 0 8px;font-size:19px;} .card p{margin:0;color:var(--gray-700);}
-.refs{padding-left:22px;} .refs li{margin-bottom:8px;}
-.site-footer{background:var(--charcoal-2);color:var(--footer-muted);}
-.foot-inner{max-width:var(--maxw);margin:0 auto;padding:30px 24px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;}
-.foot-brand{display:flex;align-items:center;gap:11px;color:var(--white);font-weight:800;font-size:16px;letter-spacing:-.01em;}
+.card .cnum{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);margin:0 0 6px;}
+.card h3{margin:0 0 6px;font-size:19px;}
+.card p{margin:0;color:var(--gray-700);}
+.card .meta{margin-top:10px;font-size:14px;color:var(--gray-600);}
+
+/* track map on course home */
+.trackmap{list-style:none;padding:0!important;margin:22px 0;display:grid;gap:10px;}
+.trackmap > li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;margin:0;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-base);box-shadow:var(--shadow-sm);}
+.trackmap .tn{width:44px;height:44px;border-radius:12px;background:var(--charcoal);color:#fff;font-family:var(--mono);font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;}
+.trackmap li.core .tn{background:linear-gradient(135deg,var(--coral-1),var(--adobe-red-dark));}
+.trackmap .tt{font-weight:800;color:var(--ink);line-height:1.3;}
+.trackmap .td{font-size:15px;color:var(--gray-600);line-height:1.4;}
+.trackmap .tl{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;}
+.trackmap .tl a{padding:6px 13px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);font-size:14px;font-weight:700;white-space:nowrap;}
+.trackmap .tl a:hover{border-color:var(--s2-blue);text-decoration:none;}
+.trackmap .tl .tag{align-self:center;}
+@media(max-width:620px){.trackmap > li{grid-template-columns:44px minmax(0,1fr);}.trackmap .tn{width:40px;height:40px;font-size:16px;}.trackmap .tl{grid-column:1 / -1;justify-content:flex-start;}}
+
+/* sources and references */
+.source-note{font-size:14px;color:var(--gray-600);margin:-4px 0 18px;}
+.source-note a{font-weight:600;}
+.refs{padding-left:24px;}
+.refs li{margin-bottom:8px;scroll-margin-top:24px;}
+.refs li:target{background:var(--s2-blue-tint-faint);border-radius:6px;}
+.refs .rd{color:var(--gray-600);font-size:14px;}
+sup.cite{font-size:12px;font-weight:700;margin-left:1px;}
+sup.cite a{padding:0 2px;}
+
+/* pager */
+.pager{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:8px 0 0;padding-top:28px;border-top:1px solid var(--gray-200);}
+.pager a{display:block;padding:16px 20px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-base);box-shadow:var(--shadow-sm);color:var(--ink);font-weight:800;line-height:1.3;}
+.pager a:hover{border-color:var(--s2-blue);text-decoration:none;box-shadow:var(--shadow);}
+.pager a span{display:block;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);margin-bottom:4px;}
+.pager a.next{text-align:right;}
+
+/* footer */
+.site-footer{background:var(--charcoal-2);color:#8a8a8a;padding-bottom:env(safe-area-inset-bottom,0px);}
+.foot-inner{max-width:var(--maxw);margin:0 auto;padding:28px var(--gr) 28px var(--gl);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;}
+.foot-brand{display:flex;align-items:center;gap:11px;color:#fff;font-weight:800;font-size:16px;letter-spacing:-.01em;}
 .foot-brand img{height:22px;width:auto;display:block;}
 .foot-right{text-align:right;line-height:1.5;}
-.foot-right .fr-1{margin:0;font-size:14px;font-weight:600;color:var(--footer-label);}
-.foot-right .fr-2{margin:2px 0 0;font-size:14px;color:var(--footer-muted);}
-@media(max-width:980px){.shell{grid-template-columns:1fr;gap:0;}.rail{display:none;}}
-@media(max-width:620px){.tablewrap thead{display:none;}.tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%;}.tablewrap tr{border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:12px;padding:6px 0;}.tablewrap td{border:0;padding:4px 14px;}.tablewrap td::before{content:attr(data-l) ": ";font-weight:700;color:var(--gray-500);}.foot-inner{flex-direction:column;align-items:flex-start;}.foot-right{text-align:left;}.hero{padding:36px 18px 44px;}.shell{padding:0 18px 60px;}ol.steps > li{padding-left:46px;}}
+.foot-right .fr-1{margin:0;font-size:14px;font-weight:600;color:#b9b9b9;}
+.foot-right .fr-2{margin:2px 0 0;font-size:13px;color:#8a8a8a;}
+.foot-right a{color:#cfd8ff;}
 
-:root{--hero-start:#2d2d2d;--hero-mid:#1c1c1c;--hero-end:#0e0e0e;--hero-kicker:#ff8f84;--hero-lead:#d3d3d3;--footer-muted:#8a8a8a;--footer-label:#b9b9b9;--light-lift:rgba(255,255,255,.12);--light-soft:rgba(255,255,255,.05);--light-scan:rgba(255,255,255,.03);--light-glow:rgba(255,255,255,.18);--mask-ink:#000;}
-body,.rail nav a,.rail nav a .num,.rail-links a,.course-links a,.rail-title,.sec-eyebrow,.objectives .lbl,.example .lbl,.mistakes .lbl,.lab-note .lbl,th,.card .cnum,.ai-note-inner,.kicker,.foot-right .fr-1,.foot-right .fr-2{font-size:16px;}
-.sec-eyebrow,.card .cnum{font-family:var(--mono);color:var(--gray-600);}
-.rail-title,th{color:var(--gray-600);}
-.skip{position:absolute;left:16px;top:-100px;z-index:200;background:var(--white);padding:12px;}
-.skip:focus{top:8px;}
-pre{max-width:100%;overflow:auto;background:var(--bg-layer-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px;font-size:16px;line-height:1.6;}
-pre code{padding:0;font-size:inherit;background:transparent;}
-td code{overflow-wrap:anywhere;}
-.content{overflow-wrap:anywhere;}
-.d-s{font-size:16px;}
-.diagram .scroll:focus-visible,pre:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px;}
-@media(max-width:980px){.rail{display:block;position:static;max-height:none;padding-top:24px;}.rail nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));}.content{padding-top:32px;}}
-@media(max-width:620px){.cards{grid-template-columns:1fr;}.brandname{font-size:17px;}h1{overflow-wrap:normal;}.tablewrap td::before{color:var(--gray-700);}.masthead{align-items:flex-start;}.kicker{letter-spacing:.04em;}}
-@media print{.rail,.progress,.skip{display:none;}.shell{display:block;}.hero{print-color-adjust:exact;}.content{padding-top:24px;}pre{white-space:pre-wrap;overflow-wrap:anywhere;}section{break-inside:auto;}.qa,.example{break-inside:avoid;}}
+/* narrow layouts */
+@media(max-width:980px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0;}
+  .rail{position:sticky;top:0;z-index:40;max-height:none;overflow:visible;padding:0;margin:0 calc(-1 * var(--gr)) 0 calc(-1 * var(--gl));background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--gray-200);}
+  .rail-title,.rail-links{display:none;}
+  .rail nav{flex-direction:row;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px var(--gr) 8px var(--gl);}
+  .rail nav::-webkit-scrollbar{display:none;}
+  .rail nav a{flex:none;white-space:nowrap;border-left:0;padding:7px 12px;font-size:14px;border-radius:var(--radius-pill);}
+  .rail nav a .num{display:none;}
+  .content{padding-top:30px;}
+  section,h3,.refs li{scroll-margin-top:64px;}
+}
+@media(max-width:620px){
+  :root{--gl:max(16px,env(safe-area-inset-left,0px));--gr:max(16px,env(safe-area-inset-right,0px));}
+  .hero{padding-top:32px;padding-bottom:40px;}
+  .hero-body{margin-top:26px;}
+  .tablewrap.stack thead{display:none;}
+  .tablewrap.stack table,.tablewrap.stack tbody,.tablewrap.stack tr,.tablewrap.stack td{display:block;width:100%;}
+  .tablewrap.stack tr{border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:12px;padding:6px 0;}
+  .tablewrap.stack td{border:0;padding:4px 14px;}
+  .tablewrap.stack td::before{content:attr(data-l) ": ";font-weight:700;color:var(--gray-500);}
+  .tablewrap.stack tbody tr:hover td{background:none;}
+  .foot-inner{flex-direction:column;align-items:flex-start;}
+  .foot-right{text-align:left;}
+  ol.steps > li{padding-left:46px;}
+  .bar{grid-template-columns:minmax(0,1fr) auto;}
+  .bar .bl{grid-column:1 / -1;}
+  .pager a.next{text-align:left;}
+}
+@media print{.progress,.ai-note svg,.rail,.qa-tools{display:none;} .shell{display:block;} .qa .a{display:block;} details.qa > *{display:block;}}
 
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to lesson</a>
-<div class="progress"><span id="progressbar"></span></div>
-<div class="ai-note"><div class="ai-note-inner">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gray-500)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-<span><b>Prepared with AI assistance.</b> Please review for accuracy before use &mdash; this document may contain errors.</span>
-</div></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span id="progressbar"></span></div>
+<div class="ai-note"><div class="ai-note-inner"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#909090" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span><b>Prepared with AI assistance.</b> Please review for accuracy before use &mdash; this document may contain errors.</span></div></div>
 <header class="hero"><div class="hero-inner">
 <div class="masthead">
-<div class="brandrow"><img class="brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe"><span class="brandname">Adobe Experience Platform</span></div>
-<span class="kicker">Training · Luma capstone</span>
+<a class="brandrow" href="index.html"><img class="brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe"><span class="brandname">Adobe Experience Platform</span></a>
+<span class="kicker">Training · Track 7 · Labs</span>
 </div>
-<div class="hero-body"><h1>Luma capstone <span class="hl">labs</span></h1><p class="lead">Three role routes, one synthetic fixture, no live sends.</p></div>
+<div class="hero-body"><h1>Luma capstone <span class="hl">labs</span></h1><p class="lead">Three role routes, one synthetic fixture and no live sends: build D1, M1 or A1 offline, then check it against the worked answers.</p><ul class="hero-chips"><li><strong>Route:</strong> data, marketing or analytics</li><li><strong>Time:</strong> 2–3 h per route</li><li><strong>Needs:</strong> text editor or spreadsheet; sandbox optional</li></ul><nav class="switch" aria-label="Track 7 pages"><a href="index.html">Course home</a><a href="track-7-capstone.html">Lessons</a><a href="track-7-capstone-labs.html" aria-current="page">Labs</a></nav></div>
 </div></header>
 <div class="shell">
 <aside class="rail">
 <p class="rail-title">Contents</p>
-<nav id="spy-nav" aria-label="Lesson sections"><a href="#start"><span class="num">01</span> Build evidence, not a live campaign</a><a href="#fixtures"><span class="num">02</span> Copy the complete fixture</a><a href="#data"><span class="num">03</span> Design, map, and reconcile</a><a href="#marketing"><span class="num">04</span> Plan the audience and welcome without sends</a><a href="#analytics"><span class="num">05</span> Reconcile the cross-channel outcome</a><a href="#answers"><span class="num">06</span> Compare your handoff package</a><a href="#close"><span class="num">07</span> Leave no accidental activation behind</a><a href="#references"><span class="num">08</span> Verify the documented procedures</a></nav>
-
+<nav id="spy-nav" aria-label="On this page"><a href="#start"><span class="num">01</span> Lab brief</a><a href="#fixtures"><span class="num">02</span> Fixture</a><a href="#data"><span class="num">03</span> Data route (D1)</a><a href="#marketing"><span class="num">04</span> Marketing route (M1)</a><a href="#analytics"><span class="num">05</span> Analytics route (A1)</a><a href="#answers"><span class="num">06</span> Worked answers</a><a href="#close"><span class="num">07</span> Closeout</a><a href="#references"><span class="num">08</span> References</a></nav>
+<div class="rail-links"><a href="index.html">Course home</a><a href="track-7-capstone.html">Track 7 lessons</a></div>
 </aside>
-<div class="content"><main id="main"><section id="start"><p class="sec-eyebrow">Lab brief</p><h2>Build evidence, not a live campaign</h2>
-<div class="course-links"><a href="index.html">Course home</a><a href="track-7-capstone.html">Concepts and assessment</a></div>
-<p>Complete one of the data, marketing, or analytics routes using Luma’s running-shoe loyalty scenario. Every route can be finished independently offline; the inline fixtures and expected handoffs replace missing peer artifacts. Keep both HTML files together for pair navigation. No network is needed for the exercises or worked answers.</p>
-<div class="lab-note"><span class="lbl">Documented, not run</span><p>These steps were written from Adobe documentation and were not run in a live sandbox; the interface may differ. Permissions, processing delays, and entitlements may vary. This page makes no Adobe API calls. All results below are synthetic expected results, not evidence from a live run.</p></div>
-<p><b>Hard boundary:</b> use a development sandbox only. Never publish or activate a journey, enable Test mode, fire a test event, send proofs, connect a destination, or send messages. Adobe documents that Test mode can deliver to actual inboxes. Do not use production-only validation options to work around missing development features. Use the offline alternative instead. <a href="#ref-test">[7]</a></p>
-<div class="tablewrap"><table><thead><tr><th scope="col">Route</th><th scope="col">Required access for optional configuration</th><th scope="col">Offline alternative</th></tr></thead><tbody><tr><td data-l="Route">Data</td><td data-l="Required access for optional configuration">An administrator-approved isolated development sandbox; schema, namespace, dataset, ingestion and Profile permissions. Identity-settings changes require administrator review.</td><td data-l="Offline alternative">Text editor and spreadsheet; mapping and validation ledger only.</td></tr><tr><td data-l="Route">Marketing</td><td data-l="Required access for optional configuration">Real-Time CDP audience-authoring permissions and AJO journey/event-authoring rights in that development sandbox. AJO and channel entitlements are separate; an incomplete channel setup can prevent full draft validation.</td><td data-l="Offline alternative">Rule sheet, journey diagram and synthetic branch matrix; no channel setup needed.</td></tr><tr><td data-l="Route">Analytics</td><td data-l="Required access for optional configuration">CJA license, connection/data-view/project rights and access to the selected sandbox datasets. Stitching is separately entitlement-dependent and is not required.</td><td data-l="Offline alternative">Spreadsheet using the supplied resolved person ID; no stitching service or Query Service needed.</td></tr></tbody></table></div>
-<p>Reserve <code>T7_</code> names in an empty training area and record sandbox name, owner, UTC cutoff, and artifact version <code>T7-v1</code>. Never change shared identity settings, consent policies, existing schemas, or production connections for this lab. If permissions or an isolated sandbox are unavailable, complete the offline path without requesting broader access.</p>
-<h3 id="coworker-plan">Optional Coworker direction · rehearse the plan offline</h3>
-<p><b>These labs are documentation-derived and have not been run in a live Adobe sandbox.</b> The hands-on route for this planning exercise is entirely synthetic and local: do not submit the prompt to connected Coworker, attach a live object, approve connected execution, run queries, publish content/journeys, activate audiences, send messages, or execute model plans. The optional app configuration procedures later on this page remain documentation only for this exercise.</p>
-<p>Adobe CX Enterprise Coworker coordinates goal-led work through skills and governed connections across compatible applications. Actual assistance is <b>access-dependent</b>: organization enablement, licensing, available skills/connections and app permissions all matter. Confirm the application-specific experience; a launch announcement is not deployment guidance. Coworker cannot retrieve or act on datasets outside the user’s app permissions. No Coworker license is required to complete or pass this offline exercise. <a href="#ref-coworker-overview">[13]</a> <a href="#ref-coworker-guide">[14]</a> <a href="#ref-coworker-access">[15]</a></p>
+<div class="content"><main id="main">
+<section id="start"><p class="sec-eyebrow">Lab brief</p><h2>Build evidence, not a live campaign</h2>
+<div class="lab-head"><span class="badge offline">Offline route</span><span class="badge write">Optional sandbox route changes config</span><span>Brief and fixtures: about 30 min</span></div>
+<p>Complete one of three routes (data, marketing or analytics) for Luma's running-shoe loyalty welcome in Adobe Experience Platform (AEP). Each route can be finished offline on its own: the inline fixtures and expected handoffs replace missing peer artifacts, and no network is needed for the exercises or answers.</p>
+<div class="callout warn"><span class="lbl">Safety boundary · applies to every lab</span><p>These steps were written from Adobe documentation and have not been run in a live sandbox; the interface, permissions, processing delays and entitlements may differ. Every result on this page is a synthetic expected result, and the page makes no Adobe API calls.</p><p>Use a development sandbox only. Never publish or activate a journey, enable Test mode, fire a test event, send proofs, connect a destination or send messages: Adobe documents that Test mode delivers real messages to test profiles' inboxes<sup class="cite"><a href="#ref-test">[1]</a></sup>. Do not switch to production to work around missing development features, and do not submit connected Coworker requests. Use the offline alternative instead.</p></div>
+<div class="tablewrap stack"><table><thead><tr><th scope="col">Route</th><th scope="col">Access for the optional sandbox route</th><th scope="col">Offline alternative</th></tr></thead><tbody>
+<tr><td data-l="Route">Data</td><td data-l="Access for the optional sandbox route">An administrator-approved isolated development sandbox with schema, namespace, dataset, ingestion and Profile permissions. Identity-settings changes require administrator review.</td><td data-l="Offline alternative">Text editor and spreadsheet: mapping and validation ledger only.</td></tr>
+<tr><td data-l="Route">Marketing</td><td data-l="Access for the optional sandbox route">Real-Time CDP audience authoring and Journey Optimizer journey and event authoring in that sandbox. Journey Optimizer and channel entitlements are separate; incomplete channel setup can block full draft validation.</td><td data-l="Offline alternative">Rule sheet, journey diagram and synthetic branch matrix; no channel setup.</td></tr>
+<tr><td data-l="Route">Analytics</td><td data-l="Access for the optional sandbox route">A Customer Journey Analytics (CJA) license, connection, data view and project rights, and access to the sandbox datasets. Stitching methods depend on the CJA package and are not required<sup class="cite"><a href="#ref-stitch-overview">[2]</a></sup>.</td><td data-l="Offline alternative">Spreadsheet with the supplied resolved person ID; no stitching or Query Service.</td></tr>
+</tbody></table></div>
+<p>Reserve <code>T7_</code> names in an empty training area and record sandbox name, owner, UTC cutoff and artifact version <code>T7-v1</code>. Never change shared identity settings, consent policies, existing schemas or production connections. Without permissions or an isolated sandbox, take the offline route; do not request broader access.</p>
+
+<h3 id="coworker-plan">Rehearse the Coworker plan offline as P1</h3>
+<div class="lab-head"><span class="badge offline">Offline only</span><span class="badge read">Nothing is submitted</span><span>No Coworker license needed</span></div>
+<p>Adobe CX Enterprise Coworker coordinates goal-led work through skills and governed connections across compatible apps<sup class="cite"><a href="#ref-coworker-overview">[3]</a></sup>. Real help depends on enablement, licensing, available skills and your app permissions; Coworker cannot retrieve or act on data outside those permissions<sup class="cite"><a href="#ref-coworker-access">[4]</a></sup>. Confirm the app-specific experience in Adobe's guide, not in launch messaging<sup class="cite"><a href="#ref-coworker-guide">[5]</a></sup>.</p>
 <ol class="steps">
-<li>Write the Luma goal and constraints at the top of a local P1 plan: relevant running-shoe loyalty welcome, the supplied four synthetic CRM profiles and 13 events, eligibility at 10:05 UTC, and outcomes observed through day-end.<p class="expected"><b>Check</b> Goal → reviewable plan → specialist AEP apps/tasks → measured outcome is visible. No real organization objects or personal data are required.</p></li>
-<li>Draft the request below in a text editor. In a separately authorized future Coworker session, Adobe documents turning on <b>Plan mode</b> before submitting a request: it waits for plan approval, while Plan mode off can start work immediately. Here, simulate the plan response locally; do not send the request or approve execution. <a href="#ref-coworker-guide">[14]</a><p class="expected"><b>Check</b> P1 separates planning assistance from connected actions and labels every proposed Coworker capability “verify access and supported skill.” Do not invent installed skill names or completed executions.</p></li>
-<li>Assign the data owner D1 (AEP schema/identity/consent contract), the marketing owner M1 (Real-Time CDP eligibility and AJO welcome draft), and the analyst A1 (CJA identity and measurement). For each, state what Coworker might help draft or explain and what requires the owner’s verification, app-level permissions and approval.<p class="expected"><b>Check</b> Preserve all three independent role routes. An unavailable capability falls back to the existing manual/offline route; it does not justify new access, a live query or automatic execution.</p></li>
-<li>Add two distinct review gates: review the plan’s scope, inputs and permissions first; then review each proposed output and approve any later publication/execution separately. The user must review and approve before content, journeys, activation or model plans are published/executed. Keep every execution approval marked “not granted in this lab.”<p class="expected"><b>Check</b> A reviewer can identify the exact action, owner, object scope and required permission. App permissions remain necessary even after approval, and an approved plan is not blanket action authorization.</p></li>
-<li>Complete your chosen role offline and reconcile the worked outcomes: LUMA101/LUMA104 eligible; two simulated deliveries; one observed cohort purchase; $140 cohort revenue versus $240 overall. Review any AI-style explanation against these calculations and record corrections.<p class="expected"><b>Check</b> The final P1 → D1/M1/A1 trace contains expected versus calculated results and the incomplete-observation/causality caveat. Nothing is described as a Coworker-run campaign or live sandbox result.</p></li>
+<li><p>Write the Luma goal and constraints at the top of a local P1 plan: a running-shoe loyalty welcome, the four synthetic CRM profiles and 13 events, eligibility at 10:05 UTC, and outcomes observed through day-end.</p><p class="expected"><b>Expected</b>The trace goal → reviewable plan → specialist tasks → measured outcome is visible. No real organization objects or personal data are used.</p></li>
+<li><p>Draft the request below in a text editor. In a separately authorized future session, Adobe documents turning on <b>Plan mode</b> before you send: Coworker then proposes a plan and waits for approval, while with Plan mode off it starts work at once<sup class="cite"><a href="#ref-coworker-guide">[5]</a></sup>. Here, write the plan response yourself; do not send the request or approve execution.</p><p class="expected"><b>Expected</b>P1 separates planning help from connected actions and labels every proposed Coworker capability "verify access and supported skill". No skill names or executions are invented.</p></li>
+<li><p>Assign D1 (schema, identity and consent contract) to the data owner, M1 (Real-Time CDP eligibility and Journey Optimizer welcome draft) to the marketing owner, and A1 (CJA identity and measurement) to the analyst. For each, note what Coworker might draft or explain and what needs the owner's verification, app permissions and approval.</p><p class="expected"><b>Expected</b>All three routes still work alone. A missing capability falls back to the manual route; it never justifies new access, a live query or automatic execution.</p></li>
+<li><p>Add two review gates. Gate 1 reviews the plan's scope, inputs and permissions. Gate 2 reviews each proposed output and approves any later publication or execution separately: the user approves before content, journeys, activation or model plans are published or executed. Mark every execution approval "not granted in this lab".</p><p class="expected"><b>Expected</b>A reviewer can name the action, owner, object scope and required permission. App permissions still apply after approval; an approved plan is not blanket authority.</p></li>
+<li><p>Complete your role offline and reconcile it with the worked outcomes: LUMA101 and LUMA104 eligible, two simulated deliveries, one observed cohort purchase, $140 cohort revenue versus $240 overall. Check any AI-style explanation against these numbers and record corrections.</p><p class="expected"><b>Expected</b>The P1 → D1/M1/A1 trace lists expected versus calculated results and the incomplete-observation and causality caveat. Nothing is described as a Coworker-run campaign or live result.</p></li>
 </ol>
-<pre><code>LOCAL PROMPT DRAFT — DO NOT SUBMIT OR EXECUTE
+<p class="prompt">LOCAL PROMPT DRAFT — DO NOT SUBMIT OR EXECUTE
 Goal: plan Luma's running-shoe loyalty welcome and its measurement.
 Use only the synthetic fixtures printed in this lab.
 Return a reviewable plan, not completed app work:
@@ -205,20 +434,38 @@ Return a reviewable plan, not completed app work:
 5. Require user review/approval before content, journeys, activation
    or model plans are published/executed.
 No live objects, queries, creation, updates, publication, activation,
-sends, model execution or other tool actions. Stop at the plan.</code></pre>
-<div class="example"><span class="lbl">Worked P1 plan and review record · T7-v1</span><p><b>Goal:</b> plan the welcome and reconcile observed purchases, not launch a campaign. <b>Data owner:</b> approve D1’s CRM/ECID mapping and counts; schema/ingestion changes would require separate AEP permissions. <b>Marketing owner:</b> approve M1’s 101/104 roster, consent exclusions and draft copy/journey; publishing or activation would require separate authorized app-level review. <b>Analyst:</b> approve A1’s resolved Person ID, frozen cohort, day-one window and $140/$240 reconciliation; connected CJA actions would require their own permissions. Coworker assistance is optional draft/explanation support only where available. <b>Plan review:</b> acceptable for offline work. <b>Execution approvals:</b> not granted in this lab, including content, journeys, activation and model plans. <b>Outcome:</b> one synthetic cohort purchaser out of two delivered people; no causal lift or seven-day completion claim.</p></div>
-<p><b>Handoff:</b> keep P1 alongside your role artifact; peers can use the worked P1 without Coworker access. Apply the <a href="track-7-capstone.html#assessment">existing 100-point rubric</a>, including its plan/permission/approval evidence requirements. Optional finance/model context is a requirements discussion only; no model training or budget action is authorized.</p>
+sends, model execution or other tool actions. Stop at the plan.</p>
+<p>Lines such as "stop at the plan" state intent only; Plan mode approval and app permissions are the controls.</p>
+<div class="example"><span class="lbl">Worked P1 plan and review record · T7-v1</span><p><b>Goal:</b> plan the welcome and reconcile observed purchases, not launch a campaign.</p><ul>
+<li><b>Data owner:</b> approves D1's CRM/ECID mapping and counts; schema or ingestion changes would need separate Experience Platform permissions.</li>
+<li><b>Marketing owner:</b> approves M1's 101/104 roster, consent exclusions and draft copy and journey; publishing or activation would need separate app-level review.</li>
+<li><b>Analyst:</b> approves A1's resolved Person ID, frozen cohort, day-one window and $140/$240 reconciliation; connected CJA actions would need their own permissions.</li>
+<li><b>Coworker:</b> optional draft and explanation support, only where available.</li></ul>
+<p><b>Plan review:</b> acceptable for offline work. <b>Execution approvals:</b> not granted, including content, journeys, activation and model plans. <b>Outcome:</b> one synthetic cohort purchaser of two delivered people; no causal lift or seven-day claim.</p></div>
+<p><b>Handoff:</b> keep P1 with your role artifact; peers can use the worked P1 without Coworker. Grade it with the <a href="track-7-capstone.html#assessment">100-point rubric</a>, including its plan, permission and approval evidence. Finance or Marketing Campaign Analytics (formerly Mix Modeler) context is a requirements discussion only; no model training or budget action is authorized.</p>
 </section>
-<section id="fixtures"><p class="sec-eyebrow">Inline lab inputs</p><h2>Copy the complete fixture</h2>
-<p><b>Training date:</b> December 1, 2026, UTC. Every time below is on that date. These four fictional people and 13 events are the complete baseline; do not combine them with other course data. CSV is a readable source contract, not ready-to-upload XDM.</p>
-<h3>CRM snapshot</h3><p>Customer relationship management (CRM) owns <code>lumaCrmId</code>. All four records are synthetic test profiles. The snapshot describes state at 10:05, after the three sign-ups. Casey was already a member before this day. Email addresses use the non-deliverable <code>.invalid</code> domain.</p><pre><code>lumaCrmId,firstName,email,emailConsent,loyaltyStatus,isTestProfile
+
+<section id="fixtures"><p class="sec-eyebrow">Inline lab inputs</p><h2>Copy the complete fixture before starting any route</h2>
+<p><b>Training date:</b> December 1, 2026, UTC; all times are on that date. These four fictional people and 13 events are the complete baseline; do not mix in other course data. The CSV is a readable source contract, not ready-to-upload XDM.</p>
+<h3>CRM snapshot: four synthetic test profiles as of 10:05</h3>
+<p>Customer relationship management (CRM) owns <code>lumaCrmId</code>. The snapshot is taken after the three sign-ups; Casey was a member before this day. Addresses use the non-deliverable <code>.invalid</code> domain.</p>
+<pre><code>lumaCrmId,firstName,email,emailConsent,loyaltyStatus,isTestProfile
 LUMA101,Avery,avery@example.invalid,y,active,true
 LUMA102,Blair,blair@example.invalid,n,active,true
 LUMA103,Casey,casey@example.invalid,y,active,true
 LUMA104,Devon,devon@example.invalid,y,active,true</code></pre>
-<h3>Browser identifiers</h3><p>Experience Cloud ID (ECID) identifies a browser or app installation, not a person. B1–B5 are display aliases only. Expand them to these synthetic 38-digit strings before mapping any data; keep IDs as strings. No Mobile SDK implementation is required in this scenario.</p>
-<div class="tablewrap"><table><thead><tr><th scope="col">Alias</th><th scope="col">Synthetic ECID</th></tr></thead><tbody><tr><td data-l="Alias">B1</td><td data-l="Synthetic ECID"><code>11111111111111111111111111111111111111</code></td></tr><tr><td data-l="Alias">B2</td><td data-l="Synthetic ECID"><code>22222222222222222222222222222222222222</code></td></tr><tr><td data-l="Alias">B3</td><td data-l="Synthetic ECID"><code>33333333333333333333333333333333333333</code></td></tr><tr><td data-l="Alias">B4</td><td data-l="Synthetic ECID"><code>44444444444444444444444444444444444444</code></td></tr><tr><td data-l="Alias">B5</td><td data-l="Synthetic ECID"><code>55555555555555555555555555555555555555</code></td></tr></tbody></table></div>
-<h3>Event ledger</h3><p>Blank means absent, not a literal identifier. All five product views concern the same running-shoe category. The email rows are fabricated reporting outcomes, not evidence that a message was sent. The baseline has no duplicated events.</p><pre><code>eventId,timeUTC,type,browser,lumaCrmId,channel,category,orderId,amountUSD
+<h3>Browser IDs: B1–B5 are aliases for five ECIDs</h3>
+<p>An Experience Cloud ID (ECID) identifies a browser or app install, not a person. Expand each alias to its 38-digit string before mapping and keep IDs as strings. No Mobile SDK is involved.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Alias</th><th scope="col">Synthetic ECID</th></tr></thead><tbody>
+<tr><td>B1</td><td><code>11111111111111111111111111111111111111</code></td></tr>
+<tr><td>B2</td><td><code>22222222222222222222222222222222222222</code></td></tr>
+<tr><td>B3</td><td><code>33333333333333333333333333333333333333</code></td></tr>
+<tr><td>B4</td><td><code>44444444444444444444444444444444444444</code></td></tr>
+<tr><td>B5</td><td><code>55555555555555555555555555555555555555</code></td></tr>
+</tbody></table></div>
+<h3>Event ledger: 13 unique rows, three of them simulated email outcomes</h3>
+<p>Blank means absent. All five views are running-shoe views. The email rows are fabricated reporting outcomes, not evidence of a send. No event is duplicated.</p>
+<pre><code>eventId,timeUTC,type,browser,lumaCrmId,channel,category,orderId,amountUSD
 e01,09:00,productView,B1,,web,running-shoes,,0
 e02,09:10,productView,B2,LUMA102,web,running-shoes,,0
 e03,09:20,productView,B3,LUMA103,web,running-shoes,,0
@@ -232,18 +479,55 @@ e10,10:10,emailDelivered,,LUMA101,email,,,0
 e11,10:11,emailDelivered,,LUMA104,email,,,0
 e12,10:20,emailClick,,LUMA101,email,,,0
 e13,11:00,purchase,B1,LUMA101,web,running-shoes,O101,140</code></pre>
-<h3>Deterministic offline identity rule</h3><p>For this fixture only, each browser belongs to at most one known person. Derive a browser-to-person lookup from rows with both values: B1→LUMA101, B2→LUMA102, B3→LUMA103, B4→LUMA104. Resolve a row using its explicit CRM ID, otherwise that lookup, otherwise keep the ECID as an anonymous ID. Thus e01 resolves to LUMA101 after the later known event; e05 stays anonymous. This small, manually resolved analysis is <b>not a reproduction of Adobe stitching or an automatic Profile export</b>.</p>
-<p><b>Two clocks:</b> evaluate the audience as of 10:05 using only events at or before that time; evaluate outcomes through 23:59:59. Do not let the 11:00 purchase retroactively remove Avery from the 10:05 cohort. For a live exercise, rebase every timestamp together to a recent date and record the new cutoff; relative audience windows otherwise expire.</p>
-
-<p><b>Input manifest:</b> D1 consumes this entire fixture. M1 can consume it plus the supplied 101/104 roster in the solution. A1 can consume it plus the supplied identity lookup without any Adobe dataset. The baseline event ledger includes fabricated email delivery and click rows so the analytics exercise never depends on a real send.</p>
+<h3>Offline identity rule: CRM ID first, then the lookup, else the ECID</h3>
+<p>For this fixture only, each browser belongs to at most one known person. Build the lookup from rows carrying both values: B1→LUMA101, B2→LUMA102, B3→LUMA103, B4→LUMA104. Resolve each row by its CRM ID, otherwise the lookup, otherwise keep its ECID as an anonymous ID. So e01 resolves to LUMA101 through the later e07, and e05 stays anonymous. This manual resolution is <b>not Adobe stitching or an automatic Profile export</b>.</p>
+<h3>Two clocks: eligibility freezes at 10:05, outcomes run to day-end</h3>
+<ol class="timeline" aria-label="Fixture clock on December 1, 2026, UTC">
+<li><time datetime="2026-12-01T09:00Z">09:00–09:40</time><b>Browsing and one earlier purchase</b><p>Five running-shoe views (e01–e05) and Casey's O103 for $100 (e06).</p></li>
+<li><time datetime="2026-12-01T10:00Z">10:00–10:02</time><b>Three loyalty sign-ups</b><p>Avery on B1 (e07), Blair on B2 (e08), Devon on B4 (e09).</p></li>
+<li class="hot"><time datetime="2026-12-01T10:05Z">10:05</time><b>Audience cutoff</b><p>Evaluate eligibility with events at or before this time only.</p></li>
+<li><time datetime="2026-12-01T10:10Z">10:10–10:20</time><b>Simulated email rows</b><p>Deliveries to LUMA101 and LUMA104 (e10, e11) and Avery's click (e12).</p></li>
+<li><time datetime="2026-12-01T11:00Z">11:00</time><b>Avery's order</b><p>O101 for $140 (e13): an outcome, never a retroactive exclusion from the 10:05 cohort.</p></li>
+<li class="hot"><time datetime="2026-12-01T23:59:59Z">23:59:59</time><b>Observation ends</b><p>A day-one view of the planned seven-day window.</p></li>
+</ol>
+<p>In a live exercise, rebase all timestamps together to a recent date and record the new cutoff, or relative audience windows expire.</p>
+<p><b>Input manifest:</b> D1 consumes this whole fixture. M1 can use it plus the 101/104 roster in the <a href="#answers">worked answers</a>. A1 can use it plus the identity lookup, with no Adobe dataset. The fabricated email rows mean the analytics exercise never depends on a real send.</p>
 </section>
-<section id="data"><p class="sec-eyebrow">Data route · D1</p><h2>Design, map, and reconcile</h2>
-<p><b>Deliverable D1:</b> a mapping register, four-profile source file, 13-event source file, identity lookup, and validation log. A sandbox learner may additionally create dedicated datasets and ingest mapped synthetic records. Do not treat the CSV headers as XDM field paths. <a href="#ref-schema">[1]</a> <a href="#ref-ingest">[2]</a></p>
-<ol class="steps"><li>Create an offline mapping register first. Choose XDM Individual Profile for CRM state and XDM ExperienceEvent for the event ledger. Record actual tenant-scoped custom paths returned by your Schema Editor, rather than assuming a tenant namespace. Use a String field named lumaCrmId as the canonical person key.<p class="expected"><b>Check</b> The profile register separates name, email, loyalty state, test-profile flag and email consent; the event register includes _id, timestamp, event type, CRM ID, ECID, channel, category, order ID and amount.</p></li><li>Define identity namespace code <code>lumaCrmId</code> as a person identifier; reuse the standard ECID namespace for browser IDs. On known events, put the single CRM identity and any browser ECID in identityMap, with CRM primary and ECID non-primary. On anonymous events use ECID alone as primary. Do not send an empty CRM identity or an alias such as B1.<p class="expected"><b>Check</b> e07 carries both LUMA101 and the expanded B1 string. e01 and e05 carry no CRM value. Email events carry CRM only.</p></li><li>If using the optional sandbox route, create dedicated T7 profile and event schemas in Schemas → Create schema. Add standard field groups for identityMap and the required standard profile fields; add tenant custom groups for the scenario fields. Add Consents and Preferences to the profile schema, not the event schema. Add Profile test details and map the source isTestProfile Boolean to the standard testProfile field; inspect the saved schema and confirm the resulting profile is flagged. If unavailable, keep the flag offline and do not claim a product test profile.<p class="expected"><b>Check</b> The saved profile schema has a primary CRM identity, <code>personalEmail.address</code>, and <code>consents.marketing.email.val</code>. The event schema accepts the fields in your mapping register. Inspect generated sample JSON before proceeding.</p></li><li>In that isolated sandbox only, enable the dedicated schemas for Profile after reviewing the schema constraints, then create dedicated datasets from each schema and enable the required datasets for Profile before ingestion. Review the merge policy used for audience evaluation with the administrator; do not modify an existing policy. Keep one authoritative CRM profile source so conflicting loyalty/consent snapshots are not introduced.<p class="expected"><b>Check</b> Record the actual schema/dataset identifiers and selected merge policy in D1. Profile enablement is an explicit design decision, not an assumed dataset default.</p></li><li>Transform the source rows offline: expand B aliases, make timestamps ISO 8601 UTC, map event types and custom paths, keep IDs as strings, and omit blank optional fields. Use <code>commerce.productViews</code> for productView and <code>commerce.purchases</code> for purchase if using the standard eventType vocabulary; store the other exercise types in your tenant-scoped event-kind String. Preserve each source eventId in _id and map purchase ID/amount consistently.<p class="expected"><b>Check</b> The transformed data has 13 unique _id values, 5 product views, 3 sign-ups, 2 synthetic deliveries, 1 click, 2 purchases, and nonzero amount only on purchase rows.</p></li><li>Optional ingestion: create schema-conformant JSON files, split profile from events, and use each dedicated dataset’s Add Data workflow. Do not upload the raw CSV to that JSON/Parquet workflow. Start with one profile and one event, inspect errors, then ingest only the remaining rows. Batch ingestion stores data; it does not trigger an AJO unitary welcome.<p class="expected"><b>Check</b> Inspect batch success and failed-record diagnostics, then dataset preview and individual Profile lookup separately. Record accepted/rejected counts, not just a green batch label. Expected final dataset totals: 4 profile source records and 13 event records; do not promise instantaneous Profile availability.</p></li><li>Offline equivalent: validate all rows against your register in a spreadsheet, create the B1–B4 lookup, and annotate every event with a resolved analytical person ID. Keep e05 unresolved as its ECID. If the optional sandbox is used, inspect the known CRM profiles and graph links after processing and record observed versus expected results.<p class="expected"><b>Check</b> D1 includes 4 known people and one unresolved browser in the analytical ledger. Do not infer the total number of human beings from graph nodes or event counts.</p></li><li>Run negative cases on a copy, not the baseline: delete e07’s CRM ID; change e08 consent to missing; repeat O101 with a different eventId; associate B1 with another CRM ID. Explain the rejection or changed result without uploading collision data or changing graph settings.<p class="expected"><b>Check</b> Missing CRM prevents a valid CRM-keyed sign-up; missing consent fails the explicit gate; duplicate order must not double revenue; shared-browser collision invalidates the simple lookup and requires investigation.</p></li></ol>
-<h3>Minimum mapping register</h3><p>Custom fields below are local field names inside your tenant-owned field group. Record the full generated path in D1; they are not root-level XDM fields. Create each field before mapping records. Use the same event-kind vocabulary for audience rules, journey conditions and reporting.</p>
-<div class="tablewrap"><table><thead><tr><th scope="col">Source</th><th scope="col">Target and type</th><th scope="col">Rule</th></tr></thead><tbody><tr><td data-l="Source">Profile lumaCrmId</td><td data-l="Target and type">Custom lumaCrmId · String</td><td data-l="Rule">Primary identity descriptor uses the lumaCrmId namespace.</td></tr><tr><td data-l="Source">firstName / email</td><td data-l="Target and type">person.name.firstName / personalEmail.address · String</td><td data-l="Rule">Use compatible standard profile field groups.</td></tr><tr><td data-l="Source">emailConsent</td><td data-l="Target and type">consents.marketing.email.val · String</td><td data-l="Rule">Copy y or n; never synthesize y for a missing value.</td></tr><tr><td data-l="Source">loyaltyStatus / isTestProfile</td><td data-l="Target and type">Custom loyaltyStatus · String / testProfile · Boolean</td><td data-l="Rule">Snapshot is active; map CSV true to Boolean true.</td></tr><tr><td data-l="Source">eventId / timeUTC</td><td data-l="Target and type">_id · String / timestamp · DateTime</td><td data-l="Rule">Prefix the full date and suffix Z; retain unique source IDs.</td></tr><tr><td data-l="Source">type / channel / category</td><td data-l="Target and type">Custom eventKind / channel / category · String</td><td data-l="Rule">Omit absent category. Also populate standard eventType for product views and purchases if using it in rules.</td></tr><tr><td data-l="Source">browser / lumaCrmId</td><td data-l="Target and type">identityMap · Map</td><td data-l="Rule">Expand browser aliases and omit missing IDs; also retain the custom CRM String for explicit field mapping.</td></tr><tr><td data-l="Source">orderId / amountUSD</td><td data-l="Target and type">Custom orderId · String / amountUSD · Double</td><td data-l="Rule">Populate orderId only on purchases; amount is USD and zero otherwise.</td></tr><tr><td data-l="Source">Resolved analysis ID</td><td data-l="Target and type">Custom resolvedPersonId · String</td><td data-l="Rule">Analytics copy only; original event identity remains unchanged.</td></tr></tbody></table></div>
-<p>Verify <code>testProfile</code> on the resulting profile, not just the source CSV; an identity descriptor error can prevent correct test-profile recognition even when a batch succeeds. <a href="#ref-testprofile">[12]</a> <a href="#ref-consent">[4]</a></p>
-<h3>Mapping example: known sign-up identities</h3><p>This is the reusable identity fragment for e07, not a complete ingestion payload. Add the actual schema’s timestamp, _id, event-kind and custom fields from D1. The namespace code must match exactly. <a href="#ref-identity">[3]</a></p>
+
+<section id="data"><p class="sec-eyebrow">Data route · D1</p><h2>Design, map and reconcile the data contract</h2>
+<div class="lab-head"><span class="badge offline">Offline route</span><span class="badge write">Optional sandbox route changes config</span><span>About 2–3 h</span></div>
+<p><b>Deliverable D1:</b> a mapping register, a four-profile source file, a 13-event source file, an identity lookup and a validation log. A sandbox learner may also create dedicated datasets and ingest the mapped records<sup class="cite"><a href="#ref-schema">[6]</a></sup><sup class="cite"><a href="#ref-ingest">[7]</a></sup>. CSV headers are not XDM field paths.</p>
+<div class="compare">
+<div><p class="ch">Known web events</p><p class="cs">e02–e04, e06–e09, e13</p><ul><li>lumaCrmId, primary, one value.</li><li>Expanded ECID, not primary.</li></ul></div>
+<div><p class="ch">Anonymous web events</p><p class="cs">e01, e05</p><ul><li>ECID alone, primary.</li><li>No CRM entry at all, not an empty one.</li></ul></div>
+<div><p class="ch">Simulated email rows</p><p class="cs">e10–e12</p><ul><li>lumaCrmId only, primary.</li><li>No browser ID.</li></ul></div>
+</div>
+<ol class="steps">
+<li><p>Build an offline mapping register first. Use XDM Individual Profile for CRM state and XDM ExperienceEvent for the ledger. Record the tenant-scoped custom paths your Schema Editor returns instead of assuming a tenant namespace, and use a String field named lumaCrmId as the canonical person key.</p><p class="expected"><b>Expected</b>The profile register separates name, email, loyalty state, test-profile flag and email consent. The event register covers _id, timestamp, event type, CRM ID, ECID, channel, category, order ID and amount.</p></li>
+<li><p>Define identity namespace code <code>lumaCrmId</code> as a person identifier and reuse the standard ECID namespace for browsers. Put identities in identityMap as the comparison above shows. Never send an empty CRM identity or an alias such as B1.</p><p class="expected"><b>Expected</b>e07 carries LUMA101 and the expanded B1 string. e01 and e05 carry no CRM value. Email rows carry CRM only.</p></li>
+<li><p>Optional sandbox: in Schemas → Create schema, build dedicated T7 profile and event schemas. Give the event schema the standard identityMap field group; give the profile schema standard name and email field groups, Consents and Preferences (profile only, never the event schema), and Profile test details, mapping isTestProfile to the standard testProfile Boolean. Add tenant custom groups for scenario fields. Use one identity method per schema: identityMap overrides a primary identity set on a field<sup class="cite"><a href="#ref-schema">[6]</a></sup>. Without the sandbox, keep the flag offline and do not claim a product test profile.</p><p class="expected"><b>Expected</b>The saved profile schema has a primary CRM identity, <code>personalEmail.address</code> and <code>consents.marketing.email.val</code>. The event schema accepts every register field. Inspect the generated sample JSON before you continue.</p></li>
+<li><p>In that isolated sandbox only, review the constraints, then enable the dedicated schemas for Profile; once saved with Profile on, a schema cannot be disabled<sup class="cite"><a href="#ref-schema">[6]</a></sup>. Create a dataset from each schema and enable the required ones for Profile before ingestion, since the dataset toggle is off by default<sup class="cite"><a href="#ref-ingest">[7]</a></sup>. Review the merge policy used for audience evaluation with the administrator without changing an existing policy, and keep one authoritative CRM profile source so conflicting loyalty or consent snapshots never appear.</p><p class="expected"><b>Expected</b>D1 records the actual schema and dataset identifiers and the selected merge policy. Profile enablement is an explicit design decision, not an assumed default.</p></li>
+<li><p>Transform the rows offline: expand B aliases, write ISO 8601 UTC timestamps, map event types and custom paths, keep IDs as strings and omit blank optional fields. With the standard eventType vocabulary, map productView to <code>commerce.productViews</code> and purchase to <code>commerce.purchases</code><sup class="cite"><a href="#ref-xdm-ee">[8]</a></sup>; store the other types in your tenant event-kind String. Keep each eventId in _id and map order ID and amount consistently.</p><p class="expected"><b>Expected</b>13 unique _id values: 5 product views, 3 sign-ups, 2 synthetic deliveries, 1 click and 2 purchases. Only purchase rows have a nonzero amount.</p></li>
+<li><p>Optional ingestion: write schema-conformant JSON, split profiles from events, and use each dataset's Add Data tab, which accepts JSON or Parquet only<sup class="cite"><a href="#ref-ingest">[7]</a></sup>; never upload the raw CSV there. Load one profile and one event, inspect errors, then load the rest. Batch ingestion stores data but never triggers a Journey Optimizer unitary welcome<sup class="cite"><a href="#ref-guardrails">[9]</a></sup>.</p><p class="expected"><b>Expected</b>Check batch success and failed-record diagnostics, then dataset preview and individual Profile lookup separately. Record accepted and rejected counts, not just a green batch label. Final totals: 4 profile records and 13 event records. Profile availability is not instantaneous.</p></li>
+<li><p>Offline equivalent: validate every row against your register in a spreadsheet, build the B1–B4 lookup and annotate each event with a resolved analytical person ID, keeping e05 as its ECID. On the sandbox route, inspect the known CRM profiles and graph links after processing and record observed versus expected results.</p><p class="expected"><b>Expected</b>D1 shows 4 known people and one unresolved browser. Do not infer the number of humans from graph nodes or event counts.</p></li>
+<li><p>Run negative cases on a copy, never the baseline: delete e07's CRM ID; set Devon's (LUMA104) CRM emailConsent to missing; repeat O101 with a new eventId; link B1 to a second CRM ID. Explain each rejection or changed result without uploading collision data or changing graph settings.</p><p class="expected"><b>Expected</b>Missing CRM ID leaves no valid CRM-keyed sign-up for Avery. Missing consent fails the explicit gate and drops Devon. The duplicate order must not double revenue. The shared-browser collision invalidates the simple lookup. Check against the <a href="#negative-cases">negative-case answer key</a>.</p></li>
+</ol>
+<h3>Minimum mapping register: record the full generated path of each tenant field</h3>
+<p>Custom fields below are local names inside your tenant field group, not root-level XDM fields. Create each field before mapping records, and use the same event-kind vocabulary in audience rules, journey conditions and reporting.</p>
+<div class="tablewrap stack"><table><thead><tr><th scope="col">Source</th><th scope="col">Target · type</th><th scope="col">Rule</th></tr></thead><tbody>
+<tr><td data-l="Source">Profile lumaCrmId</td><td data-l="Target · type">Custom lumaCrmId · String</td><td data-l="Rule">Primary identity descriptor in the lumaCrmId namespace.</td></tr>
+<tr><td data-l="Source">firstName / email</td><td data-l="Target · type">person.name.firstName / personalEmail.address · String</td><td data-l="Rule">Use compatible standard profile field groups.</td></tr>
+<tr><td data-l="Source">emailConsent</td><td data-l="Target · type">consents.marketing.email.val · String</td><td data-l="Rule">Copy y or n; never synthesize y for a missing value.</td></tr>
+<tr><td data-l="Source">loyaltyStatus / isTestProfile</td><td data-l="Target · type">Custom loyaltyStatus · String / testProfile · Boolean</td><td data-l="Rule">Snapshot is active; map CSV true to Boolean true.</td></tr>
+<tr><td data-l="Source">eventId / timeUTC</td><td data-l="Target · type">_id · String / timestamp · DateTime</td><td data-l="Rule">Prefix the full date and suffix Z; keep unique source IDs.</td></tr>
+<tr><td data-l="Source">type / channel / category</td><td data-l="Target · type">Custom eventKind / channel / category · String</td><td data-l="Rule">Omit absent category. Also set standard eventType for views and purchases if rules use it.</td></tr>
+<tr><td data-l="Source">browser / lumaCrmId</td><td data-l="Target · type">identityMap · Map</td><td data-l="Rule">Expand aliases and omit missing IDs. Also keep the custom CRM String for explicit mapping, without marking it primary.</td></tr>
+<tr><td data-l="Source">orderId / amountUSD</td><td data-l="Target · type">Custom orderId · String / amountUSD · Double</td><td data-l="Rule">orderId on purchases only; amount in USD, zero otherwise.</td></tr>
+<tr><td data-l="Source">Resolved analysis ID</td><td data-l="Target · type">Custom resolvedPersonId · String</td><td data-l="Rule">Analytics copy only; the original event identity is unchanged.</td></tr>
+</tbody></table></div>
+<p>Verify <code>testProfile</code> on the resulting profile, not just in the CSV: Adobe notes that a problem with the identity descriptor on the primary identity can leave profiles unflagged even when ingestion succeeds<sup class="cite"><a href="#ref-testprofile">[10]</a></sup><sup class="cite"><a href="#ref-consent">[11]</a></sup>.</p>
+<h3>Mapping example: the identity fragment for sign-up e07</h3>
+<p>This is the reusable identity fragment, not a complete payload; add the event-kind and custom fields from D1. The namespace code must match exactly<sup class="cite"><a href="#ref-identity">[12]</a></sup>.</p>
 <pre><code>{
   &quot;_id&quot;: &quot;e07&quot;,
   &quot;timestamp&quot;: &quot;2026-12-01T10:00:00Z&quot;,
@@ -252,72 +536,219 @@ e13,11:00,purchase,B1,LUMA101,web,running-shoes,O101,140</code></pre>
     &quot;ECID&quot;: [{&quot;id&quot;: &quot;11111111111111111111111111111111111111&quot;, &quot;primary&quot;: false}]
   }
 }</code></pre>
-<p><b>Handoff check:</b> share D1’s field paths, identity lookup, UTC clock, merge policy choice, and row-count log. The marketing and analytics routes can use the inline contract instead if D1 is unavailable.</p>
+<p><b>Handoff:</b> share D1's field paths, identity lookup, UTC clock, merge policy choice and row-count log. Marketing and analytics can use the inline contract if D1 is not ready.</p>
 </section>
-<section id="marketing"><p class="sec-eyebrow">Marketing route · M1</p><h2>Plan the audience and welcome without sends</h2>
-<p><b>Deliverable M1:</b> audience specification and roster, draft journey canvas or diagram, message copy, and branch matrix. Use the inline CRM snapshot and identity lookup if no D1 exists. All sandbox configuration below is optional; the offline branch matrix is required. <a href="#ref-audience">[5]</a> <a href="#ref-event">[6]</a></p>
-<ol class="steps"><li>Freeze the clock at December 1, 10:05 UTC. Define a known active loyalty member with email consent exactly y, at least one running-shoe product view in the preceding seven days, and no running-shoe purchase in that same window. Require type and category on the same event.<p class="expected"><b>Check</b> LUMA101 and LUMA104 qualify; LUMA102 fails consent; LUMA103 fails purchase suppression; B5 fails known-member and consent requirements.</p></li><li>Optional sandbox: open the audience-authoring workspace and create a T7 audience using those attributes and event rules. Current Adobe documentation calls the new UI Audience Builder; some environments still expose Segment Builder. Record the selected merge policy and evaluation method. Do not assume the rule is streaming-eligible or that its estimate is current qualification. Rebase dates consistently if testing relative windows.<p class="expected"><b>Check</b> M1 records exact rules, evaluation context and the expected 101/104 roster. If only estimates or stale qualification exist, mark the observed membership unverified; do not present it as a pass.</p></li><li>Design the start event as a rule-based Unitary event for loyaltySignup in the isolated training event schema. Optional UI: Configurations → Events → Manage → Create Event. Choose the matching event-kind condition, the lumaCrmId identity type (previously called namespace), and the CRM profile identifier from the payload.<p class="expected"><b>Check</b> The rule does not match productView or purchase. e07, e08, e09 are the three candidate sign-ups. No system-generated event ID is invented; no event is fired.</p></li><li>Draw a journey: loyaltySignup → check current active membership and explicit email opt-in → branch on event category running-shoes → welcome content → end. Ineligible profiles go directly to end; a missing category uses generic loyalty copy. Define required profile data as a readiness prerequisite and an operational retry/reconciliation design, not an arbitrary sleep that guarantees consistency.<p class="expected"><b>Check</b> Blair stops; Avery and Devon take running-shoe content. The journey does not depend on newly evaluated audience membership. Absent profile state is a stop/review, not an assumed opt-in.</p></li><li>Optional sandbox: build a draft journey from the configured event and conditions. Leave re-entry disabled for a one-time welcome design and document durable duplicate-sign-up protection as a production requirement. Draft the email content only if channel permissions already exist. Do not provision sender domains, publish, click a send/proof control, enable Test mode, or fire events.<p class="expected"><b>Check</b> The final state remains Draft. A missing channel configuration may prevent full validation; record that limitation and use the offline diagram rather than bypassing safety.</p></li><li>Evaluate the decision matrix offline for all five fixture identities. Add cases with missing consent, missing CRM identifier, repeated sign-up, and profile-not-ready. Write a proposed deduplication key of CRM ID plus loyalty enrollment ID for an upstream processed-enrollment register; that enrollment ID is a production design requirement, not a field supplied in this fixture.<p class="expected"><b>Check</b> No messages are actually sent. Fabricated e10–e12 remain supplied reporting inputs, never claimed journey-generated evidence. Unknown consent and profile-not-ready stop for review.</p></li><li>Attach a mock running-shoe email and a generic fallback. Use literal text or valid tenant-specific personalization chosen from the editor, not invented expression syntax. Note unsubscribe and channel consent requirements for any future implementation.<p class="expected"><b>Check</b> The content below contains no live destination and no deliverable address. Consent is checked as a rule, not inferred from the message preview.</p></li></ol>
-<div class="example"><span class="lbl">Draft content · never send</span><p><b>Subject:</b> Welcome to Luma loyalty, Avery</p><p><b>Running-shoe version:</b> Your Luma loyalty membership is active. Explore the running shoes you were browsing and find your next pair. Your benefits are available in your account.</p><p><b>Generic fallback:</b> Welcome to Luma loyalty. Explore your membership benefits in your account.</p><p><b>Production design note:</b> a real marketing email needs approved sender/channel configuration, valid consent handling, an account destination and an unsubscribe mechanism. This static copy is not a send-ready template.</p></div>
-<p><b>Handoff check:</b> freeze the roster <code>[LUMA101, LUMA104]</code> at 10:05, record the no-send draft state and branch expectations, and pass the simulated outcomes to A1 with that status intact. Audience membership itself is not proof of a send. <a href="#ref-optout">[8]</a></p></section>
-<section id="analytics"><p class="sec-eyebrow">Analytics route · A1</p><h2>Reconcile the cross-channel outcome</h2>
-<p><b>Deliverable A1:</b> analysis-ready person/event table, cohort report, reconciliation, and a short decision memo. You need no actual AJO system dataset: the inline email outcomes are explicitly fabricated. Do not ingest them into Adobe-managed AJO datasets. <a href="#ref-connection">[9]</a> <a href="#ref-stitch">[10]</a></p>
-<ol class="steps"><li>Copy the ledger and add resolvedPersonId using the supplied identity rule. Keep the source CRM and browser columns. Retain the B5 ECID as unresolved. Freeze the welcome cohort from M1 or the supplied 101/104 roster; do not derive it from a later audience export.<p class="expected"><b>Check</b> e01 resolves to LUMA101; e05 remains anonymous; all email rows have the same CRM-based resolvedPersonId used for their web outcomes.</p></li><li>For optional CJA configuration, use a dedicated training XDM event dataset whose schema includes the resolved analytical person-ID String and the fields in the mapping register. Create it from an offline-transformed copy of all 13 rows; keep it separate from the Profile-enabled operational datasets. This explicitly pre-resolved training dataset avoids requiring a stitching entitlement or multiple event datasets.<p class="expected"><b>Check</b> The copy is an analytics teaching input, not a claim that CJA reads the AEP Profile graph. It retains all 13 events, including the unresolved B5 value.</p></li><li>Optional CJA: Connections → Create new connection; select the development sandbox and the dedicated analytics dataset. Select its resolvedPersonId field as Person ID and import the fixture’s historical date range where permitted. Do not add a second copy of the operational events, which would double the counts. If using actual production-design web/email datasets later, their person IDs must align; stitching and multiple event-dataset support depend on the licensed package.<p class="expected"><b>Check</b> Record connection identity selection, imported range and any rejected/missing-ID rows. A connection is not expected to synthesize CRM IDs on anonymous rows.</p></li><li>Optional CJA: create a data view for that connection with UTC time zone, event-kind and channel dimensions, purchase order ID, and purchase-only amount. Build an Analysis Workspace table for the frozen CRM cohort; otherwise build the same table in a spreadsheet. Explicitly document that the offline source uses USD and that amount is zero for non-purchase events.<p class="expected"><b>Check</b> Cohort includes Avery and Devon only. No identity joins multiply orders; counts and monetary units match the inline ledger.</p></li><li>Calculate unique delivered people, unique clickers among delivered people, and unique purchasers with purchase timestamp after their first delivery. Plan a seven-day post-delivery window, but observe only through December 1 at 23:59:59. Deduplicate purchases by orderId, not by click or row fanout.<p class="expected"><b>Check</b> Delivered=2; clickers=1; purchasers=1; cohort revenue=$140. Unique clicker and observed purchase rates are each 1/2=50%. This is incomplete day-one observation of the planned seven-day window.</p></li><li>Reconcile against all purchases and state the interpretation. Compare the $140 cohort revenue with the $240 all-ledger revenue and identify the $100 difference. Keep unresolved visitors separate from known-person counts.<p class="expected"><b>Check</b> The difference is Casey’s O103 before the welcome cutoff, not lost revenue. Four known people plus an unresolved browser is an identity-coverage statement, not a verified human count.</p></li><li>Write a four-sentence memo: result; denominator/window; quality or identity caveat; recommended next action. Do not label observed post-email orders as incremental lift or a statistically significant treatment effect.<p class="expected"><b>Check</b> Recommend a larger, approved controlled experiment and complete observation period before a causal claim. No experiment or activation is launched by this lab.</p></li></ol>
-<h3>Offline calculation recipe</h3><p>In a spreadsheet, sort timestamp ascending; construct the B1–B4 lookup; add resolvedPersonId; filter to the two frozen CRM IDs; then group by person. Build separate distinct sets of delivery IDs, clicker IDs, and post-delivery purchaser IDs. Sum one amount per unique purchase order. This recipe requires no external libraries.</p>
-<pre><code>cohort = {LUMA101, LUMA104}
+
+<section id="marketing"><p class="sec-eyebrow">Marketing route · M1</p><h2>Plan the audience and welcome without sending anything</h2>
+<div class="lab-head"><span class="badge offline">Offline branch matrix required</span><span class="badge write">Optional sandbox route changes config</span><span class="badge send">Never publish or send</span><span>About 2–3 h</span></div>
+<p><b>Deliverable M1:</b> audience specification and roster, a draft journey canvas or diagram, message copy and a branch matrix. Use the inline CRM snapshot and lookup if D1 is not ready<sup class="cite"><a href="#ref-audience">[13]</a></sup><sup class="cite"><a href="#ref-event">[14]</a></sup>. Figure 1 is the target design.</p>
+<figure class="diagram"><div class="scroll">
+<svg viewBox="0 0 880 280" role="img" aria-labelledby="t7l-f1-t t7l-f1-d"><title id="t7l-f1-t">Draft M1 welcome journey</title><desc id="t7l-f1-d">A loyaltySignup unitary event leads to a check for active membership and consent y. If no, the journey ends with no email. If yes, a split on the sign-up event category sends running-shoe sign-ups to the running-shoe email and sign-ups with no category to a generic welcome.</desc>
+<rect class="d-app" x="20" y="50" width="150" height="70" rx="10"/><text class="d-t" x="95" y="80" text-anchor="middle">loyaltySignup</text><text class="d-s" x="95" y="102" text-anchor="middle">Unitary event</text>
+<rect class="d-box" x="210" y="50" width="170" height="70" rx="10"/><text class="d-t" x="295" y="80" text-anchor="middle">Eligible now?</text><text class="d-s" x="295" y="102" text-anchor="middle">active + consent y</text>
+<rect class="d-box" x="420" y="50" width="180" height="70" rx="10"/><text class="d-t" x="510" y="80" text-anchor="middle">Event category</text><text class="d-s" x="510" y="102" text-anchor="middle">from the sign-up</text>
+<rect class="d-pos" x="650" y="10" width="210" height="70" rx="10"/><text class="d-t" x="755" y="40" text-anchor="middle">Running-shoe email</text><text class="d-s" x="755" y="62" text-anchor="middle">category running-shoes</text>
+<rect class="d-box" x="650" y="130" width="210" height="70" rx="10"/><text class="d-t" x="755" y="160" text-anchor="middle">Generic welcome</text><text class="d-s" x="755" y="182" text-anchor="middle">category missing</text>
+<rect class="d-neg" x="195" y="190" width="200" height="70" rx="10"/><text class="d-t" x="295" y="220" text-anchor="middle">End · no email</text><text class="d-s" x="295" y="242" text-anchor="middle">n, missing or not ready</text>
+<line class="d-arrow" x1="170" y1="85" x2="202" y2="85"/><polygon class="d-head" points="210,85 200,79 200,91"/>
+<line class="d-arrow" x1="380" y1="85" x2="412" y2="85"/><polygon class="d-head" points="420,85 410,79 410,91"/><text class="d-s" x="400" y="74" text-anchor="middle">yes</text>
+<line class="d-arrow" x1="295" y1="120" x2="295" y2="182"/><polygon class="d-head" points="295,190 289,180 301,180"/><text class="d-s" x="305" y="160">no</text>
+<polyline class="d-arrow hot" points="600,72 625,72 625,45 642,45"/><polygon class="d-head hot" points="650,45 640,39 640,51"/>
+<polyline class="d-arrow" points="600,98 625,98 625,165 642,165"/><polygon class="d-head" points="650,165 640,159 640,171"/>
+</svg></div>
+<figcaption><b>Figure 1.</b> Avery and Devon take the running-shoe branch, Blair ends at the consent check, and a sign-up without a category gets generic copy; unknown consent and not-ready profiles stop for review, and nothing is published.</figcaption></figure>
+<ol class="steps">
+<li><p>Freeze the clock at December 1, 10:05 UTC. Define: known active loyalty member, email consent exactly y, at least one running-shoe product view in the preceding seven days, and no running-shoe purchase in that window. Event type and category must match on the same event.</p><p class="expected"><b>Expected</b>LUMA101 and LUMA104 qualify. LUMA102 fails consent, LUMA103 fails purchase suppression, and B5 fails the known-member and consent rules.</p></li>
+<li><p>Optional sandbox: create a T7 audience from those attributes and event rules. Adobe's current builder is Audience Builder; the previous Segment Builder stays available through a toggle during the transition<sup class="cite"><a href="#ref-audience">[13]</a></sup>. Record the merge policy and evaluation method. Do not assume the rule is streaming-eligible or that its estimate is current qualification: estimates are sample-based, and Qualified profiles refreshes after batch evaluation. Rebase dates consistently when testing relative windows.</p><p class="expected"><b>Expected</b>M1 records exact rules, evaluation context and the expected 101/104 roster. If only estimates or stale qualification exist, mark observed membership unverified; it is not a pass.</p></li>
+<li><p>Design the start event as a rule-based unitary event for loyaltySignup in the training event schema. Optional UI: Administration → Configurations → Events → Manage → Create Event<sup class="cite"><a href="#ref-event">[14]</a></sup>. Choose the matching event-kind condition, the lumaCrmId identity type (previously called namespace) and the CRM profile identifier from the payload.</p><p class="expected"><b>Expected</b>The rule does not match productView or purchase. e07, e08 and e09 are the three candidate sign-ups. No system-generated event ID is invented and no event is fired.</p></li>
+<li><p>Draw the journey in Figure 1: loyaltySignup → check current active membership and explicit opt-in → branch on event category → welcome content → end. Ineligible profiles end; a missing category gets generic copy. Treat required profile data as a readiness prerequisite with a retry and reconciliation design, not an arbitrary wait that guarantees consistency.</p><p class="expected"><b>Expected</b>Blair stops; Avery and Devon get running-shoe content. The journey never depends on newly evaluated audience membership. Absent profile state stops for review and is never an assumed opt-in.</p></li>
+<li><p>Optional sandbox: build a draft journey from the configured event and conditions, with re-entry off for a one-time welcome. Journey Optimizer's default 5-minute re-entry block on unitary journeys is not durable duplicate protection<sup class="cite"><a href="#ref-guardrails">[9]</a></sup>, so document durable duplicate-sign-up protection as a production requirement. Draft email content only if channel permissions already exist. Do not provision sender domains, publish, select a send or proof control, enable Test mode or fire events.</p><p class="expected"><b>Expected</b>The journey stays in Draft. Missing channel configuration may block full validation; record the limitation and use the offline diagram instead of bypassing safety.</p></li>
+<li><p>Evaluate the decision matrix offline for all five fixture identities, plus missing consent, missing CRM identifier, repeated sign-up and profile-not-ready. Propose CRM ID plus loyalty enrollment ID as the deduplication key for an upstream processed-enrollment register; that enrollment ID is a production requirement, not a fixture field.</p><p class="expected"><b>Expected</b>No message is sent. The fabricated e10–e12 rows stay supplied reporting inputs, never journey-generated evidence. Unknown consent and profile-not-ready stop for review.</p></li>
+<li><p>Attach a mock running-shoe email and a generic fallback. Use literal text or valid tenant-specific personalization picked in the editor, never invented expression syntax. Note the unsubscribe and channel consent requirements for any future build<sup class="cite"><a href="#ref-optout">[15]</a></sup>.</p><p class="expected"><b>Expected</b>The content below has no live destination and no deliverable address. Consent is checked as a rule, not inferred from the preview.</p></li>
+</ol>
+<div class="example"><span class="lbl">Draft content · never send</span><p><b>Subject:</b> Welcome to Luma loyalty, Avery</p><p><b>Running-shoe version:</b> Your Luma loyalty membership is active. Explore the running shoes you were browsing and find your next pair. Your benefits are available in your account.</p><p><b>Generic fallback:</b> Welcome to Luma loyalty. Explore your membership benefits in your account.</p><p><b>Production design note:</b> a real marketing email needs approved sender and channel configuration, valid consent handling, an account destination and an unsubscribe mechanism. This static copy is not a send-ready template.</p></div>
+<p><b>Handoff:</b> freeze the roster <code>[LUMA101, LUMA104]</code> at 10:05, record the no-send draft state and branch expectations, and pass the simulated outcomes to A1 with that status intact. Audience membership is not proof of a send.</p>
+</section>
+
+<section id="analytics"><p class="sec-eyebrow">Analytics route · A1</p><h2>Reconcile the outcome by person, window and order</h2>
+<div class="lab-head"><span class="badge offline">Offline route</span><span class="badge write">Optional CJA configuration</span><span>About 2–3 h</span></div>
+<p><b>Deliverable A1:</b> an analysis-ready person and event table, a cohort report, a reconciliation and a short decision memo. You need no Journey Optimizer system dataset: the inline email outcomes are fabricated, so never ingest them into Adobe-managed Journey Optimizer datasets<sup class="cite"><a href="#ref-connection">[16]</a></sup><sup class="cite"><a href="#ref-stitch">[17]</a></sup>.</p>
+<ol class="steps">
+<li><p>Copy the ledger and add resolvedPersonId with the supplied identity rule. Keep the source CRM and browser columns and keep the B5 ECID unresolved. Freeze the cohort from M1 or the supplied 101/104 roster; never derive it from a later audience export.</p><p class="expected"><b>Expected</b>e01 resolves to LUMA101 and e05 stays anonymous. Each email row carries the same CRM-based resolvedPersonId as that person's web outcomes.</p></li>
+<li><p>For optional CJA configuration, create a dedicated training XDM event dataset from an offline-transformed copy of all 13 rows. Its schema holds the register fields plus resolvedPersonId as a String <b>marked as an identity field</b>, because the connection's Person ID menu lists only identities defined in the dataset schema<sup class="cite"><a href="#ref-connection">[16]</a></sup>. Use a training namespace your administrator approves, and keep the dataset disabled for Profile and apart from the operational datasets. This pre-resolved copy avoids needing stitching or multiple event datasets.</p><p class="expected"><b>Expected</b>The copy is an analytics teaching input, not a claim that CJA reads the Profile graph. It keeps all 13 events, including the unresolved B5 value, so no row lacks a Person ID.</p></li>
+<li><p>Optional CJA: Connections → Create new connection; select the development sandbox and the analytics dataset, choose resolvedPersonId as Person ID, and backfill the fixture's historical date range where permitted. CJA skips records without a Person ID value and treats values as case-sensitive<sup class="cite"><a href="#ref-connection">[16]</a></sup>. Do not add a second copy of the operational events, which would double the counts. If you later use production-design web and email datasets, their Person IDs must align; stitching methods and the number of stitched datasets depend on the CJA package<sup class="cite"><a href="#ref-stitch-overview">[2]</a></sup>.</p><p class="expected"><b>Expected</b>Record the Person ID selection, imported range and any skipped or missing-ID rows. A connection does not synthesize CRM IDs on anonymous rows.</p></li>
+<li><p>Optional CJA: Data views → Create new data view for that connection, with a UTC time zone, event-kind and channel dimensions, order ID and purchase-only amount<sup class="cite"><a href="#ref-dataview">[18]</a></sup>. Turn on metric deduplication for the amount metric with orderId as the Deduplication ID, keeping the first instance<sup class="cite"><a href="#ref-dedup">[19]</a></sup>. Leave <b>Set as default data view in Adobe Journey Optimizer</b> off; it adds Journey Optimizer datasets and components. Build an Analysis Workspace table for the frozen cohort, or the same table in a spreadsheet, and note that amounts are USD and zero on non-purchase events.</p><p class="expected"><b>Expected</b>The cohort holds Avery and Devon only. No identity join multiplies orders, and counts and currency match the inline ledger.</p></li>
+<li><p>Calculate unique delivered people, unique clickers among them, and unique purchasers whose purchase follows their first delivery. Plan a seven-day post-delivery window, but observe only through December 1 at 23:59:59. Deduplicate purchases by orderId, never by click or row fanout.</p><p class="expected"><b>Expected</b>Delivered = 2, clickers = 1, purchasers = 1, cohort revenue = $140. Clicker rate and observed purchase rate are each 1/2 = 50%, an incomplete day-one look at the planned window.</p></li>
+<li><p>Reconcile against all purchases: compare $140 cohort revenue with $240 for the whole ledger and explain the $100 difference. Keep unresolved visitors apart from known-person counts.</p><p class="expected"><b>Expected</b>The difference is Casey's O103 before the cutoff, not lost revenue. Four known people plus one unresolved browser is an identity-coverage statement, not a count of humans.</p></li>
+<li><p>Write a four-sentence memo: result; denominator and window; quality or identity caveat; next action. Never call observed post-email orders incremental lift or a statistically significant treatment effect.</p><p class="expected"><b>Expected</b>The memo recommends a larger, approved controlled experiment and a complete observation period before any causal claim. This lab launches no experiment or activation.</p></li>
+</ol>
+<h3>Offline calculation recipe: distinct sets first, then one amount per order</h3>
+<p>In a spreadsheet: sort by timestamp, build the B1–B4 lookup, add resolvedPersonId, filter to the two frozen CRM IDs and group by person. Build distinct sets of delivered, clicker and post-delivery purchaser IDs, then sum one amount per unique order. No external libraries are needed.</p>
+<pre><code>observation_end = 2026-12-01T23:59:59Z
+cohort = {LUMA101, LUMA104}
 delivered = {p in cohort with an emailDelivered event}
 clicked = {p in delivered with an emailClick after first delivery}
 purchased = {p in delivered with a purchase after first delivery,
-             before first delivery + 7 days, and before observation_end}
-observation_end = 2026-12-01T23:59:59Z
+             before first delivery + 7 days, and at or before observation_end}
 clicker_rate = count(clicked) / count(delivered)
 observed_purchase_rate = count(purchased) / count(delivered)
 cohort_revenue = sum(unique orderId amounts for those purchases)</code></pre>
-<p>If a denominator is zero, report “not defined: no delivered people,” not zero percent. This is language-neutral pseudocode for the fixture, not executable Adobe Query Service SQL or CJA formula syntax.</p>
-<p>For the optional data view, use Data views → Create new data view and select the dedicated connection. Configure components from the actual schema fields; leave unrelated Journey Optimizer default-data-view integration settings unchanged. <a href="#ref-dataview">[11]</a></p>
+<p>If a denominator is zero, report "not defined: no delivered people", not zero percent. This is language-neutral pseudocode, not Query Service SQL or CJA formula syntax.</p>
 </section>
-<section id="answers"><p class="sec-eyebrow">Worked answers</p><h2>Compare your handoff package</h2><div class="tablewrap"><table><thead><tr><th scope="col">Person / device</th><th scope="col">10:05 audience</th><th scope="col">Welcome plan</th><th scope="col">Day-end outcome</th></tr></thead><tbody><tr><td data-l="Person / device">LUMA101 / B1</td><td data-l="10:05 audience">Include: view, active, y, no prior purchase</td><td data-l="Welcome plan">Eligible sign-up; running-shoe welcome draft</td><td data-l="Day-end outcome">Delivered, clicked, O101: $140</td></tr><tr><td data-l="Person / device">LUMA102 / B2</td><td data-l="10:05 audience">Exclude: email consent n</td><td data-l="Welcome plan">Stop: no marketing email</td><td data-l="Day-end outcome">No simulated email</td></tr><tr><td data-l="Person / device">LUMA103 / B3</td><td data-l="10:05 audience">Exclude: O103 at 09:40</td><td data-l="Welcome plan">No new sign-up today</td><td data-l="Day-end outcome">O103: $100; outside welcome cohort</td></tr><tr><td data-l="Person / device">LUMA104 / B4</td><td data-l="10:05 audience">Include: view, active, y, no purchase</td><td data-l="Welcome plan">Eligible sign-up; running-shoe welcome draft</td><td data-l="Day-end outcome">Delivered; no click or order</td></tr><tr><td data-l="Person / device">Anonymous / B5</td><td data-l="10:05 audience">Exclude: no CRM member or consent</td><td data-l="Welcome plan">No identifiable sign-up</td><td data-l="Day-end outcome">View only; remain anonymous</td></tr></tbody></table></div><div class="tablewrap"><table><thead><tr><th scope="col">Metric</th><th scope="col">Expected result</th><th scope="col">Definition</th></tr></thead><tbody><tr><td data-l="Metric">Source data</td><td data-l="Expected result">4 CRM records / 13 events</td><td data-l="Definition">5 views + 3 sign-ups + 2 deliveries + 1 click + 2 purchases</td></tr><tr><td data-l="Metric">10:05 audience</td><td data-l="Expected result">2: LUMA101, LUMA104</td><td data-l="Definition">Known, active, opt-in y, view and no purchase in lookback</td></tr><tr><td data-l="Metric">Sign-up eligibility</td><td data-l="Expected result">2/3 = 66.7%</td><td data-l="Definition">Avery and Devon / Avery, Blair and Devon</td></tr><tr><td data-l="Metric">Delivered / clickers</td><td data-l="Expected result">2 / 1</td><td data-l="Definition">Synthetic distinct people; click after delivery</td></tr><tr><td data-l="Metric">Observed cohort purchasers</td><td data-l="Expected result">1/2 = 50%</td><td data-l="Definition">Avery / delivered people, observed through day-end</td></tr><tr><td data-l="Metric">Cohort / all revenue</td><td data-l="Expected result">$140 / $240</td><td data-l="Definition">O101 only / O101 plus O103, unique orders</td></tr><tr><td data-l="Metric">Unresolved</td><td data-l="Expected result">1 browser: B5</td><td data-l="Definition">Do not assign a CRM ID or infer a new human</td></tr></tbody></table></div>
-<div class="example"><span class="lbl">Worked analyst memo</span><p>One of two synthetically delivered welcome-cohort people purchased, producing $140 in observed revenue. The 50% rate uses distinct delivered people and only day-one data from a planned seven-day post-delivery window. A manually resolved browser lookup joins Avery’s earlier web view; this is not validated Adobe stitching, and the $100 prior purchase is outside the cohort. Collect the full window and design an approved controlled experiment before claiming incremental impact.</p></div>
-<h3>Negative-case answer key</h3>
-<div class="tablewrap"><table><thead><tr><th scope="col">Mutation on a copy</th><th scope="col">Expected response</th><th scope="col">Why</th></tr></thead><tbody><tr><td data-l="Mutation on a copy">Consent y → absent for Devon</td><td data-l="Expected response">Remove Devon from eligible audience and welcome plan</td><td data-l="Why">The exercise requires explicit y, not a permissive empty default.</td></tr><tr><td data-l="Mutation on a copy">e07 CRM ID removed</td><td data-l="Expected response">No valid CRM-keyed sign-up for Avery</td><td data-l="Why">Do not infer a live AJO start-event key from an offline replay lookup.</td></tr><tr><td data-l="Mutation on a copy">Repeat O101 with a new eventId</td><td data-l="Expected response">Source event count increases, revenue remains $140 for cohort</td><td data-l="Why">Event uniqueness and order uniqueness are different checks.</td></tr><tr><td data-l="Mutation on a copy">B1 linked to two CRM IDs</td><td data-l="Expected response">Quarantine offline lookup; investigate shared device</td><td data-l="Why">One-browser/one-person assumption is no longer valid.</td></tr><tr><td data-l="Mutation on a copy">All deliveries removed</td><td data-l="Expected response">Clicker and purchase rates undefined</td><td data-l="Why">Zero delivered denominator cannot support a rate.</td></tr><tr><td data-l="Mutation on a copy">Profile not yet available at event time</td><td data-l="Expected response">Stop/review, do not assume eligibility</td><td data-l="Why">The 10:05 CRM snapshot is not proof of state at exact event receipt.</td></tr></tbody></table></div>
-<p><b>Submission:</b> version each artifact T7-v1; include input names, UTC cutoff, output counts, expected versus observed results, and offline/sandbox status. Use the <a href="track-7-capstone.html#assessment">four-criterion, 100-point rubric</a>. A correct offline submission can pass; it cannot claim sandbox execution proficiency.</p>
+
+<section id="answers"><p class="sec-eyebrow">Worked answers</p><h2>Compare your handoff package with the answer key</h2>
+<div class="lab-head"><span class="badge offline">Offline</span><span>Cross-role reconciliation: about 1 h</span></div>
+<div class="tablewrap stack"><table><thead><tr><th scope="col">Person / device</th><th scope="col">10:05 audience</th><th scope="col">Welcome plan</th><th scope="col">Day-end outcome</th></tr></thead><tbody>
+<tr class="hot"><td data-l="Person / device">LUMA101 / B1</td><td data-l="10:05 audience">Include: view, active, y, no prior purchase</td><td data-l="Welcome plan">Eligible sign-up; running-shoe welcome draft</td><td data-l="Day-end outcome">Delivered, clicked, O101: $140</td></tr>
+<tr><td data-l="Person / device">LUMA102 / B2</td><td data-l="10:05 audience">Exclude: email consent n</td><td data-l="Welcome plan">Stop: no marketing email</td><td data-l="Day-end outcome">No simulated email</td></tr>
+<tr><td data-l="Person / device">LUMA103 / B3</td><td data-l="10:05 audience">Exclude: O103 at 09:40</td><td data-l="Welcome plan">No new sign-up today</td><td data-l="Day-end outcome">O103: $100; outside welcome cohort</td></tr>
+<tr><td data-l="Person / device">LUMA104 / B4</td><td data-l="10:05 audience">Include: view, active, y, no purchase</td><td data-l="Welcome plan">Eligible sign-up; running-shoe welcome draft</td><td data-l="Day-end outcome">Delivered; no click or order</td></tr>
+<tr><td data-l="Person / device">Anonymous / B5</td><td data-l="10:05 audience">Exclude: no CRM member or consent</td><td data-l="Welcome plan">No identifiable sign-up</td><td data-l="Day-end outcome">View only; remains anonymous</td></tr>
+</tbody></table></div>
+<div class="tablewrap stack"><table><thead><tr><th scope="col">Metric</th><th scope="col">Expected result</th><th scope="col">Definition</th></tr></thead><tbody>
+<tr><td data-l="Metric">Source data</td><td data-l="Expected result">4 CRM records / 13 events</td><td data-l="Definition">5 views + 3 sign-ups + 2 deliveries + 1 click + 2 purchases</td></tr>
+<tr><td data-l="Metric">10:05 audience</td><td data-l="Expected result">2: LUMA101, LUMA104</td><td data-l="Definition">Known, active, opt-in y, view and no purchase in lookback</td></tr>
+<tr><td data-l="Metric">Sign-up eligibility</td><td data-l="Expected result">2/3 = 66.7%</td><td data-l="Definition">Avery and Devon / Avery, Blair and Devon</td></tr>
+<tr><td data-l="Metric">Delivered / clickers</td><td data-l="Expected result">2 / 1</td><td data-l="Definition">Synthetic distinct people; click after delivery</td></tr>
+<tr class="hot"><td data-l="Metric">Observed cohort purchasers</td><td data-l="Expected result">1/2 = 50%</td><td data-l="Definition">Avery / delivered people, observed through day-end</td></tr>
+<tr><td data-l="Metric">Cohort / all revenue</td><td data-l="Expected result">$140 / $240</td><td data-l="Definition">O101 only / O101 plus O103, unique orders</td></tr>
+<tr><td data-l="Metric">Unresolved</td><td data-l="Expected result">1 browser: B5</td><td data-l="Definition">Do not assign a CRM ID or infer a new human</td></tr>
+</tbody></table></div>
+<div class="bars"><p class="bh">All-ledger revenue: $240 from two unique orders</p>
+<div class="bar hot"><span class="bl">O101 · Avery, in cohort</span><span class="bt"><i style="--v:58%"></i></span><span class="bv">$140</span></div>
+<div class="bar"><span class="bl">O103 · Casey, 09:40, outside</span><span class="bt"><i style="--v:42%"></i></span><span class="bv">$100</span></div>
+</div>
+<div class="example"><span class="lbl">Worked analyst memo</span><p>One of two synthetically delivered welcome-cohort people purchased, producing $140 in observed revenue. The 50% rate uses distinct delivered people and only day-one data from a planned seven-day post-delivery window. A manually resolved browser lookup joins Avery's earlier web view; this is not validated Adobe stitching, and the $100 prior purchase is outside the cohort. Collect the full window and design an approved controlled experiment before claiming incremental impact.</p></div>
+<h3 id="negative-cases">Negative-case answer key: each mutation breaks exactly one check</h3>
+<div class="tablewrap stack"><table><thead><tr><th scope="col">Mutation on a copy</th><th scope="col">Expected response</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><td data-l="Mutation on a copy">Devon's consent y → missing</td><td data-l="Expected response">Remove Devon from the audience and welcome plan: roster [LUMA101], sign-up eligibility 1/3</td><td data-l="Why">The exercise requires explicit y, not the permissive empty default.</td></tr>
+<tr><td data-l="Mutation on a copy">e07 CRM ID removed</td><td data-l="Expected response">No valid CRM-keyed sign-up for Avery. Her 09:00 view also loses its pre-cutoff link, because only e13 (11:00) still ties B1 to LUMA101, so the 10:05 roster becomes [LUMA104]</td><td data-l="Why">Do not infer a live start-event key from an offline replay lookup, and the 10:05 clock ignores later events.</td></tr>
+<tr><td data-l="Mutation on a copy">Repeat O101 with a new eventId</td><td data-l="Expected response">Event count rises to 14; cohort revenue stays $140 and all-order revenue $240</td><td data-l="Why">Event uniqueness and order uniqueness are different checks.</td></tr>
+<tr><td data-l="Mutation on a copy">B1 linked to two CRM IDs</td><td data-l="Expected response">Quarantine the offline lookup and investigate the shared device</td><td data-l="Why">The one-browser, one-person assumption no longer holds.</td></tr>
+<tr><td data-l="Mutation on a copy">All deliveries removed</td><td data-l="Expected response">Clicker and purchase rates undefined</td><td data-l="Why">A zero delivered denominator cannot support a rate.</td></tr>
+<tr><td data-l="Mutation on a copy">Profile not yet available at event time</td><td data-l="Expected response">Stop for review; do not assume eligibility</td><td data-l="Why">The 10:05 CRM snapshot is not proof of state at the exact moment the event arrives.</td></tr>
+</tbody></table></div>
+<p><b>Submission:</b> version each artifact T7-v1 with input names, UTC cutoff, output counts, expected versus observed results, and offline or sandbox status. Grade with the <a href="track-7-capstone.html#assessment">four-criterion, 100-point rubric</a>. A correct offline submission can pass; it cannot claim sandbox execution proficiency.</p>
 </section>
+
 <section id="close"><p class="sec-eyebrow">Troubleshooting and closeout</p><h2>Leave no accidental activation behind</h2>
-<p><b>Data errors:</b> inspect required fields, identity namespace spelling, JSON schema conformity and ISO timestamps. Fix the offline mapping first, then retry only rejected/unloaded records in a dedicated sandbox. Distinguish ingested rows, Profile availability, and CJA import state; none proves the others.</p>
-<p><b>Audience mismatch:</b> check relative dates, frozen cutoff, selected merge policy, per-event category conditions, no-purchase window, and consent. A saved rule or audience estimate is not the expected two-person qualification evidence. <a href="#ref-audience">[5]</a></p>
-<p><b>Journey cannot validate:</b> check event schema, identity type/key and draft content/channel configuration. Missing permissions or channel setup are recorded limitations, not reasons to activate anything. Never fire a test event to prove this exercise works. <a href="#ref-event">[6]</a> <a href="#ref-test">[7]</a></p>
-<p><b>CJA mismatch:</b> inspect Person ID selection, date range, UTC data view, duplicate imports and unique-order handling. If Avery’s anonymous view is absent, verify the pre-resolved copy rather than claiming the Profile graph has failed. <a href="#ref-connection">[9]</a> <a href="#ref-stitch">[10]</a></p>
-<ol><li>Confirm that every journey remains Draft and no activation, schedule, destination or send was created.</li><li>Save only synthetic evidence and the mapping/count logs. Do not include access tokens, organization IDs, private screenshots, or real profiles.</li><li>Inventory any T7 objects created, their owner, dependencies and retention date. Have the administrator approve cleanup; do not delete shared objects, reset a sandbox, or remove a dataset used by a connection.</li><li>Record unverified steps plainly. No Adobe sandbox execution was performed while authoring this course.</li></ol>
-</section>
-<section id="references"><p class="sec-eyebrow">References</p><h2>Verify the documented procedures</h2><p>Public Adobe documentation checked December 13, 2026. Scenario rules and numbers are training assumptions, not Adobe limits, product defaults, or performance claims. External references require a network connection; lesson content does not.</p><ol class="refs"><li id="ref-schema"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/xdm/tutorials/create-schema-ui">Create a schema using the Schema Editor</a></li><li id="ref-ingest"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/ingestion/tutorials/ingest-batch-data">Ingest data into Adobe Experience Platform</a></li><li id="ref-identity"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/identity/features/identity-graph-linking-rules/implementation-guide">Implementation guide for Identity Graph Linking Rules</a></li><li id="ref-consent"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/xdm/field-groups/profile/consents">Consents and Preferences field group</a></li><li id="ref-audience"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/segmentation/ui/audience-builder">Audience Builder UI guide</a></li><li id="ref-event"><a href="https://experienceleague.adobe.com/en/docs/journey-optimizer/using/configure-journeys/events-journeys/about-creating">Configure a unitary event</a></li><li id="ref-test"><a href="https://experienceleague.adobe.com/en/docs/journey-optimizer/using/orchestrate-journeys/create-journey/validate-journey/testing-the-journey">Test your journey: guardrails and message delivery</a></li><li id="ref-optout"><a href="https://experienceleague.adobe.com/en/docs/journey-optimizer/using/privacy/consent/opt-out">Manage opt-out consent</a></li><li id="ref-connection"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/create-connection">Create or edit a CJA connection</a></li><li id="ref-stitch"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/stitching/fbs">Field-based stitching</a></li><li id="ref-dataview"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/create-dataview">Create or edit a data view</a></li><li id="ref-testprofile"><a href="https://experienceleague.adobe.com/en/docs/journey-optimizer/using/audiences-profiles-identities/profiles/creating-test-profiles">Create test profiles</a></li></ol></section><p><b>Coworker planning sources:</b> checked December 13, 2026. The Luma prompt and P1 record above are synthetic course examples, not evidence that these exact tasks or skills are enabled in an Adobe environment.</p>
-<ol class="refs" start="13">
-<li id="ref-coworker-overview"><a href="https://experienceleague.adobe.com/en/docs/coworker/content/home">CX Enterprise Coworker overview</a> — workflow direction, governance and enablement prerequisites.</li>
-<li id="ref-coworker-guide"><a href="https://experienceleague.adobe.com/en/docs/coworker/content/chat/ui-guide">Get started with Coworker Chat</a> — Plan mode approval, application availability and output review.</li>
-<li id="ref-coworker-access"><a href="https://experienceleague.adobe.com/en/docs/coworker/content/administration/access-control">Access control for Coworker</a> — inherited app permissions and access boundaries.</li>
+<div class="lab-head"><span class="badge read">Checks only</span><span>Before you submit</span></div>
+<div class="tablewrap stack"><table><thead><tr><th scope="col">Symptom</th><th scope="col">Check first</th><th scope="col">Rule</th></tr></thead><tbody>
+<tr><td data-l="Symptom">Data errors</td><td data-l="Check first">Required fields, namespace spelling, JSON schema conformity, ISO timestamps.</td><td data-l="Rule">Fix the offline mapping first, then retry only rejected or unloaded records in a dedicated sandbox. Ingested rows, Profile availability and CJA import state are separate; none proves the others.</td></tr>
+<tr><td data-l="Symptom">Audience mismatch</td><td data-l="Check first">Relative dates, frozen cutoff, merge policy, per-event category conditions, no-purchase window, consent<sup class="cite"><a href="#ref-audience">[13]</a></sup>.</td><td data-l="Rule">A saved rule or estimate is not evidence of the expected two-person qualification.</td></tr>
+<tr><td data-l="Symptom">Journey cannot validate</td><td data-l="Check first">Event schema, identity type and key, draft content and channel configuration<sup class="cite"><a href="#ref-event">[14]</a></sup><sup class="cite"><a href="#ref-test">[1]</a></sup>.</td><td data-l="Rule">Missing permissions or channel setup are recorded limitations, never reasons to activate. Never fire a test event to prove the exercise works.</td></tr>
+<tr><td data-l="Symptom">CJA mismatch</td><td data-l="Check first">Person ID selection, date range, UTC data view, duplicate imports, unique-order handling<sup class="cite"><a href="#ref-connection">[16]</a></sup><sup class="cite"><a href="#ref-stitch">[17]</a></sup>.</td><td data-l="Rule">If Avery's anonymous view is missing, check the pre-resolved copy before blaming the Profile graph.</td></tr>
+</tbody></table></div>
+<ol>
+<li>Confirm every journey is still Draft and no activation, schedule, destination or send exists.</li>
+<li>Save only synthetic evidence and mapping and count logs; no access tokens, organization IDs, private screenshots or real profiles.</li>
+<li>Inventory any T7 objects with owner, dependencies and retention date. Have the administrator approve cleanup; never delete shared objects, reset a sandbox or remove a dataset a connection uses.</li>
+<li>Record unverified steps plainly in your submission.</li>
 </ol>
-</main></div>
+</section>
+
+<section id="references"><p class="sec-eyebrow">Reference</p><h2>Verify the documented procedures</h2>
+<p>Checked December 13, 2026. Scenario rules and numbers are training assumptions, not Adobe limits, defaults or performance claims. The Luma prompt and P1 record are synthetic course examples, not evidence that these tasks or skills are enabled anywhere.</p>
+<ol class="refs">
+<li id="ref-test"><a href="https://experienceleague.adobe.com/en/docs/journey-optimizer/using/orchestrate-journeys/create-journey/validate-journey/testing-the-journey">Test your journey</a> <span class="rd">Experience League</span></li>
+<li id="ref-stitch-overview"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/stitching/overview">Stitching overview</a> <span class="rd">Experience League</span></li>
+<li id="ref-coworker-overview"><a href="https://experienceleague.adobe.com/en/docs/coworker/content/home">CX Enterprise Coworker overview</a> <span class="rd">Experience League</span></li>
+<li id="ref-coworker-access"><a href="https://experienceleague.adobe.com/en/docs/coworker/content/administration/access-control">Access control for Coworker</a> <span class="rd">Experience League</span></li>
+<li id="ref-coworker-guide"><a href="https://experienceleague.adobe.com/en/docs/coworker/content/chat/ui-guide">Get started with Coworker Chat</a> <span class="rd">Experience League</span></li>
+<li id="ref-schema"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/xdm/tutorials/create-schema-ui">Create a schema using the Schema Editor</a> <span class="rd">Experience League</span></li>
+<li id="ref-ingest"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/ingestion/tutorials/ingest-batch-data">Ingest data into Adobe Experience Platform</a> <span class="rd">Experience League</span></li>
+<li id="ref-xdm-ee"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/xdm/classes/experienceevent">XDM ExperienceEvent class</a> <span class="rd">Experience League</span></li>
+<li id="ref-guardrails"><a href="https://experienceleague.adobe.com/en/docs/journey-optimizer/using/get-started/essentials/guardrails">Journey Optimizer guardrails and limitations</a> <span class="rd">Experience League</span></li>
+<li id="ref-testprofile"><a href="https://experienceleague.adobe.com/en/docs/journey-optimizer/using/audiences-profiles-identities/profiles/creating-test-profiles">Create test profiles</a> <span class="rd">Experience League</span></li>
+<li id="ref-consent"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/xdm/field-groups/profile/consents">Consents and Preferences field group</a> <span class="rd">Experience League</span></li>
+<li id="ref-identity"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/identity/features/identity-graph-linking-rules/implementation-guide">Implementation guide for Identity Graph Linking Rules</a> <span class="rd">Experience League</span></li>
+<li id="ref-audience"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/segmentation/ui/audience-builder">Audience Builder UI guide</a> <span class="rd">Experience League</span></li>
+<li id="ref-event"><a href="https://experienceleague.adobe.com/en/docs/journey-optimizer/using/configure-journeys/events-journeys/about-creating">Configure a unitary event</a> <span class="rd">Experience League</span></li>
+<li id="ref-optout"><a href="https://experienceleague.adobe.com/en/docs/journey-optimizer/using/privacy/consent/opt-out">Manage opt-out</a> <span class="rd">Experience League</span></li>
+<li id="ref-connection"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/create-connection">Create or edit a connection</a> <span class="rd">Experience League</span></li>
+<li id="ref-stitch"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/stitching/fbs">Field-based stitching</a> <span class="rd">Experience League</span></li>
+<li id="ref-dataview"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/create-dataview">Create or edit a data view</a> <span class="rd">Experience League</span></li>
+<li id="ref-dedup"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/component-settings/metric-deduplication">Metric deduplication component settings</a> <span class="rd">Experience League</span></li>
+</ol>
+</section>
+</main>
+<nav class="pager" aria-label="Course pages"><a class="prev" href="track-7-capstone.html"><span>Previous</span>Track 7 lessons: Luma capstone</a></nav>
+</div>
 </div>
 <footer class="site-footer"><div class="foot-inner">
 <div class="foot-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe">Adobe Experience Platform</div>
-<div class="foot-right"><p class="fr-1">Luma capstone · Synthetic training only</p><p class="fr-2">&copy; 2026 Adobe</p></div>
+<div class="foot-right"><p class="fr-1">Adobe Experience Platform training course</p><p class="fr-2">&copy; 2026 Adobe &middot; Content checked against public Adobe documentation, December 13, 2026</p></div>
 </div></footer>
 <script>
 (function(){
-  var links=Array.prototype.slice.call(document.querySelectorAll('#spy-nav a'));
-  var sections=links.map(function(l){return document.getElementById(l.hash.slice(1));});
-  var pb=document.getElementById('progressbar');
-  function update(){
-    var active=0;
-    sections.forEach(function(s,i){if(s.getBoundingClientRect().top<=120)active=i;});
-    links.forEach(function(l,i){l.classList.toggle('active',i===active);if(i===active)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current');});
-    var h=document.documentElement.scrollHeight-window.innerHeight;
-    pb.style.transform='scaleX('+Math.min(1,Math.max(0,h>0?window.scrollY/h:0))+')';
+  var nav=document.getElementById('spy-nav');
+  var links=nav?Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]')):[];
+  var sections=links.map(function(l){return document.getElementById(l.getAttribute('href').slice(1));}).filter(Boolean);
+  var progress=document.getElementById('progressbar');
+  var queued=false,lastId='';
+  function keepVisible(link){
+    if(!nav||nav.scrollWidth<=nav.clientWidth+2)return;
+    var left=link.offsetLeft-(nav.clientWidth-link.offsetWidth)/2;
+    nav.scrollTo({left:Math.max(0,left),behavior:'auto'});
   }
-  document.querySelectorAll('pre,.diagram .scroll').forEach(function(el){el.tabIndex=0;el.setAttribute('aria-label',el.tagName==='PRE'?'Scrollable source data':'Scrollable architecture diagram');});
-  window.addEventListener('scroll',update,{passive:true});
-  window.addEventListener('resize',update);
+  function update(){
+    queued=false;
+    if(sections.length){
+      var offset=window.innerWidth<=980?90:150;
+      var active=sections[0];
+      sections.forEach(function(s){if(s.getBoundingClientRect().top<=offset)active=s;});
+      var h=document.documentElement.scrollHeight-window.innerHeight;
+      if(window.scrollY>=h-4)active=sections[sections.length-1];
+      if(active.id!==lastId){
+        lastId=active.id;
+        links.forEach(function(l){
+          var on=l.getAttribute('href')==='#'+active.id;
+          l.classList.toggle('active',on);
+          if(on){l.setAttribute('aria-current','location');keepVisible(l);}else{l.removeAttribute('aria-current');}
+        });
+      }
+    }
+    if(progress){
+      var height=document.documentElement.scrollHeight-window.innerHeight;
+      progress.style.transform='scaleX('+Math.min(1,Math.max(0,height>0?window.scrollY/height:0))+')';
+    }
+  }
+  function schedule(){if(!queued){queued=true;window.requestAnimationFrame(update);}}
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule);
+  window.addEventListener('hashchange',schedule);
   window.addEventListener('load',update);
   update();
+
+  /* knowledge checks: one button per check reveals or hides every answer in that section */
+  Array.prototype.slice.call(document.querySelectorAll('.qa-toggle')).forEach(function(btn){
+    var scope=btn.closest('section')||document;
+    var items=Array.prototype.slice.call(scope.querySelectorAll('details.qa'));
+    function sync(){
+      var allOpen=items.length&&items.every(function(d){return d.open;});
+      btn.textContent=allOpen?'Hide all answers':'Show all answers';
+      btn.setAttribute('aria-pressed',allOpen?'true':'false');
+    }
+    btn.addEventListener('click',function(){
+      var open=!items.every(function(d){return d.open;});
+      items.forEach(function(d){d.open=open;});
+      sync();
+    });
+    items.forEach(function(d){d.addEventListener('toggle',sync);});
+    sync();
+  });
+
+  /* open a knowledge-check item when its id is the URL hash */
+  function openTarget(){
+    var id=location.hash.slice(1);
+    if(!id)return;
+    var el=document.getElementById(id);
+    if(el&&el.tagName==='DETAILS')el.open=true;
+  }
+  window.addEventListener('hashchange',openTarget);
+  openTarget();
 })();
+
 </script>
 </body>
 </html>

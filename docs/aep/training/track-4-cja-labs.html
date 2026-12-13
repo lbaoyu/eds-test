@@ -2,11 +2,20 @@
 <html lang="en-US">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Track 4 · Customer Journey Analytics labs | Adobe Experience Platform training</title>
-<meta name="description" content="Practitioner training in Customer Journey Analytics: identity, connections, data views, Workspace, product and content analytics, exports, and Journey Optimizer measurement.">
+<meta name="claude:search" content="Track 4 labs of the Adobe Experience Platform course for Customer Journey Analytics (CJA). Learners recreate a 12-row synthetic Luma CSV, build a connection and data view, reconcile a 3 to 2 to 2 to 1 Fallout funnel, and test a Case When derived field, either offline or in a development sandbox. Each lab has numbered steps with expected results, badges for what it changes, and hidden answers.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Hands-on Customer Journey Analytics labs with a synthetic Luma fixture: connection and data view, cross-channel funnel, Journey stage derived field, and optional stitching, guided analysis, Coworker and delivery exercises.">
 <style>
+/* VOICE work: practitioner training course in the Adobe enablement house style
+   IDEA a printed Adobe enablement workbook: chapters, worked examples, lab sheets, answer keys
+   PICTURE per-section diagrams of the real mechanism (data flow, identity graph, journey canvas, measurement split)
+   COLOUR white ground, ink #222, brand red + coral editorial, S2 blue interactive, S2 gray ramp, three semantic tints
+   TYPE Adobe Clean when present, Source Sans 3 / system sans fallback; SF Mono for structural labels
+   LAYOUT laptop: sticky left rail + 1fr content in 1200px; phone: sticky horizontal chip nav, one column */
 :root{
+  color-scheme:light;
   --adobe-red:#EB1000; --adobe-red-dark:#B71000; --adobe-red-tint:#FDECEA;
   --coral-1:#F04A2E; --coral-2:#F9A392; --coral-bright:#FB6A4E;
   --s2-blue:#3B63FB; --s2-blue-down:#274DEA; --s2-blue-active:#1D3ECF;
@@ -15,183 +24,404 @@
   --gray-900:#1F1F1F; --gray-800:#222222; --gray-700:#464646; --gray-600:#6D6D6D; --gray-500:#909090;
   --gray-400:#B1B1B1; --gray-300:#D5D5D5; --gray-200:#E6E6E6; --gray-100:#F8F8F8; --gray-75:#FAFAFA; --gray-50:#FDFDFD; --white:#FFFFFF;
   --bg-base:#FFFFFF; --bg-layer-1:#FAFAFA; --bg-layer-2:#F4F4F5; --border:#E6E6E6; --border-strong:#D5D5D5;
+  --pos:#0A7A55; --pos-tint:#E7F5EE; --warn:#A35200; --warn-tint:#FFF4E5; --neg:#B71000; --neg-tint:#FDECEA;
   --font:"adobe-clean","Source Sans 3","Source Sans Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:"SF Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
   --radius:16px; --radius-sm:8px; --radius-pill:9999px;
   --shadow-sm:0 1px 2px rgba(0,0,0,.06);
   --shadow:0 2px 4px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.06);
   --shadow-lg:0 4px 8px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.08);
-  --hero-start:#2d2d2d;--hero-mid:#1c1c1c;--hero-end:#0e0e0e;
-  --hero-lead:#d3d3d3;--hero-kicker:#ff8f84;--footer-muted:#8a8a8a;--footer-label:#b9b9b9;
-  --light-lift:rgba(255,255,255,.12);--light-mid:rgba(255,255,255,.05);--scanline:rgba(255,255,255,.03);
-  --light-glow:rgba(255,255,255,.18);--focus-ring:var(--s2-blue); --maxw:1200px;
+  --focus-ring:var(--s2-blue); --maxw:1200px;
+  --gl:max(24px,env(safe-area-inset-left,0px)); --gr:max(24px,env(safe-area-inset-right,0px));
 }
 *{box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;} *{animation:none!important;transition:none!important;}}
-body{margin:0;font-family:var(--font);color:var(--gray-800);background:var(--bg-base);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+body{margin:0;font-family:var(--font);color:var(--gray-800);background:var(--bg-base);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;}
 ::selection{background:var(--s2-blue-tint);}
-a{color:var(--s2-blue-down);text-decoration:none;} a:hover{text-decoration:underline;}
-a:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;border-radius:3px;}
+a{color:var(--s2-blue-down);text-decoration:none;}
+a:hover{text-decoration:underline;}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;border-radius:3px;}
+.skip{position:absolute;left:-9999px;top:8px;z-index:200;background:var(--bg-base);color:var(--s2-blue-down);padding:10px 16px;border-radius:var(--radius-sm);box-shadow:var(--shadow);font-weight:700;}
+.skip:focus{left:16px;}
+
+/* progress + disclosure band */
 .progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:100;pointer-events:none;}
 .progress span{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--coral-1),var(--coral-2));will-change:transform;}
-.ai-note{background:var(--gray-100);border-bottom:1px solid var(--gray-200);}
-.ai-note-inner{max-width:var(--maxw);margin:0 auto;padding:9px 24px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;line-height:1.45;color:var(--gray-600);}
-.ai-note b{color:var(--gray-700);font-weight:600;} .ai-note svg{flex:none;}
-.hero{position:relative;overflow:hidden;color:var(--white);background:radial-gradient(1350px 720px at 90% -18%,var(--light-lift),var(--light-mid) 42%,transparent 82%),linear-gradient(135deg,var(--hero-start) 0%,var(--hero-mid) 52%,var(--hero-end) 100%);padding:48px 24px 60px;}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--scanline) 1px,transparent 1px);background-size:100% 34px;opacity:.5;-webkit-mask:linear-gradient(var(--ink),transparent 70%);mask:linear-gradient(var(--ink),transparent 70%);}
+.ai-note{background:var(--gray-100);border-bottom:1px solid var(--gray-200);padding-top:env(safe-area-inset-top,0px);}
+.ai-note-inner{max-width:var(--maxw);margin:0 auto;padding:9px var(--gr) 9px var(--gl);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;line-height:1.45;color:var(--gray-600);}
+.ai-note b{color:var(--gray-700);font-weight:600;}
+.ai-note svg{flex:none;}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1350px 720px at 90% -18%,rgba(255,255,255,.12),rgba(255,255,255,.05) 42%,transparent 82%),linear-gradient(135deg,#2d2d2d 0%,#1c1c1c 52%,#0e0e0e 100%);padding:44px var(--gr) 52px var(--gl);}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:100% 34px;opacity:.5;-webkit-mask:linear-gradient(#000,transparent 70%);mask:linear-gradient(#000,transparent 70%);}
 .hero-inner{max-width:var(--maxw);margin:0 auto;position:relative;z-index:1;}
-.masthead{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--light-lift);}
-.brandrow{display:flex;align-items:center;gap:11px;}
-.brandrow .brand-mark{height:26px;width:auto;flex:none;filter:drop-shadow(0 2px 12px var(--light-glow));}
-.brandname{font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--white);}
-.kicker{font-size:16px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--hero-kicker);}
-.hero-body{margin-top:36px;}
-.hero h1{margin:0;font-size:clamp(34px,5vw,56px);line-height:1.08;font-weight:800;letter-spacing:-.025em;max-width:20ch;}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.12);}
+.brandrow{display:flex;align-items:center;gap:11px;color:#fff;}
+.brandrow:hover{text-decoration:none;}
+.brandrow .brand-mark{height:26px;width:auto;flex:none;filter:drop-shadow(0 2px 12px rgba(255,255,255,.18));}
+.brandname{font-size:19px;font-weight:800;letter-spacing:-.02em;color:#fff;}
+.brandname span{font-weight:400;color:#d9d9d9;}
+.kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#ff8f84;}
+.hero-body{margin-top:34px;}
+.hero h1{margin:0;font-size:clamp(34px,5vw,56px);line-height:1.06;font-weight:800;letter-spacing:-.025em;max-width:20ch;}
 .hero h1 .hl{background:linear-gradient(100deg,var(--coral-1) 0%,var(--coral-2) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;-webkit-box-decoration-break:slice;box-decoration-break:slice;padding-bottom:.3em;}
-.hero .lead{margin:20px 0 0;font-size:clamp(17px,2vw,21px);color:var(--hero-lead);max-width:62ch;}
-.hero .lead strong{color:var(--white);font-weight:700;}
-.shell{max-width:var(--maxw);margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;}
-.rail{position:sticky;top:24px;align-self:start;padding-top:48px;max-height:100vh;overflow-y:auto;}
-.rail-title{font-size:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin:0 0 12px;padding-left:14px;}
+.hero .lead{margin:18px 0 0;font-size:clamp(17px,2vw,20px);color:#d3d3d3;max-width:64ch;}
+.hero .lead strong{color:#fff;font-weight:700;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none;}
+.hero-chips li{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius-pill);padding:8px 15px;font-size:14px;font-weight:500;color:#ececec;box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 1px 5px rgba(0,0,0,.12);}
+.hero-chips li strong{color:#fff;font-weight:700;}
+.switch{display:inline-flex;flex-wrap:wrap;gap:4px;margin:26px 0 0;padding:4px;border-radius:var(--radius-pill);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);}
+.switch a{padding:7px 16px;border-radius:var(--radius-pill);color:#e2e2e2;font-size:14px;font-weight:600;}
+.switch a:hover{background:rgba(255,255,255,.1);text-decoration:none;}
+.switch a[aria-current="page"]{background:#fff;color:var(--ink);}
+
+/* shell + rail */
+.shell{max-width:var(--maxw);margin:0 auto;padding:0 var(--gr) 72px var(--gl);display:grid;grid-template-columns:236px minmax(0,1fr);gap:56px;}
+.rail{position:sticky;top:24px;align-self:start;padding-top:44px;max-height:100vh;overflow-y:auto;}
+.rail-title{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin:0 0 12px;padding-left:14px;}
 .rail nav{display:flex;flex-direction:column;gap:2px;}
-.rail nav a{display:flex;align-items:center;gap:11px;padding:9px 14px;border-radius:var(--radius-sm);color:var(--gray-600);font-size:16px;font-weight:600;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s;}
-.rail nav a .num{font-size:16px;font-weight:700;color:var(--gray-400);min-width:20px;font-variant-numeric:tabular-nums;font-family:var(--mono);}
+.rail nav a{display:flex;align-items:baseline;gap:11px;padding:8px 14px;border-radius:var(--radius-sm);color:var(--gray-600);font-size:15px;line-height:1.35;font-weight:600;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s;}
+.rail nav a .num{font-size:13px;font-weight:700;color:var(--gray-400);min-width:20px;font-variant-numeric:tabular-nums;font-family:var(--mono);}
 .rail nav a:hover{background:var(--gray-100);color:var(--ink);text-decoration:none;}
 .rail nav a.active{color:var(--s2-blue-down);background:var(--s2-blue-tint);border-left-color:var(--s2-blue);}
 .rail nav a.active .num{color:var(--s2-blue);}
 .rail nav a:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-2px;}
-.rail-links{margin-top:22px;padding-top:16px;border-top:1px solid var(--gray-200);display:flex;flex-direction:column;gap:2px;}
-.rail-links a{padding:8px 14px;font-size:16px;font-weight:600;border-radius:var(--radius-sm);}
+.rail-links{margin-top:20px;padding-top:14px;border-top:1px solid var(--gray-200);display:flex;flex-direction:column;gap:2px;}
+.rail-links a{padding:7px 14px;font-size:15px;font-weight:600;border-radius:var(--radius-sm);}
 .rail-links a:hover{background:var(--gray-100);text-decoration:none;}
-.content{padding-top:48px;min-width:0;}
+.content{padding-top:44px;min-width:0;}
+
+/* sections + type */
 main{counter-reset:sec;}
-section{scroll-margin-top:20px;padding-bottom:60px;counter-increment:sec;}
-section + section{border-top:1px solid var(--gray-200);border-image:linear-gradient(90deg,transparent,var(--gray-200) 18%,var(--gray-200) 82%,transparent) 1;padding-top:56px;}
-.sec-eyebrow{font-size:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin:0 0 12px;}
+section{scroll-margin-top:24px;padding-bottom:56px;counter-increment:sec;}
+section + section{border-top:1px solid var(--gray-200);border-image:linear-gradient(90deg,transparent,var(--gray-200) 18%,var(--gray-200) 82%,transparent) 1;padding-top:52px;}
+.sec-eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin:0 0 12px;}
 .sec-eyebrow::before{content:counter(sec,decimal-leading-zero) "  ·  ";font-family:var(--mono);font-weight:600;letter-spacing:.02em;color:var(--adobe-red);}
-h2{font-size:clamp(25px,2.8vw,33px);line-height:1.15;letter-spacing:-.015em;font-weight:800;margin:0 0 20px;}
-h3{font-size:20px;line-height:1.25;letter-spacing:-.01em;font-weight:800;margin:32px 0 10px;}
-p{margin:0 0 14px;} .content ul,.content ol{margin:0 0 16px;padding-left:22px;} .content li{margin-bottom:6px;}
-code{font-family:var(--mono);font-size:1em;background:var(--bg-layer-2);padding:1px 6px;border-radius:5px;}
+h2{font-size:clamp(25px,2.8vw,33px);line-height:1.15;letter-spacing:-.015em;font-weight:800;margin:0 0 18px;color:var(--ink);}
+h3{font-size:20px;line-height:1.25;letter-spacing:-.01em;font-weight:800;margin:30px 0 10px;color:var(--ink);scroll-margin-top:24px;}
+h4{font-size:17px;line-height:1.3;font-weight:700;margin:20px 0 8px;color:var(--ink);}
+p{margin:0 0 14px;}
+.content ul,.content ol{margin:0 0 16px;padding-left:22px;}
+.content li{margin-bottom:6px;}
+.content li > ul,.content li > ol{margin:6px 0 0;}
+code{font-family:var(--mono);font-size:.92em;background:var(--bg-layer-2);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere;}
+pre{margin:0 0 18px;background:var(--charcoal-2);color:#e8e8e8;border-radius:var(--radius-sm);padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:14px;line-height:1.55;}
+pre code{background:none;padding:0;color:inherit;font-size:inherit;overflow-wrap:normal;}
 .em{color:var(--coral-1);font-weight:800;}
-/* course links */
-.course-links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 36px;}
-.course-links a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);font-weight:600;font-size:16px;color:var(--gray-800);background:var(--bg-base);transition:border-color .15s,box-shadow .15s;}
+.muted{color:var(--gray-600);}
+.lede{font-size:18px;color:var(--gray-700);max-width:70ch;}
+kbd{font-family:var(--mono);font-size:.88em;border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--bg-base);}
+
+/* course links (legacy, kept for in-section links) */
+.course-links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;}
+.course-links a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);font-weight:600;font-size:15px;color:var(--gray-800);background:var(--bg-base);transition:border-color .15s,box-shadow .15s;}
 .course-links a:hover{text-decoration:none;border-color:var(--s2-blue);box-shadow:var(--shadow-sm);color:var(--s2-blue-down);}
+
+/* labels shared by boxes */
+.lbl{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);margin:0 0 10px;display:block;}
+
 /* objectives */
-.objectives{background:var(--bg-layer-1);border:1px solid var(--border);border-radius:var(--radius);padding:22px 26px;margin:0 0 28px;box-shadow:var(--shadow-sm);}
-.objectives .lbl,.example .lbl,.mistakes .lbl,.lab-note .lbl{font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);margin:0 0 10px;display:block;}
+.objectives{background:var(--bg-layer-1);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin:0 0 26px;box-shadow:var(--shadow-sm);}
 .objectives ul{margin:0;}
-/* figure */
-figure.diagram{margin:26px 0;background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;}
+.objectives li:last-child{margin-bottom:0;}
+
+/* callouts: key takeaway, info/lab note, warn (boundary), stop (never do) */
+.callout,.lab-note{border:1px solid var(--border);border-radius:var(--radius);padding:16px 22px;margin:22px 0;background:var(--bg-layer-1);}
+.callout > :last-child,.lab-note > :last-child{margin-bottom:0;}
+.callout.key{background:var(--bg-base);border-left:4px solid var(--coral-1);}
+.callout.key .lbl{color:var(--adobe-red);}
+.callout.info,.lab-note{background:var(--s2-blue-tint-faint);}
+.callout.warn{background:var(--warn-tint);border-color:color-mix(in srgb,var(--warn) 28%,transparent);}
+.callout.warn .lbl{color:var(--warn);}
+.callout.stop{background:var(--neg-tint);border-color:color-mix(in srgb,var(--neg) 25%,transparent);}
+.callout.stop .lbl{color:var(--neg);}
+
+/* worked example */
+.example{background:var(--bg-layer-1);border:1px solid var(--border);border-left:4px solid var(--coral-1);border-radius:var(--radius);padding:20px 24px;margin:24px 0;}
+.example .lbl{color:var(--adobe-red);}
+.example > :last-child{margin-bottom:0;}
+
+/* common mistakes */
+.mistakes{border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin:24px 0;background:var(--bg-base);}
+.mistakes ul{margin:0;list-style:none;padding:0!important;}
+.mistakes li{position:relative;padding-left:26px;margin-bottom:12px;}
+.mistakes li:last-child{margin-bottom:0;}
+.mistakes li::before{content:"\00d7";position:absolute;left:2px;top:-3px;font-weight:800;font-size:22px;color:var(--adobe-red);}
+
+/* do / don't and comparisons */
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:22px 0;}
+.compare > div{min-width:0;background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow-sm);}
+.compare .ch{margin:0 0 4px;font-size:18px;font-weight:800;color:var(--ink);line-height:1.25;}
+.compare .cs{margin:0 0 12px;color:var(--gray-600);font-size:15px;}
+.compare ul{margin:0;padding-left:20px;}
+.compare li:last-child{margin-bottom:0;}
+.compare > div > :last-child{margin-bottom:0;}
+.compare .do{border-top:4px solid var(--pos);}
+.compare .dont{border-top:4px solid var(--neg);}
+.compare .pick{border-top:4px solid var(--coral-1);}
+.compare .do .ch::before{content:"\2713  ";color:var(--pos);}
+.compare .dont .ch::before{content:"\00d7  ";color:var(--neg);}
+
+/* flow: a route through distinct stations */
+.flow{list-style:none;padding:0!important;margin:24px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px 22px;counter-reset:fs;}
+.flow > li{position:relative;margin:0;min-width:0;background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 14px 14px;box-shadow:var(--shadow-sm);counter-increment:fs;}
+.flow > li::before{content:counter(fs);display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--adobe-red-tint);color:var(--adobe-red-dark);font-family:var(--mono);font-size:13px;font-weight:700;margin-bottom:8px;}
+.flow > li:not(:last-child)::after{content:"";position:absolute;top:26px;right:-17px;width:12px;height:12px;border-top:2px solid var(--gray-400);border-right:2px solid var(--gray-400);transform:rotate(45deg);}
+.flow b{display:block;color:var(--ink);font-size:16px;line-height:1.3;margin-bottom:4px;}
+.flow p{margin:0;font-size:15px;color:var(--gray-700);line-height:1.45;}
+.flow .tool{display:block;margin-top:8px;font-family:var(--mono);font-size:13px;color:var(--gray-500);}
+.flow > li.hot{border-color:var(--coral-1);box-shadow:0 0 0 1px var(--coral-1),var(--shadow-sm);}
+@media(max-width:720px){.flow{grid-template-columns:1fr;gap:18px;}.flow > li:not(:last-child)::after{top:auto;bottom:-15px;right:auto;left:24px;transform:rotate(135deg);}}
+
+/* layers: stacked architecture */
+.layers{display:grid;gap:10px;margin:24px 0;}
+.layer{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:14px;align-items:center;border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;background:var(--bg-layer-1);}
+.layer.top{background:var(--bg-base);border-color:var(--gray-700);}
+.layer.base{background:var(--bg-layer-2);}
+.layer .ll{font-weight:800;color:var(--ink);line-height:1.3;}
+.layer .ll small{display:block;font-weight:500;color:var(--gray-600);font-size:14px;}
+.layer .lc{display:flex;flex-wrap:wrap;gap:8px;}
+.layer .lc span{background:var(--bg-base);border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:5px 11px;font-size:15px;font-weight:600;color:var(--gray-800);}
+.layer .lc span.hot{border-color:var(--coral-1);color:var(--adobe-red-dark);background:var(--adobe-red-tint);}
+@media(max-width:620px){.layer{grid-template-columns:1fr;gap:8px;}}
+
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:var(--radius-pill);font-size:13px;font-weight:700;line-height:1.6;white-space:nowrap;background:var(--bg-layer-2);color:var(--gray-700);border:1px solid var(--border);vertical-align:1px;}
+.badge.read{background:var(--pos-tint);color:var(--pos);border-color:color-mix(in srgb,var(--pos) 25%,transparent);}
+.badge.write{background:var(--warn-tint);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 25%,transparent);}
+.badge.send{background:var(--neg-tint);color:var(--neg);border-color:color-mix(in srgb,var(--neg) 25%,transparent);}
+.badge.offline{background:var(--s2-blue-tint-faint);color:var(--s2-blue-active);border-color:var(--s2-blue-tint);}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;}
+
+/* key figures */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5em),1fr));gap:12px;margin:22px 0;}
+.stat{background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow-sm);min-width:0;}
+.stat b{display:block;font-size:clamp(26px,3vw,34px);line-height:1.1;font-weight:800;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;}
+.stat span{display:block;margin-top:4px;font-size:14px;color:var(--gray-600);line-height:1.35;}
+.stat.hot b{color:var(--adobe-red);}
+
+/* HTML bar rows */
+.bars{margin:22px 0;display:grid;gap:8px;}
+.bars .bh{font-size:15px;color:var(--gray-600);margin:0 0 4px;}
+.bar{display:grid;grid-template-columns:minmax(90px,30%) minmax(0,1fr) auto;gap:12px;align-items:center;}
+.bar .bl{font-size:15px;font-weight:600;color:var(--gray-800);line-height:1.3;}
+.bar .bt{height:14px;background:var(--bg-layer-2);border-radius:var(--radius-pill);overflow:hidden;}
+.bar .bt i{display:block;height:100%;width:var(--v,0%);background:var(--gray-500);border-radius:var(--radius-pill);}
+.bar.hot .bt i{background:linear-gradient(90deg,var(--coral-1),var(--coral-2));}
+.bar .bv{font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:3.5em;text-align:right;}
+
+/* timeline */
+.timeline{list-style:none;padding:0!important;margin:22px 0;border-left:2px solid var(--gray-200);}
+.timeline > li{position:relative;margin:0 0 18px;padding-left:22px;}
+.timeline > li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg-base);border:2px solid var(--gray-500);}
+.timeline > li.hot::before{border-color:var(--coral-1);background:var(--coral-1);}
+.timeline time{display:block;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--gray-500);letter-spacing:.04em;}
+.timeline b{display:block;color:var(--ink);}
+.timeline p{margin:2px 0 0;color:var(--gray-700);}
+
+/* glossary */
+dl.glossary{display:grid;grid-template-columns:minmax(140px,220px) minmax(0,1fr);gap:0;margin:20px 0;border-top:1px solid var(--border);}
+dl.glossary dt,dl.glossary dd{margin:0;padding:12px 14px 12px 0;border-bottom:1px solid var(--border);}
+dl.glossary dt{font-weight:800;color:var(--ink);}
+dl.glossary dd{color:var(--gray-700);}
+@media(max-width:620px){dl.glossary{grid-template-columns:1fr;}dl.glossary dt{border-bottom:0;padding-bottom:2px;}}
+
+/* figure: custom SVG diagrams */
+figure.diagram{margin:24px 0;background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;}
 figure.diagram .scroll{overflow-x:auto;}
-figure.diagram svg{display:block;width:100%;min-width:760px;height:auto;font-family:var(--font);}
-figure.diagram figcaption{margin-top:12px;font-size:16px;color:var(--gray-600);}
+figure.diagram svg{display:block;width:100%;min-width:680px;height:auto;font-family:var(--font);}
+figure.diagram.narrow svg{min-width:0;max-width:640px;margin:0 auto;}
+figure.diagram figcaption{margin-top:12px;font-size:15px;color:var(--gray-600);}
 figure.diagram figcaption b{color:var(--gray-800);}
 .d-box{fill:var(--bg-layer-1);stroke:var(--border-strong);stroke-width:1.5;}
 .d-group{fill:var(--bg-layer-2);stroke:var(--border-strong);stroke-width:1.5;}
 .d-app{fill:var(--bg-base);stroke:var(--gray-700);stroke-width:2;}
-.d-t{fill:var(--gray-900);font-size:16px;font-weight:700;} .d-s{fill:var(--gray-600);font-size:16px;}
-.d-h{fill:var(--gray-500);font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
-.d-arrow{stroke:var(--gray-500);stroke-width:2;fill:none;} .d-head{fill:var(--gray-500);}
-/* worked example */
-.example{background:var(--bg-layer-1);border:1px solid var(--border);border-left:4px solid var(--coral-1);border-radius:var(--radius);padding:22px 26px;margin:26px 0;}
-.example .lbl{color:var(--adobe-red);}
-.example > :last-child{margin-bottom:0;}
-/* mistakes */
-.mistakes{border:1px solid var(--border);border-radius:var(--radius);padding:22px 26px;margin:26px 0;background:var(--bg-base);}
-.mistakes ul{margin:0;list-style:none;padding:0!important;}
-.mistakes li{position:relative;padding-left:26px;margin-bottom:12px;} .mistakes li:last-child{margin-bottom:0;}
-.mistakes li::before{content:"\00d7";position:absolute;left:2px;top:-2px;font-weight:800;font-size:22px;color:var(--adobe-red);}
-/* knowledge check */
-.qa{border:1px solid var(--border);border-radius:var(--radius);margin:0 0 14px;overflow:hidden;box-shadow:var(--shadow-sm);}
-.qa .q{padding:16px 22px;font-weight:700;background:var(--bg-base);margin:0;}
-.qa .q .qn{font-family:var(--mono);color:var(--adobe-red);margin-right:10px;}
-.qa .a{padding:14px 22px;background:var(--bg-layer-1);border-top:1px solid var(--border);margin:0;color:var(--gray-700);}
+.d-hot{fill:var(--adobe-red-tint);stroke:var(--coral-1);stroke-width:2;}
+.d-pos{fill:var(--pos-tint);stroke:var(--pos);stroke-width:1.5;}
+.d-warn{fill:var(--warn-tint);stroke:var(--warn);stroke-width:1.5;}
+.d-neg{fill:var(--neg-tint);stroke:var(--neg);stroke-width:1.5;}
+.d-t{fill:var(--gray-900);font-size:16px;font-weight:700;}
+.d-s{fill:var(--gray-600);font-size:14px;}
+.d-h{fill:var(--gray-500);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
+.d-n{fill:var(--adobe-red-dark);font-size:14px;font-weight:700;font-family:var(--mono);}
+.d-arrow{stroke:var(--gray-500);stroke-width:2;fill:none;}
+.d-arrow.hot{stroke:var(--coral-1);}
+.d-dash{stroke:var(--gray-400);stroke-width:1.5;fill:none;stroke-dasharray:5 5;}
+.d-head{fill:var(--gray-500);}
+.d-head.hot{fill:var(--coral-1);}
+.d-dot{fill:var(--coral-1);}
+
+/* knowledge check: answers revealed on demand */
+.qa-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;}
+.qa-tools p{margin:0;color:var(--gray-600);}
+.qa-toggle{font:inherit;font-size:15px;font-weight:700;color:var(--s2-blue-down);background:var(--bg-base);border:1px solid var(--border-strong);border-radius:var(--radius-pill);padding:8px 16px;cursor:pointer;min-height:40px;}
+.qa-toggle:hover{border-color:var(--s2-blue);}
+.qa{border:1px solid var(--border);border-radius:var(--radius);margin:0 0 12px;overflow:hidden;box-shadow:var(--shadow-sm);background:var(--bg-base);}
+.qa > .q,.qa > summary{padding:15px 48px 15px 20px;font-weight:700;margin:0;color:var(--ink);cursor:pointer;list-style:none;position:relative;}
+.qa > summary::-webkit-details-marker{display:none;}
+.qa > summary::after{content:"Show answer";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:var(--s2-blue-down);}
+.qa[open] > summary::after{content:"Hide";}
+.qa.fold > summary::after{content:"Show";}
+.qa.fold[open] > summary::after{content:"Hide";}
+.qa.fold .a{padding:12px;}
+.qa .qn{font-family:var(--mono);color:var(--adobe-red);margin-right:10px;}
+.qa .a{padding:14px 20px;background:var(--bg-layer-1);border-top:1px solid var(--border);margin:0;color:var(--gray-700);}
+.qa .a > :last-child{margin-bottom:0;}
 .qa .a b{color:var(--gray-900);}
+@media(max-width:620px){.qa > summary{padding-right:20px;padding-bottom:34px;}.qa > summary::after{top:auto;bottom:10px;transform:none;left:20px;right:auto;}}
+
 /* lab steps */
 ol.steps{list-style:none;counter-reset:step;padding:0!important;margin:0 0 20px;}
 ol.steps > li{counter-increment:step;position:relative;padding:0 0 0 52px;margin:0 0 22px;}
 ol.steps > li::before{content:counter(step);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--adobe-red-tint);color:var(--adobe-red-dark);font-family:var(--mono);font-weight:700;display:flex;align-items:center;justify-content:center;}
-ol.steps .expected{margin:8px 0 0;padding:10px 14px;background:var(--bg-layer-2);border-radius:var(--radius-sm);font-size:16px;color:var(--gray-700);}
-ol.steps .expected b{font-family:var(--mono);font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-600);margin-right:6px;}
-.lab-note{background:var(--s2-blue-tint-faint);border:1px solid var(--border);border-radius:var(--radius);padding:16px 22px;margin:0 0 28px;}
-.lab-note .lbl{color:var(--gray-600);} .lab-note p{margin:0;}
-/* tables and lists */
-table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:16px;}
-th{text-align:left;font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);font-weight:700;padding:10px 14px;border-bottom:2px solid var(--border-strong);}
-td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:top;}
-tbody tr{transition:background .15s;} tbody tr:hover td{background:var(--gray-100);}
-.tablewrap{overflow-x:auto;}
-.tag{display:inline-block;padding:2px 10px;border-radius:var(--radius-pill);background:var(--bg-layer-2);color:var(--gray-600);font-size:16px;font-weight:600;white-space:nowrap;}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:0 0 24px;}
-.card{background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow-sm);transition:border-color .15s,transform .15s,box-shadow .15s;}
+ol.steps .expected{margin:8px 0 0;padding:10px 14px;background:var(--bg-layer-2);border-radius:var(--radius-sm);font-size:15px;color:var(--gray-700);}
+ol.steps .expected b{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-600);margin-right:6px;}
+.lab-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 14px;font-size:15px;color:var(--gray-600);}
+
+.fixture-label{margin:22px 0 6px;font-size:15px;color:var(--gray-700);}
+.fixture-label + pre{margin-top:0;}
+
+/* prompts */
+.prompt{background:var(--bg-layer-1);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;margin:0 0 16px;font-family:var(--mono);font-size:14px;line-height:1.55;color:var(--gray-800);white-space:pre-wrap;overflow-wrap:anywhere;}
+
+/* tables */
+.tablewrap{overflow-x:auto;margin:0 0 20px;}
+table{width:100%;border-collapse:collapse;font-size:15px;}
+.tablewrap table{margin:0;}
+caption{caption-side:top;text-align:left;font-weight:700;color:var(--gray-700);padding:0 0 8px;}
+th{text-align:left;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);font-weight:700;padding:10px 12px;border-bottom:2px solid var(--border-strong);vertical-align:bottom;}
+td{padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+tbody tr{transition:background .15s;}
+tbody tr:hover td{background:var(--gray-100);}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+tr.hot td{background:var(--adobe-red-tint);}
+.tag{display:inline-block;padding:2px 10px;border-radius:var(--radius-pill);background:var(--bg-layer-2);color:var(--gray-600);font-size:13px;font-weight:600;white-space:nowrap;}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:0 0 24px;}
+.card{background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow-sm);transition:border-color .15s,transform .15s,box-shadow .15s;min-width:0;}
+a.card{display:block;color:inherit;}
+a.card:hover{text-decoration:none;}
 .card:hover{border-color:var(--border-strong);transform:translateY(-1px);box-shadow:var(--shadow-lg);}
-.card .cnum{font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);margin:0 0 6px;}
-.card h3{margin:0 0 8px;font-size:19px;} .card p{margin:0;color:var(--gray-700);}
-.refs{padding-left:22px;} .refs li{margin-bottom:8px;}
-.site-footer{background:var(--charcoal-2);color:var(--footer-muted);}
-.foot-inner{max-width:var(--maxw);margin:0 auto;padding:30px 24px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;}
-.foot-brand{display:flex;align-items:center;gap:11px;color:var(--white);font-weight:800;font-size:16px;letter-spacing:-.01em;}
+.card .cnum{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);margin:0 0 6px;}
+.card h3{margin:0 0 6px;font-size:19px;}
+.card p{margin:0;color:var(--gray-700);}
+.card .meta{margin-top:10px;font-size:14px;color:var(--gray-600);}
+
+/* track map on course home */
+.trackmap{list-style:none;padding:0!important;margin:22px 0;display:grid;gap:10px;}
+.trackmap > li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;margin:0;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-base);box-shadow:var(--shadow-sm);}
+.trackmap .tn{width:44px;height:44px;border-radius:12px;background:var(--charcoal);color:#fff;font-family:var(--mono);font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;}
+.trackmap li.core .tn{background:linear-gradient(135deg,var(--coral-1),var(--adobe-red-dark));}
+.trackmap .tt{font-weight:800;color:var(--ink);line-height:1.3;}
+.trackmap .td{font-size:15px;color:var(--gray-600);line-height:1.4;}
+.trackmap .tl{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;}
+.trackmap .tl a{padding:6px 13px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);font-size:14px;font-weight:700;white-space:nowrap;}
+.trackmap .tl a:hover{border-color:var(--s2-blue);text-decoration:none;}
+.trackmap .tl .tag{align-self:center;}
+@media(max-width:620px){.trackmap > li{grid-template-columns:44px minmax(0,1fr);}.trackmap .tn{width:40px;height:40px;font-size:16px;}.trackmap .tl{grid-column:1 / -1;justify-content:flex-start;}}
+
+/* sources and references */
+.source-note{font-size:14px;color:var(--gray-600);margin:-4px 0 18px;}
+.source-note a{font-weight:600;}
+.refs{padding-left:24px;}
+.refs li{margin-bottom:8px;scroll-margin-top:24px;}
+.refs li:target{background:var(--s2-blue-tint-faint);border-radius:6px;}
+.refs .rd{color:var(--gray-600);font-size:14px;}
+sup.cite{font-size:12px;font-weight:700;margin-left:1px;}
+sup.cite a{padding:0 2px;}
+
+/* pager */
+.pager{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:8px 0 0;padding-top:28px;border-top:1px solid var(--gray-200);}
+.pager a{display:block;padding:16px 20px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-base);box-shadow:var(--shadow-sm);color:var(--ink);font-weight:800;line-height:1.3;}
+.pager a:hover{border-color:var(--s2-blue);text-decoration:none;box-shadow:var(--shadow);}
+.pager a span{display:block;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);margin-bottom:4px;}
+.pager a.next{text-align:right;}
+
+/* footer */
+.site-footer{background:var(--charcoal-2);color:#8a8a8a;padding-bottom:env(safe-area-inset-bottom,0px);}
+.foot-inner{max-width:var(--maxw);margin:0 auto;padding:28px var(--gr) 28px var(--gl);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;}
+.foot-brand{display:flex;align-items:center;gap:11px;color:#fff;font-weight:800;font-size:16px;letter-spacing:-.01em;}
 .foot-brand img{height:22px;width:auto;display:block;}
 .foot-right{text-align:right;line-height:1.5;}
-.foot-right .fr-1{margin:0;font-size:16px;font-weight:600;color:var(--footer-label);}
-.foot-right .fr-2{margin:2px 0 0;font-size:16px;color:var(--footer-muted);}
-@media(max-width:980px){.shell{grid-template-columns:1fr;gap:0;}.rail{display:none;}}
-@media(max-width:620px){.tablewrap thead{display:none;}.tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%;}.tablewrap tr{border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:12px;padding:6px 0;}.tablewrap td{border:0;padding:4px 14px;}.tablewrap td::before{content:attr(data-l) ": ";font-weight:700;color:var(--gray-500);}.foot-inner{flex-direction:column;align-items:flex-start;}.foot-right{text-align:left;}.hero{padding:36px 18px 44px;}.shell{padding:0 18px 60px;}ol.steps > li{padding-left:46px;}}
+.foot-right .fr-1{margin:0;font-size:14px;font-weight:600;color:#b9b9b9;}
+.foot-right .fr-2{margin:2px 0 0;font-size:13px;color:#8a8a8a;}
+.foot-right a{color:#cfd8ff;}
 
-.skip{position:absolute;left:16px;top:-100px;z-index:200;background:var(--bg-base);padding:12px;}
-.skip:focus{top:8px;}
-pre{background:var(--bg-layer-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px;overflow:auto;line-height:1.55;font-size:16px;}
-pre code{padding:0;background:transparent;font-size:16px;}
-.source-note{margin-top:24px;color:var(--gray-700);}
-.sec-eyebrow,.lbl,.cnum,.rail-title{font-family:var(--mono);}
-.qa .q .qn{display:inline-block;}
-figure.diagram svg{min-width:880px;}
-.rail{max-height:calc(100vh - 24px);}
-.course-links a{color:var(--s2-blue-down);}
-.answer-key{border-left:4px solid var(--coral-1);padding:12px 20px;background:var(--bg-layer-1);margin:24px 0;}
-@media(max-width:980px){.rail{display:block;position:static;max-height:none;padding-top:28px;}.rail nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));}.content{padding-top:32px;}}
-@media print{.rail,.progress,.skip{display:none;}.shell{display:block;}.hero{padding:24px;}.content{padding:0;}section{break-before:auto;}.qa,figure{break-inside:avoid;}a{overflow-wrap:anywhere;}}
+/* narrow layouts */
+@media(max-width:980px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0;}
+  .rail{position:sticky;top:0;z-index:40;max-height:none;overflow:visible;padding:0;margin:0 calc(-1 * var(--gr)) 0 calc(-1 * var(--gl));background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--gray-200);}
+  .rail-title,.rail-links{display:none;}
+  .rail nav{flex-direction:row;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px var(--gr) 8px var(--gl);}
+  .rail nav::-webkit-scrollbar{display:none;}
+  .rail nav a{flex:none;white-space:nowrap;border-left:0;padding:7px 12px;font-size:14px;border-radius:var(--radius-pill);}
+  .rail nav a .num{display:none;}
+  .content{padding-top:30px;}
+  section,h3,.refs li{scroll-margin-top:64px;}
+}
+@media(max-width:620px){
+  :root{--gl:max(16px,env(safe-area-inset-left,0px));--gr:max(16px,env(safe-area-inset-right,0px));}
+  .hero{padding-top:32px;padding-bottom:40px;}
+  .hero-body{margin-top:26px;}
+  .tablewrap.stack thead{display:none;}
+  .tablewrap.stack table,.tablewrap.stack tbody,.tablewrap.stack tr,.tablewrap.stack td{display:block;width:100%;}
+  .tablewrap.stack tr{border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:12px;padding:6px 0;}
+  .tablewrap.stack td{border:0;padding:4px 14px;}
+  .tablewrap.stack td::before{content:attr(data-l) ": ";font-weight:700;color:var(--gray-500);}
+  .tablewrap.stack tbody tr:hover td{background:none;}
+  .foot-inner{flex-direction:column;align-items:flex-start;}
+  .foot-right{text-align:left;}
+  ol.steps > li{padding-left:46px;}
+  .bar{grid-template-columns:minmax(0,1fr) auto;}
+  .bar .bl{grid-column:1 / -1;}
+  .pager a.next{text-align:left;}
+}
+@media print{.progress,.ai-note svg,.rail,.qa-tools{display:none;} .shell{display:block;} .qa .a{display:block;} details.qa > *{display:block;}}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span id="progressbar"></span></div>
-<div class="ai-note"><div class="ai-note-inner"><span><b>Prepared with AI assistance.</b> Please review for accuracy before use &mdash; this document may contain errors.</span></div></div>
+<div class="ai-note"><div class="ai-note-inner"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#909090" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span><b>Prepared with AI assistance.</b> Please review for accuracy before use &mdash; this document may contain errors.</span></div></div>
 <header class="hero"><div class="hero-inner">
-<div class="masthead"><div class="brandrow"><img class="brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe"><span class="brandname">Adobe Experience Platform</span></div><span class="kicker">Training · Customer Journey Analytics</span></div>
-<div class="hero-body"><h1>Track 4 · Customer <span class="hl">Journey</span> <span class="hl">Analytics</span> labs</h1><p class="lead">Build the model, reconcile the funnel, and test the reporting contract.</p></div>
+<div class="masthead">
+<a class="brandrow" href="index.html"><img class="brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe"><span class="brandname">Adobe Experience Platform</span></a>
+<span class="kicker">Training · Track 4 · Labs</span>
+</div>
+<div class="hero-body"><h1>Customer Journey Analytics <span class="hl">labs</span></h1><p class="lead">Build the connection and data view, reconcile the Luma funnel, and test a report-time Journey stage field, offline or in a development sandbox.</p><ul class="hero-chips"><li><strong>Route:</strong> offline or development sandbox</li><li><strong>Time:</strong> about 3 h core</li><li><strong>Needs:</strong> Track 4 lessons, a text editor</li></ul><nav class="switch" aria-label="Track 4 pages"><a href="index.html">Course home</a><a href="track-4-cja.html">Lessons</a><a href="track-4-cja-labs.html" aria-current="page">Labs</a></nav></div>
 </div></header>
 <div class="shell">
-<aside class="rail" aria-label="Track navigation"><p class="rail-title">Contents</p><nav id="spy-nav" aria-label="On this page"><a href="#start"><span class="num">01</span>Readiness and safety</a>
-<a href="#fixture"><span class="num">02</span>Recreate the Luma fixture</a>
-<a href="#connection"><span class="num">03</span>Lab 1 · Connection and data view</a>
-<a href="#funnel"><span class="num">04</span>Lab 2 · Cross-channel funnel</a>
-<a href="#derived"><span class="num">05</span>Lab 3 · Journey stage derived field</a>
-<a href="#identity-practice"><span class="num">06</span>Optional · identity and Analytics sources</a>
-<a href="#app-practice"><span class="num">07</span>Optional · guided, content, and Coworker</a>
-<a href="#delivery"><span class="num">08</span>Optional · AJO mapping and delivery</a>
-<a href="#submission"><span class="num">09</span>Submit and clean up</a></nav><div class="rail-links"><a href="index.html">Course home</a><a href="track-4-cja.html">Lessons for Track 4</a></div></aside>
-<div class="content"><main id="main"><section id="start"><p class="sec-eyebrow">Practice</p><h2>Readiness and safety</h2>
-
-<div class="course-links"><a href="index.html">Course home</a><a href="track-4-cja.html">Track 4 lessons</a></div>
-<div class="lab-note"><span class="lbl">Documentation-derived · not executed in a live sandbox</span><p>These steps were written from Adobe documentation and were not run in a live sandbox; the interface may differ. Package entitlements, permissions, import timing, and available workflows may vary. Expected outputs are results from the synthetic fixture, not claims of a completed Adobe deployment.</p></div>
-<p><b>Goal:</b> build a connection/data view, analyze a consent-permitted cross-channel welcome funnel, and create a derived Journey stage field. Budget about three hours for the core exercises, plus environment-dependent ingestion time. Optional exercises cover stitching, Guided analysis, Content Analytics planning, sharing, and AJO mapping.</p>
-<div class="objectives"><span class="lbl">By the end, you can</span><ul><li>Prepare and map the complete 12-row fixture to an XDM ExperienceEvent dataset.</li><li>Reconcile control totals before configuring a Person-scoped cross-session funnel.</li><li>Test report-time classification, edge cases, and measurement definitions.</li><li>Produce either development-sandbox evidence or an explicitly labeled offline design submission.</li></ul></div>
-<h3>Choose a path</h3>
-<p><b>Development-sandbox path:</b> an authorized AEP development sandbox, a licensed CJA organization, schema/dataset creation and ingestion access, and the documented permissions for managing CJA connections and data views. Workspace users need the training data view and permissions to create the segments/calculated metrics used below. Ask the administrator to provide an approved synthetic CRM identity namespace; record its actual code and do not repurpose email or device namespaces. Use a unique learner suffix, such as <code>leol-01</code>, in object names. No production changes, message sends, Tags publishing, or destination activation are required.</p>
-<p><b>Offline path:</b> save both HTML pages together and use the embedded CSV plus the standard-library Python check below, or inspect the rows in a spreadsheet. Each lab specifies an offline artifact and expected answer. Do not mark an offline artifact as proof that the Adobe UI configuration or integration ran.</p>
-<p>Request only the privileges needed for your role. Being a CJA Product Administrator alone is not sufficient for every connection/data-view task; the access-control guide lists additional AEP role permissions. The core baseline uses one event dataset. Optional stitching, guided views, Content Analytics, and cloud exports require additional entitlements or provisioning, so they are not prerequisites for finishing the offline core.</p>
-<p><b>Data and consent:</b> all identifiers are fabricated. Every baseline row models consent-permitted analytics. The consent column records the exercise assumption; it does not implement policy enforcement. A real collection pipeline must enforce the applicable consent and governance rules. Do not substitute real personal data or credentials.</p>
-<figure class="diagram"><div class="scroll"><svg viewBox="0 0 880 170" role="img" aria-labelledby="labflow-title labflow-desc"><title id="labflow-title">Finish the core without requiring message delivery or paid feature setup.</title><desc id="labflow-desc">Prepare / Download 12 synthetic rows / Create schema + map CSV Then Configure / Lab 1: connection + view / Lab 2: control + funnel Then Validate / Lab 3: Journey stage / Submit evidence + limitations.</desc><rect class="d-box" x="8" y="22" width="270" height="126" rx="12"/><text class="d-t" x="143" y="56" text-anchor="middle">Prepare</text><text class="d-s" x="143" y="88" text-anchor="middle">Download 12 synthetic rows</text><text class="d-s" x="143" y="116" text-anchor="middle">Create schema + map CSV</text><path class="d-arrow" d="M278 85h16"/><polygon class="d-head" points="296,85 288,79 288,91"/><rect class="d-box" x="300" y="22" width="270" height="126" rx="12"/><text class="d-t" x="435" y="56" text-anchor="middle">Configure</text><text class="d-s" x="435" y="88" text-anchor="middle">Lab 1: connection + view</text><text class="d-s" x="435" y="116" text-anchor="middle">Lab 2: control + funnel</text><path class="d-arrow" d="M570 85h16"/><polygon class="d-head" points="588,85 580,79 580,91"/><rect class="d-box" x="592" y="22" width="270" height="126" rx="12"/><text class="d-t" x="727" y="56" text-anchor="middle">Validate</text><text class="d-s" x="727" y="88" text-anchor="middle">Lab 3: Journey stage</text><text class="d-s" x="727" y="116" text-anchor="middle">Submit evidence + limitations</text></svg></div><figcaption>Finish the core without requiring message delivery or paid feature setup.</figcaption></figure><p class="source-note"><b>Public documentation:</b> <a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/technotes/access-control">Customer Journey Analytics access control</a> · <a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/create-connection">Create or edit a connection</a> · <a href="https://experienceleague.adobe.com/en/docs/experience-platform/xdm/tutorials/create-schema-ui">Create a schema in the UI</a> · <a href="https://experienceleague.adobe.com/en/docs/experience-platform/xdm/ui/fields/identity">Define identity fields in the schema UI</a> · <a href="https://experienceleague.adobe.com/en/docs/experience-platform/ingestion/tutorials/map-csv/existing-schema">Map a CSV file to an existing XDM schema</a></p>
+<aside class="rail">
+<p class="rail-title">Contents</p>
+<nav id="spy-nav" aria-label="On this page"><a href="#start"><span class="num">01</span> Readiness and safety</a><a href="#fixture"><span class="num">02</span> Luma fixture</a><a href="#connection"><span class="num">03</span> Lab 1 · Connection, data view</a><a href="#funnel"><span class="num">04</span> Lab 2 · Cross-channel funnel</a><a href="#derived"><span class="num">05</span> Lab 3 · Journey stage field</a><a href="#identity-practice"><span class="num">06</span> Optional: identity sources</a><a href="#app-practice"><span class="num">07</span> Optional: guided, content, Coworker</a><a href="#delivery"><span class="num">08</span> Optional: AJO and delivery</a><a href="#submission"><span class="num">09</span> Submit and clean up</a><a href="#references"><span class="num">10</span> References</a></nav>
+<div class="rail-links"><a href="index.html">Course home</a><a href="track-4-cja.html">Track 4 lessons</a><a href="track-5-mix-modeler.html">Next: Track 5 lessons: Marketing Campaign Analytics</a></div>
+</aside>
+<div class="content"><main id="main">
+<section id="start"><p class="sec-eyebrow">Readiness</p><h2>Pick a route, then finish the core labs without sends or paid setup</h2>
+<div class="callout warn"><span class="lbl">Documentation-derived · not executed in a live sandbox</span><p>These steps were written from Adobe documentation and not run in a live sandbox, so the interface, entitlements and import timing may differ. Expected outputs are fixture results, not proof of a deployment. No production change, message send, Tags publishing or activation is needed, and offline work is never labeled as live execution.</p></div>
+<p><b>Goal:</b> build a Customer Journey Analytics (CJA) connection and data view, analyze the welcome funnel, and create a Journey stage derived field, in about three hours plus ingestion time. Optional exercises cover stitching, guided analysis, Content Analytics, Adobe CX Enterprise Coworker, sharing and Adobe Journey Optimizer mapping.</p>
+<div class="objectives"><span class="lbl">You will be able to</span><ul><li>Map the fixture to an XDM ExperienceEvent dataset.</li><li>Reconcile control totals before a Person-scoped funnel.</li><li>Test report-time classification and edge cases.</li><li>Submit sandbox evidence or a labeled offline design.</li></ul></div>
+<div class="compare">
+  <div><p class="ch">Development sandbox route</p><p class="cs"><span class="badge write">Changes config</span></p><ul><li>An authorized Adobe Experience Platform (AEP) development sandbox and a licensed CJA organization.</li><li>Schema, dataset and ingestion access; permission to manage connections and data views and to create segments and calculated metrics.</li><li>An administrator-approved synthetic CRM namespace; record its code, never reuse an email or device namespace.</li><li>A learner suffix, such as <code>leol-01</code>, in object names.</li></ul></div>
+  <div><p class="ch">Offline route</p><p class="cs"><span class="badge offline">Offline</span></p><ul><li>Save both pages; use the CSV with the Python check or a spreadsheet.</li><li>Each lab names an offline artifact and answer.</li><li>Label results as offline designs.</li></ul></div>
+</div>
+<p>Request only the privileges you need. The CJA Product Administrator role alone does not cover every connection task; the access control guide lists additional Experience Platform permissions<sup class="cite"><a href="#ref-access">[1]</a></sup>. Stitching, guided views, Content Analytics and cloud exports need extra entitlements and are not prerequisites for the core.</p>
+<p><b>Data and consent:</b> every identifier is fabricated and every row models consent-permitted analytics. The consent column records an assumption, not enforcement. Never substitute real data or credentials.</p>
+<ol class="flow" aria-label="Core lab sequence">
+  <li><b>Prepare</b><p>Save the 12 synthetic rows; create the schema and map the CSV.</p></li>
+  <li class="hot"><b>Configure</b><p>Lab 1 connection and data view; Lab 2 control table and funnel.</p></li>
+  <li><b>Validate</b><p>Lab 3 Journey stage field; submit evidence and limitations.</p></li>
+</ol>
 </section>
-<section id="fixture"><p class="sec-eyebrow">Practice</p><h2>Recreate the Luma fixture</h2>
 
-<p><b>Input:</b> the original CSV below. <b>Output:</b> a local UTF-8 file named <code>luma-cja-track4.csv</code>. Use the download link or copy the complete block to a text editor. This file is self-contained; downloading it does not contact a server.</p>
-<div class="course-links"><a download="luma-cja-track4.csv" href="data:text/csv;base64,X2lkLHRpbWVzdGFtcCxldmVudFR5cGUsbHVtYUNybUlkLHBlcnNpc3RlbnRJZCxjaGFubmVsLGNvbnRlbnRJZCxyZXZlbnVlLGN1cnJlbmN5LGFuYWx5dGljc0NvbnNlbnQKTDQtMDAxLDIwMjYtMTItMDFUMDk6MDA6MDBaLHByb2R1Y3RfdmlldyxTWU4tMDAxLERFVi0wMDEsV0VCLFJVTi1TSE9FLDAsVVNELHllcwpMNC0wMDIsMjAyNi0xMi0wMVQwOTowNTowMFosbG95YWx0eV9zaWdudXAsU1lOLTAwMSxERVYtMDAxLFdFQixMT1lBTFRZLDAsVVNELHllcwpMNC0wMDMsMjAyNi0xMi0wMVQwOTowNjowMFosd2VsY29tZV9kZWxpdmVyZWQsU1lOLTAwMSxNU0ctMDAxLEVNQUlMLFdFTENPTUUtQSwwLFVTRCx5ZXMKTDQtMDA0LDIwMjYtMTItMDFUMDk6MTU6MDBaLHdlbGNvbWVfY2xpY2ssU1lOLTAwMSxERVYtMDAxLEVNQUlMLFdFTENPTUUtQSwwLFVTRCx5ZXMKTDQtMDA1LDIwMjYtMTItMDJUMDk6MDA6MDBaLHByb2R1Y3RfdmlldyxTWU4tMDAxLEFQUC0wMDEsQVBQLFJVTi1TSE9FLDAsVVNELHllcwpMNC0wMDYsMjAyNi0xMi0wMlQxMDowMDowMFoscHVyY2hhc2UsU1lOLTAwMSxQT1MtMDAxLFNUT1JFLFJVTi1TSE9FLDEyMCxVU0QseWVzCkw0LTAwNywyMDI2LTEyLTAxVDEwOjAwOjAwWixwcm9kdWN0X3ZpZXcsU1lOLTAwMixERVYtMDAyLFdFQixSVU4tU0hPRSwwLFVTRCx5ZXMKTDQtMDA4LDIwMjYtMTItMDFUMTA6MDU6MDBaLGxveWFsdHlfc2lnbnVwLFNZTi0wMDIsREVWLTAwMixXRUIsTE9ZQUxUWSwwLFVTRCx5ZXMKTDQtMDA5LDIwMjYtMTItMDFUMTA6MDY6MDBaLHdlbGNvbWVfZGVsaXZlcmVkLFNZTi0wMDIsTVNHLTAwMixFTUFJTCxXRUxDT01FLUEsMCxVU0QseWVzCkw0LTAxMCwyMDI2LTEyLTAxVDEwOjE1OjAwWix3ZWxjb21lX2NsaWNrLFNZTi0wMDIsREVWLTAwMixFTUFJTCxXRUxDT01FLUEsMCxVU0QseWVzCkw0LTAxMSwyMDI2LTEyLTAxVDExOjAwOjAwWixwcm9kdWN0X3ZpZXcsU1lOLTAwMyxERVYtMDAzLFdFQixSVU4tU0hPRSwwLFVTRCx5ZXMKTDQtMDEyLDIwMjYtMTItMDJUMTE6MDA6MDBaLHB1cmNoYXNlLFNZTi0wMDMsUE9TLTAwMyxTVE9SRSxSVU4tU0hPRSw4MCxVU0QseWVzCg==">Download the synthetic CSV</a></div>
-<p><code>lumaCrmId</code> is the canonical known-person ID in this exercise. Authenticated browsing, enrollment, the verified click/landing interaction, app usage, and the store transaction are tied to the same fabricated CRM identity under the exercise’s consent assumption. A welcome delivery is server-side messaging evidence for that known recipient, not proof of authentication or reading. No anonymous opens are included. EMAIL is a teaching channel label for welcome engagement, not a claim that all email events contain a reliable person ID.</p>
+<section id="fixture"><p class="sec-eyebrow">Fixture</p><h2>Recreate the 12-row Luma fixture exactly</h2>
+<div class="lab-head"><span class="badge offline">Offline</span><span>About 15 min</span></div>
+<p>Copy the block below into a UTF-8 text file named <code>luma-cja-track4.csv</code>. Nothing here contacts a server.</p>
+<p><code>lumaCrmId</code> is the canonical known-person ID: browsing, enrollment, the verified click, app use and the store purchase share one fabricated CRM identity. A welcome delivery is server-side evidence for a known recipient, not proof of reading. There are no anonymous opens, and EMAIL is a teaching label, not a claim that every email event carries a person ID.</p>
 <pre><code>_id,timestamp,eventType,lumaCrmId,persistentId,channel,contentId,revenue,currency,analyticsConsent
 L4-001,2026-12-01T09:00:00Z,product_view,SYN-001,DEV-001,WEB,RUN-SHOE,0,USD,yes
 L4-002,2026-12-01T09:05:00Z,loyalty_signup,SYN-001,DEV-001,WEB,LOYALTY,0,USD,yes
@@ -206,12 +436,34 @@ L4-010,2026-12-01T10:15:00Z,welcome_click,SYN-002,DEV-002,EMAIL,WELCOME-A,0,USD,
 L4-011,2026-12-01T11:00:00Z,product_view,SYN-003,DEV-003,WEB,RUN-SHOE,0,USD,yes
 L4-012,2026-12-02T11:00:00Z,purchase,SYN-003,POS-003,STORE,RUN-SHOE,80,USD,yes
 </code></pre>
+<div class="stats" aria-label="Baseline acceptance figures"><div class="stat"><b>12 / 3</b><span>events / people</span></div><div class="stat"><b>USD 200</b><span>revenue: 120 + 80</span></div><div class="stat hot"><b>3 → 2 → 2 → 1</b><span>Person eventual funnel</span></div></div>
 <h3>Field contract</h3>
-<div class="tablewrap"><table><thead><tr><th scope="col">Field</th><th scope="col">XDM target / type</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Field">_id</td><td data-l="XDM target / type"><code>_id</code> / string</td><td data-l="Meaning">Unique event identifier. Do not rely on it to make repeated ingestion harmless.</td></tr><tr><td data-l="Field">timestamp</td><td data-l="XDM target / type"><code>timestamp</code> / date-time</td><td data-l="Meaning">UTC event time, not file-upload time.</td></tr><tr><td data-l="Field">eventType</td><td data-l="XDM target / type"><code>eventType</code> / string</td><td data-l="Meaning">Original training values; not AJO system event names.</td></tr><tr><td data-l="Field">lumaCrmId</td><td data-l="XDM target / type">Tenant custom identity field / string</td><td data-l="Meaning">Consistent synthetic CRM person key, with the approved training namespace; selected as CJA Person ID.</td></tr><tr><td data-l="Field">persistentId</td><td data-l="XDM target / type">Tenant custom field / string</td><td data-l="Meaning">Source-level persistent identifier; baseline does not use it as Person ID.</td></tr><tr><td data-l="Field">channel, contentId</td><td data-l="XDM target / type">Tenant custom fields / string</td><td data-l="Meaning">Manual event-level metadata, not content featurization.</td></tr><tr><td data-l="Field">revenue, currency</td><td data-l="XDM target / type">Tenant custom fields / double, string</td><td data-l="Meaning">Revenue is numeric USD, with zero on non-purchases. No cross-currency conversion.</td></tr><tr><td data-l="Field">analyticsConsent</td><td data-l="XDM target / type">Tenant custom field / string</td><td data-l="Meaning">Synthetic yes flag documenting a precondition, not an enforcement mechanism.</td></tr></tbody></table></div>
+<div class="tablewrap stack"><table><thead><tr><th scope="col">Field</th><th scope="col">XDM target and type</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td data-l="Field">_id</td><td data-l="XDM target and type"><code>_id</code>, string</td><td data-l="Meaning">Unique event ID. It does not make repeated ingestion harmless.</td></tr>
+<tr><td data-l="Field">timestamp</td><td data-l="XDM target and type"><code>timestamp</code>, date-time</td><td data-l="Meaning">UTC event time, not upload time.</td></tr>
+<tr><td data-l="Field">eventType</td><td data-l="XDM target and type"><code>eventType</code>, string</td><td data-l="Meaning">Training values, not Journey Optimizer system event names.</td></tr>
+<tr><td data-l="Field">lumaCrmId</td><td data-l="XDM target and type">Tenant custom identity field, string</td><td data-l="Meaning">Synthetic CRM person key with the approved namespace; the CJA Person ID.</td></tr>
+<tr><td data-l="Field">persistentId</td><td data-l="XDM target and type">Tenant custom field, string</td><td data-l="Meaning">Source-level persistent ID; not the baseline Person ID.</td></tr>
+<tr><td data-l="Field">channel, contentId</td><td data-l="XDM target and type">Tenant custom fields, string</td><td data-l="Meaning">Manual event-level metadata, not content featurization.</td></tr>
+<tr><td data-l="Field">revenue, currency</td><td data-l="XDM target and type">Tenant custom fields, double and string</td><td data-l="Meaning">Numeric USD, zero on non-purchases; no currency conversion.</td></tr>
+<tr><td data-l="Field">analyticsConsent</td><td data-l="XDM target and type">Tenant custom field, string</td><td data-l="Meaning">Synthetic yes flag recording a precondition, not enforcement.</td></tr>
+</tbody></table></div>
 <h3>Baseline acceptance totals</h3>
-<div class="tablewrap"><table><thead><tr><th scope="col">Measure</th><th scope="col">Expected</th><th scope="col">Why</th></tr></thead><tbody><tr><td data-l="Measure">Events / People</td><td data-l="Expected">12 / 3</td><td data-l="Why">Twelve rows; distinct SYN-001, SYN-002, SYN-003.</td></tr><tr><td data-l="Measure">Product views / browsing people</td><td data-l="Expected">4 / 3</td><td data-l="Why">SYN-001 browses twice; the others once.</td></tr><tr><td data-l="Measure">Sign-ups / deliveries / clicks</td><td data-l="Expected">2 / 2 / 2</td><td data-l="Why">SYN-001 and SYN-002 each have one of each.</td></tr><tr><td data-l="Measure">Purchases / purchasing people / Revenue</td><td data-l="Expected">2 / 2 / USD 200</td><td data-l="Why">SYN-001: 120; SYN-003: 80.</td></tr><tr><td data-l="Measure">Person eventual funnel</td><td data-l="Expected">3 → 2 → 2 → 1</td><td data-l="Why">View → sign-up → click → purchase. SYN-003 skips the middle steps.</td></tr><tr><td data-l="Measure">Channel Events</td><td data-l="Expected">WEB 5; EMAIL 4; APP 1; STORE 2</td><td data-l="Why">Event-level channel counts, not attributed conversion credit.</td></tr></tbody></table></div>
-<h3>Optional offline executable check</h3>
-<p>Save the following as <code>check_luma.py</code> beside the CSV and run <code>python3 check_luma.py</code>. It reads only the local file and needs no installed packages. The ordered-person check is intentionally a small fixture validator, not a reimplementation of every CJA segmentation or session rule.</p>
+<div class="tablewrap stack"><table><thead><tr><th scope="col">Measure</th><th scope="col">Expected</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><td data-l="Measure">Events / People</td><td data-l="Expected">12 / 3</td><td data-l="Why">Twelve rows; distinct SYN-001, SYN-002, SYN-003.</td></tr>
+<tr><td data-l="Measure">Product views / browsing people</td><td data-l="Expected">4 / 3</td><td data-l="Why">SYN-001 browses twice; the others once.</td></tr>
+<tr><td data-l="Measure">Sign-ups / deliveries / clicks</td><td data-l="Expected">2 / 2 / 2</td><td data-l="Why">SYN-001 and SYN-002 have one of each.</td></tr>
+<tr><td data-l="Measure">Purchases / purchasing people / Revenue</td><td data-l="Expected">2 / 2 / USD 200</td><td data-l="Why">SYN-001: 120; SYN-003: 80.</td></tr>
+<tr><td data-l="Measure">Person eventual funnel</td><td data-l="Expected">3 → 2 → 2 → 1</td><td data-l="Why">View → sign-up → click → purchase; SYN-003 skips the middle steps.</td></tr>
+</tbody></table></div>
+<div class="bars"><p class="bh">Channel Events (event-level counts, not attributed credit), 12 in total</p>
+  <div class="bar hot"><span class="bl">WEB</span><span class="bt"><i style="--v:41.7%"></i></span><span class="bv">5</span></div>
+  <div class="bar"><span class="bl">EMAIL</span><span class="bt"><i style="--v:33.3%"></i></span><span class="bv">4</span></div>
+  <div class="bar"><span class="bl">STORE</span><span class="bt"><i style="--v:16.7%"></i></span><span class="bv">2</span></div>
+  <div class="bar"><span class="bl">APP</span><span class="bt"><i style="--v:8.3%"></i></span><span class="bv">1</span></div>
+</div>
+<h3>Optional offline check</h3>
+<p>Save this as <code>check_luma.py</code> beside the CSV and run <code>python3 check_luma.py</code>. It reads only the local file and needs no packages. The ordered-person check validates this fixture; it does not reimplement CJA segmentation or session rules.</p>
 <pre><code>import csv
 from collections import Counter
 from datetime import datetime
@@ -246,88 +498,288 @@ for person in sorted({r[&quot;lumaCrmId&quot;] for r in rows}):
 assert counts == [3, 2, 2, 1]
 print(&quot;PASS: 12 events, 3 people, USD 200; funnel 3 -&gt; 2 -&gt; 2 -&gt; 1&quot;)
 </code></pre>
-<p><b>Offline answer:</b> the printed PASS line confirms the fixture’s arithmetic and ordered sequence only. It does not validate Adobe ingestion, entitlements, identity stitching, consent enforcement, or UI behavior.</p>
-
+<p><b>Offline answer:</b> the PASS line confirms the fixture's arithmetic and ordered sequence only. It does not validate Adobe ingestion, entitlements, stitching, consent enforcement or UI behavior.</p>
 </section>
-<section id="connection"><p class="sec-eyebrow">Practice</p><h2>Lab 1 · Connection and data view</h2>
 
-<p><b>Objective:</b> make the known-person event fixture available for analysis. <b>Prerequisites:</b> readiness checks complete; CSV saved; a development sandbox you may change; schema/dataset and CJA configuration permissions. <b>Expected outputs:</b> one ExperienceEvent schema, one dataset with a successful 12-row batch, one CJA connection, and a data view that exposes event metadata and Revenue.</p>
-<ol class="steps"><li><p>In AEP, verify the organization and development sandbox. In <b>Schemas</b>, create a schema based on <b>XDM ExperienceEvent</b>. Name it <code>Luma CJA Events — your learner suffix</code>. Add a custom field group for this exercise.</p><p class="expected"><b>Expected</b> The schema uses the event class and includes the class fields _id and timestamp. It is not an Individual Profile schema.</p></li><li><p>Add the custom fields in the field-contract table to your tenant namespace, with the stated types. In the UI, record the actual generated tenant root, such as <code>_yourTenant</code>; this notation describes the tenant-specific path, not a literal field to create. Use <code>eventType</code> from the event schema; retain the sample’s training values. Select the custom <code>lumaCrmId</code> field, check <b>Identity</b>, choose the administrator-approved synthetic CRM <b>Identity namespace</b>, and <b>Apply</b>. Do not make persistentId the primary person identifier.</p><p class="expected"><b>Expected</b> The custom lumaCrmId field is a string with identity metadata and the intended namespace; revenue is numeric. You have actual field paths for mapping and a selectable CJA Person ID. The schema/dataset remains Profile-disabled.</p></li><li><p>Save the schema. Do <b>not</b> enable this teaching schema or dataset for Real-Time Customer Profile just to make CJA work. In <b>Workflows</b>, select <b>Map CSV to XDM schema</b> and <b>Launch</b>. Choose <b>Create new dataset</b>, use a unique training name, and choose your schema.</p><p class="expected"><b>Expected</b> The target is a new dataset in the intended sandbox. No existing production or AJO system dataset is modified.</p></li><li><p>Upload <code>luma-cja-track4.csv</code>. In Mapping, explicitly map _id → _id, timestamp → timestamp, eventType → eventType, and every remaining CSV column to its corresponding custom schema field. Inspect the preview. Keep the UTC ISO timestamps and numeric revenue values; do not map lumaCrmId to persistentId.</p><p class="expected"><b>Expected</b> All ten source columns have the intended target and compatible type. Required event fields are populated.</p></li><li><p>Finish the mapping/ingestion workflow and inspect the resulting batch status and errors in the dataset. Validate sample rows, three distinct person keys, and revenue values 120 and 80. Upload the fixture only once; if the dataset already contains it, reuse that dataset rather than uploading again.</p><p class="expected"><b>Expected</b> A successful batch has 12 input records with the expected values. If an ingestion error appears, inspect and correct its mapping before retrying; do not assume partial success is complete.</p></li><li><p>In CJA, open <b>Connections</b>, optionally under <b>Data management</b>, and choose <b>Create new connection</b>. Name it <code>Luma CJA Training — your learner suffix</code>; choose the same sandbox and <b>Add datasets</b>. Select only your fixture dataset.</p><p class="expected"><b>Expected</b> The dataset list contains the expected training dataset and event schema, not a similarly named dataset from another sandbox.</p></li><li><p>For the event dataset, choose the actual custom <code>lumaCrmId</code> field as <b>Person ID</b>. Do not choose persistentId. Do not enable stitching for the fully populated baseline. Configure import of new data and request the existing data/backfill for December 1–2, 2026. Ensure any rolling window includes those event dates. Review and save.</p><p class="expected"><b>Expected</b> A configured person-based connection imports the selected dataset. Stitching is not needed to combine the known IDs in this baseline.</p></li><li><p>Inspect connection import status until the existing fixture is available; distinguish AEP batch success from CJA import completion. In <b>Data views</b>, choose <b>Create new data view</b>, select this connection, and name it <code>Luma CJA Training UTC — your learner suffix</code>. Use UTC and a Gregorian calendar.</p><p class="expected"><b>Expected</b> The data view references the intended connection. If no events import, check Person ID coverage, backfill, and retention rather than changing Profile merge policies.</p></li><li><p>In <b>Components</b>, expose eventType as <b>Event type</b>, channel as <b>Channel</b>, contentId as <b>Content ID</b>, and revenue as the metric <b>Revenue</b>. Set Revenue to sum numeric values and format as USD. Make standard <b>Events</b> and <b>People</b> available. Add descriptions for every custom component.</p><p class="expected"><b>Expected</b> Channel is collected event-level channel, not an attributed marketing-channel component. Revenue means summed USD value, not purchase-row count.</p></li><li><p>Review component persistence so event metadata does not carry onto unrelated events; for the control view, do not persist Channel. In the data-view settings, explicitly set a 30-minute inactivity-based session timeout for this exercise, with no extra session-start/reset conditions. Save the data view.</p><p class="expected"><b>Expected</b> UTC, event-level dimensions, the session rule, Person ID strategy, and Revenue definition are recorded. No AJO compatibility/default-data-view option was changed.</p></li></ol>
-<div class="answer-key"><p><b>Acceptance:</b> the connection imports 12 events with a non-empty known Person ID. The saved view exposes Event type, Channel, Content ID, Events, People, and summed Revenue. Capture object names and IDs, field paths, import status, and settings; redact tenant/account identifiers from any public submission.</p>
-<p><b>Offline alternative:</b> draw the schema → dataset → connection → data-view chain and write the mapping/configuration above as a design. Run or manually reproduce the fixture control totals. Label the result “offline design; Adobe configuration unexecuted.”</p></div>
-<div class="mistakes"><span class="lbl">Mistakes and recovery</span><ul><li><b>No dataset appears.</b> Confirm sandbox, schema/dataset permissions, and package scope before recreating objects.</li><li><b>12 AEP rows but fewer CJA rows.</b> Inspect imported/skipped records and Person ID coverage. A successful upload alone does not establish CJA completeness.</li><li><b>Revenue is 2 instead of 200.</b> You are likely counting purchase rows rather than summing numeric revenue.</li><li><b>Old fixture invisible later in time.</b> Use the explicit December 2026 report/backfill range and check rolling retention. Derived-field previews may cover a different recent window.</li></ul></div><h3>Knowledge check · answers included</h3><div class="qa"><p class="q"><span class="qn">Q1</span>What must be enabled for Profile in this baseline?</p><p class="a"><b>Answer:</b> Nothing. The fixture is analyzed from a Data Lake dataset through a CJA connection.</p></div><div class="qa"><p class="q"><span class="qn">Q2</span>Which ID is selected for the baseline?</p><p class="a"><b>Answer:</b> The actual tenant custom field lumaCrmId, consistently populated on all 12 rows.</p></div><div class="qa"><p class="q"><span class="qn">Q3</span>What proves success beyond a green AEP batch?</p><p class="a"><b>Answer:</b> CJA import status and the reconciled Workspace control table in Lab 2.</p></div><p class="source-note"><b>Public documentation:</b> <a href="https://experienceleague.adobe.com/en/docs/experience-platform/xdm/tutorials/create-schema-ui">Create a schema in the UI</a> · <a href="https://experienceleague.adobe.com/en/docs/experience-platform/xdm/ui/fields/identity">Define identity fields in the schema UI</a> · <a href="https://experienceleague.adobe.com/en/docs/experience-platform/ingestion/tutorials/map-csv/existing-schema">Map a CSV file to an existing XDM schema</a> · <a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/create-connection">Create or edit a connection</a> · <a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/create-dataview">Create or edit a data view</a> · <a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/technotes/access-control">Customer Journey Analytics access control</a></p>
+<section id="connection"><p class="sec-eyebrow">Lab 1</p><h2>Lab 1 · Make the known-person fixture reportable through one connection and data view</h2>
+<div class="lab-head"><span class="badge write">Sandbox route changes config</span><span class="badge offline">Offline route</span><span>About 60 min plus ingestion</span></div>
+<p><b>Needs:</b> the saved CSV, a development sandbox you may change, and schema, dataset and CJA configuration permissions. <b>Produces:</b></p>
+<ol class="flow" aria-label="Objects you create in Lab 1">
+  <li><b>Schema</b><p>XDM ExperienceEvent with a lumaCrmId identity field.</p></li>
+  <li><b>Dataset</b><p>One 12-row batch from the CSV workflow.</p></li>
+  <li class="hot"><b>Connection</b><p>Person ID = lumaCrmId; import and backfill.</p></li>
+  <li><b>Data view</b><p>UTC, 30-minute sessions, described components.</p></li>
+</ol>
+<ol class="steps">
+<li><p>In Experience Platform, confirm the organization and development sandbox. In <b>Schemas</b>, create a schema on the <b>XDM ExperienceEvent</b> class named <code>Luma CJA Events — your learner suffix</code>, and add a custom field group<sup class="cite"><a href="#ref-schema-ui">[3]</a></sup>.</p><p class="expected"><b>Expected</b>The schema uses the event class and includes _id and timestamp. It is not an Individual Profile schema.</p></li>
+<li><p>Add the field-contract fields under your tenant namespace and record the generated tenant root, such as <code>_yourTenant</code> (a placeholder). Use the class's <code>eventType</code>. Select <code>lumaCrmId</code>, check <b>Identity</b>, choose the approved <b>Identity namespace</b> and select <b>Apply</b><sup class="cite"><a href="#ref-xdm-identity">[4]</a></sup>. Do not make persistentId the primary identifier.</p><p class="expected"><b>Expected</b>lumaCrmId is a string identity with the intended namespace and will appear as a selectable Person ID; revenue is numeric; field paths are recorded; the schema stays Profile-disabled.</p></li>
+<li><p>Save, without enabling the schema or dataset for Real-Time Customer Profile. In <b>Workflows</b>, select <b>Map CSV to XDM schema</b> and <b>Launch</b>, then choose <b>Create new dataset</b>, a unique name and your schema<sup class="cite"><a href="#ref-map-csv">[5]</a></sup>.</p><p class="expected"><b>Expected</b>A new dataset in the intended sandbox; no production or Journey Optimizer system dataset is modified.</p></li>
+<li><p>Upload <code>luma-cja-track4.csv</code>. Map _id → _id, timestamp → timestamp, eventType → eventType, and each other column to its custom field. Keep UTC ISO timestamps and numeric revenue; never map lumaCrmId to persistentId.</p><p class="expected"><b>Expected</b>All ten columns have the intended target and a compatible type.</p></li>
+<li><p>Finish the workflow and inspect batch status and errors, sample rows, three distinct person keys and revenue values 120 and 80. Upload once; if the dataset already holds the fixture, reuse it.</p><p class="expected"><b>Expected</b>A successful batch of 12 records. On an error, fix the mapping before retrying; partial success is not complete.</p></li>
+<li><p>In CJA, open <b>Connections</b> (optionally under <b>Data management</b>) and select <b>Create new connection</b><sup class="cite"><a href="#ref-create-conn">[2]</a></sup>. Name it <code>Luma CJA Training — your learner suffix</code>, choose the same sandbox, select <b>Add datasets</b> and pick only your fixture dataset.</p><p class="expected"><b>Expected</b>Your training dataset and event schema, not a look-alike from another sandbox.</p></li>
+<li><p>Set the custom <code>lumaCrmId</code> field as <b>Person ID</b> and leave <b>Enable identity stitching</b> off. Turn on <b>Import new data</b>; under <b>Dataset backfill</b>, select <b>Backfill all existing data</b> or request December 1–2, 2026. If <b>Enable rolling data window</b> is on, make sure it covers those dates. Save.</p><p class="expected"><b>Expected</b>A person-based connection imports the dataset; the known IDs combine without stitching.</p></li>
+<li><p>Wait for the import; a successful batch is not a completed CJA import. In <b>Data views</b>, select <b>Create new data view</b>, pick this connection, name it <code>Luma CJA Training UTC — your learner suffix</code>, and set time zone UTC and calendar type Gregorian<sup class="cite"><a href="#ref-dataview">[6]</a></sup>.</p><p class="expected"><b>Expected</b>The view references the intended connection. If nothing imports, check Person ID coverage, backfill and retention, not Profile merge policies.</p></li>
+<li><p>In <b>Components</b>, add eventType as <b>Event type</b>, channel as <b>Channel</b>, contentId as <b>Content ID</b>, and revenue as the metric <b>Revenue</b>, summed and formatted as USD. Keep <b>Events</b> and <b>People</b>, and describe every custom component.</p><p class="expected"><b>Expected</b>Channel is the collected event-level channel, not attributed credit. Revenue is summed USD, not a purchase-row count.</p></li>
+<li><p>Leave persistence off for Channel<sup class="cite"><a href="#ref-persistence">[7]</a></sup>. On the <b>Settings</b> tab, set a 30-minute <b>Session timeout</b> with no <b>Start new session with a metric</b><sup class="cite"><a href="#ref-session">[8]</a></sup>, and save.</p><p class="expected"><b>Expected</b>UTC, event-level dimensions, the session rule, the Person ID strategy and the Revenue definition are recorded; no Journey Optimizer compatibility option changed.</p></li>
+</ol>
+<div class="callout info"><span class="lbl">Acceptance and offline route</span><p><b>Acceptance:</b> 12 events imported with a non-empty Person ID, and a view exposing Event type, Channel, Content ID, Events, People and summed Revenue. Capture names, IDs, field paths, import status and settings, redacting tenant identifiers.</p><p><b>Offline:</b> draw the chain above, write this configuration as a design, reproduce the control totals, and label it "offline design; Adobe configuration unexecuted."</p></div>
+<div class="mistakes"><span class="lbl">Common mistakes</span><ul><li><b>No dataset appears.</b> Confirm sandbox, permissions and package scope before recreating objects.</li><li><b>12 rows in Experience Platform, fewer in CJA.</b> Records without the Person ID are skipped; inspect coverage.</li><li><b>Revenue is 2, not 200.</b> You are counting purchase rows.</li><li><b>The fixture disappears later.</b> Use the December 2026 range and check the rolling window.</li></ul></div>
+<h3>Check your Lab 1 result</h3>
+<div class="qa-tools"><p>Answer each question before you open it.</p><button class="qa-toggle" type="button">Show all answers</button></div>
+<details class="qa" id="l1q1"><summary><span class="qn">Q1</span>What must be enabled for Profile in this baseline?</summary><div class="a"><p><b>Answer:</b> Nothing. The fixture is analyzed from a data lake dataset through a CJA connection.</p></div></details>
+<details class="qa" id="l1q2"><summary><span class="qn">Q2</span>Which ID is selected for the baseline?</summary><div class="a"><p><b>Answer:</b> The actual tenant custom field lumaCrmId, populated on all 12 rows.</p></div></details>
+<details class="qa" id="l1q3"><summary><span class="qn">Q3</span>What proves success beyond a green Experience Platform batch?</summary><div class="a"><p><b>Answer:</b> The CJA import status and the reconciled Workspace control table in Lab 2.</p></div></details>
 </section>
-<section id="funnel"><p class="sec-eyebrow">Practice</p><h2>Lab 2 · Cross-channel funnel</h2>
 
-<p><b>Objective:</b> distinguish event totals, person populations, and an ordered journey. <b>Prerequisite:</b> Lab 1 data view/import, or the offline CSV. <b>Expected outputs:</b> a saved Workspace project with a control table, a four-step Fallout visualization, a scoped-segment comparison, and a written interpretation.</p>
-<ol class="steps"><li><p>In CJA, create a <b>Blank project</b> in Analysis Workspace. Select your training data view. Set the report range to <b>December 1–2, 2026</b> inclusive and confirm UTC from the data-view definition. Name the project <code>Luma Welcome Measurement — your learner suffix</code>.</p><p class="expected"><b>Expected</b> The project points to the fixture, not an AJO default or another data view. The complete observation window includes both browsing and next-day purchases.</p></li><li><p>Add a freeform table with <b>Event type</b> rows and <b>Events</b>, <b>People</b>, and <b>Revenue</b> columns. Remove unintended panel segments. Compare with the acceptance table below.</p><p class="expected"><b>Expected</b> The total is 12 Events, 3 People, and USD 200. Product views are 4 Events but 3 People. If not, stop and resolve the input/configuration mismatch.</p></li><li><p>Create a second freeform table with <b>Channel</b> and <b>Events</b>. Confirm WEB 5, EMAIL 4, APP 1, STORE 2. Avoid summing People across channels.</p><p class="expected"><b>Expected</b> The control dimensions use event-level values. Cross-channel people can legitimately appear in more than one Channel row.</p></li><li><p>Add a <b>Fallout</b> visualization. Expand Event type in the component list and drag the specific item <code>product_view</code> into Add touchpoint, followed by <code>loyalty_signup</code>, <code>welcome_click</code>, and <code>purchase</code>. Do not add the entire dimension as one undifferentiated touchpoint.</p><p class="expected"><b>Expected</b> The four named checkpoints represent the intended sequence, rather than four copies of all event types.</p></li><li><p>In Fallout settings use <b>Person</b>, not Session. Leave the relevant transitions as <b>Eventual path</b>, not Next event. Keep the same date range and no purchase-only panel segment. Treat the first named checkpoint as the entry denominator; do not confuse an All People baseline with the first event.</p><p class="expected"><b>Expected</b> The named checkpoints are 3 → 2 → 2 → 1. Intervening welcome_delivered and a later app browse do not block eventual-path completion.</p></li><li><p>Inspect SYN-001’s six rows in the fixture and explain why it completes. Inspect SYN-003 and explain why its store purchase does not complete this sequence. Switch to <b>Session</b> as a separate comparison, then restore Person.</p><p class="expected"><b>Expected</b> SYN-001 completes across sessions; SYN-003 lacks signup and click. With the lab’s 30-minute inactivity rule, next-day purchases cannot complete the four steps in the original session, so the final Session count is 0.</p></li><li><p>Create two segments with the condition Event type equals welcome_click: one with an <b>Event</b> container and one with a <b>Person</b> container. Name them to include their scope. Compare Revenue in separate panels or columns without replacing the base funnel’s context.</p><p class="expected"><b>Expected</b> Event-scoped click Revenue is USD 0. Person-scoped click Revenue is USD 120 because the qualifying person’s later purchase remains in scope.</p></li><li><p>Build a calculated metric from two scoped distinct-person counts: People restricted by Event type=purchase, divided by People restricted by Event type=product_view. Use the calculated-metric builder’s Event-scoped segment containers and division operator; select the <b>Percent</b> format. Name it <b>Purchasing people / browsing people — no order</b>.</p><p class="expected"><b>Expected</b> The independent-population ratio is 2/3 = 66.67%, not the four-step funnel’s 1/3 = 33.33%. The name states that it does not enforce order.</p></li><li><p>Add a text explanation: first-step entrants 3; enrollees 2; clickers continuing the sequence 2; sequential purchasers 1; observed sequential purchase revenue USD 120; total observed revenue USD 200. Save the project. State that the sample is synthetic and provides no causal-lift estimate.</p><p class="expected"><b>Expected</b> Another analyst can reproduce the definitions without guessing the denominator, scope, time zone, or attribution model.</p></li></ol><div class="tablewrap"><table><thead><tr><th scope="col">Event type</th><th scope="col">Events</th><th scope="col">People</th><th scope="col">Revenue USD</th></tr></thead><tbody><tr><td data-l="Event type">product_view</td><td data-l="Events">4</td><td data-l="People">3</td><td data-l="Revenue USD">0</td></tr><tr><td data-l="Event type">loyalty_signup</td><td data-l="Events">2</td><td data-l="People">2</td><td data-l="Revenue USD">0</td></tr><tr><td data-l="Event type">welcome_delivered</td><td data-l="Events">2</td><td data-l="People">2</td><td data-l="Revenue USD">0</td></tr><tr><td data-l="Event type">welcome_click</td><td data-l="Events">2</td><td data-l="People">2</td><td data-l="Revenue USD">0</td></tr><tr><td data-l="Event type">purchase</td><td data-l="Events">2</td><td data-l="People">2</td><td data-l="Revenue USD">200</td></tr><tr><td data-l="Event type">Overall distinct/total</td><td data-l="Events">12</td><td data-l="People">3</td><td data-l="Revenue USD">200</td></tr></tbody></table></div>
-<div class="answer-key"><p><b>Offline alternative:</b> sort the CSV by person and timestamp. Mark each person’s first qualifying view, later signup, later click, and later purchase. SYN-001 has all four; SYN-002 has the first three; SYN-003 has view and purchase but no signup or click. Submit that person-by-stage matrix plus the control table and the three rate definitions.</p>
-<p><b>Expected interpretation:</b> 33.33% complete the four-step sequence; 50% of the two enrollees complete it; 66.67% of the three browsing people have any purchase in the window. None of these is a causal effect of the welcome message.</p></div>
-<div class="mistakes"><span class="lbl">Mistakes and recovery</span><ul><li><b>Funnel ends at 0 unexpectedly.</b> Inspect Person versus Session and Eventual path versus Next event before blaming identity.</li><li><b>Funnel is empty after adding a panel segment.</b> Check whether an Event-scoped purchase segment removed the earlier touchpoints.</li><li><b>Funnel ends at 2.</b> Confirm the signup/click checkpoints are required and not combined with OR or replaced by independent totals.</li><li><b>People total appears to be 11.</b> You summed row-level distinct counts. Use the total distinct people for the whole population.</li></ul></div><h3>Knowledge check · answers included</h3><div class="qa"><p class="q"><span class="qn">Q1</span>Why are there 4 browse events but only 3 entrants?</p><p class="a"><b>Answer:</b> Fallout counts qualifying people here; SYN-001 browses twice.</p></div><div class="qa"><p class="q"><span class="qn">Q2</span>Why is Session completion 0 with these lab settings?</p><p class="a"><b>Answer:</b> The only ordered purchaser buys the next day after an inactivity gap far beyond the explicit 30-minute timeout.</p></div><div class="qa"><p class="q"><span class="qn">Q3</span>Which number belongs on a “welcome journey lift” slide?</p><p class="a"><b>Answer:</b> None. This exercise has no control group or causal design.</p></div><p class="source-note"><b>Public documentation:</b> <a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/visualizations/fallout/configuring-fallout">Configure a fallout visualization</a> · <a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/segments/seg-overview">Segmentation overview and containers</a> · <a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/cja-calcmetrics/cm-workflow/cm-build-metrics">Build calculated metrics</a></p>
-</section>
-<section id="derived"><p class="sec-eyebrow">Practice</p><h2>Lab 3 · Journey stage derived field</h2>
-
-<p><b>Objective:</b> create a report-time categorization with explicit edge handling. <b>Prerequisite:</b> Lab 1 data view; edit permission; Select or higher for the documented CASE WHEN function. If unavailable, use the offline mapping exercise. <b>Expected output:</b> a derived Journey stage dimension with five known categories and an Other fallback, validated against original Event type.</p>
-<div class="tablewrap"><table><thead><tr><th scope="col">Condition on eventType</th><th scope="col">Output</th><th scope="col">Fixture Events</th></tr></thead><tbody><tr><td data-l="Condition on eventType">equals product_view</td><td data-l="Output">Discover</td><td data-l="Fixture Events">4</td></tr><tr><td data-l="Condition on eventType">equals loyalty_signup</td><td data-l="Output">Enroll</td><td data-l="Fixture Events">2</td></tr><tr><td data-l="Condition on eventType">equals welcome_delivered</td><td data-l="Output">Reach</td><td data-l="Fixture Events">2</td></tr><tr><td data-l="Condition on eventType">equals welcome_click</td><td data-l="Output">Engage</td><td data-l="Fixture Events">2</td></tr><tr><td data-l="Condition on eventType">equals purchase</td><td data-l="Output">Convert</td><td data-l="Fixture Events">2</td></tr><tr><td data-l="Condition on eventType">otherwise, including an unmapped/null value</td><td data-l="Output">Other</td><td data-l="Fixture Events">0 in the baseline</td></tr></tbody></table></div><ol class="steps"><li><p>Open the training data view and its <b>Components</b> tab. Choose <b>Create derived field</b>. If a template wizard appears, use a suitable starting point and remove unrelated rules so the output is driven only by the mapping above.</p><p class="expected"><b>Expected</b> The editor uses the actual schema eventType field, not a manually typed report label or an unrelated AJO field.</p></li><li><p>Add a <b>Case When</b> function to the rule builder. First handle eventType <b>Is not set</b> with output <code>Other</code>. Then configure equality conditions on eventType for each of the five mapping rows, returning the stated text. Set <b>Otherwise set value to</b> <code>Other</code>. Do not paste the mapping table as SQL; use the documented rule-builder controls.</p><p class="expected"><b>Expected</b> Each known training value has one category. Missing and unmapped values are visibly categorized as Other.</p></li><li><p>Name the derived field <b>Journey stage</b>. Describe it as “Training categorization from eventType; reporting only; not a funnel or an AJO execution state.” Inspect the final-output preview and save.</p><p class="expected"><b>Expected</b> The saved derived field appears under Derived fields in Schema fields. A blank recent preview does not invalidate older fixture rows.</p></li><li><p>Add the saved field to the data view as a dimension, with no cross-event persistence for this exercise. Save the view. Return to the Workspace project, refresh its component list if needed, and add Journey stage as rows with Events.</p><p class="expected"><b>Expected</b> Discover 4; Enroll 2; Reach 2; Engage 2; Convert 2; no baseline Other rows. The total remains 12.</p></li><li><p>Break Journey stage down by original Event type. Compare People and Events for Discover. Check that the conversion category has 2 Events but the ordered funnel still has only 1 completing person.</p><p class="expected"><b>Expected</b> The mapping has not changed the source rows, created new people, or enforced an event sequence. Discover is 4 Events / 3 People.</p></li><li><p>Test edge cases without altering the accepted baseline: on paper or in a separate tiny test dataset, evaluate eventType=<code>support_contact</code>, a missing/null value, and <code>purchase_refund</code>. Record the expected result of the equality rules and explicit Is not set condition.</p><p class="expected"><b>Expected</b> All three are Other under this mapping. A refund is not automatically categorized as a purchase.</p></li><li><p>Inspect the original CSV/schema sample and confirm that no stored Journey stage column was introduced by the derived field. Save a definition note and a screenshot or exported control table without distributing data outside the authorized audience.</p><p class="expected"><b>Expected</b> The output is a reporting component. Upstream data, Profile, and AJO journeys have not been modified.</p></li></ol>
-<div class="answer-key"><p><b>Offline alternative:</b> add a Journey stage column in a local worksheet using the exact mapping and fallback above, or evaluate it in a small script. Label it “offline equivalent of intended CJA derived-field logic.” Submit the six-category count table and the three edge-case results. The expected baseline counts sum to 12, and each edge case maps to Other.</p>
-<p><b>Acceptance:</b> category counts, raw-value breakdown, fallback behavior, and unchanged baseline totals are all explained. A renamed field without tested rules is not sufficient.</p></div>
-<div class="mistakes"><span class="lbl">Mistakes and recovery</span><ul><li><b>Unknown event disappears.</b> Inspect the fallback and any component include/exclude rules; do not hide unexpected values to make the table look clean.</li><li><b>Preview has no values.</b> Its recent preview window may not include the fixed fixture dates. Check the historical Workspace range.</li><li><b>Derived category mistaken for AJO state.</b> Keep the description explicit: it is a course-defined analytical label.</li></ul></div><h3>Knowledge check · answers included</h3><div class="qa"><p class="q"><span class="qn">Q1</span>Does Convert=2 prove the funnel is wrong?</p><p class="a"><b>Answer:</b> No. Convert counts purchase events; the funnel enforces all prior ordered checkpoints.</p></div><div class="qa"><p class="q"><span class="qn">Q2</span>Why test purchase_refund separately from purchase?</p><p class="a"><b>Answer:</b> A distinct event meaning must not be silently grouped into purchase conversions by an overly broad contains rule.</p></div><div class="qa"><p class="q"><span class="qn">Q3</span>What should change in the Data Lake after saving Journey stage?</p><p class="a"><b>Answer:</b> Nothing. The derived field operates in the CJA reporting layer.</p></div><p class="source-note"><b>Public documentation:</b> <a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/derived-fields">Derived fields: interface and functions</a> · <a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/create-dataview">Create or edit a data view</a></p>
-</section>
-<section id="identity-practice"><p class="sec-eyebrow">Practice</p><h2>Optional · identity and Analytics sources</h2>
-
-<p><b>Goal:</b> rehearse stitching validation without changing the baseline. <b>Prerequisites for live configuration:</b> a separate development dataset/connection, consent approval, suitable package, and an administrator. The offline exercise is complete on its own and performs no identity-graph operations.</p>
-<ol class="steps"><li><p>Create a separate three-row test design: A1 at 2026-12-01 08:55 UTC with product_view, persistentId DEV-X, and no lumaCrmId; A2 at 09:05 with loyalty_signup, DEV-X, and SYN-X; A3 at 09:00 with product_view, DEV-Y, and no lumaCrmId. These are separate test records, not additions to the 12-row baseline.</p><p class="expected"><b>Expected</b> DEV-X has an observed authentication bridge; DEV-Y has none. A2 is the only row that directly establishes a known-person mapping.</p></li><li><p>Write the unstitched outcome if Person ID=lumaCrmId, then the expected field-based outcome using persistentId as persistent ID and lumaCrmId as person ID with historical coverage including A1. Check package prerequisites and the documented live/replay distinction before proposing configuration.</p><p class="expected"><b>Expected</b> Unstitched known-person-only import can omit A1/A3 because the selected ID is absent. After applicable stitching/backfill, A1/A2 can resolve to SYN-X; A3 remains under persistent-ID fallback DEV-Y.</p></li><li><p>For a graph-based alternative, specify the persistent ID namespace and the target known-person namespace. State the required graph evidence: a permitted DEV-X → SYN-X link. Do not claim that a Profile merge policy provides that evidence.</p><p class="expected"><b>Expected</b> Graph-based stitching can resolve through Identity Service only if the relevant graph link exists and the package/configuration supports it. DEV-Y is not assigned to SYN-X by guesswork.</p></li><li><p>If an administrator elects to implement the separate test, use the current Connections stitching workflow, document configured replay/backfill coverage, wait for its completion, and reconcile the three rows against the design. Do not overwrite system datasets or change the course baseline.</p><p class="expected"><b>Expected</b> Evidence includes configuration and completion status, not merely a lower People count. If unexecuted, leave this as an explicit design exercise.</p></li><li><p>For an Adobe Analytics source design, list the report suite, connector dataflow, target XDM dataset, common-ID field, CJA connection, and data view. Document eVar/prop mapping differences, event duplication risk, and the comparison window. Do not create a real connector as part of this course.</p><p class="expected"><b>Expected</b> The source connector and the CJA connection are distinguished. The baseline remains independent of any inaccessible Adobe Analytics report suite.</p></li></ol><p class="source-note"><b>Public documentation:</b> <a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/stitching/overview">Stitching overview and package prerequisites</a> · <a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/stitching/fbs">Field-based stitching</a> · <a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/stitching/gbs">Graph-based stitching</a> · <a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/compare-aa-cja/cja-aa-comparison/aa-data-in-cja">Use Adobe Analytics report suite data</a></p>
-</section>
-<section id="app-practice"><p class="sec-eyebrow">Practice</p><h2>Optional · guided, content, and Coworker</h2>
-
-<p><b>Goal:</b> translate the core analysis into other reporting experiences without pretending unavailable services were provisioned. <b>Inputs:</b> the saved training data view, fixture, and written measurement definitions. <b>Output:</b> a saved entitled guided analysis, or an offline query design, plus a Content Analytics readiness worksheet.</p>
-<ol class="steps"><li><p>Check the Guided analysis provisioning table and your <b>Guided Analysis Access</b> permission. From the CJA homepage open <b>Guided analysis</b> and <b>Create new</b>. If Funnel is licensed, select it; otherwise design the query offline rather than substituting a feature and claiming equivalence.</p><p class="expected"><b>Expected</b> The available view matches the entitlement. Foundation-only access is not treated as permission to use every product-analysis workflow.</p></li><li><p>Select the training data view and explicit December 1–2 UTC range. Configure the four Event type steps and the people-counting/sequence settings available in that view. Compare the configured scope and path semantics to the Workspace Person/eventual funnel.</p><p class="expected"><b>Expected</b> Where the settings are equivalent, the baseline checkpoints are 3 → 2 → 2 → 1. Any differing semantics are recorded instead of forced into a matching total.</p></li><li><p>Save with a description. If using <b>Export to Workspace</b>, note that it creates an independent copy. For a retention design, write loyalty_signup as the start and a later product_view as return, then explain why the short synthetic sample cannot estimate stable retention.</p><p class="expected"><b>Expected</b> The deliverable identifies counting unit, start/return definition, range, cohort interval, and data limitations.</p></li><li><p>Build a Content Analytics readiness worksheet: licensed/provisioned access, appropriate data view, CJA/AEP/Data Collection roles, retrievable approved URLs/assets, reproducible page text, intended capture scope, privacy review, and manual Tags publishing ownership. Do not publish a property or expose a real page in this exercise.</p><p class="expected"><b>Expected</b> The checklist distinguishes prerequisites, permissions, content suitability, and the act of publishing collection.</p></li><li><p>Use Content ID from the fixture in a manual-metadata report and label it clearly. State what is missing for real Content Analytics: instrumented impressions/interactions, service-generated identities/attributes, and associated datasets. Do not fabricate an AI-generated asset attribute or Content Analytics report.</p><p class="expected"><b>Expected</b> A truthful manually labeled content report is complete as an offline rehearsal. No featurization or content-performance claim is made.</p></li></ol>
-<h3>Bounded Coworker review · optional and unexecuted</h3>
-<p><b>Prerequisites:</b> a copy of the validated synthetic Workspace project, your existing project/data-view access, and an organization where the CJA administrator has enabled the in-product Coworker experience. It is disabled by default at organization level. Coworker licensing/provisioning is an additional check; do not enable it or connect new servers just for this lab. <b>Expected output:</b> a reviewed explanation or an offline prompt/review worksheet—not an activated cross-app workflow.</p>
-<ol class="steps"><li><p>Open the saved training project or a training-only copy. Confirm the data view, UTC range, Person/eventual-path funnel, and unchanged control table. If the Coworker icon is unavailable, complete the offline path rather than changing organization preferences.</p><p class="expected"><b>Expected</b> The input remains 12 Events, 3 People, USD 200, and a 3 → 2 → 2 → 1 funnel. No additional permission is assumed.</p></li><li><p>If enabled, select <b>Coworker</b> in the upper-right Workspace header. Ask: “In chat only, explain why this Person/eventual-path funnel has one completing purchaser while the purchase population has two people, for December 1–2, 2026 UTC. Recommend one validation check. Do not edit, save, or share the project.”</p><p class="expected"><b>Expected</b> The request is bounded to explanation and recommendations using open-project context. Inspect the response and project; do not assume wording alone makes project changes impossible.</p></li><li><p>Compare its explanation to the fixture: SYN-001 completes all four steps; SYN-003 purchases without signup or welcome_click. Independently inspect segment definitions and the actual metric formula. Reject unsupported causal claims or invented history.</p><p class="expected"><b>Expected</b> The response is accepted only if it preserves population versus sequence, correct denominators, the synthetic-data limitation, and the lack of causal evidence.</p></li><li><p>Optionally ask for a draft Text visualization containing only the reviewed explanation and limitations. Review every added component, date range, scope, and number before retaining changes. Do not share or send anything during this exercise.</p><p class="expected"><b>Expected</b> Human review happens before saving or any later sharing. A conversation is not automatically visible to other users of the project, so reviewed context belongs in the project itself.</p></li><li><p>Write when you would use the separate Coworker application instead: an accessible data-view-focused question without starting from this open project. Note that CJA supplies the data and analytical definitions while Coworker coordinates supported work through governed access. Do not claim that cross-app execution, a live journey change, or a limited-availability Coworker Projects workflow was exercised.</p><p class="expected"><b>Expected</b> The submission distinguishes the CJA panel, Coworker application, and broader cross-app workflow layer without expanding this lab’s scope.</p></li></ol>
-<div class="answer-key"><p><b>Offline alternative:</b> write the bounded prompt above and an analyst answer: “One person completes the four-step sequence; the second purchaser lacks signup and welcome_click. Verify Person scope, eventual path, data view, UTC dates, and the segment/metric definitions before interpreting the result.” Add a reviewer checklist and mark it “offline Coworker prompt design; no Coworker response generated.”</p></div>
-<p class="source-note"><b>Public documentation:</b> <a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/guided-analysis/overview">Guided analysis: workflows, access, and provisioning</a> · <a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/content-analytics/content-analytics">Content Analytics overview</a> · <a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/content-analytics/configuration/configuration">Configure Content Analytics: prerequisites and access</a> · <a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/technotes/access-control">Customer Journey Analytics access control</a> · <a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/coworker">Use the in-product experience for Coworker</a> · <a href="https://experienceleague.adobe.com/en/docs/coworker/content/chat/use-cases/data-insights/analytics-chat">Analyze CJA data with Coworker Chat</a> · <a href="https://experienceleague.adobe.com/en/docs/coworker/content/home">CX Enterprise Coworker overview and availability</a></p>
-</section>
-<section id="delivery"><p class="sec-eyebrow">Practice</p><h2>Optional · AJO mapping and delivery</h2>
-
-<p><b>Goal:</b> prepare an operationally safe measurement handoff. <b>Prerequisites:</b> core control results and module 4.8. Real AJO inspection is optional, read-only, and requires authorized access. <b>Output:</b> a dataset/identity mapping and an unsent delivery plan.</p>
-<ol class="steps"><li><p>Create a mapping worksheet with four roles: Journey Step Events for execution, message feedback for delivery outcomes, email/push tracking for interactions, and entity data for context. Add commerce purchase events as a separate business-outcome source. Use the public AJO integration guide to inspect the actual schema keys available in an authorized environment, if any.</p><p class="expected"><b>Expected</b> The worksheet does not treat the synthetic eventType values as AJO system dataset fields.</p></li><li><p>For every intended event dataset, write the chosen CJA Person ID/namespace and how it corresponds to lumaCrmId. Record whether a verified common identifier is already present or stitching is required. Keep journey/message keys separate as contextual joins.</p><p class="expected"><b>Expected</b> An identity mismatch is surfaced as a blocker. An unknown email open is not automatically assigned a CRM identity.</p></li><li><p>Read the existing compatible data-view/connection settings if permitted. Record whether <b>Use in CJA</b> and the AJO default-view relationship are managed by the environment owner. Do not toggle them, add live system datasets, or change defaults during the lab.</p><p class="expected"><b>Expected</b> The worksheet flags permissions, possible licensed row usage, import coverage, and reporting dependencies before any proposed change.</p></li><li><p>Write a report note: two known recipients modeled as delivered/clicked, one engaged purchaser, USD 120 engaged-person revenue, USD 200 total fixture revenue. Document the two-day observation window, deduplication assumption, and the absence of causal evidence.</p><p class="expected"><b>Expected</b> The modeled engaged-person purchase rate is 50%, explicitly not incremental lift or a real journey result.</p></li><li><p>Prepare, but do not send, a sharing plan: audience, project role, data-view access, definitions, report date/time zone, and snapshot cadence. For a large-table export, identify an approved account/location, Full Table Export permission, licensed capacity, and supported-component checks. Do not create a cloud credential or schedule a job.</p><p class="expected"><b>Expected</b> The proposed export is processed table output, not raw dataset data. Reconciliation criteria include 12 Events, 3 People, and USD 200 for the unsegmented baseline.</p></li><li><p>If an authorized owner later executes delivery, require that owner to verify the final file and recipient access. Record execution separately from this unexecuted course guide.</p><p class="expected"><b>Expected</b> An unsent plan is not described as an exported or delivered report.</p></li></ol><p class="source-note"><b>Public documentation:</b> <a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/integrations/ajo">Integrate Journey Optimizer</a> · <a href="https://experienceleague.adobe.com/en/docs/journey-optimizer/using/reporting/channel-report/cja-ajo">Manually configure CJA for Journey Optimizer</a> · <a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/create-dataview">Create or edit a data view</a> · <a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/export/export-cloud">Export full tables to the cloud</a> · <a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/export/export-project-overview">Export overview</a> · <a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/technotes/access-control">Customer Journey Analytics access control</a></p>
-</section>
-<section id="submission"><p class="sec-eyebrow">Practice</p><h2>Submit and clean up</h2>
-
-<p><b>Submit only synthetic evidence.</b> State the path you completed: “development-sandbox execution” with your own results, or “offline design.” Do not claim live execution based on this documentation-derived guide.</p>
-<div class="tablewrap"><table><thead><tr><th scope="col">Deliverable</th><th scope="col">Pass criteria</th></tr></thead><tbody><tr><td data-l="Deliverable">Connection/data-view design</td><td data-l="Pass criteria">Correct sandbox, XDM event class, populated lumaCrmId Person ID, actual field mappings, import/backfill window, UTC, event-level metadata, and summed USD Revenue.</td></tr><tr><td data-l="Deliverable">Control analysis</td><td data-l="Pass criteria">12 Events, 3 People, 4 browse events, 2 purchases, USD 200; missing/doubled rows explained before funnel work.</td></tr><tr><td data-l="Deliverable">Journey analysis</td><td data-l="Pass criteria">Person/eventual checkpoints 3 → 2 → 2 → 1; independent purchaser/browser ratio 2/3; scoped click Revenue 0 versus 120.</td></tr><tr><td data-l="Deliverable">Derived field</td><td data-l="Pass criteria">Discover 4; Enroll 2; Reach 2; Engage 2; Convert 2; explicit Other fallback; three edge tests.</td></tr><tr><td data-l="Deliverable">Interpretation</td><td data-l="Pass criteria">No automatic identity for anonymous opens, no Profile-merge-policy claim, no causal lift, and no claim that manual content IDs are featurization.</td></tr><tr><td data-l="Deliverable">Operational handoff</td><td data-l="Pass criteria">Entitlement/permission gates, limitations, and an unsent distribution plan; optional exercises labeled executed or design-only.</td></tr></tbody></table></div>
-<p><b>Cleanup:</b> retain the saved project and configuration only if the training owner wants them. Otherwise identify your own learner-suffixed objects and their dependencies, then have the authorized owner remove only those training objects in the approved order. Never delete shared connections, data views, AJO system datasets, or schema field groups reused by others. If you did not run live steps, there are no Adobe objects to remove.</p>
-<p><b>Final check:</b> explain why two purchase events do not equal two four-step conversions, why a common CRM ID is not a Profile merge policy, and why a completed export does not prove the report’s definitions are correct. Return to the <a href="track-4-cja.html#references">lesson reference list</a> for further reading.</p>
-
-</section></main></div>
+<section id="funnel"><p class="sec-eyebrow">Lab 2</p><h2>Lab 2 · Separate event totals, person populations and the ordered journey</h2>
+<div class="lab-head"><span class="badge write">Creates a project, segments and a metric</span><span class="badge offline">Offline route</span><span>About 45 min</span></div>
+<p><b>Needs:</b> the Lab 1 data view, or the CSV. <b>Produces:</b> a saved project with a control table, a four-step Fallout, a scoped-segment comparison and a written interpretation.</p>
+<ol class="steps">
+<li><p>Create a <b>Blank project</b> with your data view and <b>December 1–2, 2026</b> inclusive in UTC. Name it <code>Luma Welcome Measurement — your learner suffix</code>.</p><p class="expected"><b>Expected</b>The fixture data view, not a Journey Optimizer default, and a window that includes next-day purchases.</p></li>
+<li><p>Add a freeform table with <b>Event type</b> rows and <b>Events</b>, <b>People</b> and <b>Revenue</b> columns, no panel segments, and compare it with the control table below.</p><p class="expected"><b>Expected</b>12 Events, 3 People, USD 200; product views are 4 Events but 3 People. If not, stop and fix the input.</p></li>
+<li><p>Add a second table with <b>Channel</b> and <b>Events</b>, and do not sum People across channels.</p><p class="expected"><b>Expected</b>WEB 5, EMAIL 4, APP 1, STORE 2. One person can appear in several Channel rows.</p></li>
+<li><p>Add a <b>Fallout</b> visualization. Expand Event type and drag the items <code>product_view</code>, <code>loyalty_signup</code>, <code>welcome_click</code> and <code>purchase</code> into <b>Add touchpoint</b>, one per step, not the whole dimension<sup class="cite"><a href="#ref-fallout">[9]</a></sup>.</p><p class="expected"><b>Expected</b>Four named checkpoints in order, not four copies of every event type.</p></li>
+<li><p>Keep the <b>Person</b> container, <b>Eventual path</b> on each touchpoint and no purchase-only segment. The first checkpoint, not the All People baseline, is the entry denominator.</p><p class="expected"><b>Expected</b>3 → 2 → 2 → 1. The intervening welcome_delivered and later app browse do not block completion.</p></li>
+<li><p>Use SYN-001's six rows and SYN-003's two rows to explain who completes. Switch to <b>Session</b> to compare, then restore Person.</p><p class="expected"><b>Expected</b>SYN-001 completes across sessions; SYN-003 lacks the sign-up and click. With the 30-minute timeout, next-day purchases start a new session, so the final Session count is 0.</p></li>
+<li><p>Create two segments with Event type equals welcome_click, one <b>Event</b>-scoped and one <b>Person</b>-scoped, with the scope in each name<sup class="cite"><a href="#ref-segments">[10]</a></sup>. Compare Revenue in separate panels or columns.</p><p class="expected"><b>Expected</b>Event-scoped click Revenue is USD 0; Person-scoped is USD 120, because SYN-001's later purchase stays in scope.</p></li>
+<li><p>Build a calculated metric: People with an Event-scoped purchase condition divided by People with an Event-scoped product_view condition, in <b>Percent</b> format, named <b>Purchasing people / browsing people — no order</b><sup class="cite"><a href="#ref-calcmetrics">[11]</a></sup>.</p><p class="expected"><b>Expected</b>2/3 = 66.67%, not the funnel's 1/3 = 33.33%; the name says order is not enforced.</p></li>
+<li><p>Add a Text visualization: entrants 3; enrollees 2; clickers continuing 2; sequential purchasers 1; sequential purchase revenue USD 120; total revenue USD 200; synthetic sample, no causal-lift estimate. Save.</p><p class="expected"><b>Expected</b>Another analyst can reproduce denominator, scope, time zone and attribution without guessing.</p></li>
+</ol>
+<div class="tablewrap"><table><thead><tr><th scope="col">Event type</th><th scope="col">Events</th><th scope="col">People</th><th scope="col">Revenue USD</th></tr></thead><tbody>
+<tr><td data-l="Event type">product_view</td><td class="num" data-l="Events">4</td><td class="num" data-l="People">3</td><td class="num" data-l="Revenue USD">0</td></tr>
+<tr><td data-l="Event type">loyalty_signup</td><td class="num" data-l="Events">2</td><td class="num" data-l="People">2</td><td class="num" data-l="Revenue USD">0</td></tr>
+<tr><td data-l="Event type">welcome_delivered</td><td class="num" data-l="Events">2</td><td class="num" data-l="People">2</td><td class="num" data-l="Revenue USD">0</td></tr>
+<tr><td data-l="Event type">welcome_click</td><td class="num" data-l="Events">2</td><td class="num" data-l="People">2</td><td class="num" data-l="Revenue USD">0</td></tr>
+<tr><td data-l="Event type">purchase</td><td class="num" data-l="Events">2</td><td class="num" data-l="People">2</td><td class="num" data-l="Revenue USD">200</td></tr>
+<tr class="hot"><td data-l="Event type">Overall distinct or total</td><td class="num" data-l="Events">12</td><td class="num" data-l="People">3</td><td class="num" data-l="Revenue USD">200</td></tr>
+</tbody></table></div>
+<div class="bars"><p class="bh">Expected Fallout: people at each named checkpoint (Person container, Eventual path)</p>
+  <div class="bar"><span class="bl">product_view</span><span class="bt"><i style="--v:100%"></i></span><span class="bv">3</span></div>
+  <div class="bar"><span class="bl">loyalty_signup</span><span class="bt"><i style="--v:66.7%"></i></span><span class="bv">2</span></div>
+  <div class="bar"><span class="bl">welcome_click</span><span class="bt"><i style="--v:66.7%"></i></span><span class="bv">2</span></div>
+  <div class="bar hot"><span class="bl">purchase</span><span class="bt"><i style="--v:33.3%"></i></span><span class="bv">1</span></div>
 </div>
-<footer class="site-footer"><div class="foot-inner"><div class="foot-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe">Adobe Experience Platform</div><div class="foot-right"><p class="fr-1">Track 4 · Customer Journey Analytics</p><p class="fr-2">Documentation-derived; live sandbox steps unexecuted. Verify your environment.<br>&copy; 2026 Adobe</p></div></div></footer>
+<div class="callout info"><span class="lbl">Offline route and expected interpretation</span><p><b>Offline:</b> sort the CSV by person and timestamp and mark each person's first view, later sign-up, later click and later purchase. SYN-001 has all four; SYN-002 has the first three; SYN-003 has a view and a purchase but no sign-up or click. Submit that person-by-stage matrix with the control table and the three rate definitions.</p><p><b>Interpretation:</b> 33.33% complete the four steps; 50% of the two enrollees complete them; 66.67% of the three browsing people purchase in the window. None of these is a causal effect of the welcome message.</p></div>
+<div class="mistakes"><span class="lbl">Common mistakes</span><ul><li><b>The funnel ends at 0.</b> Check Person versus Session and Eventual path versus Next event before blaming identity.</li><li><b>The funnel is empty after a panel segment.</b> An Event-scoped purchase segment removed the earlier touchpoints.</li><li><b>The funnel ends at 2.</b> The sign-up and click checkpoints are combined with OR or replaced by independent totals.</li><li><b>People totals 11.</b> You summed row-level distinct counts; use the overall distinct total.</li></ul></div>
+<h3>Check your Lab 2 result</h3>
+<div class="qa-tools"><p>Answer each question before you open it.</p><button class="qa-toggle" type="button">Show all answers</button></div>
+<details class="qa" id="l2q1"><summary><span class="qn">Q1</span>Why are there 4 browse events but only 3 entrants?</summary><div class="a"><p><b>Answer:</b> Fallout counts qualifying people here, and SYN-001 browses twice.</p></div></details>
+<details class="qa" id="l2q2"><summary><span class="qn">Q2</span>Why is Session completion 0 with these lab settings?</summary><div class="a"><p><b>Answer:</b> The only ordered purchaser buys the next day, far beyond the 30-minute inactivity timeout.</p></div></details>
+<details class="qa" id="l2q3"><summary><span class="qn">Q3</span>Which number belongs on a "welcome journey lift" slide?</summary><div class="a"><p><b>Answer:</b> None. This exercise has no control group or causal design.</p></div></details>
+</section>
+
+<section id="derived"><p class="sec-eyebrow">Lab 3</p><h2>Lab 3 · Classify events at report time with a tested fallback</h2>
+<div class="lab-head"><span class="badge write">Changes the data view</span><span class="badge offline">Offline route</span><span>About 40 min</span></div>
+<p><b>Needs:</b> the Lab 1 data view, edit permission, and the Select package or higher for the Case When function<sup class="cite"><a href="#ref-derived">[12]</a></sup>; otherwise use the offline route. <b>Produces:</b> a Journey stage dimension with five categories and an Other fallback, validated against Event type.</p>
+<ol class="flow" aria-label="How the Journey stage derived field evaluates each event">
+  <li><b>Input</b><p>The schema field eventType, not a typed label.</p><span class="tool">Schema field</span></li>
+  <li class="hot"><b>Case When</b><p>Is not set → Other; five Equals rules → five stages.</p><span class="tool">Rule builder</span></li>
+  <li><b>Otherwise</b><p>Other, so unmapped values stay visible.</p></li>
+  <li><b>Report</b><p>Journey stage dimension, no persistence; Events by stage.</p><span class="tool">Workspace</span></li>
+</ol>
+<div class="tablewrap"><table><thead><tr><th scope="col">Condition on eventType</th><th scope="col">Output</th><th scope="col">Fixture Events</th></tr></thead><tbody>
+<tr><td data-l="Condition">equals product_view</td><td data-l="Output">Discover</td><td class="num" data-l="Fixture Events">4</td></tr>
+<tr><td data-l="Condition">equals loyalty_signup</td><td data-l="Output">Enroll</td><td class="num" data-l="Fixture Events">2</td></tr>
+<tr><td data-l="Condition">equals welcome_delivered</td><td data-l="Output">Reach</td><td class="num" data-l="Fixture Events">2</td></tr>
+<tr><td data-l="Condition">equals welcome_click</td><td data-l="Output">Engage</td><td class="num" data-l="Fixture Events">2</td></tr>
+<tr><td data-l="Condition">equals purchase</td><td data-l="Output">Convert</td><td class="num" data-l="Fixture Events">2</td></tr>
+<tr><td data-l="Condition">otherwise, including unmapped or missing</td><td data-l="Output">Other</td><td class="num" data-l="Fixture Events">0 in the baseline</td></tr>
+</tbody></table></div>
+<ol class="steps">
+<li><p>In the data view's <b>Components</b> tab, select <b>Create derived field</b>. If the template wizard appears, pick a starting point and remove unrelated rules.</p><p class="expected"><b>Expected</b>The rule uses the schema field eventType, not a typed label or a Journey Optimizer field.</p></li>
+<li><p>Add a <b>Case When</b> function: first eventType <b>Is not set</b> → <code>Other</code>, then one equality condition per mapping row, then <b>Otherwise set value to</b> <code>Other</code>. Use the rule builder, not pasted SQL.</p><p class="expected"><b>Expected</b>Each training value has one category; missing or unmapped values show as Other.</p></li>
+<li><p>Name it <b>Journey stage</b>, describe it as "Training categorization from eventType; reporting only; not a funnel or an AJO execution state," check <b>Final Output</b> and save.</p><p class="expected"><b>Expected</b>It appears under <b>Derived fields</b> in Schema fields. The preview covers only the last 30 days, so a blank one does not invalidate December 2026 rows.</p></li>
+<li><p>Add it as a dimension with no cross-event persistence and save. In the project, refresh components and add Journey stage rows with Events.</p><p class="expected"><b>Expected</b>Discover 4; Enroll 2; Reach 2; Engage 2; Convert 2; no Other. Total 12.</p></li>
+<li><p>Break Journey stage down by Event type; compare People and Events for Discover, and Convert's 2 Events with the funnel's one completer.</p><p class="expected"><b>Expected</b>No rows changed, no people created, no sequence enforced. Discover is 4 Events / 3 People.</p></li>
+<li><p>On paper or in a separate tiny test dataset, evaluate eventType <code>support_contact</code>, a missing value and <code>purchase_refund</code>.</p><p class="expected"><b>Expected</b>All three are Other. A refund is not a purchase.</p></li>
+<li><p>Confirm the CSV and schema gained no Journey stage column. Save a definition note and a screenshot or control table for the authorized audience only.</p><p class="expected"><b>Expected</b>A reporting component only; source data, Profile and journeys are unchanged.</p></li>
+</ol>
+<div class="callout info"><span class="lbl">Offline route and acceptance</span><p><b>Offline:</b> add the column in a local worksheet or script with the exact mapping, labeled "offline equivalent of intended CJA derived-field logic." Submit the six-category counts (sum 12) and the three edge cases (all Other).</p><p><b>Acceptance:</b> counts, raw-value breakdown, fallback and unchanged totals are explained; a renamed field without tested rules is not enough.</p></div>
+<div class="mistakes"><span class="lbl">Common mistakes</span><ul><li><b>An unknown event disappears.</b> Check the fallback and include or exclude rules.</li><li><b>The preview is empty.</b> It covers 30 days; check the historical range.</li><li><b>The category is read as a Journey Optimizer state.</b> It is a course label.</li></ul></div>
+<h3>Check your Lab 3 result</h3>
+<div class="qa-tools"><p>Answer each question before you open it.</p><button class="qa-toggle" type="button">Show all answers</button></div>
+<details class="qa" id="l3q1"><summary><span class="qn">Q1</span>Does Convert=2 prove the funnel is wrong?</summary><div class="a"><p><b>Answer:</b> No. Convert counts purchase events; the funnel requires all prior checkpoints in order.</p></div></details>
+<details class="qa" id="l3q2"><summary><span class="qn">Q2</span>Why test purchase_refund separately from purchase?</summary><div class="a"><p><b>Answer:</b> A different event meaning must not be grouped into conversions by an overly broad contains rule.</p></div></details>
+<details class="qa" id="l3q3"><summary><span class="qn">Q3</span>What should change in the data lake after saving Journey stage?</summary><div class="a"><p><b>Answer:</b> Nothing. The derived field works in the CJA reporting layer.</p></div></details>
+</section>
+
+<section id="identity-practice"><p class="sec-eyebrow">Optional</p><h2>Optional · Rehearse stitching and an Analytics source design without touching the baseline</h2>
+<div class="lab-head"><span class="badge offline">Offline</span><span class="badge write">Admin-only live route</span><span>About 30 min</span></div>
+<p>Live configuration needs a separate development dataset and connection, consent approval, a suitable package and an administrator<sup class="cite"><a href="#ref-stitch">[13]</a></sup>. The offline exercise is complete on its own and performs no identity-graph operations.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Test row</th><th scope="col">Time (2026-12-01 UTC)</th><th scope="col">eventType</th><th scope="col">persistentId</th><th scope="col">lumaCrmId</th></tr></thead><tbody>
+<tr><td data-l="Row">A1</td><td data-l="Time">08:55</td><td data-l="eventType">product_view</td><td data-l="persistentId">DEV-X</td><td data-l="lumaCrmId">none</td></tr>
+<tr><td data-l="Row">A2</td><td data-l="Time">09:05</td><td data-l="eventType">loyalty_signup</td><td data-l="persistentId">DEV-X</td><td data-l="lumaCrmId">SYN-X</td></tr>
+<tr><td data-l="Row">A3</td><td data-l="Time">09:00</td><td data-l="eventType">product_view</td><td data-l="persistentId">DEV-Y</td><td data-l="lumaCrmId">none</td></tr>
+</tbody></table></div>
+<ol class="steps">
+<li><p>Treat the three rows above as a separate test design, not additions to the 12-row baseline.</p><p class="expected"><b>Expected</b>DEV-X has an observed authentication bridge; DEV-Y has none. Only A2 maps directly to a known person.</p></li>
+<li><p>Write the unstitched outcome with Person ID = lumaCrmId. Then write the field-based outcome, with persistentId as the persistent ID, lumaCrmId as the person ID and a replay window that covers A1<sup class="cite"><a href="#ref-fbs">[14]</a></sup>. Check the package prerequisites and the live versus replay distinction first.</p><p class="expected"><b>Expected</b>Unstitched, A1 and A3 are skipped because the selected ID is absent. After replay, A1 and A2 resolve to SYN-X, and A3 falls back to DEV-Y.</p></li>
+<li><p>For graph-based stitching, name the persistent ID namespace and the target person namespace, and state the evidence needed: a permitted DEV-X → SYN-X link in the graph<sup class="cite"><a href="#ref-gbs">[15]</a></sup>. A Profile merge policy is not that evidence.</p><p class="expected"><b>Expected</b>Identity Service resolves the rows only if the link exists and the package supports it. DEV-Y is not assigned to SYN-X by guesswork.</p></li>
+<li><p>If an administrator implements the test, they select <b>Enable identity stitching</b> in the dataset settings and choose the <b>Persistent ID</b>, <b>Person ID</b> and <b>Replay window</b><sup class="cite"><a href="#ref-stitch-ui">[16]</a></sup>. Wait for replay, then reconcile the three rows. Never change system datasets or the course baseline.</p><p class="expected"><b>Expected</b>Evidence is the configuration and replay status, not merely a lower People count. Otherwise, label it a design exercise.</p></li>
+<li><p>For an Adobe Analytics source design, list the report suite, connector dataflow, target XDM dataset, common-ID field, CJA connection and data view, plus eVar and prop differences, duplication risk and the comparison window<sup class="cite"><a href="#ref-aa-data">[17]</a></sup>. Do not create a connector.</p><p class="expected"><b>Expected</b>The source connector and the CJA connection are distinguished, and the baseline needs no report suite.</p></li>
+</ol>
+</section>
+
+<section id="app-practice"><p class="sec-eyebrow">Optional</p><h2>Optional · Move the analysis into guided, content and Coworker experiences honestly</h2>
+<div class="lab-head"><span class="badge offline">Offline</span><span class="badge write">Saves an analysis</span><span>About 45 min</span></div>
+<p><b>Inputs:</b> the saved data view, fixture and definitions. <b>Output:</b> a saved, entitled guided analysis or an offline query design, plus a Content Analytics readiness worksheet.</p>
+<ol class="steps">
+<li><p>Check the provisioning table and your <b>Guided Analysis Access</b> permission<sup class="cite"><a href="#ref-guided">[18]</a></sup>. On the homepage, select <b>Guided analysis</b>, then <b>Create new</b>, and choose Funnel if licensed; otherwise design the query offline instead of substituting another view.</p><p class="expected"><b>Expected</b>The views match the entitlement; Foundation (Trends only) is not treated as access to every view.</p></li>
+<li><p>Select the training data view and December 1–2 UTC, configure the four Event type steps and the people-counting and sequence settings, and compare them with the Workspace Person/eventual funnel.</p><p class="expected"><b>Expected</b>Where settings are equivalent, 3 → 2 → 2 → 1; differences are recorded, not forced to match.</p></li>
+<li><p>Save with a description; <b>Export to Workspace</b> makes an independent copy. For retention, set loyalty_signup as start and a later product_view as return, and explain why this sample cannot estimate retention.</p><p class="expected"><b>Expected</b>Counting unit, start and return events, range, cohort interval and limits are stated.</p></li>
+<li><p>Build a Content Analytics readiness worksheet: provisioning, a Content Analytics data view, CJA, Experience Platform and Data Collection roles, retrievable approved URLs, URL-reproducible text, the featurization user agent allow-list, capture scope, privacy review and the Tags publishing owner<sup class="cite"><a href="#ref-ca-config">[20]</a></sup>. Publish nothing.</p><p class="expected"><b>Expected</b>Prerequisites, permissions, suitability and the act of publishing are kept separate.</p></li>
+<li><p>Report the fixture's Content ID labeled as manual metadata, and list what real Content Analytics adds: instrumented impressions and interactions, service-generated identities and attributes, and their datasets<sup class="cite"><a href="#ref-ca">[19]</a></sup>.</p><p class="expected"><b>Expected</b>A truthful manual-metadata report with no fabricated attribute or performance claim.</p></li>
+</ol>
+<h3>Bounded Coworker review works on a copy of the validated project</h3>
+<p><b>Needs:</b> a training copy of the project, your existing access, and an organization where a CJA administrator has enabled Coworker in Workspace (off by default)<sup class="cite"><a href="#ref-cw-workspace">[21]</a></sup>. Do not enable it or connect new servers. <b>Output:</b> a reviewed explanation, or an offline prompt and review worksheet.</p>
+<ol class="steps">
+<li><p>Open the copy and confirm data view, UTC range, funnel and control table. If there is no Coworker icon, use the offline route.</p><p class="expected"><b>Expected</b>12 Events, 3 People, USD 200 and 3 → 2 → 2 → 1, with no extra permission assumed.</p></li>
+<li><p>Select <b>Coworker</b> in the upper-right Workspace header and enter:</p><p class="prompt">In chat only, explain why this Person/eventual-path funnel has one completing purchaser while the purchase population has two people, for December 1–2, 2026 UTC. Recommend one validation check. Do not edit, save, or share the project.</p><p class="expected"><b>Expected</b>A request bounded to explanation from open-project context. Inspect the project anyway; wording alone does not prevent edits.</p></li>
+<li><p>Compare the answer with the fixture: SYN-001 completes all four steps; SYN-003 buys without a sign-up or welcome_click. Check segment definitions and the metric formula yourself, and reject causal claims or invented history.</p><p class="expected"><b>Expected</b>Accept it only if it keeps population versus sequence, correct denominators, the synthetic limitation and no causal claim.</p></li>
+<li><p>Optionally request a draft Text visualization with only the reviewed explanation, review every component, range, scope and number, and share nothing.</p><p class="expected"><b>Expected</b>Human review comes first. Conversations are saved per user, so reviewed context belongs in the project.</p></li>
+<li><p>Note when the Coworker application fits better: a data view-focused question with no open project<sup class="cite"><a href="#ref-cw-chat">[22]</a></sup>. Claim no cross-app execution, journey change or Coworker Projects use (limited availability<sup class="cite"><a href="#ref-cw-home">[23]</a></sup>).</p><p class="expected"><b>Expected</b>The Workspace panel, the Coworker application and the wider cross-app layer are distinguished.</p></li>
+</ol>
+<div class="callout info"><span class="lbl">Offline route</span><p>Write the prompt above and this analyst answer: "One person completes the four-step sequence; the second purchaser lacks signup and welcome_click. Verify Person scope, eventual path, data view, UTC dates, and the segment/metric definitions before interpreting the result." Add a reviewer checklist and mark it "offline Coworker prompt design; no Coworker response generated."</p></div>
+</section>
+
+<section id="delivery"><p class="sec-eyebrow">Optional</p><h2>Optional · Plan the Journey Optimizer mapping and delivery without sending anything</h2>
+<div class="lab-head"><span class="badge offline">Offline</span><span class="badge read">Read-only if live</span><span>About 30 min</span></div>
+<p><b>Needs:</b> the core results and lesson 4.8; any real Journey Optimizer inspection is optional, read-only and authorized. <b>Output:</b> a dataset and identity mapping and an unsent delivery plan.</p>
+<ol class="steps">
+<li><p>Map four roles: Journey Step Events for execution, message feedback for delivery outcomes, email and push tracking for interactions, and entity data for context. Add commerce purchases as a separate outcome source, and use the integration guides for the actual keys<sup class="cite"><a href="#ref-ajo">[24]</a></sup><sup class="cite"><a href="#ref-ajo-manual">[25]</a></sup>.</p><p class="expected"><b>Expected</b>The synthetic eventType values are not treated as Journey Optimizer dataset fields.</p></li>
+<li><p>For each event dataset, record the CJA Person ID and namespace and how it matches lumaCrmId; the auto-created connection uses the Identity Map primary identity. Note whether a common ID exists or stitching is needed, and keep journey and message keys as context joins.</p><p class="expected"><b>Expected</b>An identity mismatch is a blocker; an unknown email open gets no CRM identity.</p></li>
+<li><p>If permitted, read the default data view and connection settings and record who manages <b>Use in CJA</b> and the default view. Toggle nothing and add no system datasets.</p><p class="expected"><b>Expected</b>Permissions, licensed row usage (every row counts once Use in CJA is on<sup class="cite"><a href="#ref-manage-conn">[26]</a></sup>), coverage and dependencies are flagged first.</p></li>
+<li><p>Write a report note: two known recipients modeled as delivered and clicked, one engaged purchaser, USD 120 engaged-person revenue, USD 200 total, a two-day window, the deduplication assumption and no causal evidence.</p><p class="expected"><b>Expected</b>A modeled 50% engaged-person purchase rate, explicitly not lift or a real journey result.</p></li>
+<li><p>Prepare, but do not send, a sharing plan: audience, project role, data view access, definitions, date and time zone, and cadence. For a large export, list the approved account and location, Full Table Export permission, licensed row capacity and supported components<sup class="cite"><a href="#ref-fte">[27]</a></sup><sup class="cite"><a href="#ref-export">[28]</a></sup>. Create no credential or schedule.</p><p class="expected"><b>Expected</b>Processed table output, not raw data. Totals are not exported, so summed rows must reconcile to 12 Events and USD 200; check the 3 distinct People in the project.</p></li>
+<li><p>If an authorized owner later delivers, the owner verifies the file and recipient access and records execution separately.</p><p class="expected"><b>Expected</b>An unsent plan is never called exported or delivered.</p></li>
+</ol>
+</section>
+
+<section id="submission"><p class="sec-eyebrow">Submit</p><h2>Submit synthetic evidence and remove only your own objects</h2>
+<p>State the route you completed: "development-sandbox execution" with your own results, or "offline design". Never claim live execution from this guide alone.</p>
+<div class="tablewrap stack"><table><thead><tr><th scope="col">Deliverable</th><th scope="col">Pass criteria</th></tr></thead><tbody>
+<tr><td data-l="Deliverable">Connection and data view design</td><td data-l="Pass criteria">Correct sandbox, XDM event class, populated lumaCrmId Person ID, actual field mappings, import and backfill window, UTC, event-level metadata, summed USD Revenue.</td></tr>
+<tr><td data-l="Deliverable">Control analysis</td><td data-l="Pass criteria">12 Events, 3 People, 4 browse events, 2 purchases, USD 200; missing or doubled rows explained before funnel work.</td></tr>
+<tr><td data-l="Deliverable">Journey analysis</td><td data-l="Pass criteria">Person/eventual checkpoints 3 → 2 → 2 → 1; independent purchaser-to-browser ratio 2/3; scoped click Revenue 0 versus 120.</td></tr>
+<tr><td data-l="Deliverable">Derived field</td><td data-l="Pass criteria">Discover 4; Enroll 2; Reach 2; Engage 2; Convert 2; explicit Other fallback; three edge tests.</td></tr>
+<tr><td data-l="Deliverable">Interpretation</td><td data-l="Pass criteria">No identity for anonymous opens, no Profile merge-policy claim, no causal lift, and no claim that manual content IDs are featurization.</td></tr>
+<tr><td data-l="Deliverable">Operational handoff</td><td data-l="Pass criteria">Entitlement and permission gates, limitations and an unsent distribution plan; optional exercises labeled executed or design-only.</td></tr>
+</tbody></table></div>
+<p><b>Cleanup:</b> keep the project and configuration only if the training owner wants them. Otherwise list your own learner-suffixed objects and their dependencies, and have the authorized owner remove only those, in the approved order. Never delete shared connections, data views, Journey Optimizer system datasets or reused field groups. If you ran no live steps, there is nothing to remove.</p>
+<p><b>Final check:</b> explain why two purchase events are not two four-step conversions, why a common CRM ID is not a Profile merge policy, and why a completed export does not prove the report's definitions. For further reading, see the <a href="track-4-cja.html#references">lesson reference list</a>.</p>
+</section>
+
+<section id="references"><p class="sec-eyebrow">Reference</p><h2>Every lab step traces to a public Experience League page</h2>
+<p>UI labels and package limits change; recheck these pages against your licensed environment before a live run.</p>
+<ol class="refs">
+<li id="ref-access"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/technotes/access-control">Customer Journey Analytics access control</a> <span class="rd">Experience League</span></li>
+<li id="ref-create-conn"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/create-connection">Create or edit a connection</a> <span class="rd">Experience League</span></li>
+<li id="ref-schema-ui"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/xdm/tutorials/create-schema-ui">Create a schema using the Schema Editor</a> <span class="rd">Experience League</span></li>
+<li id="ref-xdm-identity"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/xdm/ui/fields/identity">Define identity fields in the UI</a> <span class="rd">Experience League</span></li>
+<li id="ref-map-csv"><a href="https://experienceleague.adobe.com/en/docs/experience-platform/ingestion/tutorials/map-csv/existing-schema">Map a CSV file to an existing XDM schema</a> <span class="rd">Experience League</span></li>
+<li id="ref-dataview"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/create-dataview">Create or edit a data view</a> <span class="rd">Experience League</span></li>
+<li id="ref-persistence"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/component-settings/persistence">Persistence component settings</a> <span class="rd">Experience League</span></li>
+<li id="ref-session"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/session-settings">Session settings</a> <span class="rd">Experience League</span></li>
+<li id="ref-fallout"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/visualizations/fallout/configuring-fallout">Configure a fallout visualization</a> <span class="rd">Experience League</span></li>
+<li id="ref-segments"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/segments/seg-overview">Segmentation overview and containers</a> <span class="rd">Experience League</span></li>
+<li id="ref-calcmetrics"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/cja-calcmetrics/cm-workflow/cm-build-metrics">Build calculated metrics</a> <span class="rd">Experience League</span></li>
+<li id="ref-derived"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/derived-fields">Derived fields: interface and function reference</a> <span class="rd">Experience League</span></li>
+<li id="ref-stitch"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/stitching/overview">Stitching overview and package options</a> <span class="rd">Experience League</span></li>
+<li id="ref-fbs"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/stitching/fbs">Field-based stitching</a> <span class="rd">Experience League</span></li>
+<li id="ref-gbs"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/stitching/gbs">Graph-based stitching</a> <span class="rd">Experience League</span></li>
+<li id="ref-stitch-ui"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/stitching/use-stitching-ui">Enable stitching in the Connections interface</a> <span class="rd">Experience League</span></li>
+<li id="ref-aa-data"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/compare-aa-cja/cja-aa-comparison/aa-data-in-cja">Use Adobe Analytics report suite data</a> <span class="rd">Experience League</span></li>
+<li id="ref-guided"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/guided-analysis/overview">Guided analysis overview: access and provisioning</a> <span class="rd">Experience League</span></li>
+<li id="ref-ca"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/content-analytics/content-analytics">Content Analytics overview</a> <span class="rd">Experience League</span></li>
+<li id="ref-ca-config"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/content-analytics/configuration/configuration">Configure Content Analytics: prerequisites and access</a> <span class="rd">Experience League</span></li>
+<li id="ref-cw-workspace"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/coworker">Use the in-product experience for Coworker</a> <span class="rd">Experience League</span></li>
+<li id="ref-cw-chat"><a href="https://experienceleague.adobe.com/en/docs/coworker/content/chat/use-cases/data-insights/analytics-chat">Get started analyzing data with Coworker Chat</a> <span class="rd">Experience League</span></li>
+<li id="ref-cw-home"><a href="https://experienceleague.adobe.com/en/docs/coworker/content/home">CX Enterprise Coworker overview and availability</a> <span class="rd">Experience League</span></li>
+<li id="ref-ajo"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/integrations/ajo">Integrate Journey Optimizer</a> <span class="rd">Experience League</span></li>
+<li id="ref-ajo-manual"><a href="https://experienceleague.adobe.com/en/docs/journey-optimizer/using/reporting/channel-report/cja-ajo">Work with Customer Journey Analytics</a> <span class="rd">Journey Optimizer guide</span></li>
+<li id="ref-manage-conn"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/manage-connections">Manage connections: Journey Optimizer connections and usage</a> <span class="rd">Experience League</span></li>
+<li id="ref-fte"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/export/export-cloud">Export full tables to the cloud</a> <span class="rd">Experience League</span></li>
+<li id="ref-export"><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/export/export-project-overview">Export overview</a> <span class="rd">Experience League</span></li>
+</ol>
+</section>
+</main>
+<nav class="pager" aria-label="Course pages"><a class="prev" href="track-4-cja.html"><span>Previous</span>Track 4 lessons: Customer Journey Analytics</a><a class="next" href="track-5-mix-modeler.html"><span>Next</span>Track 5 lessons: Marketing Campaign Analytics</a></nav>
+</div>
+</div>
+<footer class="site-footer"><div class="foot-inner">
+<div class="foot-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjUwIDI0NSI+PGcgZGF0YS1uYW1lPSJMYXllciAxIiBzdHlsZT0iaXNvbGF0aW9uOmlzb2xhdGUiPjxpbWFnZSB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVB3QUFBRDJDQVlBQUFEeU1Pb0JBQUFBQ1hCSVdYTUFBQXNTQUFBTEVnSFMzWDc4QUFBUU4wbEVRVlI0WHUyZGUxTVVTeEpIZjRPS29pS0lyL3ZjMkx2Zi96dHR4TzVldlhwRkJlUWw0T3dmV1VsbDEvUU1Jd3hNUTU0VFVkSERhOFFJVHVXanFxdEg0L0ZZUTJVMEdvMHUraDZBb1RFZXNGU2pJZjF1UWZCcFY0QWhNKzY3RG1rQ1dLcndUUVFmaGJIU1hIMEFESlZ4R04rYnF3Lzd4aVZLZC8raWI3Z09ta2dlNVY2UmRDK00rK1VheFFjWUdsSDBNMG1uNWVyanU4SWs0SC8reXhEL1JpTjhFVDFHY1JmOGZoa1B5bGlWOUxCY0g1U3ZJVDBNa1NqN3FhUVRTZDhrSFpmclNSbW5xaE5CbkFER055bitqUWpmSTNvVS9HRVpqOHBZay9TNFhOZks1MVpsRXdNMVBReUpXS3VmeVFRL2tuUll4a0c1SHBWeFhFYWNBRzVVL0dzVmZvcm9MdmtqbWRoUEpEMlZ0QjVlUHkydlhYd1hma1VBdzhOVCtXK3FvdTlMK2xyR3ZxUzk4UHBBZFFKdytXOUUvR3VwNFpzYTNldHhUOVBYWkVJL2s3UXBhU05jbjJsUytFZXlTUUxoWWFpNDhDY3lrVnZoZHlYdFNQb1NycnZsYTRlcTZmK1pwTFByclBFWExueUk2bDZmZTBSL0xJdmlHNUsySkwwb1kwdlNjNW4wTHJ1bjgxN0h4eG9lWUdqRUd0N3JkMC9yWGZvdmtqNUwraVJwdTR4UHNnbGdUelpKZU1RL1UybnVMVnI2aFFvZlpQZEdYQlI5VXliNHF6QmV5b1Rma0ludUVYMVZWWFM2OURCMCtycjAzMVJyK2dPWjlEc3l5VDlLK2p1TWJkbUVFTVUvVlluMmk1UitJVFY4U09FOXFxK3FwdTZiTXJGZlMzcFR4dXZ5dWVleU5QNkpxdWplMEd0RlIzWVlNdTA2dkl2djhoL0owdnhkV2FUL0tPbURwUGRsZkNpZis2S2E2bnVhLzExYVRJcC81UWpmcFBBeHFtL0lJdnByU1Q5TCtrWFNUK1hqRjZwUjNadHlzVTV2SXpxeXcyMGdkdTFkZkpmL3NicTlxN2FzZFI4K3lDTCtqcnJSZmlFcC9wV0ViMUw0QjdJby9WUVd1Vi9KUlArMWpKL0w1enlxUDVaTkRsSDBOcG9qT3R3bS9PL1ZwVndwci90V3AzeGxxcTlwN2Yycno3Sm9mNlJTMjE5Vitrc0xYMlJ2VS9oMTJZejFSdEp2WWZ3a2szMVRscjZ2cVlydTYrdElEbmVGK0xjYzVmZS85eWgvWElwZVYxMmhpaVh1bmtLS1B4cU52bDlXK2tzSkgyVDNGUDZKYklaNktZdmt2MG42WFZWMlQrRTlxbnVOVG4wT2Q1MVdmcytJdmJIdHk5VWUrWDNFbGFxUHNoUi9YeVhGdjZ6MFB5eDhJN3VuOEZ1eXFQNkxxdXkveW1UZmtzMWM3UVlhUklkcytOKzhpeCszbHNlbzd6dE80MjdUQjZyZUhPbVMwditROEUzTi9sQW0rMHVaNkw5TCtrZTUvaXhyemowdjN4Ti9ZZGJUSVR1alpyVGlyNm9iOGFNL1VsZ1IrTkdhZm03aEc5bFhaV244bGt6MmYwcjZReWI4TDdKSllGUGRGSjZvRHRERlpXL0ZqOUw3NXJONzVXZStoekhXRHpieTVoYStzQ0w3WmRaa05ma2JXVVQvUTlLL1pHbjhLMW0zc1c4UFBMSURkSEVudktjVm8zMjhXMVNxMjNmYi9mZG5tcE81aE8rcDI5ZFZVL2wvbFBHckxJM2ZVTGNMVDFRSG1JMzcwVWI3V1A3R0RUeEg2bTdLR2M5YnoxOG8vSlM2L1lWcU4vNDMxVFRlTy9HeHdZRHNBUFBSUm52LytMdTZOK2I0RFRmeC92cTU2dm1ad3ZmVTdZOWxqVGhmWi85ZFZYWlA0NUVkNFBMRWFPL2xjN3dUN3pBTVAyRGpUSFBXOHhkR2VOVlUzdXYyVitvdXZYa2FUMlFIV0F5dDlJL1ZUZWxkZUwrbjNpUDloZlg4Vk9IblRPVi9ra1g4SitxZVNvUHNBRmNqcHZlK0toYWw5M3Z1UGIwL1VlbmV6NHJ5c3lLOHkrNHp6S1lzbXZ2ZWVOOVU4MVEySVNBN3dHS0owbnZROWRRK0hyRFJ1Y2xHTmRwUDBDdDhUM1QzcnJ6ZkRQT3pMTnF2eTdyMmNaMGRBQmFIZCt6akN0a0wxWHZzL2VTYzlzNjZVVitVbnhiaC9SL3hWT0s1TExyL0lwUGRPL0t4U1FjQTEwZTdCOFpQMDlsUlBUWG5VTjBtM3NYQ2granVOOFo0N2Y1RzlhNjM1N0kwZjFVMDZRQ3VtOWpFaTZ0bCs3SURNejZwbnBQbjB2ZEcrYjdJN05IZFp4TS9zY1pQcXZFbW5kZnRwUElBMTQ5NzZXVjJ6THpmcUc1bmI1ZkdPM1NFbnhMZC9UQ0wxN0ltM1ROUnR3TXNnN2FlZnlaejhyVnE1dTFOOVBzeXBUdCs5a1g0OWczOTRNbDRRMHo3WUFnQXVCbThtZTZwdldmZ3IyU3V0Z0c1dy9rblFuU1BpLzErMHF3Zk9Na1NITUJ5YVZmUVBBdC9LWFBWZy9KNVdoK2pmRHNEdERXQ0g3Ym5xWHg3VXd3QTNEd3V2UGZaUExYZlVqMUdMdmJZem9rZjlOWHZHN0xaWTBQc3BnTVlDakhLKzlKNWRMVlR4eXU0MmhmaDR3TC9SbmlEOXBnZEFGZ2VzZnoybytiYzEzWkQzRGtyVW0vOUhwLy90aTRhZFFCRHBHM2dyYXQ3MVBWRUhkK205RjRYK0l3Umo4emxtQ3FBNFJDRHRHZmw4Y2pyK0JEV2laVGVmekRPRnY3REh0MVpkd2NZRmxGNDk5YURkTXpLejcxdEk3dzM3TmJLRDhXSFJpQTd3UEJvUy9Ib2JXemNTWkpXbXZvOVJuZy9ETjhmQjBVNkR6QXMydDZiQjJ2M3R4UGhSNlBScUsrRzkrTngvUkQ4OXVSWkFCZ1dNVmpIaDFkTU5OcGpEUitqdkorTDdVVS8wUjFnbVB5UXUzMGJiKzcxREdRSEdDNXp1OXVtNmFNWkF3Q0d5MXp1VHF2TEVSM2dkakxUWFJweEFJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUloQWVJQkVJRDVBSWhBZElCTUlESkFMaEFSS0I4QUNKUUhpQVJDQThRQ0lRSGlBUkNBK1FDSVFIU0FUQ0F5UUM0UUVTZ2ZBQWlVQjRnRVFnUEVBaUVCNGdFUWdQa0FpRUIwZ0V3Z01rQXVFQkVvSHdBSWxBZUlCRUlEeEFJaEFlSUJFSUQ1QUloQWRJQk1JREpBTGhBUktCOEFDSlFIaUFSQ0E4UUNJUUhpQVJDQStRQ0lRSFNBVENBeVFDNFFFU2dmQUFpVUI0Z0VRZ1BFQWlFQjRnRVFnUGtBaUVCMGdFd2dNa0F1RUJFb0h3QUlsQWVJQkVJRHhBSWhBZUlCRUlENUFJaEFkSUJNSURKQUxoQVJLQjhBQ0pRSGlBUkNBOFFDSVFIaUFSQ0ErUUNJUUhTQVRDQXlRQzRRRVNnZkFBaVVCNGdFUWdQRUFpRUI0Z0VRZ1BrQWlFQjBnRXdnTWtBdUVCRW9Id0FJbEFlSUJFSUR4QUl2cUVINFVCQUhlSUtQeG94Z0NBTzRBTDcyS3ZsSEV2dkVaNmdEdENGSG9rRS8xK0dQZWFyd1BBTFNhbTlCN1pINFRoa1I0QTdnQjlLZjI5TUVqcEFlNFFSRytBUkxqdzR6SytTem9MNDN2NEdnRGNjbUtFZDlsUHduRHBBZUFPc0tJYXdjY3l3VTlsc3ArV2orUFhBZUFXTTA5SzcyazlBQXlmbVFFNnB2UlIraWcrMFIxZytJeG5qSE5hNFYxMlQrZHAzQUVNbjFpU3Q2UGpibDlLN3pYOE45VmFIdWtCaGtsYmprZDNKd0oyRytIUHlqY2ZTVG9zNDF2NFFRQVlIaTc3TjFWdmoxVGRyUkYrUEI2M004UTNTUWRsSEVvNmxzMFdSSG1BWVJIZFBaRzVlcWpxYnd6VzQvRjRQRzRqL0duNG9mMHlEdFVWSGdDR1F4Uys5ZlpZNW5SdkRkOUcrSDFKWDFWbmlsakxBOER5aVgwMzkvYXJ6TjJKQ0MvMTEvQW5zdnovYS9qaEk5RzhBeGdTYmFQOVNEVklmeTBmZStPdUcrR2JPdDVUZzYrU2RpWHRxVHRiSUR2QU1JaU45Z09acTdzeWR6dWxlSEY4NG02NU9GdnNTZG9wSTg0WXBQVUF5eWNHYU0vSTNkYzlkYlB5Yy9wMjJubmp6dC9nYzdudXF4dmxrUjVnT2JoL0h0MzMxWFgxcTdvTnU0bW1uZU9OdStQeUpsOGtmU3BqVnpWTklMVUhXQjZ4MzNZb2M5TTkvU0p6OTFnOSsyZk9oZStwNHcvS0QyOUwraWliUFh6bUlNb0RMSWNZM1QwVC95eHpkRnZtN0lGNjZuZXAvOFNiV01mdmxqZjVXL2FHL21ZMDhBQ1dROXVvK3lKejgyK1pxN3VhVXI5TGpmQWh5c2M2L3JQc3pUNm9wdmJ0TWgwQVhEL3RNcHluOGg5a2pzWXMvRlJOZEpmc0tPcVdkbm5PWjVEM2tsNUkycEQwUk5LcTZqSFdmdGdsQUZ3UDdtWHNzWDJXeWY1ZU5RT2Z1VE4yUXZqeGVEd2VqVVp0bE4rV3ZlbVdwRTJaOEEvTHowZlprUjVnOGNUK21xZnlubm4vSlhOeld4ZEVkNmsvd2t2ZE40OHp5VVlaVHlXdHFaNWQ3dyt4QUlEcklXYmRPN0tJL2s3U1c1bWJuMVdYenFlVzJyM0NoeWp2NmNPZTdCOTRLdWxadVQ3V1pKUW50UWRZTEczZHZpZUw1dThrL1ZtdUg4dm56MWZRK3FLN05EM0NTOTIxUHU4R2ZwREovbFNXMWo5Uzl3azFwUFlBaTZOdkNlNlRMSTMvczR3UDZpN0Z6Vnc5bXlwOGlmSlM5eC9ibHFYeVQyUVIvcEdzZVJlZlErZXBQZElEWEo0b2V5eXQvNUwwdnpMZXFWdTd6NHp1MHV3STczZzY0YlhEUTVub2EyVkU2V05xTHlFOXdHV0lUVHJQc0hkazBmeFBTZitWQ2Y5MytmeWhwcXk3dDh3VXZvbnlzVHU0cWlxOFN4OGJlQStFOUFDWG9aWGR0ODUrbERYb1hQYjNNaGM3RytGbVJYZHBqZ2cvSmJXL0w0djBhNnFwZlpROGR2QWxwQWVZaDVqR3R4MzV0N3BDS3U5Y0tMeDBMbjNiS2Z3b0V6Mm05RktkbmRaVU4rY1E3UUdtNDZMNnhoby9qSEpYbHJiL0tlay9aYnhWN2NxZjczaWRSM1pwVHVFRDdWcGdmSTY4MUQzaWVsT1RTM2NTMGdORVlncnZtOTNpSHZtM010SC9MVXZuMzZ2VzdiNmpibTdtRnI2bm50K1hTZXdpKytlUFZZL0lmUzVid29zcFAydjFBSWFMM2g1azRSdmQzc2trLzArNXZwVXR5M1hPcHBnM3Vrcy9JTHpVVzgrN3VQRVg5aU55WGZvVFNldWFUUEZIUW56SVNZenFNWVhmVTNlZDNSdDBiMldSL1pNdVViZEhma2g0cWJlZWp4M0YrQUFMUHd6L1NQV21tNWppZTBjZjhTRUw0ekRPMUUzaGQyU05PRjluZDlsOUo1MmZPdVY3NWVldTJ5TS9MTHcwSVgyc1B6eWxkK0VQMUkzNGZ1Tk43T0pIOFNYa2g3dkZPRnhkOU5pRjk1T2wvRWFZLzRYaE44WHNxWGtLMUdWa2x5NHB2TlNSdmsxUFhQeDRiTzVldWI2UzFmWFBWS045dXpVWCtlRzIwMG9lL2ZBbnhCekl1dkIrMTV2dmpmZjk4ZkgrOXM2UjA1ZVZYYnFDOE5KRVRkLzNuNHJIWGUvSVpyTFhxaW0rMzNXM3FxNzRiWTJQK0hBYmFFWDNocHc3NGJXNkh4QzdMV3ZPL1NXcjA5K1ZqN2ZMMXc4VVVuaGRVWGJwaXNKTE02V1A5WW4vQnovSi9qT3ZKYjFVamZaK0k0NnY1M3VOM3hmMUFZWklYelEvMVdURzYxSDlvK3JoRmUvTGF6L0V3cytWajArTzBWVmxseFlndkZSL2tTYkZuNWErK0JsNXIyVFNiNmxHKzNoRFRyd3BoNjQrREpscFphMkwzZ1k5UDRQT2h4OCs2UTk5OGFoKzVSUytaYlRBOTVJa2pTemNqMlNTM3BPbDZnOWxNcS9MNU42U3BmVXZ5dXZuc29hZTMzcnJlL1FmYXZMR0hJQ2hNYXR4N1k5KytpSUxlSjdsYnBmWC91QUlGOTFyOVlXazhDMExGMTQ2bDE0eVFiMFR2NnE2Lzk0UDB0aVVUUUIrOWNNMS9INzd1RTgvYnRFRkdCS3hUdmVJSHAvekZudFlmbzJQaERwV1RkKzlORjVJQ3Q5eUxjSTdJZHA3eEwrdkd2RWZ5WVIrSWhOOFBieU93dmZ0eVFjWUV1MEdtbGI0ZmRXVktuK3k2NUZxUkk4blFDODhxa2V1Vlhobml2aFJmcDhBL0Q1N0Z6M2ViKy9yOVFwWGdHVVN1L0l1Zk54OGRxRHVCclJqZFNXL01kR2RHeEhlNlJIZjYvdzRBVHhRVGY5OXVTN1c4TWdPUXlJMjdPTE5ZNTZtbjZncnVOZm5OeXE2YzZQQ08wMk5IMC9KOFFuQUIxMTZ1QTMwZGVuUHdvaUMrL1ZhYXZTTFdJcndUaEJmcWtLM2swRDhQTUJRR2FzcmZyejZzRzljb25STEZiNmxpZng5VjRBaE0rNjdMbFB3bGtFSjM5SmtBQUMzZ2lFSjN2Si9DbFZUajlYd3RCMEFBQUFBU1VWT1JLNUNZSUk9IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI0NiIgc3R5bGU9Im9wYWNpdHk6LjQ7bWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xIC0xKSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjM0IiB4PSI1IiB5PSIzIiByeD0iNDIuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0xOTIgMTc5aC0yOWE2IDYgMCAwIDEtNi00bC0zMS03MmExIDEgMCAwIDAtMiAwbC0yMCA0NmEyIDIgMCAwIDAgMiAyaDIxYTMgMyAwIDAgMSAzIDJsOSAyMWE0IDQgMCAwIDEtMyA1SDU5YTQgNCAwIDAgMS0zLTVsNDktMTE3YTcgNyAwIDAgMSA2LTRoMjhhNyA3IDAgMCAxIDYgNGw1MCAxMTdhNCA0IDAgMCAxLTMgNVoiIGRhdGEtbmFtZT0iMjU2IiBzdHlsZT0iZmlsbDojZmEwZjAwIi8+PC9nPjwvc3ZnPg==" alt="Adobe">Adobe Experience Platform</div>
+<div class="foot-right"><p class="fr-1">Adobe Experience Platform training course</p><p class="fr-2">&copy; 2026 Adobe &middot; Content checked against public Adobe documentation, December 13, 2026</p></div>
+</div></footer>
 <script>
 (function(){
-  'use strict';
-  var links=Array.prototype.slice.call(document.querySelectorAll('#spy-nav a'));
-  var sections=links.map(function(link){return document.getElementById(link.hash.slice(1));});
+  var nav=document.getElementById('spy-nav');
+  var links=nav?Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]')):[];
+  var sections=links.map(function(l){return document.getElementById(l.getAttribute('href').slice(1));}).filter(Boolean);
   var progress=document.getElementById('progressbar');
-  var scheduled=false;
-  function update(){
-    scheduled=false;
-    var active=0;
-    sections.forEach(function(section,index){if(section.getBoundingClientRect().top<=130)active=index;});
-    links.forEach(function(link,index){
-      link.classList.toggle('active',index===active);
-      if(index===active)link.setAttribute('aria-current','location');
-      else link.removeAttribute('aria-current');
-    });
-    var extent=document.documentElement.scrollHeight-window.innerHeight;
-    progress.style.transform='scaleX('+Math.min(1,Math.max(0,extent>0?window.scrollY/extent:0))+')';
+  var queued=false,lastId='';
+  function keepVisible(link){
+    if(!nav||nav.scrollWidth<=nav.clientWidth+2)return;
+    var left=link.offsetLeft-(nav.clientWidth-link.offsetWidth)/2;
+    nav.scrollTo({left:Math.max(0,left),behavior:'auto'});
   }
-  function schedule(){if(!scheduled){scheduled=true;window.requestAnimationFrame(update);}}
+  function update(){
+    queued=false;
+    if(sections.length){
+      var offset=window.innerWidth<=980?90:150;
+      var active=sections[0];
+      sections.forEach(function(s){if(s.getBoundingClientRect().top<=offset)active=s;});
+      var h=document.documentElement.scrollHeight-window.innerHeight;
+      if(window.scrollY>=h-4)active=sections[sections.length-1];
+      if(active.id!==lastId){
+        lastId=active.id;
+        links.forEach(function(l){
+          var on=l.getAttribute('href')==='#'+active.id;
+          l.classList.toggle('active',on);
+          if(on){l.setAttribute('aria-current','location');keepVisible(l);}else{l.removeAttribute('aria-current');}
+        });
+      }
+    }
+    if(progress){
+      var height=document.documentElement.scrollHeight-window.innerHeight;
+      progress.style.transform='scaleX('+Math.min(1,Math.max(0,height>0?window.scrollY/height:0))+')';
+    }
+  }
+  function schedule(){if(!queued){queued=true;window.requestAnimationFrame(update);}}
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',schedule);
+  window.addEventListener('hashchange',schedule);
   window.addEventListener('load',update);
   update();
+
+  /* knowledge checks: one button per check reveals or hides every answer in that section */
+  Array.prototype.slice.call(document.querySelectorAll('.qa-toggle')).forEach(function(btn){
+    var scope=btn.closest('section')||document;
+    var items=Array.prototype.slice.call(scope.querySelectorAll('details.qa'));
+    function sync(){
+      var allOpen=items.length&&items.every(function(d){return d.open;});
+      btn.textContent=allOpen?'Hide all answers':'Show all answers';
+      btn.setAttribute('aria-pressed',allOpen?'true':'false');
+    }
+    btn.addEventListener('click',function(){
+      var open=!items.every(function(d){return d.open;});
+      items.forEach(function(d){d.open=open;});
+      sync();
+    });
+    items.forEach(function(d){d.addEventListener('toggle',sync);});
+    sync();
+  });
+
+  /* open a knowledge-check item when its id is the URL hash */
+  function openTarget(){
+    var id=location.hash.slice(1);
+    if(!id)return;
+    var el=document.getElementById(id);
+    if(el&&el.tagName==='DETAILS')el.open=true;
+  }
+  window.addEventListener('hashchange',openTarget);
+  openTarget();
 })();
+
 </script>
 </body>
 </html>
